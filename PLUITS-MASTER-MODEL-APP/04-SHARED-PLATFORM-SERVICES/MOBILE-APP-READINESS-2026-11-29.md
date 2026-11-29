@@ -123,11 +123,13 @@ These are product targets informed by public WhatsApp Help Center material, not 
 | Status video | Up to 90 seconds | Align story/status duration only after moderation, transcoding, storage and delivery are implemented. |
 | Video note | Separate WhatsApp feature; the cited public media-size article does not specify a universal duration cap | Treat video notes as a distinct feature and verify current platform-specific limits before setting a PLUITS cap. |
 | Video formats | WhatsApp Help Center lists 3GP, AVI, FLV, MKV, MOV and MP4 | PLUITS should accept a safe subset first (MP4/H.264/AAC), transcode to supported playback formats, and clearly reject unsupported containers. |
-| Images | WhatsApp applies compression and offers HD media paths; no single universal maximum image byte size is asserted here | Support JPEG, PNG and WebP initially; preserve original upload separately where permitted, create responsive derivatives, and offer explicit original/HD choice. |
+| Images | WhatsApp applies compression and offers HD media paths; no single universal maximum image byte size is asserted here | Current local preview allowlist: JPEG, PNG, WebP and GIF. Production should preserve originals where permitted, create responsive derivatives, and offer explicit standard/HD choice. |
 
 Public WhatsApp references:
 - https://faq.whatsapp.com/453914586839706/
 - https://www.whatsapp.com/messaging
+
+Current PLUITS prototype preview allowlist is JPEG/PNG/WebP/GIF and MP4/WebM, with a 25 MiB local-preview ceiling. Rust Media accepts a broader signature set including MP3/OGG/WAV, but the frontend does not yet provide a complete audio player or production media-delivery flow.
 
 Important engineering rule: a 2 GB product limit must never mean buffering a 2 GB request in application memory. Use multipart/resumable object-storage uploads, short-lived upload authorization, checksum validation, quotas, malware quarantine, content decoding and access-controlled delivery.
 
