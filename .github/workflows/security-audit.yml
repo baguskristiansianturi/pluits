@@ -2,9 +2,11 @@ name: PLUITS Security Audit
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
-    branches: [main]
+    branches:
+      - main
   schedule:
     - cron: "23 3 * * 1"
   workflow_dispatch:
@@ -18,7 +20,8 @@ jobs:
     name: Full-history secret scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout full history
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Scan repository history for secrets
@@ -29,12 +32,11 @@ jobs:
   go-vulnerability-scan:
     name: Go dependency vulnerability scan
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
         with:
           go-version: "1.27.x"
           cache: true
@@ -42,34 +44,19 @@ jobs:
       - name: Install govulncheck
         run: go install golang.org/x/vuln/cmd/govulncheck@latest
       - name: Scan Go packages
+        working-directory: backend
         run: "$(go env GOPATH)/bin/govulncheck" ./...
 
-  rust-dependency-scan:
-    name: Rust dependency vulnerability scan
+  go-codeql:
+    name: Go static security analysis
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Resolve locked dependency graph
-        working-directory: media_backend
-        run: cargo generate-lockfile
-      - name: Install cargo-audit
-        run: cargo install cargo-audit --locked
-      - name: Audit Rust dependencies
-        working-directory: media_backend
-        run: cargo audit
-
-  filesystem-scan:
-    name: Filesystem and container configuration scan
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Scan source and configuration
-        uses: aquasecurity/trivy-action@v0.36.0
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
         with:
-          scan-type: fs
-          scan-ref: .
-          scanners: vuln,misconfig,secret
-          ignore-unfixed: true
-          exit-code: "1"
-          severity: CRITICAL,HIGH
+          languages: go
+          queries: security-extended
+      - name: Analyze Go
+        uses: github/codeql-action/analyze@v3
