@@ -63,6 +63,7 @@ func main() {
 		if err != nil { log.Fatalf("configure identity rate limiter: %v", err) }
 	}
 	httpapi.NewSocialHandler(db, identityLimiter).Register(mux)
+	httpapi.NewMessagingHandler(db, identityLimiter).Register(mux)
 
 	var identityHandler *httpapi.IdentityHandler
   if identityLimiter != nil {
