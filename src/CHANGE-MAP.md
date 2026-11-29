@@ -77,3 +77,10 @@ Run npm test and npm run build. Verify Public homepage, Social Home, legacy Circ
 - Non-contact call attempts must pass a server-side balance gate before any recipient-facing signal. Minimum admission balance is one full billable minute at the recipient's current rate, even though connected duration may be settled per second. Insufficient balance means no ring, push notification, incoming-call event, or missed-call record.
 - The recipient receives 100% of paid communication tariffs; PLUITS takes no communication commission. PLUITS revenue is limited to Koin-sale margin, accounted separately from gross top-ups and outstanding Koin obligations.
 - This is a product/backend contract, not a claim that wallet, payments, contact persistence, or real-time calling are live. Go + PostgreSQL implementation and the listed server-side tests remain required before production enablement.
+
+
+### Messaging Contacts & Contact Stories — 29 November 2026
+- Messaging frontend owns a dedicated Contacts view with separate accepted Contacts and incoming Requests surfaces and independent counts; no placeholder people are presented as real contacts.
+- Messaging Story is explicitly named Story Kontak and is separate from Social Media Story. Its intended audience is active contacts only; removing a contact revokes future access without creating a block.
+- Social Stories remain owned by the Social feature and are not copied, cross-posted, or exposed automatically in Messaging.
+- Current screens are honest empty-state prototypes. Live contact counts, requests, story publishing, media delivery, and authorization require backend services and are not claimed as operational.
