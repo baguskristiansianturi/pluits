@@ -14,7 +14,7 @@ test('profile Koin module explains the balance and owner-only locked wallet entr
   assert.match(markup, /social-profile-wallet-package-coin/);
   assert.match(markup, /Terkunci/);
   assert.match(markup, /Pilih metode pembayaran/);
-  assert.match(markup, /Virtual Account/);
+  assert.match(markup, /Virtual Account/);\n  assert.match(markup, /Koin Masuk/);\n  assert.match(markup, /Koin Keluar/);\n  assert.match(markup, /Konversi Koin/);\n  assert.match(markup, /Penarikan Dana/);\n  assert.match(markup, /Diproses/);\n  assert.match(markup, /Dikembalikan/);
   assert.match(markup, /social-profile-wallet-payment-primary/);
   assert.match(markup, /data-wallet-more-toggle/);
   assert.match(markup, /data-wallet-custom-amount/);
@@ -36,8 +36,8 @@ test('Koin top-up simulation follows the approved preview conversion and stays i
   assert.equal(entry.amount, 100);
   assert.equal(entry.priceIdr, 100000);
   assert.equal(entry.balanceAfter, 100);
-  assert.equal(entry.status, 'simulasi');
-  assert.equal(wallet.getHistory().length, 1);
+  assert.equal(entry.status, 'simulasi');\n  assert.equal(entry.type, 'top_up_demo');
+  assert.equal(wallet.getHistory().length, 7);
 });
 
 test('Koin wallet accepts custom whole-number top-up amounts', () => {
@@ -53,7 +53,7 @@ test('Koin wallet rejects invalid custom top-up amounts', () => {
   assert.throws(() => wallet.simulateTopUp(0), /bilangan bulat/);
   assert.throws(() => wallet.simulateTopUp(1.5), /bilangan bulat/);
   assert.equal(wallet.getBalance(), 0);
-  assert.equal(wallet.getHistory().length, 0);
+  assert.equal(wallet.getHistory().length, 6);
 });
 
 test('profile wallet preview does not include real payment or persistence integration', () => {
