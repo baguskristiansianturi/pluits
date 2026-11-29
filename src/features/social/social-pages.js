@@ -238,6 +238,15 @@ export function mountSettingsPage({root,user=null,onSignOut}={}) {
    const value=(form.querySelector('#settings-username')?.value||'').trim().toLowerCase();
    if(!/^[a-z0-9._]{3,30}$/.test(value)){window.alert('Nama pengguna harus 3–30 karakter dan hanya boleh berisi huruf kecil, angka, titik, atau garis bawah.');return;}
    saved.username=value;
+  }else if(type==='communication'){
+   const formData=new FormData(form);
+   const policy=getMessagingPricingPolicy(accountLevel);
+   const messageMin=policy.messageMin??500;
+   const values={message:Number(formData.get('message')),voiceMessage:Number(formData.get('voiceMessage')),voiceCallPerMinute:Number(formData.get('voiceCallPerMinute')),videoCallPerMinute:Number(formData.get('videoCallPerMinute'))};
+   const valid=Number.isInteger(values.message)&&values.message>=messageMin&&values.message<=policy.messageMax&&Number.isInteger(values.voiceMessage)&&values.voiceMessage>=messageMin&&values.voiceMessage<=policy.messageMax&&Number.isInteger(values.voiceCallPerMinute)&&values.voiceCallPerMinute>=policy.voiceCallMin&&values.voiceCallPerMinute<=policy.voiceCallMax&&Number.isInteger(values.videoCallPerMinute)&&values.videoCallPerMinute>=policy.videoCallMin&&values.videoCallPerMinute<=policy.videoCallMax;
+   if(!valid){window.alert('Periksa kembali tarif sesuai batas minimum level akun dan rentang panggilan.');return;}
+   saved.messagingPricing={...values,messageAccess:formData.get('messageAccess'),callAccess:formData.get('callAccess')};
+   messagingPricing=saved.messagingPricing;
   }
   if(!persist()){window.alert('Pengaturan tidak dapat disimpan di browser ini.');return;}
   const button=form.querySelector('button[type="submit"]');
