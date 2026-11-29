@@ -29,6 +29,9 @@ func (h *MessagingHandler) Register(mux *http.ServeMux) {
 	mux.Handle("GET /v1/messaging/conversations", RequireAccount(h.db, http.HandlerFunc(h.conversations)))
 	mux.Handle("GET /v1/messaging/conversations/{id}/messages", RequireAccount(h.db, http.HandlerFunc(h.messages)))
 	mux.Handle("POST /v1/messaging/conversations/{id}/messages", RequireAccount(h.db, http.HandlerFunc(h.sendMessage)))
+	mux.Handle("PUT /v1/messaging/contacts/{id}/controls", RequireAccount(h.db, http.HandlerFunc(h.updateContactControls)))
+	mux.Handle("GET /v1/messaging/contacts/controls", RequireAccount(h.db, http.HandlerFunc(h.listContactControls)))
+	mux.Handle("POST /v1/messaging/conversations/{id}/messages/{message_id}/receipts", RequireAccount(h.db, http.HandlerFunc(h.createReceipt)))
 }
 
 func (h *MessagingHandler) allow(w http.ResponseWriter, r *http.Request, scope, accountID string, limit int) bool {
@@ -203,6 +206,101 @@ func (h *MessagingHandler) conversations(w http.ResponseWriter, r *http.Request)
 	writeJSON(w,http.StatusOK,map[string]any{"conversations":items})
 }
 
+type contactControlsInput struct {
+	RelationshipStatus string `json:"relationship_status"`
+	NotificationsEnabled *bool `json:"notifications_enabled"`
+}
+
+func (h *MessagingHandler) updateContactControls(w http.ResponseWriter, r *http.Request) {
+	ownerID := AccountIDFromContext(r.Context())
+	targetID := r.PathValue("id")
+	if ownerID == targetID || !h.allow(w,r,"messaging.contact_controls",ownerID,30) { return }
+	var input contactControlsInput
+	if err:=decodeMessagingJSON(r,&input); err!=nil { writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_request"}); return }
+	if input.RelationshipStatus!="connected" && input.RelationshipStatus!="disconnected" && input.RelationshipStatus!="blocked" {
+		writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_relationship_status"}); return
+	}
+	notifications:=true
+	if input.NotificationsEnabled!=nil { notifications=*input.NotificationsEnabled }
+	var exists bool
+	err:=h.db.QueryRowContext(r.Context(),`SELECT EXISTS(SELECT 1 FROM pluits.accounts WHERE id=$1::uuid AND status='active')`,targetID).Scan(&exists)
+	if err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	if !exists { writeJSON(w,http.StatusNotFound,map[string]string{"error":"account_not_found"}); return }
+	if input.RelationshipStatus!="blocked" {
+		var isContact bool
+		err=h.db.QueryRowContext(r.Context(),`SELECT EXISTS(SELECT 1 FROM pluits.contacts WHERE account_low=LEAST($1::uuid,$2::uuid) AND account_high=GREATEST($1::uuid,$2::uuid))`,ownerID,targetID).Scan(&isContact)
+		if err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+		if !isContact { writeJSON(w,http.StatusConflict,map[string]string{"error":"contact_required"}); return }
+	}
+	_,err=h.db.ExecContext(r.Context(),`
+		INSERT INTO pluits.contact_controls(owner_account_id,target_account_id,relationship_status,notifications_enabled,updated_at)
+		VALUES($1::uuid,$2::uuid,$3,$4,NOW())
+		ON CONFLICT(owner_account_id,target_account_id) DO UPDATE SET
+		  relationship_status=EXCLUDED.relationship_status,
+		  notifications_enabled=EXCLUDED.notifications_enabled,
+		  updated_at=NOW()
+	`,ownerID,targetID,input.RelationshipStatus,notifications)
+	if err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	writeJSON(w,http.StatusOK,map[string]any{"target_account_id":targetID,"relationship_status":input.RelationshipStatus,"notifications_enabled":notifications})
+}
+
+func (h *MessagingHandler) listContactControls(w http.ResponseWriter,r *http.Request) {
+	ownerID:=AccountIDFromContext(r.Context())
+	rows,err:=h.db.QueryContext(r.Context(),`
+		SELECT target_account_id::text,relationship_status,notifications_enabled,updated_at
+		FROM pluits.contact_controls WHERE owner_account_id=$1::uuid ORDER BY updated_at DESC LIMIT 200
+	`,ownerID)
+	if err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	defer rows.Close()
+	type item struct { TargetID string `json:"target_account_id"`; Status string `json:"relationship_status"`; Notifications bool `json:"notifications_enabled"`; UpdatedAt time.Time `json:"updated_at"` }
+	items:=make([]item,0)
+	for rows.Next(){var v item;if err:=rows.Scan(&v.TargetID,&v.Status,&v.Notifications,&v.UpdatedAt);err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return};items=append(items,v)}
+	if rows.Err()!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	writeJSON(w,http.StatusOK,map[string]any{"controls":items,"total":len(items)})
+}
+
+type receiptInput struct { Status string `json:"status"` }
+
+func (h *MessagingHandler) createReceipt(w http.ResponseWriter,r *http.Request) {
+	accountID:=AccountIDFromContext(r.Context())
+	if !h.allow(w,r,"messaging.receipt",accountID,300) { return }
+	var input receiptInput
+	if err:=decodeMessagingJSON(r,&input);err!=nil || (input.Status!="delivered" && input.Status!="read") {
+		writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_receipt"});return
+	}
+	conversationID,messageID:=r.PathValue("id"),r.PathValue("message_id")
+	tx,err:=h.db.BeginTx(r.Context(),nil)
+	if err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return }
+	defer tx.Rollback()
+	var valid bool
+	err=tx.QueryRowContext(r.Context(),`
+		SELECT EXISTS(
+		  SELECT 1 FROM pluits.messages m
+		  JOIN pluits.conversation_members cm ON cm.conversation_id=m.conversation_id
+		  WHERE m.id=$1::uuid AND m.conversation_id=$2::uuid
+		    AND cm.account_id=$3::uuid AND cm.member_status='active'
+		    AND m.sender_account_id<>$3::uuid AND m.deleted_at IS NULL
+		)
+	`,messageID,conversationID,accountID).Scan(&valid)
+	if err!=nil { writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_message"});return }
+	if !valid { writeJSON(w,http.StatusNotFound,map[string]string{"error":"message_not_receivable"});return }
+	if input.Status=="read" {
+		_,err=tx.ExecContext(r.Context(),`INSERT INTO pluits.message_receipts(message_id,account_id,receipt_status) VALUES($1::uuid,$2::uuid,'delivered'),($1::uuid,$2::uuid,'read') ON CONFLICT DO NOTHING`,messageID,accountID)
+	} else {
+		_,err=tx.ExecContext(r.Context(),`INSERT INTO pluits.message_receipts(message_id,account_id,receipt_status) VALUES($1::uuid,$2::uuid,'delivered') ON CONFLICT DO NOTHING`,messageID,accountID)
+	}
+	if err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return }
+	if input.Status=="read" {
+		_,err=tx.ExecContext(r.Context(),`
+			UPDATE pluits.conversation_members SET last_read_message_id=$3::uuid
+			WHERE conversation_id=$1::uuid AND account_id=$2::uuid
+		`,conversationID,accountID,messageID)
+		if err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return }
+	}
+	if err:=tx.Commit();err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return }
+	writeJSON(w,http.StatusOK,map[string]string{"status":input.Status})
+}
+
 type sendMessageInput struct { ClientMessageID string `json:"client_message_id"`; Payload string `json:"payload"`; PayloadVersion int16 `json:"payload_version"` }
 
 func (h *MessagingHandler) sendMessage(w http.ResponseWriter,r *http.Request) {
@@ -225,6 +323,24 @@ func (h *MessagingHandler) sendMessage(w http.ResponseWriter,r *http.Request) {
 	`,conversationID,accountID).Scan(&exists)
 	if err!=nil{writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_conversation"});return}
 	if !exists{writeJSON(w,http.StatusForbidden,map[string]string{"error":"conversation_access_denied"});return}
+	var relationship string
+	err=tx.QueryRowContext(r.Context(),`
+		SELECT COALESCE(
+		  (SELECT CASE
+		     WHEN COALESCE(sender_control.relationship_status,'connected')='blocked'
+		       OR COALESCE(recipient_control.relationship_status,'connected')='blocked' THEN 'blocked'
+		     WHEN COALESCE(sender_control.relationship_status,'connected')='disconnected'
+		       OR COALESCE(recipient_control.relationship_status,'connected')='disconnected' THEN 'disconnected'
+		     ELSE 'connected' END
+		   FROM pluits.conversation_members peer
+		   LEFT JOIN pluits.contact_controls sender_control ON sender_control.owner_account_id=$2::uuid AND sender_control.target_account_id=peer.account_id
+		   LEFT JOIN pluits.contact_controls recipient_control ON recipient_control.owner_account_id=peer.account_id AND recipient_control.target_account_id=$2::uuid
+		   WHERE peer.conversation_id=$1::uuid AND peer.account_id<>$2::uuid AND peer.member_status='active'
+		   LIMIT 1), 'connected')
+	`,conversationID,accountID).Scan(&relationship)
+	if err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return}
+	if relationship=="blocked"{writeJSON(w,http.StatusForbidden,map[string]string{"error":"contact_blocked"});return}
+	if relationship=="disconnected"{writeJSON(w,http.StatusPaymentRequired,map[string]string{"error":"contact_disconnected","message":"A payment flow is required before messaging can resume."});return}
 	var messageID string
 	err=tx.QueryRowContext(r.Context(),`
 		INSERT INTO pluits.messages (conversation_id,sender_account_id,client_message_id,payload_ciphertext,payload_version)
