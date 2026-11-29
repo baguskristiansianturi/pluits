@@ -2476,3 +2476,24 @@
 @keyframes pluits-coin-spin{0%{transform:perspective(80px) rotateY(0deg)}100%{transform:perspective(80px) rotateY(360deg)}}
 @media(prefers-reduced-motion:reduce){.social-profile-wallet-cta-coin .ui-icon{animation:none}}
 @media(max-width:360px){.social-profile-wallet-payment-method{gap:6px;padding:7px}.social-profile-wallet-payment-mark{width:26px;height:26px;flex-basis:26px}.social-profile-wallet-payment-method>span:nth-child(2) strong{font-size:9px}}
+
+/* WALLET-COIN-PROFILE-004 — clearer first view, compact payment choice and custom amount. */
+.social-profile-wallet-custom-amount{display:grid;gap:7px;padding:12px;border:1px solid var(--pl-color-border);border-radius:11px;background:var(--pl-color-canvas)}
+.social-profile-wallet-custom-amount>span{color:var(--pl-color-ink);font-size:11px;font-weight:750}
+.social-profile-wallet-custom-amount>div{display:flex;min-height:44px;align-items:center;gap:9px;padding:0 11px;border:1px solid var(--pl-color-border);border-radius:9px;background:var(--pl-color-surface)}
+.social-profile-wallet-custom-amount input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--pl-color-ink);font:inherit;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.social-profile-wallet-custom-amount>div>span{color:var(--pl-color-muted);font-size:11px;font-weight:750}
+.social-profile-wallet-custom-amount small{color:var(--pl-color-muted);font-size:9px}
+.social-profile-wallet-payment-primary .social-profile-wallet-payment-method{min-height:70px;padding:11px;background:var(--pl-color-surface);opacity:1}
+.social-profile-wallet-payment-primary .social-profile-wallet-payment-method>span:nth-child(2) strong{font-size:11px}
+.social-profile-wallet-payment-primary .social-profile-wallet-payment-method>span:nth-child(2) small{font-size:9px}
+.social-profile-wallet-payment-divider{height:1px;margin:1px 0;background:var(--pl-color-border)}
+.social-profile-wallet-more-methods{display:flex;width:100%;min-height:40px;align-items:center;justify-content:space-between;gap:10px;padding:0;border:0;background:transparent;color:var(--pl-color-ink);font:inherit;font-size:11px;font-weight:750;text-align:left;cursor:pointer}
+.social-profile-wallet-more-methods>.ui-icon{width:16px;height:16px;color:var(--pl-color-muted);transition:transform .22s ease}
+.social-profile-wallet-more-methods>.ui-icon.is-expanded{transform:rotate(180deg)}
+.social-profile-wallet-more-panel{display:grid;grid-template-rows:1fr;animation:wallet-methods-reveal .22s ease both}
+.social-profile-wallet-more-panel[hidden]{display:none}
+.social-profile-wallet-more-panel .social-profile-wallet-payment-grid{padding-top:2px}
+@keyframes wallet-methods-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.social-profile-wallet-more-panel{animation:none}.social-profile-wallet-more-methods>.ui-icon{transition:none}}
+@media(max-width:360px){.social-profile-wallet-payment-primary .social-profile-wallet-payment-method{gap:6px;padding:8px}.social-profile-wallet-payment-primary .social-profile-wallet-payment-method>span:nth-child(2) strong{font-size:10px}}
