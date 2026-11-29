@@ -1,0 +1,27 @@
+name: PLUITS Rust Media CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "media_backend/**"
+      - ".github/workflows/media-backend-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: media_backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test media signature validation
+        run: cargo test
+      - name: Build media service
+        run: cargo build --release
