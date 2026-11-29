@@ -63,6 +63,8 @@ All routes require a valid PLUITS access token:
 - `POST /v1/messaging/conversations/{id}/messages` accepts a UUID `client_message_id`, Base64URL ciphertext `payload`, and `payload_version`.
 - `POST /v1/messaging/conversations/{id}/messages/{message_id}/receipts` records `delivered` or `read` for a received message. Read receipts also advance the participant's last-read cursor.
 - `GET /v1/messaging/conversations/{id}/receipts` returns delivery/read receipts for messages sent by the authenticated account.
+- `GET /v1/messaging/delivery` returns up to 50 durable, recipient-scoped pending deliveries for foreground/offline synchronization. Clients retry safely until acknowledged.
+- `POST /v1/messaging/delivery/{id}/ack` acknowledges only a delivery owned by the authenticated recipient and atomically records its delivered receipt.
 
 Go checks membership on every read/send, stores ciphertext only, enforces an idempotency key per sender, rate-limits writes, and atomically inserts per-recipient delivery outbox rows. The Erlang WebSocket gateway now forwards authenticated `send_message` envelopes to this API over verified HTTPS and acknowledges only after durable queue insertion. Live socket fan-out, outbox leasing/worker retries, live socket fan-out, outbox leasing/worker retries, group membership administration, payment collection for disconnected contacts, and push notifications remain unfinished. Per-contact block/disconnect state and delivery/read receipt recording are now implemented at the API/schema level. This is not yet a complete realtime chat service.
 
