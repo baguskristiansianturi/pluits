@@ -67,6 +67,13 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Commit: `6141f96235e7192e15a76de0305a768dea8e5dff`.
 - Remaining verification: add PostgreSQL integration tests for both block directions, concurrent block/request races, and pending requests created before a block.
 
+### Medium — message attachment URLs were inserted into HTML attributes without validation
+- Evidence: `my-pluits/app.js` interpolated `m.src` directly into image/video `src` and file `href` attributes. Avatar photo URLs were also inserted without an allowlist.
+- Impact: if attacker-controlled message/media metadata reaches these fields after backend integration, a `javascript:` URL or quote/attribute payload could become an injection vector. The current prototype has no live remote messaging API, so this is a latent sink rather than proof of a remotely exploitable production path.
+- Fix committed to `my-pluits/main`: introduced a strict media URL allowlist for HTTPS, secure blob previews, selected raster image/video data URLs and inert document data URLs; untrusted schemes and attribute injection are rejected. Added Node regression tests.
+- Commits: `02f0e66176f39ff31acffeaf5ce8516566c333ac`, `7dee7da591b1c580e44dc99a90140658151af2bc`, `e68ca7aaea519f525a6fa8a98cf60b1a1b232f3b`, `f2107313bfe244917a286bd4dae243c4258b43da`.
+- Verification: frontend regression suite is wired into the My PLUITS security workflow; await the latest run.
+
 ### High — production frontend currently contains a known local PIN and demo identity
 - Evidence: `my-pluits/modules/security/device-lock.js` provisions the local test PIN `1234` when no credential exists and its recovery action resets the lock to `1234`. The UI explicitly describes this as a local test account; the login is not backed by the Go identity API.
 - Impact: anyone with access to the prototype can enter the local UI. This is not a bypass of a real account because no real account authentication is connected in this client. It is a release blocker if real user data or production APIs are connected.
