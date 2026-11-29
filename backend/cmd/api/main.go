@@ -64,6 +64,7 @@ func main() {
 	}
 	httpapi.NewSocialHandler(db, identityLimiter).Register(mux)
 	httpapi.NewMessagingHandler(db, identityLimiter).Register(mux)
+	httpapi.NewMediaProxyHandler(os.Getenv("PLUITS_MEDIA_API_URL"), os.Getenv("PLUITS_MEDIA_INTERNAL_TOKEN"), identityLimiter).Register(mux, db)
 
 	var identityHandler *httpapi.IdentityHandler
   if identityLimiter != nil {
