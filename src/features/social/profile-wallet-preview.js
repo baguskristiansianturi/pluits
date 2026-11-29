@@ -14,7 +14,7 @@ export function createProfileWalletDemoState(initialBalance = DEFAULT_DEMO_COINS
     getHistory: () => history.map((entry) => ({ ...entry })),
     simulateTopUp(amount) {
       const coins = Number(amount);
-      if (!Number.isSafeInteger(coins) || coins < 1 || coins > 1000000) throw new Error('Jumlah Koin harus berupa bilangan bulat antara 1 dan 1.000.000.');
+      if (!Number.isSafeInteger(coins) || coins < 1 || coins > Math.floor(Number.MAX_SAFE_INTEGER / COIN_VALUE_IDR)) throw new Error('Jumlah Koin harus berupa bilangan bulat antara 1 dan 1.000.000.');
       balance += coins;
       const entry = {
         id: 'demo-' + (history.length + 1),
@@ -67,7 +67,7 @@ export function renderProfileWalletPreview() {
           <div class="social-profile-wallet-package-list" role="group" aria-label="Paket Koin simulasi">
             ${TOP_UP_PACKAGES.map((coins, index) => `<button type="button" class="social-profile-wallet-package${index === 2 ? ' is-selected' : ''}" data-wallet-package="${coins}" aria-pressed="${index === 2}"><strong><span class="social-profile-wallet-package-coin" aria-hidden="true">${renderIcon('coin')}</span><span class="social-profile-wallet-package-amount">${formatNumber(coins)} Koin</span></strong><span>${formatRupiah(coins * COIN_VALUE_IDR)}</span></button>`).join('')}
           </div>
-          <label class="social-profile-wallet-custom-amount"><span>Atau masukkan jumlah Koin sendiri</span><div><input type="number" inputmode="numeric" min="1" max="1000000" step="1" value="50" data-wallet-custom-amount aria-label="Jumlah Koin kustom"><span>Koin</span></div><small>1 Koin = Rp1.000 · Bebas tentukan jumlah Top Up</small></label>
+          <label class="social-profile-wallet-custom-amount"><span>Atau masukkan jumlah Koin sendiri</span><div><input type="number" inputmode="numeric" min="1"  step="1" value="50" data-wallet-custom-amount aria-label="Jumlah Koin kustom"><span>Koin</span></div><small>1 Koin = Rp1.000 · Bebas tentukan jumlah Top Up</small></label>
           <section class="social-profile-wallet-payment-methods" aria-labelledby="wallet-payment-title">
             <div class="social-profile-wallet-payment-heading"><strong id="wallet-payment-title">Pilih metode pembayaran</strong><small>Pratinjau metode · belum aktif</small></div>
             <div class="social-profile-wallet-payment-grid social-profile-wallet-payment-primary">
@@ -137,6 +137,9 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     if (moreToggle && wallet.contains(moreToggle)) { const expanded = moreToggle.getAttribute('aria-expanded') !== 'true'; moreToggle.setAttribute('aria-expanded', String(expanded)); wallet.querySelector('[data-wallet-more-panel]').hidden = !expanded; moreToggle.querySelector('.ui-icon')?.classList.toggle('is-expanded', expanded); return; }
     const simulate = event.target.closest('[data-wallet-simulate]');
     if (simulate && wallet.contains(simulate)) {
+      const typedAmount = Number(customAmountInput?.value);
+      if (!Number.isSafeInteger(typedAmount) || typedAmount < 1 || typedAmount > Math.floor(Number.MAX_SAFE_INTEGER / COIN_VALUE_IDR)) { feedback.textContent = 'Masukkan jumlah Koin berupa angka bulat lebih dari 0.'; feedback.hidden = false; customAmountInput?.focus(); return; }
+      selectedAmount = typedAmount;
       const entry = state.simulateTopUp(selectedAmount);
       updateBalance();
       renderHistory();
@@ -152,7 +155,7 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     }
   };
   const onKeydown = (event) => { if (event.key === 'Escape' && !dialog.hidden) closeDialog(); };
-  const onInput = (event) => { if (!event.target.matches('[data-wallet-custom-amount]')) return; const amount = Number(event.target.value); if (Number.isSafeInteger(amount) && amount >= 1 && amount <= 1000000) { selectedAmount = amount; wallet.querySelectorAll('[data-wallet-package]').forEach((button) => { const active = Number(button.dataset.walletPackage) === selectedAmount; button.classList.toggle('is-selected', active); button.setAttribute('aria-pressed', String(active)); }); updateSelectedTotal(); feedback.hidden = true; } };
+  const onInput = (event) => { if (!event.target.matches('[data-wallet-custom-amount]')) return; const amount = Number(event.target.value); if (Number.isSafeInteger(amount) && amount >= 1 && amount <= Math.floor(Number.MAX_SAFE_INTEGER / COIN_VALUE_IDR)) { selectedAmount = amount; wallet.querySelectorAll('[data-wallet-package]').forEach((button) => { const active = Number(button.dataset.walletPackage) === selectedAmount; button.classList.toggle('is-selected', active); button.setAttribute('aria-pressed', String(active)); }); updateSelectedTotal(); feedback.hidden = true; } };
   wallet.addEventListener('input', onInput);
   wallet.addEventListener('click', onClick);
   wallet.addEventListener('keydown', onKeydown);
