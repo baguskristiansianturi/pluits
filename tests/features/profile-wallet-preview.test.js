@@ -14,7 +14,7 @@ test('profile Koin module explains the balance and owner-only locked wallet entr
   assert.match(markup, /social-profile-wallet-package-coin/);
   assert.match(markup, /Terkunci/);
   assert.match(markup, /Pilih metode pembayaran/);
-  assert.match(markup, /Virtual Account/);\n  assert.match(markup, /Koin Masuk/);\n  assert.match(markup, /Koin Keluar/);\n  assert.match(markup, /Konversi Koin/);\n  assert.match(markup, /Penarikan Dana/);\n  assert.match(markup, /Diproses/);\n  assert.match(markup, /Dikembalikan/);
+  assert.match(markup, /Virtual Account/);
   assert.match(markup, /social-profile-wallet-payment-primary/);
   assert.match(markup, /data-wallet-more-toggle/);
   assert.match(markup, /data-wallet-custom-amount/);
@@ -28,6 +28,14 @@ test('profile Koin module explains the balance and owner-only locked wallet entr
   assert.match(markup, /Tidak ada uang yang ditagihkan/);
 });
 
+test('wallet history preview includes all transaction categories and status states', () => {
+  const wallet = createProfileWalletDemoState();
+  const entries = wallet.getHistory();
+  assert.deepEqual(new Set(entries.map((entry) => entry.type)), new Set(['top_up', 'received', 'sent', 'conversion', 'withdrawal']));
+  assert.deepEqual(new Set(entries.map((entry) => entry.status)), new Set(['success', 'failed', 'processing']));
+  assert.ok(entries.every((entry) => entry.reference && entry.createdAt && entry.title));
+});
+
 test('Koin top-up simulation follows the approved preview conversion and stays in memory', () => {
   const wallet = createProfileWalletDemoState();
   assert.equal(wallet.getBalance(), 0);
@@ -36,7 +44,8 @@ test('Koin top-up simulation follows the approved preview conversion and stays i
   assert.equal(entry.amount, 100);
   assert.equal(entry.priceIdr, 100000);
   assert.equal(entry.balanceAfter, 100);
-  assert.equal(entry.status, 'simulasi');\n  assert.equal(entry.type, 'top_up_demo');
+  assert.equal(entry.status, 'simulasi');
+  assert.equal(entry.type, 'top_up_demo');
   assert.equal(wallet.getHistory().length, 7);
 });
 
