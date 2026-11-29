@@ -17,6 +17,10 @@ Only approved shared primitives may be imported from `src/design-system/`: brand
 ## Validation and status
 Run `npm test` and `npm run build`. Browser visual regression across mobile/tablet/desktop remains a separate release gate. See the canonical Social Media model and runtime audit under `PLUITS-MASTER-MODEL-APP/01-ECOSYSTEM-MODELS/01-SOCIAL-MEDIA/`.
 
+## Profile Wallet preview
+- `profile-wallet-preview.js` owns the profile-only Gift/Credit top-up simulation and its in-memory state.
+- Its presentation is scoped under `.social-profile-wallet` in `social-pages.css`; it does not call a backend or persist demo balance.
+- Product behavior: `PLUITS-MASTER-MODEL-APP/02-PRODUCT-DESIGN/06-DIGITAL-WALLET/WALLET-GIFT-PROFILE-PREVIEW-001.md`.
 
 ## CSS ownership progress
 Social Home now retains only active Social-owned selectors and shared interaction primitives. Obsolete product, merchant, local-service, feature, calendar, old story, old Live and Blog-demo style rules have been removed from the Home stylesheet. Stories, Live and Reels now import their own stylesheets. Full root namespace cleanup and browser verification remain open.
