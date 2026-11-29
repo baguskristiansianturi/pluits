@@ -63,3 +63,33 @@ func TestRecoverPanics(t *testing.T) {
 		t.Fatal("panic details must not be exposed to clients")
 	}
 }
+
+
+func TestLimitRequestBodyUsesMediaSpecificCeiling(t *testing.T) {
+	payload := strings.NewReader(strings.Repeat("m", maxJSONRequestBody+1))
+	handler := LimitRequestBody(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(r.Body)
+		if err != nil { http.Error(w, "body rejected", http.StatusRequestEntityTooLarge); return }
+		if int64(len(body)) != maxJSONRequestBody+1 { t.Fatalf("unexpected body size: %d", len(body)) }
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	req := httptest.NewRequest(http.MethodPost, "/v1/media", payload)
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusNoContent { t.Fatalf("media body above JSON cap should be allowed, got %d", rec.Code) }
+}
+
+func TestLimitRequestBodyStillRejectsOversizedMedia(t *testing.T) {
+	payload := strings.NewReader(strings.Repeat("m", int(maxMediaRequestBytes+1)))
+	handler := LimitRequestBody(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if _, err := io.ReadAll(r.Body); err != nil {
+			http.Error(w, "body rejected", http.StatusRequestEntityTooLarge)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	req := httptest.NewRequest(http.MethodPost, "/v1/media", payload)
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusRequestEntityTooLarge { t.Fatalf("expected 413, got %d", rec.Code) }
+}
