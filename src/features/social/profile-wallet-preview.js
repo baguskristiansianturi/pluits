@@ -14,8 +14,8 @@ export function createProfileWalletDemoState(initialBalance = DEFAULT_DEMO_COINS
     { id: 'sample-5', type: 'conversion', title: 'Konversi Koin', detail: 'Koin ke Saldo Rupiah', amount: 100, unit: 'Koin', direction: 'out', status: 'success', createdAt: new Date(now - 1000 * 60 * 60 * 5).toISOString(), reference: 'CV-PLT-26005' },
     { id: 'sample-4', type: 'sent', title: 'Koin Keluar', detail: 'Kepada @temanpluits', amount: 25, unit: 'Koin', direction: 'out', status: 'success', createdAt: new Date(now - 1000 * 60 * 60 * 26).toISOString(), reference: 'TR-PLT-26004' },
     { id: 'sample-3', type: 'received', title: 'Koin Masuk', detail: 'Dari @sahabatpluits', amount: 50, unit: 'Koin', direction: 'in', status: 'success', createdAt: new Date(now - 1000 * 60 * 60 * 30).toISOString(), reference: 'TR-PLT-26003' },
-    { id: 'sample-2', type: 'top_up', title: 'Top Up Koin', detail: 'QRIS', amount: 50000, unit: 'IDR', direction: 'in', status: 'failed', createdAt: new Date(now - 1000 * 60 * 60 * 48).toISOString(), reference: 'TP-PLT-26002' },
-    { id: 'sample-1', type: 'top_up', title: 'Top Up Koin', detail: 'Virtual Account', amount: 100, unit: 'Koin', direction: 'in', status: 'success', createdAt: new Date(now - 1000 * 60 * 60 * 72).toISOString(), reference: 'TP-PLT-26001' }
+    { id: 'sample-2', type: 'top_up', title: 'Top Up Koin', detail: 'QRIS', amount: 50, paymentAmount: 50000, unit: 'Koin', direction: 'in', status: 'failed', createdAt: new Date(now - 1000 * 60 * 60 * 48).toISOString(), reference: 'TP-PLT-26002' },
+    { id: 'sample-1', type: 'top_up', title: 'Top Up Koin', detail: 'Virtual Account', amount: 100, paymentAmount: 100000, unit: 'Koin', direction: 'in', status: 'success', createdAt: new Date(now - 1000 * 60 * 60 * 72).toISOString(), reference: 'TP-PLT-26001' }
   ];
   return {
     getBalance: () => balance,
@@ -127,7 +127,8 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
       const status = ({ success: 'Berhasil', failed: 'Gagal', processing: 'Diproses', cancelled: 'Dibatalkan', refunded: 'Dikembalikan', simulasi: 'Simulasi' })[entry.status] || 'Diproses';
       const amount = entry.unit === 'IDR' ? formatRupiah(entry.amount) : formatNumber(entry.amount) + ' Koin';
       const sign = entry.direction === 'out' ? '−' : '+';
-      const detail = [entry.detail, new Date(entry.createdAt).toLocaleString('id-ID'), entry.reference].filter(Boolean).join(' · ');
+      const payment = entry.paymentAmount ? formatRupiah(entry.paymentAmount) : '';
+      const detail = [entry.detail, payment, new Date(entry.createdAt).toLocaleString('id-ID'), entry.reference].filter(Boolean).join(' · ');
       return `<li class="social-profile-wallet-history-item"><span class="social-profile-wallet-history-icon is-${entry.type}">${renderIcon(icon)}</span><span class="social-profile-wallet-history-copy"><strong>${entry.title || 'Top Up Koin'}</strong><small>${detail}</small><em class="is-${entry.status}">${status}</em></span><b class="is-${entry.direction}">${entry.unit === 'IDR' && entry.type === 'top_up' ? '' : sign}${amount}</b></li>`;
     }).join('');
   };
