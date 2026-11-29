@@ -8,3 +8,5 @@ Status rancangan: PROPOSED → IN-DESIGN → REVIEW → APPROVED.
 - `WALLET-GIFT-PROFILE-PREVIEW-001.md` defines the frontend-only profile wallet and top-up simulation. It does not approve pricing, conversion, payout, or payment behavior.
 
 - Latest preview includes a subtle spinning Koin accent, coin marks for each package, locked payment channel previews, and a locked Dompet Rupiah entry. Payment methods are visual-only.
+
+- Latest preview includes a subtle spinning Koin accent, coin marks for each package, locked payment channel previews, and a locked Dompet Rupiah entry. Payment methods are visual-only.

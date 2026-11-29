@@ -67,7 +67,18 @@ export function renderProfileWalletPreview() {
           <div class="social-profile-wallet-package-list" role="group" aria-label="Paket Koin simulasi">
             ${TOP_UP_PACKAGES.map((coins, index) => `<button type="button" class="social-profile-wallet-package${index === 2 ? ' is-selected' : ''}" data-wallet-package="${coins}" aria-pressed="${index === 2}"><strong><span class="social-profile-wallet-package-coin" aria-hidden="true">${renderIcon('coin')}</span><span class="social-profile-wallet-package-amount">${formatNumber(coins)} Koin</span></strong><span>${formatRupiah(coins * COIN_VALUE_IDR)}</span></button>`).join('')}
           </div>
-          <div class="social-profile-wallet-payment-note"><strong>Metode pembayaran belum tersedia</strong><span>Integrasi pembayaran akan disiapkan setelah backend PLUITS dan persyaratan transaksi siap.</span></div>
+          <section class="social-profile-wallet-payment-methods" aria-labelledby="wallet-payment-title">
+            <div class="social-profile-wallet-payment-heading"><strong id="wallet-payment-title">Pilih metode pembayaran</strong><small>Pratinjau metode · belum aktif</small></div>
+            <div class="social-profile-wallet-payment-grid">
+              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-bank">VA</span><span><strong>Virtual Account</strong><small>Transfer bank</small></span>${renderIcon('lock')}</div>
+              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-qris">${renderIcon('qrCode')}</span><span><strong>QRIS</strong><small>Pembayaran QR</small></span>${renderIcon('lock')}</div>
+              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-dana">D</span><span><strong>DANA</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
+              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-gopay">G</span><span><strong>GoPay</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
+              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-ovo">O</span><span><strong>OVO</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
+              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-spay">S</span><span><strong>ShopeePay</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
+            </div>
+            <p class="social-profile-wallet-payment-caption">Semua metode masih terkunci. Belum ada transaksi atau penagihan yang diproses.</p>
+          </section>
           <div class="social-profile-wallet-dialog-summary"><span>Total simulasi</span><strong data-wallet-selected-label>Rp50.000</strong></div>
           <button type="button" class="social-profile-wallet-confirm" data-wallet-simulate>Simulasikan Top Up</button>
           <p class="social-profile-wallet-dialog-footnote">Tidak ada uang yang ditagihkan. Koin simulasi hanya berlaku selama halaman ini terbuka.</p>
