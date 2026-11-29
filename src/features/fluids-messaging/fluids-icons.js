@@ -1,6 +1,5 @@
 const ICONS = {
  chat:'<path d="M20.5 11.5a8.5 8.5 0 0 1-9 8.5 9.5 9.5 0 0 1-4-.9L3 20l1-4.1a8.1 8.1 0 0 1-1-4.4A8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M8 11h8M8 15h5"/>',
- story:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M17.5 6.8h.01"/>',
  contacts:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 7h5m-2.5-2.5v5"/>',
  call:'<path d="M7.2 3.5 4.5 5.1c-.9.6-1.1 1.8-.7 2.8 2.5 5.5 6.8 9.8 12.3 12.3 1 .4 2.2.2 2.8-.7l1.6-2.7-4.1-3.1-2.5 2a15.3 15.3 0 0 1-5.2-5.2l2-2.5-3.5-4.5Z"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
@@ -13,4 +12,10 @@ const ICONS = {
  settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/>',
  close:'<path d="m6 6 12 12M18 6 6 18"/>',
 };
-export function fluidsIcon(name, className=''){const path=ICONS[name];return path?'<span class="fluids-icon '+className+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg></span>':'';}
+import { renderIcon } from '../../design-system/icons.js';
+
+export function fluidsIcon(name, className=''){
+ if(name==='story') return renderIcon('story',['fluids-icon',className].filter(Boolean).join(' '));
+ const path=ICONS[name];
+ return path?'<span class="fluids-icon '+className+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg></span>':'';
+}

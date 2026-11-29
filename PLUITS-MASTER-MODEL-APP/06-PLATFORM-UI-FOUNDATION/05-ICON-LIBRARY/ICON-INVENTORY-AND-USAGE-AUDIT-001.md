@@ -34,7 +34,7 @@ The central renderer currently accepts an optional CSS class, not a size or beha
 
 ## 3. Current icon catalogue
 
-The runtime registry contains 28 semantic names. These are observed entries, not a blanket approval that every meaning or artwork is final.
+The runtime registry contains 29 semantic names. These are observed entries, not a blanket approval that every meaning or artwork is final.
 
 | Semantic name | Registry ID |
 |---|---|
@@ -42,6 +42,7 @@ The runtime registry contains 28 semantic names. These are observed entries, not
 | `eye` | `ICO-PLU-EYE` |
 | `eyeOff` | `ICO-PLU-EYE-OFF` |
 | `arrow` | `ICO-PLU-ARROW` |
+| `story` | `ICO-PLU-STORY` |
 | `book` | `ICO-PLU-BOOK` |
 | `message` | `ICO-PLU-MESSAGE` |
 | `check` | `ICO-PLU-CHECK` |
@@ -67,7 +68,7 @@ The runtime registry contains 28 semantic names. These are observed entries, not
 | `sparkles` | `ICO-PLU-SPARKLES` |
 | `menu` | `ICO-PLU-MENU` |
 
-**Important:** the runtime registry currently marks all 27 entries `PROVISIONAL`. The product/design approval status must be reconciled explicitly; do not silently promote the entire catalogue to Approved.
+**Important:** the runtime registry currently marks all 29 entries `PROVISIONAL`. The product/design approval status must be reconciled explicitly; do not silently promote the entire catalogue to Approved.
 
 ## 4. Confirmed runtime consumers inspected
 
@@ -80,6 +81,7 @@ The following are confirmed from the source files inspected in this audit. This 
 | `src/features/dashboard/dashboard-page.js` | Empty states, business options, notifications, Inbox, sign-out and module navigation. Uses `book`, `message`, `mail`, `logout`, plus data-driven module icon names. |
 | `src/features/auth/auth-page.js` | Password visibility, validation, submit action, pending and security notices. Uses `eye`, `eyeOff`, `check`, `arrow`, `mail`, `lock`. |
 | `src/features/marketplace/marketplace-home-page.js` | Wishlist action uses `heart`; marketplace brand markup currently writes its own logo image markup. |
+| `src/features/fluids-messaging/fluids-icons.js` | The Pesan page delegates its Story tab artwork to the canonical `story` icon in the shared registry; other messaging-only controls remain feature-local. |
 | `src/features/home/business-home-page.js` | Imports the central icon renderer, but also contains separate inline SVG artwork for app-store badges and a static app-navigation mockup. These need classification as brand/platform marks or illustrative mockup artwork, not automatic conversion into generic UI icons. |
 | `src/design-system/page-shell.js` | Shared bottom navigation uses central icons; this renderer is a shared consumer. |
 
