@@ -2515,3 +2515,7 @@
 .social-profile-wallet-history-item>b.is-in{color:#16845b}
 .social-profile-wallet-history-item>b.is-out{color:var(--pl-color-ink)}
 @media(max-width:360px){.social-profile-wallet-history-item{grid-template-columns:30px minmax(0,1fr) auto;gap:7px!important}.social-profile-wallet-history-icon{width:28px;height:28px}.social-profile-wallet-history-item>b{max-width:82px;font-size:9px}}
+
+.social-profile-wallet-history-icon.is-received .ui-icon{transform:rotate(-90deg)}
+.social-profile-wallet-history-icon.is-sent .ui-icon{transform:rotate(90deg)}
+.social-profile-wallet-history-icon.is-top_up .ui-icon,.social-profile-wallet-history-icon.is-top_up_demo .ui-icon{transform:rotate(-45deg)}
