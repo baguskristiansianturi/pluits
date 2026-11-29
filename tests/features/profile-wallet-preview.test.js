@@ -14,7 +14,10 @@ test('profile Koin module explains the balance and owner-only locked wallet entr
   assert.match(markup, /social-profile-wallet-package-coin/);
   assert.match(markup, /Terkunci/);
   assert.match(markup, /Pilih metode pembayaran/);
-  assert.match(markup, /Virtual Account/);\n  assert.match(markup, /social-profile-wallet-payment-primary/);\n  assert.match(markup, /data-wallet-more-toggle/);\n  assert.match(markup, /data-wallet-custom-amount/);
+  assert.match(markup, /Virtual Account/);
+  assert.match(markup, /social-profile-wallet-payment-primary/);
+  assert.match(markup, /data-wallet-more-toggle/);
+  assert.match(markup, /data-wallet-custom-amount/);
   assert.match(markup, /QRIS/);
   assert.match(markup, /DANA/);
   assert.match(markup, /GoPay/);
@@ -37,9 +40,18 @@ test('Koin top-up simulation follows the approved preview conversion and stays i
   assert.equal(wallet.getHistory().length, 1);
 });
 
-test('Koin wallet accepts custom whole-number top-up amounts', () => {\n  const wallet = createProfileWalletDemoState();\n  const entry = wallet.simulateTopUp(7);\n  assert.equal(entry.amount, 7);\n  assert.equal(entry.priceIdr, 7000);\n  assert.equal(wallet.getBalance(), 7);\n});\n\ntest('Koin wallet rejects invalid custom top-up amounts', () => {
+test('Koin wallet accepts custom whole-number top-up amounts', () => {
   const wallet = createProfileWalletDemoState();
-  assert.throws(() => wallet.simulateTopUp(0), /bilangan bulat/);\n  assert.throws(() => wallet.simulateTopUp(1.5), /bilangan bulat/);
+  const entry = wallet.simulateTopUp(7);
+  assert.equal(entry.amount, 7);
+  assert.equal(entry.priceIdr, 7000);
+  assert.equal(wallet.getBalance(), 7);
+});
+
+test('Koin wallet rejects invalid custom top-up amounts', () => {
+  const wallet = createProfileWalletDemoState();
+  assert.throws(() => wallet.simulateTopUp(0), /bilangan bulat/);
+  assert.throws(() => wallet.simulateTopUp(1.5), /bilangan bulat/);
   assert.equal(wallet.getBalance(), 0);
   assert.equal(wallet.getHistory().length, 0);
 });
