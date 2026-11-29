@@ -37,7 +37,7 @@ export function renderProfileWalletPreview() {
       <p class="social-profile-wallet-disclaimer">Mode pratinjau. Belum ada pembayaran, pembelian kredit, transfer Gift, atau pencairan uang sungguhan.</p>
       <div class="social-profile-wallet-dialog" data-wallet-dialog hidden>
         <section class="social-profile-wallet-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="wallet-dialog-title">
-          <header><div><span class="social-profile-wallet-dialog-kicker">PLUITS WALLET</span><h3 id="wallet-dialog-title">Isi Kredit Gift</h3><p>Pilih jumlah kredit untuk mencoba alur top up.</p></div><button type="button" data-wallet-close aria-label="Tutup">${renderIcon('close')}</button></header>
+          <header><div><span class="social-profile-wallet-dialog-kicker">PLUITS WALLET</span><h3 id="wallet-dialog-title">Isi Kredit Gift</h3><p>Pilih jumlah kredit untuk mencoba alur top up.</p></div><button type="button" data-wallet-close aria-label="Tutup">Tutup</button></header>
           <div class="social-profile-wallet-package-list" role="group" aria-label="Paket kredit simulasi">
             ${TOP_UP_PACKAGES.map((amount, index) => `<button type="button" class="social-profile-wallet-package${index === 1 ? ' is-selected' : ''}" data-wallet-package="${amount}" aria-pressed="${index === 1}"><strong>${formatCredits(amount)}</strong><span>Kredit simulasi</span></button>`).join('')}
           </div>
