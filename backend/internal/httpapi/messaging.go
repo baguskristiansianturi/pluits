@@ -71,6 +71,7 @@ func decodeMessagingJSON(r *http.Request, dst any) error {
 
 func (h *MessagingHandler) contacts(w http.ResponseWriter, r *http.Request) {
 	accountID := AccountIDFromContext(r.Context())
+	if !h.allow(w, r, "messaging.read", accountID, 120) { return }
 	rows, err := h.db.QueryContext(r.Context(), `
 		SELECT a.id::text, p.display_name, COALESCE(p.username, ''), c.created_at
 		FROM pluits.contacts c
@@ -78,6 +79,7 @@ func (h *MessagingHandler) contacts(w http.ResponseWriter, r *http.Request) {
 		JOIN pluits.personal_profiles p ON p.account_id = a.id
 		WHERE (c.account_low = $1 OR c.account_high = $1) AND a.status = 'active'
 		ORDER BY p.display_name, a.id
+		LIMIT 200
 	`, accountID)
 	if err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
 	defer rows.Close()
@@ -130,6 +132,7 @@ func (h *MessagingHandler) createContactRequest(w http.ResponseWriter, r *http.R
 
 func (h *MessagingHandler) contactRequests(w http.ResponseWriter, r *http.Request) {
 	accountID := AccountIDFromContext(r.Context())
+	if !h.allow(w, r, "messaging.read", accountID, 120) { return }
 	rows, err := h.db.QueryContext(r.Context(), `
 		SELECT cr.id::text, cr.requester_account_id::text, cr.target_account_id::text,
 		       p.display_name, COALESCE(p.username,''), cr.request_status, cr.created_at
@@ -208,6 +211,7 @@ func (h *MessagingHandler) acceptContactRequest(w http.ResponseWriter, r *http.R
 
 func (h *MessagingHandler) conversations(w http.ResponseWriter, r *http.Request) {
 	accountID := AccountIDFromContext(r.Context())
+	if !h.allow(w, r, "messaging.read", accountID, 120) { return }
 	rows, err := h.db.QueryContext(r.Context(), `
 		SELECT c.id::text,c.conversation_type,COALESCE(c.title,''),c.updated_at,
 		       (SELECT m.created_at FROM pluits.messages m WHERE m.conversation_id=c.id ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS last_message_at
@@ -265,6 +269,7 @@ func (h *MessagingHandler) updateContactControls(w http.ResponseWriter, r *http.
 
 func (h *MessagingHandler) listContactControls(w http.ResponseWriter,r *http.Request) {
 	ownerID:=AccountIDFromContext(r.Context())
+	if !h.allow(w, r, "messaging.read", ownerID, 120) { return }
 	rows,err:=h.db.QueryContext(r.Context(),`
 		SELECT target_account_id::text,relationship_status,notifications_enabled,updated_at
 		FROM pluits.contact_controls WHERE owner_account_id=$1::uuid ORDER BY updated_at DESC LIMIT 200
@@ -280,6 +285,7 @@ func (h *MessagingHandler) listContactControls(w http.ResponseWriter,r *http.Req
 
 func (h *MessagingHandler) listReceipts(w http.ResponseWriter,r *http.Request) {
 	accountID:=AccountIDFromContext(r.Context())
+	if !h.allow(w, r, "messaging.read", accountID, 120) { return }
 	conversationID:=r.PathValue("id")
 	var allowed bool
 	err:=h.db.QueryRowContext(r.Context(),`
@@ -419,6 +425,7 @@ func (h *MessagingHandler) sendMessage(w http.ResponseWriter,r *http.Request) {
 
 func (h *MessagingHandler) messages(w http.ResponseWriter,r *http.Request) {
 	accountID:=AccountIDFromContext(r.Context())
+	if !h.allow(w, r, "messaging.read", accountID, 120) { return }
 	conversationID:=r.PathValue("id")
 	var allowed bool
 	err:=h.db.QueryRowContext(r.Context(),`
