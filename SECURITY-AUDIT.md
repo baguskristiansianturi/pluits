@@ -108,6 +108,13 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Impact: once private-message fanout is implemented, an expired/revoked session may remain connected unless delivery checks session status.
 - Required before fanout: bounded connection lifetime, periodic session introspection, close on revocation, and delivery-time authorization checks.
 
+### Medium — Rust media upload originally buffered and duplicated the entire file in memory
+- Evidence: the handler read a multipart field fully into memory, then copied it into a second `Vec<u8>` before writing it to disk.
+- Impact: concurrent 25 MiB uploads could multiply memory pressure and increase the chance of OOM on a small service instance.
+- Fix committed to `main`: consume multipart chunks incrementally, enforce the 25 MiB ceiling while streaming to a temporary file, compute SHA-256 incrementally, validate the signature prefix, and atomically finalize the file only after validation. This avoids holding a second full-file copy in RAM.
+- Commits: `f7bd2de8781d166690ed09a654fbfbf08c90d0b9`, `c9a29945d53a27e7082df0257b37c070f7ca9d9e`.
+- Verification: Rust media CI must pass after this change. The service still has no malware scanning, quarantine, transcoding or ownership-aware retrieval, and remains capped at 25 MiB.
+
 ### Medium — media acceptance pipeline is not ready for hostile uploads
 - Evidence: Rust Media performs size and limited file-signature checks but does not yet quarantine, malware scan, decode/re-encode, or implement ownership-aware media retrieval.
 - Impact: valid-looking signatures do not prove a file is safe or structurally valid.
