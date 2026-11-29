@@ -41,8 +41,8 @@ func TestMigrationRunnerIsIdempotentAndProtectsHistory(t *testing.T) {
 		t.Fatalf("expected exactly one ledger record for migration 1, got %d", count)
 	}
 	var latestMigrationCount int
-	if err := db.QueryRowContext(ctx, "SELECT COUNT(*) FROM pluits_meta.schema_migrations WHERE version = 7").Scan(&latestMigrationCount); err != nil { t.Fatal(err) }
-	if latestMigrationCount != 1 { t.Fatalf("expected migration 7 to be applied exactly once, got %d", latestMigrationCount) }
+	if err := db.QueryRowContext(ctx, "SELECT COUNT(*) FROM pluits_meta.schema_migrations WHERE version = 9").Scan(&latestMigrationCount); err != nil { t.Fatal(err) }
+	if latestMigrationCount != 1 { t.Fatalf("expected migration 9 to be applied exactly once, got %d", latestMigrationCount) }
 	var productCount int
 	if err := db.QueryRowContext(ctx, "SELECT COUNT(*) FROM pluits.platform_products WHERE product_key='pluits'").Scan(&productCount); err != nil { t.Fatal(err) }
 	if productCount != 1 { t.Fatalf("expected PLUITS core product to be registered, got %d", productCount) }
@@ -74,6 +74,13 @@ func TestMigrationRunnerIsIdempotentAndProtectsHistory(t *testing.T) {
 		"pluits.workspace_product_grants",
 		"pluits.account_consents",
 		"pluits.password_reset_challenges",
+		"pluits.contact_requests",
+		"pluits.contacts",
+		"pluits.conversations",
+		"pluits.conversation_members",
+		"pluits.messages",
+		"pluits.message_receipts",
+		"pluits.message_delivery_outbox",
 		"pluits.platform_products",
 	} {
 		var actual sql.NullString
