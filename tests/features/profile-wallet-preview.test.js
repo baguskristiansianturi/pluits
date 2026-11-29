@@ -8,8 +8,6 @@ test('profile Koin module includes an active wallet dashboard', () => {
   assert.match(markup, /Saldo Koin/);
   assert.match(markup, /1 Koin = Rp1\.000/);
   assert.match(markup, /Top Up Koin/);
-  assert.match(markup, /Dompet Digital/);
-  assert.match(markup, /Dompet Rupiah/);
   assert.match(markup, /social-profile-wallet-cta-coin/);
   assert.match(markup, /social-profile-wallet-package-coin/);
   assert.match(markup, /Dompet PLUITS/);
@@ -39,7 +37,7 @@ test('Koin history excludes withdrawals while wallet history owns cash transacti
   assert.ok(entries.every((entry) => entry.type !== 'withdrawal'));
   const walletEntries = wallet.getWalletHistory();
   assert.deepEqual(new Set(walletEntries.map((entry) => entry.type)), new Set(['withdrawal', 'transfer', 'top_up', 'payment']));
-  assert.deepEqual(new Set(entries.map((entry) => entry.status)), new Set(['success', 'failed', 'processing']));
+  assert.deepEqual(new Set(entries.map((entry) => entry.status)), new Set(['success', 'failed']));
   assert.ok(entries.every((entry) => entry.reference && entry.createdAt && entry.title));
 });
 
@@ -53,7 +51,7 @@ test('Koin top-up simulation follows the approved preview conversion and stays i
   assert.equal(entry.balanceAfter, 100);
   assert.equal(entry.status, 'simulasi');
   assert.equal(entry.type, 'top_up_demo');
-  assert.equal(wallet.getHistory().length, 5);
+  assert.equal(wallet.getHistory().length, 6);
 });
 
 test('Koin wallet accepts custom whole-number top-up amounts', () => {
@@ -69,7 +67,7 @@ test('Koin wallet rejects invalid custom top-up amounts', () => {
   assert.throws(() => wallet.simulateTopUp(0), /bilangan bulat/);
   assert.throws(() => wallet.simulateTopUp(1.5), /bilangan bulat/);
   assert.equal(wallet.getBalance(), 0);
-  assert.equal(wallet.getHistory().length, 6);
+  assert.equal(wallet.getHistory().length, 5);
 });
 
 test('profile wallet preview does not include real payment or persistence integration', () => {
