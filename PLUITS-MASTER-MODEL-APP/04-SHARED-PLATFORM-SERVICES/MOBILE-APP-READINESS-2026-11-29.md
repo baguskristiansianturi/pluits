@@ -80,6 +80,7 @@ Do not add a package identifier until the permanent public domain and developer 
 - Use Android App Bundle (AAB), Play App Signing and protected upload credentials; include supported 64-bit native ABIs and verify every bundled native plugin/library meets the current Play ABI requirements.
 - If the Play Console developer account is a personal account created after 13 November 2023, plan for the required closed test: at least 12 opted-in testers continuously for 14 days before applying for production access. Confirm account type and creation date in Play Console; this requirement is conditional.
 - Complete pre-launch report, crash testing, accessibility and adaptive-layout checks.
+- Google Play's announced adaptive-quality milestones: from April 2027, new apps and updates need dedicated foldable screenshots and baseline Tier 3 adaptive-quality support; from August 2027, new apps and updates must target Android 17 / API 37. If PLUITS release is after August 2027, plan for API 37 rather than stopping at the current API 36 floor.
 - Avoid unnecessary broad storage, contacts, location, microphone, camera, phone/SMS and notification permissions. Ask only in feature context and provide fallback where practical.
 - Use Android Photo Picker / system document picker where possible; avoid all-media access for a one-off user-selected attachment.
 - Verify HTTPS App Links with `assetlinks.json` on a domain PLUITS controls.
@@ -90,6 +91,7 @@ Official references:
 - https://support.google.com/googleplay/android-developer/answer/14151465
 - https://developer.android.com/docs/quality-guidelines/core-app-quality
 - https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
+- https://developer.android.com/blog/posts/google-play-adaptive-quality-standards
 
 ## 5. Apple App Store requirements
 
