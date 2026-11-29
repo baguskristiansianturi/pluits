@@ -49,6 +49,25 @@ Identity routes are enabled only when the required encryption and rate-limit sec
 - Creation is database-rate-limited per authenticated account; captions are trimmed and limited to 5,000 Unicode characters.
 - Media upload, Reels, comments, reactions, follower-only visibility, moderation workflows, and realtime delivery are not included in this slice. The API does not claim those capabilities are live.
 
+## Personal messaging API — first persistence slice
+
+All routes require a valid PLUITS access token:
+- `GET /v1/messaging/contacts` lists accepted contacts and count.
+- `POST /v1/messaging/contact-requests` accepts `target_account_id`.
+- `GET /v1/messaging/contact-requests` lists pending incoming/outgoing requests.
+- `POST /v1/messaging/contact-requests/{id}/accept` accepts an incoming request and creates the direct conversation.
+- `GET /v1/messaging/conversations` lists active memberships.
+- `GET /v1/messaging/conversations/{id}/messages` returns the latest 50 opaque encrypted payloads.
+- `POST /v1/messaging/conversations/{id}/messages` accepts a UUID `client_message_id`, Base64URL ciphertext `payload`, and `payload_version`.
+
+Go checks membership on every read/send, stores ciphertext only, enforces an idempotency key per sender, rate-limits writes, and atomically inserts per-recipient delivery outbox rows. The Erlang WebSocket gateway now forwards authenticated `send_message` envelopes to this API over verified HTTPS and acknowledges only after durable queue insertion. Live socket fan-out, outbox leasing/worker retries, delivery/read receipts, group membership administration, contact block/disconnect and notifications remain unfinished. This is not yet a complete realtime chat service.
+
+## Rust media ingestion — internal foundation
+
+`media_backend/` contains the Rust service. Go exposes authenticated `POST /v1/media` and proxies the upload to the configured internal Rust service using `PLUITS_MEDIA_INTERNAL_TOKEN`. Rust validates file signatures, applies a 25 MiB cap, computes SHA-256 and writes generated UUID filenames. Configure `PLUITS_MEDIA_API_URL` and `PLUITS_MEDIA_INTERNAL_TOKEN` only on the server. The Rust endpoint must be private; never send its internal token to a browser.
+
+Media ownership metadata, database records, persistent disk/object storage, CDN, image variants, video transcoding, malware scanning and end-to-end media authorization are not yet implemented. Do not enable uploads for real users until those controls and persistent storage are configured.
+
 ## Self-hosted deployment
 
 The Compose stack contains PostgreSQL, the migration job, Go API, email worker, Caddy HTTPS edge and encrypted backup worker. It uses:
