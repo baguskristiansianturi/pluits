@@ -31,6 +31,12 @@ INSERT INTO pluits.presence_preferences (account_id)
 SELECT id FROM pluits.accounts
 ON CONFLICT (account_id) DO NOTHING;
 
+CREATE TABLE pluits.account_presence (
+    account_id UUID PRIMARY KEY REFERENCES pluits.accounts(id) ON DELETE RESTRICT,
+    last_seen_at TIMESTAMPTZ,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 INSERT INTO pluits.account_presence (account_id)
 SELECT id FROM pluits.accounts
 ON CONFLICT (account_id) DO NOTHING;
@@ -52,11 +58,6 @@ CREATE TABLE pluits.presence_connections (
 CREATE INDEX presence_connections_online_idx
     ON pluits.presence_connections (account_id, expires_at DESC)
     WHERE disconnected_at IS NULL;
-CREATE TABLE pluits.account_presence (
-    account_id UUID PRIMARY KEY REFERENCES pluits.accounts(id) ON DELETE RESTRICT,
-    last_seen_at TIMESTAMPTZ,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
 CREATE TABLE pluits.conversation_typing (
     conversation_id UUID NOT NULL REFERENCES pluits.conversations(id) ON DELETE RESTRICT,
     account_id UUID NOT NULL REFERENCES pluits.accounts(id) ON DELETE RESTRICT,
