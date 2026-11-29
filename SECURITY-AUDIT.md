@@ -153,7 +153,12 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Impact: explicit non-root identity improves defense in depth and makes the container policy verifiable. The SSH advisories were not reported by `govulncheck` as reachable from the current application call paths, but the older module version still expanded the vulnerable package surface.
 - Fix committed to `main`: explicit `USER nonroot:nonroot` added to all final Go container targets; Go modules upgraded to pgx v5.13.0, x/crypto v0.59.0 and x/text v0.44.0.
 - Commits: `abe6bd5fd193fa7ffa46eddd0e51c7b11c902df8`, `c1c7549517cf1102d2eb4b7353e78cfb89f42fcc`.
-- Verification: rerun Trivy, govulncheck, CodeQL, Go integration tests and container builds before closing this finding.
+- Verification: on the subsequent backend CI run, Trivy passed after the non-root and dependency fixes; govulncheck, CodeQL, Gitleaks, Go unit/PostgreSQL integration tests, API build, migration build and Compose validation also passed. The hardened container build was still completing at the last check.
+
+### Rust media dependency and build audit
+- The Rust Media CI completed successfully after the streaming-upload change: `cargo audit`, Rust tests and release build all passed.
+- Run: https://github.com/baguskristiansianturi/pluits/actions/runs/46261931817.
+- This does not replace malware scanning or hostile-file parser testing; those remain production release blockers.
 
 ## Latest automated verification
 
