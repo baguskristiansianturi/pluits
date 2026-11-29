@@ -141,7 +141,7 @@ func (s *Service) Register(ctx context.Context, input RegistrationInput) (Regist
 	}
 	if _, err = tx.ExecContext(ctx, `
 		INSERT INTO pluits.workspace_product_grants (workspace_id, product_key, granted_by_account_id)
-		VALUES ($1, 'pluits', $2)
+		VALUES ($1, 'pluits', $2), ($1, 'my_pluits', $2)
 	`, workspaceID, accountID); err != nil { return RegistrationResult{}, ErrIdentityUnavailable }
 
 	if _, err = tx.ExecContext(ctx, `
