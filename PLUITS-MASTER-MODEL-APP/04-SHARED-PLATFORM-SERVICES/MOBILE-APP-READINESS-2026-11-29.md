@@ -118,7 +118,7 @@ These are product targets informed by public WhatsApp Help Center material, not 
 | Documents | Up to 2 GB | Long-term target. Requires resumable/chunked upload, object storage, quota enforcement, malware scanning, and authenticated download. Do not raise current 25 MiB service cap until this pipeline exists. |
 | Video in chat | Default limit 100 MB / 720p on faster connections; 64 MB / 480p on slower connections | Design adaptive compression and upload profiles; user may send as a document when original quality is needed, subject to PLUITS limits. |
 | Status video | Up to 90 seconds | Align story/status duration only after moderation, transcoding, storage and delivery are implemented. |
-| Video note | Up to 60 seconds | Separate circular/short video-note UX and codec pipeline; not the same as ordinary video attachment. |
+| Video note | Separate WhatsApp feature; the cited public media-size article does not specify a universal duration cap | Treat video notes as a distinct feature and verify current platform-specific limits before setting a PLUITS cap. |
 | Video formats | WhatsApp Help Center lists 3GP, AVI, FLV, MKV, MOV and MP4 | PLUITS should accept a safe subset first (MP4/H.264/AAC), transcode to supported playback formats, and clearly reject unsupported containers. |
 | Images | WhatsApp applies compression and offers HD media paths; no single universal maximum image byte size is asserted here | Support JPEG, PNG and WebP initially; preserve original upload separately where permitted, create responsive derivatives, and offer explicit original/HD choice. |
 
