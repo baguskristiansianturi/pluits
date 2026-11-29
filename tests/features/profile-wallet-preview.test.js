@@ -15,6 +15,15 @@ test('profile Koin module includes an active wallet dashboard', () => {
   assert.match(markup, /data-wallet-action="transfer"/);
   assert.match(markup, /data-wallet-action="topup"/);
   assert.match(markup, /Riwayat Dompet/);
+  assert.match(markup, /data-coin-card-toggle/);
+  assert.match(markup, /data-wallet-card-toggle/);
+  assert.match(markup, /data-coin-content/);
+  assert.match(markup, /data-wallet-content hidden/);
+  assert.match(markup, /data-history-status="success"/);
+  assert.match(markup, /data-history-status="failed"/);
+  assert.match(markup, /data-wallet-kind="in"/);
+  assert.match(markup, /data-wallet-kind="out"/);
+  assert.match(markup, /data-wallet-kind="transfer"/);
   assert.match(markup, /Pilih metode pembayaran/);
   assert.match(markup, /Virtual Account/);
   assert.match(markup, /social-profile-wallet-payment-primary/);
@@ -36,7 +45,7 @@ test('Koin history excludes withdrawals while wallet history owns cash transacti
   assert.deepEqual(new Set(entries.map((entry) => entry.type)), new Set(['top_up', 'received', 'sent', 'conversion']));
   assert.ok(entries.every((entry) => entry.type !== 'withdrawal'));
   const walletEntries = wallet.getWalletHistory();
-  assert.deepEqual(new Set(walletEntries.map((entry) => entry.type)), new Set(['withdrawal', 'transfer', 'top_up', 'payment']));
+  assert.deepEqual(new Set(walletEntries.map((entry) => entry.type)), new Set(['withdrawal', 'transfer', 'top_up', 'payment', 'conversion']));
   assert.deepEqual(new Set(entries.map((entry) => entry.status)), new Set(['success', 'failed']));
   assert.ok(entries.every((entry) => entry.reference && entry.createdAt && entry.title));
 });
