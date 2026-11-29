@@ -44,6 +44,17 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Impact: if configured over an untrusted network or plain public HTTP, the internal token and uploaded content could be intercepted, and the media service may be exposed directly.
 - Required before production: keep the media service private-network-only, use TLS for any network crossing not protected by a trusted private network, firewall the listener from the public internet, and rotate the internal token if exposure is suspected. Do not publish the media port.
 
+### Medium — queued-message delivery must recheck current block state
+- Evidence: the Go API inserts recipient rows into a durable outbox when a message is accepted. The future fanout worker is not implemented yet.
+- Impact: a user may block another account after a message is queued but before it is delivered. A worker that blindly drains the outbox could deliver a message after the block.
+- Required before fanout: recheck current membership, account status, and both-direction block state immediately before dispatch; suppress blocked deliveries and record a non-sensitive audit event. A queued row is not permanent permission to deliver.
+
+### Low — read-heavy messaging routes previously had unbounded or missing abuse controls
+- Evidence: the contacts endpoint had no row limit, and several authenticated read routes did not use the account rate limiter.
+- Fix committed to `main`: contacts are capped at 200 rows and messaging read routes share an account-scoped limit of 120 requests per minute.
+- Commit: `cccd53fad2c9b71558791662ef1c7c5ac0138f2c`.
+- Remaining: add cursor pagination and infrastructure-level/IP-based protection so a fleet of attacker-created accounts cannot overwhelm the API or database.
+
 ### Medium — media safety pipeline is incomplete
 - Evidence: Rust validates a small set of file signatures and size, then stores original bytes. There is no malware scanning, image/video decoding and re-encoding, content moderation, ownership metadata, or authenticated retrieval authorization in this service.
 - Impact: a valid signature does not prove a file is safe; malicious or malformed media could be stored and later become dangerous if served inline or processed by downstream systems.
@@ -80,4 +91,4 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 
 ## CI status at audit time
 
-The Go backend CI triggered for the new body-limit regression tests was still running when this report was prepared. The backend deploy workflow was skipped because production deployment is not enabled/configured. Neither state is evidence of a production deployment or a security certification.
+The Go backend CI for the media-body and CORS regression tests completed successfully (run 46259394769). The next run, covering messaging read-rate limits and bounded contacts (run 46259488621), was still running when this report was updated. An earlier run failed because the new CORS test omitted a standard-library import; that test build issue was corrected and the succeeding run passed. The backend deploy workflow was skipped because production deployment is not enabled/configured. Neither state is evidence of a production deployment or a security certification.
