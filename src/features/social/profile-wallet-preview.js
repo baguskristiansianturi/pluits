@@ -17,6 +17,7 @@ export function createProfileWalletDemoState(initialBalance = DEFAULT_DEMO_COINS
     { id: 'sample-1', type: 'top_up', title: 'Top Up Koin', detail: 'Virtual Account', amount: 100, paymentAmount: 100000, unit: 'Koin', direction: 'in', status: 'success', createdAt: new Date(now - 1000 * 60 * 60 * 72).toISOString(), reference: 'TP-PLT-26001' }
   ];
   const walletHistory = [
+    { id: 'wallet-5', type: 'conversion', title: 'Konversi Koin', detail: '100 Koin masuk ke Saldo Rupiah', amount: 75000, unit: 'IDR', direction: 'in', status: 'success', createdAt: new Date(now - 1000 * 60 * 60 * 2).toISOString(), reference: 'CV-PLT-26005' },
     { id: 'wallet-4', type: 'withdrawal', title: 'Withdraw', detail: 'Ke rekening bank', amount: 75000, unit: 'IDR', direction: 'out', status: 'processing', createdAt: new Date(now - 1000 * 60 * 18).toISOString(), reference: 'WD-PLT-26006' },
     { id: 'wallet-3', type: 'transfer', title: 'Transfer', detail: 'Ke @sahabatpluits', amount: 25000, unit: 'IDR', direction: 'out', status: 'success', createdAt: new Date(now - 1000 * 60 * 60 * 8).toISOString(), reference: 'TRF-PLT-26003' },
     { id: 'wallet-2', type: 'top_up', title: 'Top Up', detail: 'Virtual Account', amount: 100000, unit: 'IDR', direction: 'in', status: 'success', createdAt: new Date(now - 1000 * 60 * 60 * 30).toISOString(), reference: 'WTP-PLT-26002' },
@@ -165,7 +166,7 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     walletLedgerEmpty.hidden = entries.length > 0;
     walletLedgerEmpty.textContent = entries.length ? '' : 'Tidak ada transaksi yang sesuai filter.';
     walletLedgerList.innerHTML = entries.map((entry) => {
-      const icon = ({ withdrawal: 'arrowUpRight', transfer: 'send', top_up: 'plus', payment: 'receipt' })[entry.type] || 'wallet';
+      const icon = ({ withdrawal: 'arrow', transfer: 'arrow', top_up: 'plus', payment: 'fileText', conversion: 'refresh' })[entry.type] || 'wallet';
       const status = ({ success: 'Berhasil', failed: 'Gagal', processing: 'Diproses', cancelled: 'Dibatalkan', refunded: 'Dikembalikan' })[entry.status] || 'Diproses';
       const sign = entry.direction === 'out' ? '−' : '+';
       const detail = [entry.detail, new Date(entry.createdAt).toLocaleString('id-ID'), entry.reference].filter(Boolean).join(' · ');
