@@ -111,6 +111,17 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - The first My PLUITS run confirmed the full-history Gitleaks scan passed. The Trivy job initially failed because the action tag was invalid; both workflows were updated to the verified `v0.36.0` tag. Recheck the reruns before treating the pipeline as green.
 - Automated scanners are triage tools, not proof that no exploitable bug exists.
 
+### High — Go dependency scan found three reachable vulnerability paths
+- Evidence: `govulncheck` on the Go Core traced three advisories through the current dependency graph:
+  - `GO-2026-6629` in `golang.org/x/text` before v0.41.0: crafted Nickname-profile input can panic.
+  - `GO-2026-5970` in `golang.org/x/text` before v0.39.0: malformed UTF-8 can cause an infinite loop.
+  - `GO-2026-5004` in `github.com/jackc/pgx/v5` before v5.9.2: SQL injection is possible under the non-default simple protocol with a dollar-quoted SQL literal and attacker-controlled placeholder text.
+- Impact: the first two can be used for process-level denial of service when affected parser paths receive attacker-controlled input. The pgx advisory is conditional on use of its non-default simple protocol; the current database opener does not explicitly configure that mode, but the dependency still needed upgrading.
+- Fix committed to `main`: pgx upgraded from v5.7.2 to v5.9.2 and x/text pinned to v0.41.0.
+- Commit: `1b29acca39c3cfc36ae63f614a19f4b9d428ea5f`.
+- Verification: the earlier scan correctly failed and exposed these issues. A new scan and the full Go test/build pipeline are running on the upgraded dependency graph; do not mark this finding closed until the scan passes.
+- Advisory references: https://pkg.go.dev/vuln/GO-2026-6629 ; https://pkg.go.dev/vuln/GO-2026-5970 ; https://pkg.go.dev/vuln/GO-2026-5004.
+
 ## Controls observed in source
 
 - Opaque cryptographically random access tokens; only token hashes are persisted.
