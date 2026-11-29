@@ -75,7 +75,7 @@ export function renderProfileWalletPreview() {
         </div>
         <button type="button" class="social-profile-wallet-history-toggle" data-wallet-ledger-toggle aria-expanded="false">${renderIcon('fileText')}<span>Riwayat Dompet</span>${renderIcon('chevronDown')}</button>
         <div class="social-profile-wallet-history" data-wallet-ledger hidden><p class="social-profile-wallet-history-empty" data-wallet-ledger-empty>Belum ada aktivitas Dompet.</p><ul data-wallet-ledger-list></ul></div>
-        <p class="social-profile-wallet-account-note">Tampilan dompet sudah disiapkan. Withdraw, transfer, top up, dan pembayaran belum memproses uang sungguhan.</p>
+        <p class="social-profile-wallet-account-note">Tampilan dompet sudah disiapkan. Withdraw, transfer, top up, dan pembayaran belum memproses uang sungguhan.</p><p class="social-profile-wallet-account-feedback" data-wallet-account-feedback role="status" aria-live="polite" hidden></p>
       </section>
       <div class="social-profile-wallet-dialog" data-wallet-dialog hidden>
         <section class="social-profile-wallet-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="wallet-dialog-title">
@@ -125,6 +125,7 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
   const walletLedger = wallet.querySelector('[data-wallet-ledger]');
   const walletLedgerList = wallet.querySelector('[data-wallet-ledger-list]');
   const walletLedgerEmpty = wallet.querySelector('[data-wallet-ledger-empty]');
+  const walletAccountFeedback = wallet.querySelector('[data-wallet-account-feedback]');
   let selectedAmount = 50;
   const customAmountInput = wallet.querySelector('[data-wallet-custom-amount]');
   const updateSelectedTotal = () => { selectedLabel.textContent = formatRupiah(selectedAmount * COIN_VALUE_IDR); };
@@ -188,7 +189,7 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     const ledgerToggle = event.target.closest('[data-wallet-ledger-toggle]');
     if (ledgerToggle && wallet.contains(ledgerToggle)) { const expanded = ledgerToggle.getAttribute('aria-expanded') !== 'true'; ledgerToggle.setAttribute('aria-expanded', String(expanded)); walletLedger.hidden = !expanded; if (expanded) renderWalletHistory(); return; }
     const walletAction = event.target.closest('[data-wallet-action]');
-    if (walletAction && wallet.contains(walletAction)) { const labels = { withdraw: 'Withdraw', transfer: 'Transfer', topup: 'Top Up' }; feedback.textContent = labels[walletAction.dataset.walletAction] + ' Dompet PLUITS akan tersedia setelah layanan transaksi diaktifkan. Ini masih pratinjau front-end; tidak ada saldo yang berubah.'; feedback.hidden = false; return; }
+    if (walletAction && wallet.contains(walletAction)) { const labels = { withdraw: 'Withdraw', transfer: 'Transfer', topup: 'Top Up' }; walletAccountFeedback.textContent = labels[walletAction.dataset.walletAction] + ' Dompet PLUITS akan tersedia setelah layanan transaksi diaktifkan. Ini masih pratinjau front-end; tidak ada saldo yang berubah.'; walletAccountFeedback.hidden = false; return; }
     const historyToggle = event.target.closest('[data-wallet-history-toggle]');
     if (historyToggle && wallet.contains(historyToggle)) {
       const expanded = historyToggle.getAttribute('aria-expanded') !== 'true';
