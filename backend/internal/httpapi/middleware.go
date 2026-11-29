@@ -46,7 +46,14 @@ func SecurityHeaders(next http.Handler) http.Handler {
 func LimitRequestBody(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Body != nil {
-			r.Body = http.MaxBytesReader(w, r.Body, maxJSONRequestBody)
+			limit := int64(maxJSONRequestBody)
+			// Media uploads have a separately enforced 26 MiB ceiling. Applying
+			// the JSON limit globally silently truncates legitimate image/video
+			// uploads and can turn chunked oversized uploads into proxy errors.
+			if r.Method == http.MethodPost && r.URL.Path == "/v1/media" {
+				limit = maxMediaRequestBytes
+			}
+			r.Body = http.MaxBytesReader(w, r.Body, limit)
 		}
 		next.ServeHTTP(w, r)
 	})
