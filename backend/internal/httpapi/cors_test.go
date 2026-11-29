@@ -30,3 +30,19 @@ func TestCORSRejectsUnknownAndWildcardOrigins(t *testing.T) {
 	if response.Code != http.StatusForbidden { t.Fatalf("expected forbidden origin, got %d", response.Code) }
 	if response.Header().Get("Access-Control-Allow-Origin") != "" { t.Fatal("wildcard must never be emitted") }
 }
+
+
+func TestCORSPermitsConfiguredPutPreflight(t *testing.T) {
+	handler := CORSHandler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	}), []string{"https://baguskristiansianturi.github.io"})
+	req := httptest.NewRequest(http.MethodOptions, "/v1/messaging/contacts/123/controls", nil)
+	req.Header.Set("Origin", "https://baguskristiansianturi.github.io")
+	req.Header.Set("Access-Control-Request-Method", "PUT")
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusNoContent { t.Fatalf("expected preflight success, got %d", rec.Code) }
+	if !strings.Contains(rec.Header().Get("Access-Control-Allow-Methods"), "PUT") {
+		t.Fatal("PUT must be explicitly allowed for contact-control updates")
+	}
+}
