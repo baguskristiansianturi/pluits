@@ -43,7 +43,7 @@ export function renderProfileWalletPreview() {
         <span class="social-profile-wallet-balance-mark" aria-hidden="true">${renderIcon('sparkles')}</span>
       </div>
       <div class="social-profile-wallet-actions">
-        <button type="button" class="social-profile-wallet-topup" data-wallet-open>${renderIcon('plus')}<span>Top Up Koin</span></button>
+        <button type="button" class="social-profile-wallet-topup" data-wallet-open>${renderIcon('plus')}<span>Top Up Koin</span><span class="social-profile-wallet-cta-coin" aria-hidden="true">${renderIcon('coin')}</span></button>
         <button type="button" class="social-profile-wallet-history-toggle" data-wallet-history-toggle aria-expanded="false">${renderIcon('refresh')}<span>Riwayat</span></button>
       </div>
       <div class="social-profile-wallet-history" data-wallet-history hidden>
@@ -56,11 +56,16 @@ export function renderProfileWalletPreview() {
         <span class="social-profile-wallet-locked-copy"><strong>Dompet Digital</strong><small>Fitur ini belum dibuka</small></span>
         <span class="social-profile-wallet-lock-label">Terkunci</span>
       </section>
+      <section class="social-profile-wallet-locked" aria-label="Dompet Rupiah dalam pengembangan">
+        <span class="social-profile-wallet-locked-icon" aria-hidden="true">${renderIcon('wallet')}</span>
+        <span class="social-profile-wallet-locked-copy"><strong>Dompet Rupiah</strong><small>Simpan dan kelola saldo Rupiah · Dalam pengembangan</small></span>
+        <span class="social-profile-wallet-lock-label">${renderIcon('lock')}</span>
+      </section>
       <div class="social-profile-wallet-dialog" data-wallet-dialog hidden>
         <section class="social-profile-wallet-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="wallet-dialog-title">
           <header><div><span class="social-profile-wallet-dialog-kicker">PLUITS COINS</span><h3 id="wallet-dialog-title">Top Up Koin</h3><p>Pilih paket Koin untuk mencoba alur pengisian saldo.</p></div><button type="button" data-wallet-close aria-label="Tutup">${renderIcon('plus')}</button></header>
           <div class="social-profile-wallet-package-list" role="group" aria-label="Paket Koin simulasi">
-            ${TOP_UP_PACKAGES.map((coins, index) => `<button type="button" class="social-profile-wallet-package${index === 2 ? ' is-selected' : ''}" data-wallet-package="${coins}" aria-pressed="${index === 2}"><strong>${formatNumber(coins)} Koin</strong><span>${formatRupiah(coins * COIN_VALUE_IDR)}</span></button>`).join('')}
+            ${TOP_UP_PACKAGES.map((coins, index) => `<button type="button" class="social-profile-wallet-package${index === 2 ? ' is-selected' : ''}" data-wallet-package="${coins}" aria-pressed="${index === 2}"><strong><span class="social-profile-wallet-package-coin" aria-hidden="true">${renderIcon('coin')}</span><span class="social-profile-wallet-package-amount">${formatNumber(coins)} Koin</span></strong><span>${formatRupiah(coins * COIN_VALUE_IDR)}</span></button>`).join('')}
           </div>
           <div class="social-profile-wallet-payment-note"><strong>Metode pembayaran belum tersedia</strong><span>Integrasi pembayaran akan disiapkan setelah backend PLUITS dan persyaratan transaksi siap.</span></div>
           <div class="social-profile-wallet-dialog-summary"><span>Total simulasi</span><strong data-wallet-selected-label>Rp50.000</strong></div>
