@@ -87,7 +87,7 @@ func (h *StoryHandler) react(w http.ResponseWriter,r *http.Request) {
     var in struct{Reaction string `json:"reaction"`};if storyJSON(r,&in)!=nil{writeJSON(w,400,map[string]string{"error":"invalid_reaction"});return}
     valid:=map[string]bool{"❤️":true,"😂":true,"😮":true,"😢":true,"👏":true,"🔥":true};if !valid[in.Reaction]{writeJSON(w,400,map[string]string{"error":"invalid_reaction"});return}
     var owner string
-    err:=h.db.QueryRowContext(r.Context(),`SELECT s.account_id::text FROM pluits.social_stories s WHERE s.id=$1 AND `+storyAccessSQL()+` AND s.account_id<>$2`,r.PathValue("id"),account,account).Scan(&owner)
+    err:=h.db.QueryRowContext(r.Context(),`SELECT s.account_id::text FROM pluits.social_stories s WHERE s.id=$1 AND `+storyAccessSQL()+` AND s.account_id<>$2`,r.PathValue("id"),account).Scan(&owner)
     if err!=nil{writeJSON(w,404,map[string]string{"error":"story_not_found"});return}
     var id string
     err=h.db.QueryRowContext(r.Context(),`INSERT INTO pluits.social_story_reactions(story_id,account_id,reaction) VALUES($1,$2,$3)
