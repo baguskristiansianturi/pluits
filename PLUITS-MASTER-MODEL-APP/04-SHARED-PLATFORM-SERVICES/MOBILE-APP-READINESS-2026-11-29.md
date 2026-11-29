@@ -25,6 +25,7 @@ Required native capabilities:
 - Secure token storage using Android Keystore-backed storage and iOS Keychain; never store access tokens in localStorage, IndexedDB, or a JavaScript-readable preference store.
 - APNs/FCM push token registration only after backend device registration, revocation and notification preference controls exist.
 - Universal Links on iOS and Android App Links with verified HTTPS domain association.
+- If a WebView is used for shared UI, load only bundled local assets and allowlist the verified PLUITS HTTPS origins; open unrelated external URLs in the system browser. Disable mixed content, file URL access and unrestricted navigation; expose only narrowly scoped native plugin methods, never a general JavaScript-to-native bridge.
 - Native share sheet, file handling, upload progress, retry/cancel, download destination and safe preview.
 - Network state, background/foreground handling, keyboard resize, orientation and safe-area support.
 - Accessibility semantics and dynamic text scaling.
@@ -76,7 +77,7 @@ Do not add a package identifier until the permanent public domain and developer 
 - If users can create accounts, provide an in-app account deletion entry point and a separate external deletion-request URL. Delete associated data except documented lawful retention.
 - Declare target audience, content rating, ads, app access and sensitive permissions accurately.
 - Provide reviewer access for authenticated features without exposing production user data.
-- Use Android App Bundle (AAB), Play App Signing and protected upload credentials.
+- Use Android App Bundle (AAB), Play App Signing and protected upload credentials; include supported 64-bit native ABIs and verify every bundled native plugin/library meets the current Play ABI requirements.
 - If the Play Console developer account is a personal account created after 13 November 2023, plan for the required closed test: at least 12 opted-in testers continuously for 14 days before applying for production access. Confirm account type and creation date in Play Console; this requirement is conditional.
 - Complete pre-launch report, crash testing, accessibility and adaptive-layout checks.
 - Avoid unnecessary broad storage, contacts, location, microphone, camera, phone/SMS and notification permissions. Ask only in feature context and provide fallback where practical.
