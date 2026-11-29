@@ -2596,3 +2596,15 @@
  .social-message-price-copy{flex:1}
  .social-message-price-input{grid-template-columns:auto minmax(72px,88px)}
 }
+
+/* MESSAGING-CONTACTS-OVERVIEW-001 — compact text navigation above the chat list. */
+.social-message-overview{display:flex;align-items:center;gap:clamp(13px,4vw,22px);min-height:39px;margin:0 0 13px;padding:0 2px;border-bottom:1px solid var(--pl-color-border)}
+.social-message-overview button{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 1px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--pl-color-muted);font:inherit;font-size:11px;white-space:nowrap;cursor:pointer}
+.social-message-overview button strong{font-weight:750}
+.social-message-overview button span{color:inherit;font-size:10px;font-variant-numeric:tabular-nums}
+.social-message-overview button.is-active{border-bottom-color:var(--pl-color-brand);color:var(--pl-color-ink)}
+.social-message-overview button.is-active span{color:var(--pl-color-brand);font-weight:800}
+.social-message-overview button:focus-visible{outline:2px solid var(--pl-color-brand);outline-offset:3px;border-radius:4px}
+.social-message-overview-panel[hidden]{display:none}
+.social-message-overview-note{margin:12px 0 0;color:var(--pl-color-muted);font-size:9px;line-height:1.5}
+@media(max-width:360px){.social-message-overview{gap:13px}.social-message-overview button{font-size:10px}}
