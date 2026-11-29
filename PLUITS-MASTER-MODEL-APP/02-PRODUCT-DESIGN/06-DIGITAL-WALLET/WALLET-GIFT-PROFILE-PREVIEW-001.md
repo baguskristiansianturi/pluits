@@ -98,3 +98,14 @@ Menampilkan modul Koin pada profil pemilik akun, tepat setelah identitas profil 
 - Dompet PLUITS diaktifkan hanya pada tampilan front-end untuk mematangkan struktur, navigasi, hierarki, status, dan responsivitas UX.
 - Belum ada transfer Rupiah, konversi uang nyata, penarikan, gateway pembayaran, atau sinkronisasi real-time produksi.
 - Modul Koin dan Dompet tetap hanya tampil pada profil pemilik akun; profil publik pengguna lain tidak boleh menampilkan saldo/riwayat pribadi.
+
+## Accordion, filter transaksi, dan notifikasi (PROFILE-PREVIEW-007)
+- Kartu **Koin PLUITS** dan **Dompet PLUITS** adalah dua kontainer visual yang berbeda.
+- Keduanya memakai pola accordion eksklusif: saat Koin dibuka, Dompet tertutup; saat Dompet dibuka, Koin tertutup.
+- Dropdown Riwayat Koin dan Riwayat Dompet otomatis ditutup ketika pengguna berpindah panel. Tidak boleh ada dua panel dan dua riwayat terbuka bersamaan.
+- Riwayat menyediakan filter horizontal yang dapat digeser (bukan carousel): filter status **Semua/Berhasil/Gagal/Diproses** dan filter arah/jenis.
+- Riwayat Koin: **Semua/Koin Masuk/Koin Keluar**. Riwayat Dompet: **Semua/Uang Masuk/Uang Keluar/Transfer**. Transfer dapat difilter sebagai jenis tersendiri.
+- Filter hanya menyaring catatan yang ditampilkan; filter tidak mengubah status atau saldo.
+- **Konversi Koin** muncul sebagai Koin Keluar pada Riwayat Koin dan sebagai kredit Uang Masuk pada Riwayat Dompet.
+- Status transaksi bersifat real-time ketika backend aktif. Notifikasi profil adalah lapisan pemberitahuan terpisah dari ledger transaksi, dan dapat dibaca/diarsipkan tanpa menghapus riwayat.
+- Implementasi saat ini tetap ilustrasi front-end; contoh transaksi bukan transaksi nyata.
