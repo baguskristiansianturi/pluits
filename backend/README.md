@@ -68,6 +68,19 @@ All routes require a valid PLUITS access token:
 
 Go checks membership on every read/send, stores ciphertext only, enforces an idempotency key per sender, rate-limits writes, and atomically inserts per-recipient delivery outbox rows. The Erlang WebSocket gateway now forwards authenticated `send_message` envelopes to this API over verified HTTPS and acknowledges only after durable queue insertion. Live socket fan-out, outbox leasing/worker retries, live socket fan-out, outbox leasing/worker retries, group membership administration, payment collection for disconnected contacts, and push notifications remain unfinished. Per-contact block/disconnect state and delivery/read receipt recording are now implemented at the API/schema level. This is not yet a complete realtime chat service.
 
+## Stories — durable first vertical slice
+
+The first-party Stories API is backed by PostgreSQL migration `000012_social_stories.sql`:
+- `POST /v1/social/stories` creates a text Story with a 1–60 second playback duration and a 24-hour expiry. The default audience is accepted contacts; public Stories are optional.
+- `GET /v1/social/stories` lists active Stories the account is allowed to see.
+- `POST /v1/social/stories/{id}/views` records a unique viewer and repeat view count.
+- `GET /v1/social/stories/{id}/viewers` returns the viewer list only to the Story owner.
+- `PUT /v1/social/stories/{id}/reaction` stores one current reaction per viewer (❤️ 😂 😮 😢 👏 🔥).
+- `POST /v1/social/stories/{id}/comments` stores a bounded comment.
+- `GET /v1/social/story-inbox` lists durable Story reaction/comment notifications for the owner; `POST /v1/social/story-inbox/{id}/read` marks one notification read.
+
+Every route requires a valid PLUITS account session and is rate-limited. Story access is checked against the accepted-contact relationship or public audience in SQL. Viewer identities are never returned to other viewers. This slice stores text-only Story content; media object storage, upload authorization, moderation/reporting, push notifications, and Erlang realtime fan-out are not yet implemented. The My PLUITS static prototype is not yet wired to these authenticated endpoints. Do not represent the feature as cross-device/live until a production Go API, shared identity session and client integration are deployed and verified.
+
 ## Rust media ingestion — internal foundation
 
 `media_backend/` contains the Rust service. Go exposes authenticated `POST /v1/media` and proxies the upload to the configured internal Rust service using `PLUITS_MEDIA_INTERNAL_TOKEN`. Rust validates file signatures, applies a 25 MiB cap, computes SHA-256 and writes generated UUID filenames. Configure `PLUITS_MEDIA_API_URL` and `PLUITS_MEDIA_INTERNAL_TOKEN` only on the server. The Rust endpoint must be private; never send its internal token to a browser.
