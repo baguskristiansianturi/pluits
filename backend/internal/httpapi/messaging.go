@@ -240,7 +240,7 @@ func (h *MessagingHandler) sendMessage(w http.ResponseWriter,r *http.Request) {
 		`,accountID,conversationID,payload,input.PayloadVersion,input.ClientMessageID).Scan(&messageID,&same)
 		if err!=nil || !same { writeJSON(w,http.StatusConflict,map[string]string{"error":"idempotency_key_conflict"});return }
 		if err:=tx.Commit();err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return}
-		writeJSON(w,http.StatusOK,map[string]string{"message_id":messageID,"status":"accepted","duplicate":"true"});return
+		writeJSON(w,http.StatusOK,map[string]any{"message_id":messageID,"status":"accepted","duplicate":true});return
 	}
 	if err!=nil{writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_message"});return}
 	_,err=tx.ExecContext(r.Context(),`
