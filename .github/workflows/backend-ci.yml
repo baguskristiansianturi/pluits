@@ -111,3 +111,17 @@ jobs:
           queries: security-extended
       - name: Analyze Go
         uses: github/codeql-action/analyze@v3
+  filesystem-scan:
+    name: Backend, container and configuration scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan Go source, containers and infrastructure configuration
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig,secret
+          ignore-unfixed: true
+          exit-code: "1"
+          severity: CRITICAL,HIGH
