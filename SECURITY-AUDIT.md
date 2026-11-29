@@ -155,7 +155,7 @@ On 29 November 2026, the backend security workflow for commit `9b11610b20806307a
 - Go `govulncheck` dependency/symbol scan after upgrading `pgx` and `x/text`.
 - Go CodeQL security-extended static analysis.
 
-The Go unit/PostgreSQL integration test step also passed in that run; API build and hardened container build were still running at the last inspection. Do not mark the whole backend CI complete until the final job concludes.
+The Go unit/PostgreSQL integration tests, API build, migration build, Compose validation and hardened container builds all subsequently completed successfully in that run. The full backend CI run passed.
 
 My PLUITS security workflow on commit `e33d91a21610df361528e62389b36ec13c82717c` completed successfully:
 - Node media URL regression tests.
