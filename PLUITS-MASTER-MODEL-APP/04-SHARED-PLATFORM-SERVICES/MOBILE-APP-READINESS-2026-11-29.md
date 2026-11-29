@@ -103,6 +103,7 @@ Official references:
 - Give App Review a functioning demo account or fully featured demo mode, with no access to real customer data.
 - Ensure app has meaningful functionality beyond a repackaged website, works reliably, respects safe areas and adapts to supported device sizes.
 - Use Universal Links with a verified `apple-app-site-association` file.
+- As of 29 November 2026, App Store Connect uploads must use Xcode 26 or later with the iOS 26 SDK or later. Apple has announced that from April 2027, uploads must use Xcode 27 / iOS 27 SDK and target iOS 15 or later. If PLUITS launch is expected after that date, plan the CI toolchain around Xcode 27 and re-check Apple's current requirement immediately before release.
 - Build and archive with supported Xcode/macOS; signing and App Store Connect configuration are required.
 
 Official references:
@@ -112,6 +113,8 @@ Official references:
 - https://developer.apple.com/documentation/bundleresources/privacy-manifest-files
 - https://developer.apple.com/design/human-interface-guidelines/layout
 - https://developer.apple.com/design/human-interface-guidelines/privacy
+- https://developer.apple.com/news/upcoming-requirements/?id=04282026a
+- https://developer.apple.com/news/?id=k1mtkt1k
 
 ## 6. WhatsApp-inspired media interoperability targets
 
