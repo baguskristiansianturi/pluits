@@ -333,6 +333,7 @@ func (h *MessagingHandler) sendMessage(w http.ResponseWriter,r *http.Request) {
 		       OR COALESCE(recipient_control.relationship_status,'connected')='disconnected' THEN 'disconnected'
 		     ELSE 'connected' END
 		   FROM pluits.conversation_members peer
+		   JOIN pluits.conversations direct_conversation ON direct_conversation.id=peer.conversation_id AND direct_conversation.conversation_type='direct'
 		   LEFT JOIN pluits.contact_controls sender_control ON sender_control.owner_account_id=$2::uuid AND sender_control.target_account_id=peer.account_id
 		   LEFT JOIN pluits.contact_controls recipient_control ON recipient_control.owner_account_id=peer.account_id AND recipient_control.target_account_id=$2::uuid
 		   WHERE peer.conversation_id=$1::uuid AND peer.account_id<>$2::uuid AND peer.member_status='active'
