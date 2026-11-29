@@ -16,6 +16,9 @@ PLUITS must become a real mobile application, not a website placed inside a thin
 Evaluate Capacitor as the first implementation candidate because the current UI is vanilla HTML/CSS/JavaScript and can be migrated incrementally without rewriting all screens. This is a recommendation, not an approved dependency or a completed native build.
 
 Required native capabilities:
+- Background delivery must follow platform rules: do not depend on a permanently open WebSocket while the app is suspended. Use FCM on Android and APNs on iOS for user-visible alerts, then reconnect and sync securely when the app resumes. Use WorkManager / iOS background tasks only for eligible, user-benefiting work.
+- Android foreground services must be used only for permitted, user-visible ongoing tasks and declared with the correct service type; do not use a foreground service merely to keep chat sockets alive.
+- iOS background execution is opportunistic and limited; design for suspension, push wake-up where permitted, short background refresh, and reliable foreground resynchronization.
 - Android and iOS native app shells, lifecycle integration, system back navigation, status/navigation bars and safe areas.
 - Native photo/video picker and document picker; do not request broad media-library access when the platform picker can satisfy the user action.
 - Camera and microphone permissions requested only at the moment a feature needs them, with a clear explanation and a graceful fallback.
