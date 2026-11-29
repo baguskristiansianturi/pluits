@@ -1,0 +1,71 @@
+# PLUITS Security Audit — 2026-11-29
+
+## Scope and confidence
+
+This is a source-level security review of the Go Core API, PostgreSQL messaging schema, Rust media service, and the Erlang/Cowboy WebSocket gateway. It is not a penetration test and does not prove production security. No production host, live database, TLS termination, or deployed service was available for authenticated runtime testing.
+
+## Findings
+
+### High — repository source is publicly readable
+- Evidence: GitHub repository metadata reports `private: false`.
+- Impact: attackers can study endpoint structure, infrastructure assumptions, and implementation details. Public source is not automatically a credential leak, but it increases reconnaissance value.
+- Action before real-user launch: make the repository private if that remains the intended operating model; audit current files and full Git history for credentials, tokens, private keys, database URLs, and accidentally committed personal data. Rotate any credential ever committed, even if later deleted.
+- Current limited check: targeted searches of the current default branch for private-key markers, common secret identifiers, database URL literals, and bearer-token patterns returned no matches. This is not a full secret scan and does not cover Git history, Actions secrets, artifacts, or other repositories.
+
+### Medium — WebSocket authentication is checked only at connection establishment
+- Evidence: the Cowboy handler calls the Go identity endpoint during the initial `auth` frame, then stores the access token and authenticated account in connection state. There is no periodic session revalidation or explicit expiry timer in the handler.
+- Current exposure: the gateway does not yet implement private-message fanout, so this is not evidence of an active message-disclosure exploit today. When fanout is enabled, a revoked or expired session could remain connected and receive pushes unless delivery rechecks session validity.
+- Required before fanout: enforce a bounded WebSocket session lifetime and periodic revalidation, close connections promptly on revoked/expired sessions, and recheck authorization at delivery time. Never treat a successful initial handshake as permanent authorization.
+
+### Medium — media upload body limit was incorrectly shared with JSON requests
+- Evidence: the outer HTTP middleware applied a 2 MiB limit to every request, while the media proxy and Rust service support uploads up to 25 MiB.
+- Impact: legitimate larger uploads were rejected/truncated before reaching media validation; chunked requests could fail inconsistently.
+- Fix committed to `main`: media upload requests now receive a separate hard 26 MiB request-body ceiling, with regression tests for the JSON/media boundary and oversized uploads.
+- Commit: `47b1953d1ec2c394a1e1d336215c4c7f2dbadc19` plus test commit `76832b4d6580dd8439552b0eb74fa2c4dde71a2f`.
+
+### Low — CORS did not advertise PUT although contact controls use PUT
+- Evidence: the contact-controls endpoint is registered as `PUT`, but CORS advertised only GET/POST/OPTIONS.
+- Impact: browser preflight blocked the settings update from the configured frontend; this was an availability/integration defect, not an authorization bypass.
+- Fix committed to `main`: PUT added to the explicit method allowlist and a preflight regression test added.
+- Commits: `4465ad8dc6a6c63b9b08dc4021caafe281b27507`, `c0cdc82c6eb9aae2951c46175e6d705a7b25b1eb`.
+
+### Medium — media internal transport must be private and encrypted
+- Evidence: Go accepts an HTTP or HTTPS media-service URL and sends the internal bearer token to it; the Rust listener binds to all interfaces.
+- Impact: if configured over an untrusted network or plain public HTTP, the internal token and uploaded content could be intercepted, and the media service may be exposed directly.
+- Required before production: keep the media service private-network-only, use TLS for any network crossing not protected by a trusted private network, firewall the listener from the public internet, and rotate the internal token if exposure is suspected. Do not publish the media port.
+
+### Medium — media safety pipeline is incomplete
+- Evidence: Rust validates a small set of file signatures and size, then stores original bytes. There is no malware scanning, image/video decoding and re-encoding, content moderation, ownership metadata, or authenticated retrieval authorization in this service.
+- Impact: a valid signature does not prove a file is safe; malicious or malformed media could be stored and later become dangerous if served inline or processed by downstream systems.
+- Required before public uploads: scan/quarantine uploads, decode/re-encode supported image formats, validate actual container/codec structure, attach ownership and access-control metadata, and serve through a separate authenticated/signed delivery path with safe content headers.
+
+### Medium — messaging abuse controls and block behavior need adversarial tests
+- Evidence: contact requests and message sends have account-scoped rate limits; direct-message sending checks both participants' block/disconnect settings. The contact-request creation path does not currently check either party's block setting.
+- Impact: a blocked account may still create or repeat contact-request records against the blocker, even though direct messages are rejected.
+- Required fix: enforce block checks atomically when creating and accepting contact requests, and add tests for both directions, race conditions, repeated requests, and blocked users.
+
+## Controls observed in source
+
+- Opaque cryptographically random access tokens; only token hashes are persisted.
+- Protected API routes validate active account, unrevoked session, and expiry against PostgreSQL on each request.
+- Password hashing uses Argon2id with bounded parameters and constant-time hash comparison.
+- Strict JSON decoding rejects unknown fields and trailing JSON values.
+- SQL statements use bound parameters; conversation message reads and receipts are scoped to active membership.
+- CORS uses explicit configured origins and does not enable credential cookies.
+- Security headers, request IDs, panic recovery, bounded request bodies, HTTP server timeouts, and rate limiting are present.
+- Message payloads are stored as opaque ciphertext bytes; the server does not claim to provide end-to-end encryption unless client-side key management and cryptographic verification are independently implemented.
+- Rust media upload uses a constant-time comparison for its internal bearer token, random UUID storage names, a file-size ceiling, and basic file-signature checks.
+
+## Required release gates
+
+1. Keep repositories and deployment configuration private where intended; complete a full-history secret scan and rotate exposed credentials.
+2. Add automated dependency vulnerability scanning (Go, Rust, Erlang) and secret scanning on every push and scheduled runs.
+3. Add WebSocket expiry/revocation enforcement before enabling fanout or notifications.
+4. Fix block-aware contact-request creation/acceptance with integration tests.
+5. Isolate media service networking and complete malware/content validation and ownership-aware retrieval.
+6. Run adversarial integration tests for cross-account access, UUID tampering, session revocation, rate-limit bypass, oversized/chunked uploads, replay/idempotency, and concurrent state changes.
+7. Deploy only after TLS, backups, least-privilege database roles, secret rotation, monitoring/alerting, and restore drills are verified.
+
+## CI status at audit time
+
+The Go backend CI triggered for the new body-limit regression tests was still running when this report was prepared. The backend deploy workflow was skipped because production deployment is not enabled/configured. Neither state is evidence of a production deployment or a security certification.
