@@ -1,39 +1,48 @@
-# WALLET-GIFT-PROFILE-PREVIEW-001 — Profil Wallet & Top Up Preview
+# WALLET-GIFT-PROFILE-PREVIEW-001 — Profil Koin, Gift & Dompet Digital
 
-Status: **IN-DESIGN / FRONTEND INTERACTION PROTOTYPE**  
-Owner: Digital Wallet Product Design, consumed by Social Media Profile  
+Status: **IN-DESIGN / FRONTEND INTERACTION PROTOTYPE**
+Owner: Digital Wallet Product Design, consumed by Social Media Profile
 Runtime: `src/features/social/profile-wallet-preview.js`, `src/features/social/social-pages.js`, and `src/features/social/social-pages.css`
 
 ## Tujuan
-Menyiapkan area PLUITS Gift & Kredit di profil personal agar pemilik akun dapat memahami saldo kredit untuk mengirim Gift, menemukan cara top up, memilih paket, melihat konfirmasi, dan memeriksa riwayat. Tahap ini hanya memvalidasi hierarki informasi dan alur antarmuka sebelum backend tersedia.
+Menampilkan modul Koin pada profil pemilik akun, tepat setelah identitas profil dan sebelum tab Feed/Reels/Trips/Blog. Tahap ini memvalidasi hierarki informasi dan alur Top Up sebelum backend dan pembayaran tersedia.
 
-## Komposisi profil
-- Kartu **PLUITS Gift & Kredit** berada di bawah identitas profil dan sebelum tab Feed/Reels/Trips/Blog.
-- Saldo ditampilkan sebagai **Kredit Gift tersisa**, bukan rupiah, uang tunai, atau saldo yang dapat dicairkan.
-- Label **SIMULASI** dan penjelasan bahwa kredit bukan saldo uang harus terlihat.
-- Aksi utama: **Top up kredit**. Aksi sekunder: **Riwayat**.
-- Tidak menampilkan creator earnings, nilai Gift diterima, atau nilai rupiah karena pemisahan saldo, konversi, dan settlement belum diputuskan.
+## Aturan visibilitas profil
+- Modul Koin dan pintasan Dompet Digital hanya tampil pada profil milik akun yang sedang masuk.
+- Saat profil dilihat pengguna lain, modul saldo Koin, riwayat transaksi, dan Dompet Digital tidak ditampilkan.
+- Profil publik hanya menampilkan identitas/foto profil dan tab konten yang memang publik.
+- Frontend visibility bukan pengganti otorisasi backend. Endpoint saldo dan ledger kelak wajib memverifikasi pemilik akun di server.
 
-## Alur top up preview
-1. Pengguna membuka Top up kredit.
-2. Dialog menampilkan pilihan paket 1.000, 5.000, 10.000, dan 25.000 kredit simulasi.
-3. Pengguna memilih paket; pilihan dan ringkasan diperbarui.
-4. Metode pembayaran ditampilkan sebagai belum tersedia.
-5. Tombol **Simulasikan top up** menambah kredit uji hanya pada state halaman saat ini.
-6. Saldo dan riwayat simulasi diperbarui; tidak ada request jaringan, penyimpanan permanen, transaksi pembayaran, atau penagihan.
-7. Riwayat dapat dibuka dan ditutup. State kembali ke nilai awal saat halaman dimuat ulang.
+## Komposisi modul profil pribadi
+- Kartu **Koin PLUITS** berada di bawah identitas profil dan sebelum tab Feed/Reels/Trips/Blog.
+- Saldo ditampilkan sebagai **Saldo Koin**.
+- Kurs pratinjau mengikuti arahan founder: **1 Koin = Rp1.000** (contoh: Rp100.000 = 100 Koin).
+- Aksi: **Top Up Koin** dan **Riwayat**.
+- Kartu **Dompet Digital** ditampilkan terpisah sebagai akses terkunci dengan ikon gembok dan keterangan bahwa fitur belum dibuka.
+- Tidak menampilkan saldo Dompet Digital, transfer, atau pembayaran karena fitur belum aktif.
 
-## Data dan status
-- Saldo awal preview: 500 kredit simulasi, untuk mencoba keadaan saldo tersedia.
-- Pilihan paket adalah nilai uji UX, bukan harga atau paket komersial.
-- Tidak ada konversi 1 kredit = Rp1 yang diasumsikan.
-- Semua interaksi hanya in-memory dan tidak disinkronkan ke akun lain.
-- Pembelian, pengiriman Gift, saldo penerima, creator earnings, pembelanjaan merchant, refund, settlement, dan pencairan belum diaktifkan.
+## Alur Top Up pratinjau
+1. Pengguna membuka Top Up Koin.
+2. Dialog menampilkan paket 10, 25, 50, 100, dan 500 Koin.
+3. Harga pratinjau dihitung konsisten Rp1.000 per Koin.
+4. Pengguna memilih paket; ringkasan rupiah berubah.
+5. Metode pembayaran ditampilkan sebagai belum tersedia.
+6. Tombol simulasi menambahkan Koin uji hanya pada state halaman saat ini.
+7. Saldo dan riwayat simulasi diperbarui; tidak ada request jaringan, penyimpanan permanen, transaksi pembayaran, atau penagihan.
+8. Saldo awal pratinjau adalah 0 Koin; tidak ada saldo pengguna yang direkayasa atau diimpor.
+
+## Batas Gift dan Dompet Digital
+- Koin adalah unit virtual untuk membeli/mengirim Gift; harga katalog Gift dan formula Diamond/Reward kreator ditetapkan pada spesifikasi Gift terpisah.
+- Modul profil ini belum mengirim Gift, membagikan Diamond, atau menjanjikan pencairan.
+- Dompet Digital adalah modul terpisah dan tetap terkunci pada tahap ini; jangan menyamakan Koin dengan saldo dompet digital.
+- Paket dan kurs ini adalah acuan pratinjau UI berdasarkan arahan founder, bukan integrasi pembayaran aktif atau pernyataan status legal stored value.
 
 ## Kriteria penerimaan
-- Kartu terlihat di profil dan tidak mengubah tab konten profil.
+- Modul Koin hanya tampil pada profil pemilik akun.
+- Profil yang dilihat pengguna lain tidak membocorkan saldo/riwayat atau pintasan Dompet Digital.
+- Kartu Koin berada tepat sebelum tab konten.
 - Dialog dapat dibuka, ditutup melalui tombol dan Escape, serta pilihan paket dapat diubah.
-- Simulasi top up menambah angka kredit dan menambahkan riwayat.
-- Label simulasi dan batas pembayaran terlihat jelas.
+- Simulasi Top Up memperbarui saldo dan riwayat in-memory.
+- Dompet Digital terlihat terkunci dengan ikon gembok.
 - Layout tidak menimbulkan horizontal overflow pada lebar 320–430px.
 - Tidak ada API, localStorage, IndexedDB, payment SDK, atau backend dependency baru.

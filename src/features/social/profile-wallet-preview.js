@@ -1,20 +1,30 @@
 import { renderIcon } from '../../design-system/icons.js';
 
-const DEFAULT_DEMO_CREDITS = 500;
-const TOP_UP_PACKAGES = Object.freeze([1000, 5000, 10000, 25000]);
-const formatCredits = (value) => Number(value).toLocaleString('id-ID');
+const DEFAULT_DEMO_COINS = 0;
+const COIN_VALUE_IDR = 1000;
+const TOP_UP_PACKAGES = Object.freeze([10, 25, 50, 100, 500]);
+const formatNumber = (value) => Number(value).toLocaleString('id-ID');
+const formatRupiah = (value) => 'Rp' + formatNumber(value);
 
-export function createProfileWalletDemoState(initialBalance = DEFAULT_DEMO_CREDITS) {
+export function createProfileWalletDemoState(initialBalance = DEFAULT_DEMO_COINS) {
   let balance = Math.max(0, Math.floor(Number(initialBalance) || 0));
   const history = [];
   return {
     getBalance: () => balance,
     getHistory: () => history.map((entry) => ({ ...entry })),
     simulateTopUp(amount) {
-      const credits = Number(amount);
-      if (!TOP_UP_PACKAGES.includes(credits)) throw new Error('Paket kredit simulasi tidak valid.');
-      balance += credits;
-      const entry = { id: 'demo-' + (history.length + 1), type: 'top_up_demo', amount: credits, balanceAfter: balance, status: 'simulasi', createdAt: new Date().toISOString() };
+      const coins = Number(amount);
+      if (!TOP_UP_PACKAGES.includes(coins)) throw new Error('Paket Koin simulasi tidak valid.');
+      balance += coins;
+      const entry = {
+        id: 'demo-' + (history.length + 1),
+        type: 'top_up_demo',
+        amount: coins,
+        priceIdr: coins * COIN_VALUE_IDR,
+        balanceAfter: balance,
+        status: 'simulasi',
+        createdAt: new Date().toISOString()
+      };
       history.unshift(entry);
       return { ...entry };
     }
@@ -25,33 +35,44 @@ export function renderProfileWalletPreview() {
   return `
     <section class="social-profile-wallet" data-profile-wallet aria-labelledby="profile-wallet-title">
       <div class="social-profile-wallet-heading">
-        <div class="social-profile-wallet-title"><span class="social-profile-wallet-icon" aria-hidden="true">${renderIcon('sparkles')}</span><div><h2 id="profile-wallet-title">PLUITS Gift & Kredit</h2><p>Apresiasi untuk kreator dan teman Anda</p></div></div>
-        <span class="social-profile-wallet-demo-tag">SIMULASI</span>
+        <div class="social-profile-wallet-title"><span class="social-profile-wallet-icon" aria-hidden="true">${renderIcon('sparkles')}</span><div><h2 id="profile-wallet-title">Koin PLUITS</h2><p>Beli Koin untuk mengirim Gift kepada kreator.</p></div></div>
+        <span class="social-profile-wallet-preview-tag">PRATINJAU</span>
       </div>
-      <div class="social-profile-wallet-balance"><div><span class="social-profile-wallet-eyebrow">Kredit Gift tersisa</span><strong data-wallet-balance>${formatCredits(DEFAULT_DEMO_CREDITS)}</strong><small>Kredit simulasi · bukan saldo uang</small></div><span class="social-profile-wallet-balance-mark" aria-hidden="true">${renderIcon('sparkles')}</span></div>
+      <div class="social-profile-wallet-balance">
+        <div><span class="social-profile-wallet-eyebrow">Saldo Koin</span><strong data-wallet-balance>0</strong><small>1 Koin = Rp1.000</small></div>
+        <span class="social-profile-wallet-balance-mark" aria-hidden="true">${renderIcon('sparkles')}</span>
+      </div>
       <div class="social-profile-wallet-actions">
-        <button type="button" class="social-profile-wallet-topup" data-wallet-open>${renderIcon('plus')}<span>Top up kredit</span></button>
+        <button type="button" class="social-profile-wallet-topup" data-wallet-open>${renderIcon('plus')}<span>Top Up Koin</span></button>
         <button type="button" class="social-profile-wallet-history-toggle" data-wallet-history-toggle aria-expanded="false">${renderIcon('refresh')}<span>Riwayat</span></button>
       </div>
-      <div class="social-profile-wallet-history" data-wallet-history hidden><p class="social-profile-wallet-history-empty" data-wallet-history-empty>Belum ada aktivitas simulasi.</p><ul data-wallet-history-list></ul></div>
-      <p class="social-profile-wallet-disclaimer">Mode pratinjau. Belum ada pembayaran, pembelian kredit, transfer Gift, atau pencairan uang sungguhan.</p>
+      <div class="social-profile-wallet-history" data-wallet-history hidden>
+        <p class="social-profile-wallet-history-empty" data-wallet-history-empty>Belum ada aktivitas Koin.</p>
+        <ul data-wallet-history-list></ul>
+      </div>
+      <p class="social-profile-wallet-disclaimer">Pratinjau front-end. Top Up hanya simulasi; belum ada pembayaran atau saldo produksi.</p>
+      <section class="social-profile-wallet-locked" aria-label="Dompet Digital belum tersedia">
+        <span class="social-profile-wallet-locked-icon" aria-hidden="true">${renderIcon('lock')}</span>
+        <span class="social-profile-wallet-locked-copy"><strong>Dompet Digital</strong><small>Fitur ini belum dibuka</small></span>
+        <span class="social-profile-wallet-lock-label">Terkunci</span>
+      </section>
       <div class="social-profile-wallet-dialog" data-wallet-dialog hidden>
         <section class="social-profile-wallet-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="wallet-dialog-title">
-          <header><div><span class="social-profile-wallet-dialog-kicker">PLUITS WALLET</span><h3 id="wallet-dialog-title">Isi Kredit Gift</h3><p>Pilih jumlah kredit untuk mencoba alur top up.</p></div><button type="button" data-wallet-close aria-label="Tutup">Tutup</button></header>
-          <div class="social-profile-wallet-package-list" role="group" aria-label="Paket kredit simulasi">
-            ${TOP_UP_PACKAGES.map((amount, index) => `<button type="button" class="social-profile-wallet-package${index === 1 ? ' is-selected' : ''}" data-wallet-package="${amount}" aria-pressed="${index === 1}"><strong>${formatCredits(amount)}</strong><span>Kredit simulasi</span></button>`).join('')}
+          <header><div><span class="social-profile-wallet-dialog-kicker">PLUITS COINS</span><h3 id="wallet-dialog-title">Top Up Koin</h3><p>Pilih paket Koin untuk mencoba alur pengisian saldo.</p></div><button type="button" data-wallet-close aria-label="Tutup">${renderIcon('plus')}</button></header>
+          <div class="social-profile-wallet-package-list" role="group" aria-label="Paket Koin simulasi">
+            ${TOP_UP_PACKAGES.map((coins, index) => `<button type="button" class="social-profile-wallet-package${index === 2 ? ' is-selected' : ''}" data-wallet-package="${coins}" aria-pressed="${index === 2}"><strong>${formatNumber(coins)} Koin</strong><span>${formatRupiah(coins * COIN_VALUE_IDR)}</span></button>`).join('')}
           </div>
-          <div class="social-profile-wallet-payment-note"><strong>Metode pembayaran belum tersedia</strong><span>Integrasi pembayaran akan diaktifkan setelah backend dan aturan ekonomi PLUITS siap.</span></div>
-          <div class="social-profile-wallet-dialog-summary"><span>Pilihan Anda</span><strong data-wallet-selected-label>5.000 kredit</strong></div>
-          <button type="button" class="social-profile-wallet-confirm" data-wallet-simulate>Simulasikan top up</button>
-          <p class="social-profile-wallet-dialog-footnote">Tombol ini hanya menambahkan kredit uji di halaman saat ini. Tidak ada uang yang ditagihkan.</p>
+          <div class="social-profile-wallet-payment-note"><strong>Metode pembayaran belum tersedia</strong><span>Integrasi pembayaran akan disiapkan setelah backend PLUITS dan persyaratan transaksi siap.</span></div>
+          <div class="social-profile-wallet-dialog-summary"><span>Total simulasi</span><strong data-wallet-selected-label>Rp50.000</strong></div>
+          <button type="button" class="social-profile-wallet-confirm" data-wallet-simulate>Simulasikan Top Up</button>
+          <p class="social-profile-wallet-dialog-footnote">Tidak ada uang yang ditagihkan. Koin simulasi hanya berlaku selama halaman ini terbuka.</p>
           <div class="social-profile-wallet-feedback" data-wallet-feedback role="status" aria-live="polite" hidden></div>
         </section>
       </div>
     </section>`;
 }
 
-export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_CREDITS } = {}) {
+export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_COINS } = {}) {
   const wallet = root?.querySelector('[data-profile-wallet]');
   if (!wallet) return () => {};
   const state = createProfileWalletDemoState(initialBalance);
@@ -62,13 +83,13 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
   const historyPanel = wallet.querySelector('[data-wallet-history]');
   const historyList = wallet.querySelector('[data-wallet-history-list]');
   const historyEmpty = wallet.querySelector('[data-wallet-history-empty]');
-  let selectedAmount = 5000;
-  const updateBalance = () => { if (balanceNode) balanceNode.textContent = formatCredits(state.getBalance()); };
+  let selectedAmount = 50;
+  const updateBalance = () => { if (balanceNode) balanceNode.textContent = formatNumber(state.getBalance()); };
   const closeDialog = () => { dialog.hidden = true; wallet.querySelector('[data-wallet-open]')?.focus(); };
   const renderHistory = () => {
     const entries = state.getHistory();
     historyEmpty.hidden = entries.length > 0;
-    historyList.innerHTML = entries.map((entry) => `<li><span><strong>Top up kredit (simulasi)</strong><small>${new Date(entry.createdAt).toLocaleString('id-ID')}</small></span><b>+${formatCredits(entry.amount)}</b></li>`).join('');
+    historyList.innerHTML = entries.map((entry) => `<li><span><strong>Top Up Koin (simulasi)</strong><small>${new Date(entry.createdAt).toLocaleString('id-ID')} · ${formatRupiah(entry.priceIdr)}</small></span><b>+${formatNumber(entry.amount)} Koin</b></li>`).join('');
   };
   const onClick = (event) => {
     const open = event.target.closest('[data-wallet-open]');
@@ -82,7 +103,7 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
         button.classList.toggle('is-selected', active);
         button.setAttribute('aria-pressed', String(active));
       });
-      selectedLabel.textContent = formatCredits(selectedAmount) + ' kredit';
+      selectedLabel.textContent = formatRupiah(selectedAmount * COIN_VALUE_IDR);
       feedback.hidden = true;
       return;
     }
@@ -91,7 +112,7 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
       const entry = state.simulateTopUp(selectedAmount);
       updateBalance();
       renderHistory();
-      feedback.textContent = 'Simulasi berhasil: +' + formatCredits(entry.amount) + ' kredit uji. Tidak ada pembayaran yang diproses.';
+      feedback.textContent = 'Simulasi berhasil: +' + formatNumber(entry.amount) + ' Koin (' + formatRupiah(entry.priceIdr) + '). Tidak ada pembayaran yang diproses.';
       feedback.hidden = false;
       return;
     }

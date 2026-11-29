@@ -17,9 +17,10 @@ Only approved shared primitives may be imported from `src/design-system/`: brand
 ## Validation and status
 Run `npm test` and `npm run build`. Browser visual regression across mobile/tablet/desktop remains a separate release gate. See the canonical Social Media model and runtime audit under `PLUITS-MASTER-MODEL-APP/01-ECOSYSTEM-MODELS/01-SOCIAL-MEDIA/`.
 
-## Profile Wallet preview
-- `profile-wallet-preview.js` owns the profile-only Gift/Credit top-up simulation and its in-memory state.
-- Its presentation is scoped under `.social-profile-wallet` in `social-pages.css`; it does not call a backend or persist demo balance.
+## Profile Koin & Digital Wallet preview
+- `profile-wallet-preview.js` owns the owner-only Koin top-up preview, in-memory transaction history, and locked Digital Wallet entry.
+- The module is mounted only for the signed-in account's own profile; public/other-user profile rendering must omit it.
+- Its presentation is scoped under `.social-profile-wallet` in `social-pages.css`.
 - Product behavior: `PLUITS-MASTER-MODEL-APP/02-PRODUCT-DESIGN/06-DIGITAL-WALLET/WALLET-GIFT-PROFILE-PREVIEW-001.md`.
 
 ## CSS ownership progress

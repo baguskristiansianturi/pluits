@@ -36,7 +36,7 @@ export function mountDiscoverPage({root}={}){
 export function mountMessagesPage({root}={}) {
  root.innerHTML=shell('Pesan','Pusat percakapan dan komunikasi Anda di PLUITS.','messages','<section class="social-home-section"><div class="social-section-heading"><h2>Kotak masuk</h2></div>'+emptyPanel('Belum ada percakapan','Pesan dari pengguna dan aktivitas komunikasi akan tampil di sini setelah layanan pesan diaktifkan.')+'</section>');
 }
-export function mountProfilePage({root,user=null,accessToken=null}={}) {
+export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=Boolean(user?.id)}={}) {
  const safe=value=>String(value??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const metadata=user?.user_metadata||{};
  let localAccountSettings={};
@@ -80,7 +80,7 @@ export function mountProfilePage({root,user=null,accessToken=null}={}) {
 
 
   +'</section>'
-  +renderProfileWalletPreview()
+  +(isOwnProfile?renderProfileWalletPreview():'')
   +'<div class="social-profile-tabs" role="tablist" aria-label="Konten profil">'
   +'<button type="button" class="is-active is-icon-only" role="tab" id="profile-tab-feed" aria-label="Feed" aria-controls="profile-panel-feed" aria-selected="true" data-profile-tab="feed">'+renderIcon('grid')+'</button>'
   +'<button type="button" role="tab" id="profile-tab-reels" aria-controls="profile-panel-reels" aria-selected="false" data-profile-tab="reels">'+renderIcon('film')+'<span>Reels</span></button>'
@@ -96,7 +96,7 @@ export function mountProfilePage({root,user=null,accessToken=null}={}) {
   +'</section>';
  root.innerHTML='<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content social-shell social-profile-shell">'+renderPageHeader({brandHref:routeHref('home'),label:'PLUITS — Profil',rightContent:'<div class="social-header-tools"><span>'+(profileSetupMode?'Profil Saya':'Profil')+'</span><a href="'+routeHref('settings')+'">Pengaturan</a></div>',className:'social-header'})+'<main class="pl-page-main social-main">'+profileContent+'</main>'+bottomNav('profile')+'</div>';
  const unmountCoverControls=mountProfileCoverControls({root,profileKey:user?.id||username});
- const unmountWalletPreview=mountProfileWalletPreview({root});
+ const unmountWalletPreview=isOwnProfile?mountProfileWalletPreview({root}):()=>{};
  const controller=new AbortController();
  root.addEventListener('click',event=>{
   const tab=event.target.closest('[data-profile-tab]');
