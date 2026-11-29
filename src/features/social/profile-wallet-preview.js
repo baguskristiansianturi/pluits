@@ -14,7 +14,7 @@ export function createProfileWalletDemoState(initialBalance = DEFAULT_DEMO_COINS
     getHistory: () => history.map((entry) => ({ ...entry })),
     simulateTopUp(amount) {
       const coins = Number(amount);
-      if (!TOP_UP_PACKAGES.includes(coins)) throw new Error('Paket Koin simulasi tidak valid.');
+      if (!Number.isSafeInteger(coins) || coins < 1 || coins > 1000000) throw new Error('Jumlah Koin harus berupa bilangan bulat antara 1 dan 1.000.000.');
       balance += coins;
       const entry = {
         id: 'demo-' + (history.length + 1),
@@ -67,15 +67,22 @@ export function renderProfileWalletPreview() {
           <div class="social-profile-wallet-package-list" role="group" aria-label="Paket Koin simulasi">
             ${TOP_UP_PACKAGES.map((coins, index) => `<button type="button" class="social-profile-wallet-package${index === 2 ? ' is-selected' : ''}" data-wallet-package="${coins}" aria-pressed="${index === 2}"><strong><span class="social-profile-wallet-package-coin" aria-hidden="true">${renderIcon('coin')}</span><span class="social-profile-wallet-package-amount">${formatNumber(coins)} Koin</span></strong><span>${formatRupiah(coins * COIN_VALUE_IDR)}</span></button>`).join('')}
           </div>
+          <label class="social-profile-wallet-custom-amount"><span>Atau masukkan jumlah Koin sendiri</span><div><input type="number" inputmode="numeric" min="1" max="1000000" step="1" value="50" data-wallet-custom-amount aria-label="Jumlah Koin kustom"><span>Koin</span></div><small>1 Koin = Rp1.000 · Bebas tentukan jumlah Top Up</small></label>
           <section class="social-profile-wallet-payment-methods" aria-labelledby="wallet-payment-title">
             <div class="social-profile-wallet-payment-heading"><strong id="wallet-payment-title">Pilih metode pembayaran</strong><small>Pratinjau metode · belum aktif</small></div>
-            <div class="social-profile-wallet-payment-grid">
+            <div class="social-profile-wallet-payment-grid social-profile-wallet-payment-primary">
               <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-bank">VA</span><span><strong>Virtual Account</strong><small>Transfer bank</small></span>${renderIcon('lock')}</div>
-              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-qris">${renderIcon('qrCode')}</span><span><strong>QRIS</strong><small>Pembayaran QR</small></span>${renderIcon('lock')}</div>
-              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-dana">D</span><span><strong>DANA</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
-              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-gopay">G</span><span><strong>GoPay</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
-              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-ovo">O</span><span><strong>OVO</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
-              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-spay">S</span><span><strong>ShopeePay</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
+              <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-qris">${renderIcon('qrCode')}</span><span><strong>QRIS</strong><small>Pindai kode QR</small></span>${renderIcon('lock')}</div>
+            </div>
+            <div class="social-profile-wallet-payment-divider"></div>
+            <button type="button" class="social-profile-wallet-more-methods" data-wallet-more-toggle aria-expanded="false"><span>Metode pembayaran lainnya</span>${renderIcon('chevronDown')}</button>
+            <div class="social-profile-wallet-more-panel" data-wallet-more-panel hidden>
+              <div class="social-profile-wallet-payment-grid">
+                <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-dana">D</span><span><strong>DANA</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
+                <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-gopay">G</span><span><strong>GoPay</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
+                <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-ovo">O</span><span><strong>OVO</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
+                <div class="social-profile-wallet-payment-method" aria-disabled="true"><span class="social-profile-wallet-payment-mark is-spay">S</span><span><strong>ShopeePay</strong><small>Dompet digital</small></span>${renderIcon('lock')}</div>
+              </div>
             </div>
             <p class="social-profile-wallet-payment-caption">Semua metode masih terkunci. Belum ada transaksi atau penagihan yang diproses.</p>
           </section>
@@ -99,7 +106,7 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
   const historyPanel = wallet.querySelector('[data-wallet-history]');
   const historyList = wallet.querySelector('[data-wallet-history-list]');
   const historyEmpty = wallet.querySelector('[data-wallet-history-empty]');
-  let selectedAmount = 50;
+  let selectedAmount = 50;\n  const customAmountInput = wallet.querySelector('[data-wallet-custom-amount]');\n  const updateSelectedTotal = () => { selectedLabel.textContent = formatRupiah(selectedAmount * COIN_VALUE_IDR); };
   const updateBalance = () => { if (balanceNode) balanceNode.textContent = formatNumber(state.getBalance()); };
   const closeDialog = () => { dialog.hidden = true; wallet.querySelector('[data-wallet-open]')?.focus(); };
   const renderHistory = () => {
@@ -119,11 +126,11 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
         button.classList.toggle('is-selected', active);
         button.setAttribute('aria-pressed', String(active));
       });
-      selectedLabel.textContent = formatRupiah(selectedAmount * COIN_VALUE_IDR);
+      if (customAmountInput) customAmountInput.value = String(selectedAmount);\n      updateSelectedTotal();
       feedback.hidden = true;
       return;
     }
-    const simulate = event.target.closest('[data-wallet-simulate]');
+    const moreToggle = event.target.closest('[data-wallet-more-toggle]');\n    if (moreToggle && wallet.contains(moreToggle)) { const expanded = moreToggle.getAttribute('aria-expanded') !== 'true'; moreToggle.setAttribute('aria-expanded', String(expanded)); wallet.querySelector('[data-wallet-more-panel]').hidden = !expanded; moreToggle.querySelector('.ui-icon')?.classList.toggle('is-expanded', expanded); return; }\n    const simulate = event.target.closest('[data-wallet-simulate]');
     if (simulate && wallet.contains(simulate)) {
       const entry = state.simulateTopUp(selectedAmount);
       updateBalance();
@@ -140,9 +147,9 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     }
   };
   const onKeydown = (event) => { if (event.key === 'Escape' && !dialog.hidden) closeDialog(); };
-  wallet.addEventListener('click', onClick);
+  const onInput = (event) => { if (!event.target.matches('[data-wallet-custom-amount]')) return; const amount = Number(event.target.value); if (Number.isSafeInteger(amount) && amount >= 1 && amount <= 1000000) { selectedAmount = amount; wallet.querySelectorAll('[data-wallet-package]').forEach((button) => { const active = Number(button.dataset.walletPackage) === selectedAmount; button.classList.toggle('is-selected', active); button.setAttribute('aria-pressed', String(active)); }); updateSelectedTotal(); feedback.hidden = true; } };\n  wallet.addEventListener('input', onInput);\n  wallet.addEventListener('click', onClick);
   wallet.addEventListener('keydown', onKeydown);
   updateBalance();
   renderHistory();
-  return () => { wallet.removeEventListener('click', onClick); wallet.removeEventListener('keydown', onKeydown); };
+  return () => { wallet.removeEventListener('input', onInput); wallet.removeEventListener('click', onClick); wallet.removeEventListener('keydown', onKeydown); };
 }
