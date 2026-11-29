@@ -148,6 +148,13 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Message payloads are stored as opaque ciphertext bytes; the server does not claim to provide end-to-end encryption unless client-side key management and cryptographic verification are independently implemented.
 - Rust media upload uses a constant-time comparison for its internal bearer token, random UUID storage names, a file-size ceiling, and basic file-signature checks.
 
+### High — Trivy identified a container hardening gap and older transitive crypto dependencies
+- Evidence: Trivy filesystem scanning failed on the Go backend because `backend/Dockerfile` did not contain an explicit `USER` instruction, even though the final distroless stages used the `:nonroot` image variant. It also listed several CVEs in older `golang.org/x/crypto` SSH packages.
+- Impact: explicit non-root identity improves defense in depth and makes the container policy verifiable. The SSH advisories were not reported by `govulncheck` as reachable from the current application call paths, but the older module version still expanded the vulnerable package surface.
+- Fix committed to `main`: explicit `USER nonroot:nonroot` added to all final Go container targets; Go modules upgraded to pgx v5.13.0, x/crypto v0.59.0 and x/text v0.44.0.
+- Commits: `abe6bd5fd193fa7ffa46eddd0e51c7b11c902df8`, `c1c7549517cf1102d2eb4b7353e78cfb89f42fcc`.
+- Verification: rerun Trivy, govulncheck, CodeQL, Go integration tests and container builds before closing this finding.
+
 ## Latest automated verification
 
 On 29 November 2026, the backend security workflow for commit `9b11610b20806307a4649ad40b9b53ab5f3fdb` completed these security jobs successfully:
