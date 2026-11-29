@@ -10,8 +10,6 @@ CREATE TABLE pluits.social_stories (
     CHECK (length(btrim(caption)) BETWEEN 1 AND 2000),
     CHECK (expires_at > created_at AND expires_at <= created_at + INTERVAL '24 hours')
 );
-CREATE INDEX social_stories_active_idx ON pluits.social_stories (expires_at, created_at DESC)
-    WHERE expires_at > NOW();
 CREATE INDEX social_stories_owner_idx ON pluits.social_stories (account_id, created_at DESC);
 
 CREATE TABLE pluits.social_story_views (
