@@ -74,6 +74,13 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Commits: `02f0e66176f39ff31acffeaf5ce8516566c333ac`, `7dee7da591b1c580e44dc99a90140658151af2bc`, `e68ca7aaea519f525a6fa8a98cf60b1a1b232f3b`, `f2107313bfe244917a286bd4dae243c4258b43da`.
 - Verification: frontend regression suite is wired into the My PLUITS security workflow; await the latest run.
 
+### Medium — frontend media sources now use a trusted-host allowlist and CSP
+- Fix committed to `my-pluits/main`: remote media is restricted to the current static asset hosts; data URLs are limited to supported image/video/document MIME families; unknown media types, script schemes, credentials in URLs, and arbitrary external hosts are rejected.
+- Added a Content Security Policy meta tag, a no-referrer policy and regression tests. Inline styles remain allowed because the current UI uses inline media-waveform heights; inline scripts are not allowed.
+- GitHub Pages does not provide the full control of response headers needed for all hardening headers (for example `frame-ancestors` via CSP meta is not supported). A production host/reverse proxy must set the complete HTTP security-header policy.
+- Commits: `ebaf2d23fc2353d331970318ca1e8800da9e2d18`, `ddab22a9cabe0dc4f00b752f9cb697c99a051388`, `448a78da053dec3812e9036d2cad65d18297f1b6`.
+- Verification: media URL regression tests passed on the latest observed security run; later host allowlist/CSP changes triggered another run which must finish before release.
+
 ### High — production frontend currently contains a known local PIN and demo identity
 - Evidence: `my-pluits/modules/security/device-lock.js` provisions the local test PIN `1234` when no credential exists and its recovery action resets the lock to `1234`. The UI explicitly describes this as a local test account; the login is not backed by the Go identity API.
 - Impact: anyone with access to the prototype can enter the local UI. This is not a bypass of a real account because no real account authentication is connected in this client. It is a release blocker if real user data or production APIs are connected.
