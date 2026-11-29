@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createProfileWalletDemoState, renderProfileWalletPreview } from '../../src/features/social/profile-wallet-preview.js';
 
-test('profile Koin module explains the balance and owner-only locked wallet entry', () => {
+test('profile Koin module includes an active wallet dashboard', () => {
   const markup = renderProfileWalletPreview();
   assert.match(markup, /Koin PLUITS/);
   assert.match(markup, /Saldo Koin/);
@@ -12,7 +12,11 @@ test('profile Koin module explains the balance and owner-only locked wallet entr
   assert.match(markup, /Dompet Rupiah/);
   assert.match(markup, /social-profile-wallet-cta-coin/);
   assert.match(markup, /social-profile-wallet-package-coin/);
-  assert.match(markup, /Terkunci/);
+  assert.match(markup, /Dompet PLUITS/);
+  assert.match(markup, /data-wallet-action="withdraw"/);
+  assert.match(markup, /data-wallet-action="transfer"/);
+  assert.match(markup, /data-wallet-action="topup"/);
+  assert.match(markup, /Riwayat Dompet/);
   assert.match(markup, /Pilih metode pembayaran/);
   assert.match(markup, /Virtual Account/);
   assert.match(markup, /social-profile-wallet-payment-primary/);
@@ -28,10 +32,13 @@ test('profile Koin module explains the balance and owner-only locked wallet entr
   assert.match(markup, /Tidak ada uang yang ditagihkan/);
 });
 
-test('wallet history preview includes all transaction categories and status states', () => {
+test('Koin history excludes withdrawals while wallet history owns cash transactions', () => {
   const wallet = createProfileWalletDemoState();
   const entries = wallet.getHistory();
-  assert.deepEqual(new Set(entries.map((entry) => entry.type)), new Set(['top_up', 'received', 'sent', 'conversion', 'withdrawal']));
+  assert.deepEqual(new Set(entries.map((entry) => entry.type)), new Set(['top_up', 'received', 'sent', 'conversion']));
+  assert.ok(entries.every((entry) => entry.type !== 'withdrawal'));
+  const walletEntries = wallet.getWalletHistory();
+  assert.deepEqual(new Set(walletEntries.map((entry) => entry.type)), new Set(['withdrawal', 'transfer', 'top_up', 'payment']));
   assert.deepEqual(new Set(entries.map((entry) => entry.status)), new Set(['success', 'failed', 'processing']));
   assert.ok(entries.every((entry) => entry.reference && entry.createdAt && entry.title));
 });
@@ -46,7 +53,7 @@ test('Koin top-up simulation follows the approved preview conversion and stays i
   assert.equal(entry.balanceAfter, 100);
   assert.equal(entry.status, 'simulasi');
   assert.equal(entry.type, 'top_up_demo');
-  assert.equal(wallet.getHistory().length, 7);
+  assert.equal(wallet.getHistory().length, 5);
 });
 
 test('Koin wallet accepts custom whole-number top-up amounts', () => {
