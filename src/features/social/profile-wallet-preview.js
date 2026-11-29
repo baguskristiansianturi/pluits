@@ -69,11 +69,11 @@ export function renderProfileWalletPreview() {
         <div class="social-profile-wallet-account-heading"><span class="social-profile-wallet-locked-icon" aria-hidden="true">${renderIcon('wallet')}</span><span><strong>Dompet PLUITS</strong><small>Saldo Rupiah</small></span><b>AKTIF</b></div>
         <strong class="social-profile-wallet-rupiah" data-wallet-rupiah>Rp0</strong>
         <div class="social-profile-wallet-account-actions">
-          <button type="button" data-wallet-action="withdraw">${renderIcon('arrowUpRight')}<span>Withdraw</span></button>
-          <button type="button" data-wallet-action="transfer">${renderIcon('send')}<span>Transfer</span></button>
+          <button type="button" data-wallet-action="withdraw">${renderIcon('arrow')}<span>Withdraw</span></button>
+          <button type="button" data-wallet-action="transfer">${renderIcon('arrow')}<span>Transfer</span></button>
           <button type="button" data-wallet-action="topup">${renderIcon('plus')}<span>Top Up</span></button>
         </div>
-        <button type="button" class="social-profile-wallet-history-toggle" data-wallet-ledger-toggle aria-expanded="false">${renderIcon('receipt')}<span>Riwayat Dompet</span>${renderIcon('chevronDown')}</button>
+        <button type="button" class="social-profile-wallet-history-toggle" data-wallet-ledger-toggle aria-expanded="false">${renderIcon('fileText')}<span>Riwayat Dompet</span>${renderIcon('chevronDown')}</button>
         <div class="social-profile-wallet-history" data-wallet-ledger hidden><p class="social-profile-wallet-history-empty" data-wallet-ledger-empty>Belum ada aktivitas Dompet.</p><ul data-wallet-ledger-list></ul></div>
         <p class="social-profile-wallet-account-note">Tampilan dompet sudah disiapkan. Withdraw, transfer, top up, dan pembayaran belum memproses uang sungguhan.</p>
       </section>
