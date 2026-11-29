@@ -2519,3 +2519,27 @@
 .social-profile-wallet-history-icon.is-received .ui-icon{transform:rotate(-90deg)}
 .social-profile-wallet-history-icon.is-sent .ui-icon{transform:rotate(90deg)}
 .social-profile-wallet-history-icon.is-top_up .ui-icon,.social-profile-wallet-history-icon.is-top_up_demo .ui-icon{transform:rotate(-45deg)}
+
+
+/* PLUITS wallet dashboard: active front-end shell, separate Rupiah ledger. */
+.social-profile-wallet-account{display:grid;gap:11px;padding:13px;border:1px solid var(--pl-color-border);border-radius:12px;background:var(--pl-color-canvas)}
+.social-profile-wallet-account-heading{display:flex;align-items:center;gap:9px;min-width:0}
+.social-profile-wallet-account-heading>span:nth-child(2){display:grid;gap:2px;min-width:0;flex:1}
+.social-profile-wallet-account-heading strong{font-size:12px;color:var(--pl-color-ink)}
+.social-profile-wallet-account-heading small{font-size:9px;color:var(--pl-color-muted)}
+.social-profile-wallet-account-heading>b{padding:4px 7px;border-radius:99px;background:var(--pl-color-brand-soft);color:var(--pl-color-brand);font-size:8px;letter-spacing:.05em}
+.social-profile-wallet-rupiah{color:var(--pl-color-ink);font-size:clamp(25px,6vw,31px);font-weight:850;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.social-profile-wallet-account-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.social-profile-wallet-account-actions button{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 3px;border:1px solid var(--pl-color-border);border-radius:9px;background:var(--pl-color-surface);color:var(--pl-color-ink);font:inherit;font-size:10px;font-weight:750;cursor:pointer}
+.social-profile-wallet-account-actions button .ui-icon{width:17px;height:17px;color:var(--pl-color-brand)}
+.social-profile-wallet-account .social-profile-wallet-history-toggle{display:flex;min-height:40px;align-items:center;gap:8px;padding:0;border:0;border-top:1px solid var(--pl-color-border);border-radius:0;background:transparent;color:var(--pl-color-ink);font:inherit;font-size:11px;font-weight:750;text-align:left;cursor:pointer}
+.social-profile-wallet-account .social-profile-wallet-history-toggle .ui-icon{width:16px;height:16px;color:var(--pl-color-muted)}
+.social-profile-wallet-account .social-profile-wallet-history-toggle .ui-icon:last-child{margin-left:auto;transition:transform .2s ease}
+.social-profile-wallet-account .social-profile-wallet-history-toggle[aria-expanded=true] .ui-icon:last-child{transform:rotate(180deg)}
+.social-profile-wallet-account-note{margin:0;color:var(--pl-color-muted);font-size:9px;line-height:1.5}
+.social-profile-wallet-account [data-wallet-ledger][hidden]{display:none}
+.social-profile-wallet-account [data-wallet-ledger] ul{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.social-profile-wallet-account [data-wallet-ledger] .social-profile-wallet-history-item{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--pl-color-border)}
+.social-profile-wallet-account [data-wallet-ledger] .social-profile-wallet-history-item>b{font-size:10px}
+.social-profile-wallet-account-actions button:focus-visible,.social-profile-wallet-account .social-profile-wallet-history-toggle:focus-visible{outline:2px solid var(--pl-color-brand);outline-offset:2px}
+@media(max-width:360px){.social-profile-wallet-account{padding:10px}.social-profile-wallet-account-actions button{font-size:9px}}
