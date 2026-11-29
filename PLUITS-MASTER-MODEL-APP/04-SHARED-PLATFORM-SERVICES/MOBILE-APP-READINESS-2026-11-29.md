@@ -74,6 +74,7 @@ Do not add a package identifier until the permanent public domain and developer 
 - Declare target audience, content rating, ads, app access and sensitive permissions accurately.
 - Provide reviewer access for authenticated features without exposing production user data.
 - Use Android App Bundle (AAB), Play App Signing and protected upload credentials.
+- If the Play Console developer account is a personal account created after 13 November 2023, plan for the required closed test: at least 12 opted-in testers continuously for 14 days before applying for production access. Confirm account type and creation date in Play Console; this requirement is conditional.
 - Complete pre-launch report, crash testing, accessibility and adaptive-layout checks.
 - Avoid unnecessary broad storage, contacts, location, microphone, camera, phone/SMS and notification permissions. Ask only in feature context and provide fallback where practical.
 - Use Android Photo Picker / system document picker where possible; avoid all-media access for a one-off user-selected attachment.
@@ -82,6 +83,7 @@ Do not add a package identifier until the permanent public domain and developer 
 Official references:
 - https://developer.android.com/google/play/requirements/target-sdk
 - https://support.google.com/googleplay/android-developer/answer/18265346
+- https://support.google.com/googleplay/android-developer/answer/14151465
 - https://developer.android.com/docs/quality-guidelines/core-app-quality
 - https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
 
