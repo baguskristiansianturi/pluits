@@ -35,7 +35,33 @@ export function mountDiscoverPage({root}={}){
  distance?.addEventListener('change',()=>{const label=distance.selectedOptions[0]?.textContent||'';if(note)note.textContent='Cakupan dipilih: '+label+'. Hasil aktual akan mengikuti lokasi dan layanan rekomendasi setelah terhubung.';});
 }
 export function mountMessagesPage({root}={}) {
- root.innerHTML=shell('Pesan','Pusat percakapan dan komunikasi Anda di PLUITS.','messages','<section class="social-home-section"><div class="social-section-heading"><h2>Kotak masuk</h2></div>'+emptyPanel('Belum ada percakapan','Pesan dari pengguna dan aktivitas komunikasi akan tampil di sini setelah layanan pesan diaktifkan.')+'</section>');
+ const content='<section class="social-home-section social-messages-home">'
+  +'<nav class="social-message-overview" aria-label="Ringkasan komunikasi">'
+  +'<button type="button" class="is-active" data-message-overview="chats" aria-pressed="true"><strong>Chat</strong><span>Aktif</span></button>'
+  +'<button type="button" data-message-overview="contacts" aria-pressed="false"><strong>Kontak</strong><span aria-label="Jumlah kontak belum tersedia">—</span></button>'
+  +'<button type="button" data-message-overview="requests" aria-pressed="false"><strong>Permintaan</strong><span aria-label="Jumlah permintaan belum tersedia">—</span></button>'
+  +'</nav>'
+  +'<section class="social-message-overview-panel is-active" data-message-panel="chats"><div class="social-section-heading"><h2>Chat aktif</h2></div>'+emptyPanel('Belum ada percakapan','Percakapan Anda akan tampil di sini setelah layanan pesan PLUITS terhubung.')+'</section>'
+  +'<section class="social-message-overview-panel" data-message-panel="contacts" hidden><div class="social-section-heading"><h2>Kontak Anda</h2></div>'+emptyPanel('Daftar kontak belum tersedia','Kontak yang sudah menerima permintaan Anda atau mengonfirmasi permintaan mereka akan tercatat di sini.')+'</section>'
+  +'<section class="social-message-overview-panel" data-message-panel="requests" hidden><div class="social-section-heading"><h2>Permintaan kontak</h2></div>'+emptyPanel('Belum ada data permintaan','Permintaan kontak masuk akan muncul di sini agar dapat Anda terima atau tolak.')+'</section>'
+  +'<p class="social-message-overview-note">Jumlah kontak dan permintaan akan ditampilkan dari data akun setelah layanan kontak PLUITS aktif.</p>'
+  +'</section>';
+ root.innerHTML=shell('Pesan','Pusat percakapan dan komunikasi Anda di PLUITS.','messages',content);
+ root.addEventListener('click',event=>{
+  const trigger=event.target.closest('[data-message-overview]');
+  if(!trigger||!root.contains(trigger))return;
+  const selected=trigger.dataset.messageOverview;
+  root.querySelectorAll('[data-message-overview]').forEach(button=>{
+   const active=button===trigger;
+   button.classList.toggle('is-active',active);
+   button.setAttribute('aria-pressed',String(active));
+  });
+  root.querySelectorAll('[data-message-panel]').forEach(panel=>{
+   const active=panel.dataset.messagePanel===selected;
+   panel.classList.toggle('is-active',active);
+   panel.hidden=!active;
+  });
+ });
 }
 export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=Boolean(user?.id)}={}) {
  const safe=value=>String(value??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
