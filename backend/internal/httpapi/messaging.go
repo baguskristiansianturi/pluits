@@ -33,6 +33,8 @@ func (h *MessagingHandler) Register(mux *http.ServeMux) {
 	mux.Handle("GET /v1/messaging/contacts/controls", RequireAccount(h.db, http.HandlerFunc(h.listContactControls)))
 	mux.Handle("POST /v1/messaging/conversations/{id}/messages/{message_id}/receipts", RequireAccount(h.db, http.HandlerFunc(h.createReceipt)))
 	mux.Handle("GET /v1/messaging/conversations/{id}/receipts", RequireAccount(h.db, http.HandlerFunc(h.listReceipts)))
+	mux.Handle("GET /v1/messaging/delivery", RequireAccount(h.db, http.HandlerFunc(h.pendingDeliveries)))
+	mux.Handle("POST /v1/messaging/delivery/{id}/ack", RequireAccount(h.db, http.HandlerFunc(h.ackDelivery)))
 }
 
 func (h *MessagingHandler) allow(w http.ResponseWriter, r *http.Request, scope, accountID string, limit int) bool {
@@ -349,6 +351,86 @@ func (h *MessagingHandler) createReceipt(w http.ResponseWriter,r *http.Request) 
 	}
 	if err:=tx.Commit();err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return }
 	writeJSON(w,http.StatusOK,map[string]string{"status":input.Status})
+}
+
+// pendingDeliveries provides durable offline synchronization. A client may
+// safely retry this endpoint: rows remain pending until that recipient acks.
+func (h *MessagingHandler) pendingDeliveries(w http.ResponseWriter, r *http.Request) {
+	accountID := AccountIDFromContext(r.Context())
+	if !h.allow(w, r, "messaging.delivery_sync", accountID, 60) { return }
+	rows, err := h.db.QueryContext(r.Context(), `
+		SELECT o.id::text, m.id::text, m.conversation_id::text,
+		       m.sender_account_id::text, m.client_message_id::text,
+		       encode(m.payload_ciphertext, 'base64'), m.payload_version, m.created_at
+		FROM pluits.message_delivery_outbox o
+		JOIN pluits.messages m ON m.id = o.message_id
+		JOIN pluits.conversation_members cm
+		  ON cm.conversation_id = m.conversation_id
+		 AND cm.account_id = o.recipient_account_id
+		 AND cm.member_status = 'active'
+		WHERE o.recipient_account_id = $1::uuid
+		  AND o.delivery_status IN ('pending','leased')
+		  AND o.available_at <= NOW()
+		  AND (o.leased_until IS NULL OR o.leased_until < NOW())
+		  AND m.deleted_at IS NULL
+		ORDER BY o.created_at, o.id
+		LIMIT 50
+	`, accountID)
+	if err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+	defer rows.Close()
+	type item struct {
+		DeliveryID string `json:"delivery_id"`
+		MessageID string `json:"message_id"`
+		ConversationID string `json:"conversation_id"`
+		SenderID string `json:"sender_account_id"`
+		ClientMessageID string `json:"client_message_id"`
+		PayloadBase64 string `json:"payload_base64"`
+		PayloadVersion int16 `json:"payload_version"`
+		CreatedAt time.Time `json:"created_at"`
+	}
+	items := make([]item, 0)
+	for rows.Next() {
+		var v item
+		if err := rows.Scan(&v.DeliveryID, &v.MessageID, &v.ConversationID, &v.SenderID, &v.ClientMessageID, &v.PayloadBase64, &v.PayloadVersion, &v.CreatedAt); err != nil {
+			writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return
+		}
+		items = append(items, v)
+	}
+	if rows.Err() != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+	writeJSON(w, http.StatusOK, map[string]any{"deliveries":items, "total":len(items)})
+}
+
+// ackDelivery is recipient-scoped and idempotent. A sender cannot acknowledge
+// another account's delivery row, and the durable receipt is committed atomically.
+func (h *MessagingHandler) ackDelivery(w http.ResponseWriter, r *http.Request) {
+	accountID := AccountIDFromContext(r.Context())
+	if !h.allow(w, r, "messaging.delivery_ack", accountID, 300) { return }
+	tx, err := h.db.BeginTx(r.Context(), nil)
+	if err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+	defer tx.Rollback()
+	var messageID string
+	err = tx.QueryRowContext(r.Context(), `
+		SELECT message_id::text FROM pluits.message_delivery_outbox
+		WHERE id = $1::bigint AND recipient_account_id = $2::uuid
+		FOR UPDATE
+	`, r.PathValue("id"), accountID).Scan(&messageID)
+	if errors.Is(err, sql.ErrNoRows) { writeJSON(w, http.StatusNotFound, map[string]string{"error":"delivery_not_found"}); return }
+	if err != nil { writeJSON(w, http.StatusBadRequest, map[string]string{"error":"invalid_delivery"}); return }
+	_, err = tx.ExecContext(r.Context(), `
+		UPDATE pluits.message_delivery_outbox
+		SET delivery_status='delivered', delivered_at=COALESCE(delivered_at,NOW()),
+		    leased_until=NULL, last_error_code=NULL
+		WHERE id=$1::bigint AND recipient_account_id=$2::uuid
+	`, r.PathValue("id"), accountID)
+	if err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+	_, err = tx.ExecContext(r.Context(), `
+		INSERT INTO pluits.message_receipts(message_id, account_id, receipt_status)
+		VALUES($1::uuid, $2::uuid, 'delivered')
+		ON CONFLICT DO NOTHING
+	`, messageID, accountID)
+	if err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+	if err := tx.Commit(); err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+	writeJSON(w, http.StatusOK, map[string]string{"status":"delivered"})
 }
 
 type sendMessageInput struct { ClientMessageID string `json:"client_message_id"`; Payload string `json:"payload"`; PayloadVersion int16 `json:"payload_version"` }
