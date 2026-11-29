@@ -37,9 +37,9 @@ export function mountDiscoverPage({root}={}){
 export function mountMessagesPage({root}={}) {
  const content='<section class="social-home-section social-messages-home">'
   +'<nav class="social-message-overview" aria-label="Ringkasan komunikasi">'
-  +'<button type="button" class="is-active" data-message-overview="chats" aria-pressed="true"><strong>Chat</strong><span>Aktif</span></button>'
   +'<button type="button" data-message-overview="contacts" aria-pressed="false"><strong>Kontak</strong><span aria-label="Jumlah kontak belum tersedia">—</span></button>'
   +'<button type="button" data-message-overview="requests" aria-pressed="false"><strong>Permintaan</strong><span aria-label="Jumlah permintaan belum tersedia">—</span></button>'
+  +'<button type="button" class="is-active" data-message-overview="chats" aria-pressed="true"><strong>Chat aktif</strong></button>'
   +'</nav>'
   +'<section class="social-message-overview-panel is-active" data-message-panel="chats"><div class="social-section-heading"><h2>Chat aktif</h2></div>'+emptyPanel('Belum ada percakapan','Percakapan Anda akan tampil di sini setelah layanan pesan PLUITS terhubung.')+'</section>'
   +'<section class="social-message-overview-panel" data-message-panel="contacts" hidden><div class="social-section-heading"><h2>Kontak Anda</h2></div>'+emptyPanel('Daftar kontak belum tersedia','Kontak yang sudah menerima permintaan Anda atau mengonfirmasi permintaan mereka akan tercatat di sini.')+'</section>'
