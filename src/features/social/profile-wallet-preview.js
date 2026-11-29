@@ -106,7 +106,9 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
   const historyPanel = wallet.querySelector('[data-wallet-history]');
   const historyList = wallet.querySelector('[data-wallet-history-list]');
   const historyEmpty = wallet.querySelector('[data-wallet-history-empty]');
-  let selectedAmount = 50;\n  const customAmountInput = wallet.querySelector('[data-wallet-custom-amount]');\n  const updateSelectedTotal = () => { selectedLabel.textContent = formatRupiah(selectedAmount * COIN_VALUE_IDR); };
+  let selectedAmount = 50;
+  const customAmountInput = wallet.querySelector('[data-wallet-custom-amount]');
+  const updateSelectedTotal = () => { selectedLabel.textContent = formatRupiah(selectedAmount * COIN_VALUE_IDR); };
   const updateBalance = () => { if (balanceNode) balanceNode.textContent = formatNumber(state.getBalance()); };
   const closeDialog = () => { dialog.hidden = true; wallet.querySelector('[data-wallet-open]')?.focus(); };
   const renderHistory = () => {
@@ -126,11 +128,14 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
         button.classList.toggle('is-selected', active);
         button.setAttribute('aria-pressed', String(active));
       });
-      if (customAmountInput) customAmountInput.value = String(selectedAmount);\n      updateSelectedTotal();
+      if (customAmountInput) customAmountInput.value = String(selectedAmount);
+      updateSelectedTotal();
       feedback.hidden = true;
       return;
     }
-    const moreToggle = event.target.closest('[data-wallet-more-toggle]');\n    if (moreToggle && wallet.contains(moreToggle)) { const expanded = moreToggle.getAttribute('aria-expanded') !== 'true'; moreToggle.setAttribute('aria-expanded', String(expanded)); wallet.querySelector('[data-wallet-more-panel]').hidden = !expanded; moreToggle.querySelector('.ui-icon')?.classList.toggle('is-expanded', expanded); return; }\n    const simulate = event.target.closest('[data-wallet-simulate]');
+    const moreToggle = event.target.closest('[data-wallet-more-toggle]');
+    if (moreToggle && wallet.contains(moreToggle)) { const expanded = moreToggle.getAttribute('aria-expanded') !== 'true'; moreToggle.setAttribute('aria-expanded', String(expanded)); wallet.querySelector('[data-wallet-more-panel]').hidden = !expanded; moreToggle.querySelector('.ui-icon')?.classList.toggle('is-expanded', expanded); return; }
+    const simulate = event.target.closest('[data-wallet-simulate]');
     if (simulate && wallet.contains(simulate)) {
       const entry = state.simulateTopUp(selectedAmount);
       updateBalance();
@@ -147,7 +152,9 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     }
   };
   const onKeydown = (event) => { if (event.key === 'Escape' && !dialog.hidden) closeDialog(); };
-  const onInput = (event) => { if (!event.target.matches('[data-wallet-custom-amount]')) return; const amount = Number(event.target.value); if (Number.isSafeInteger(amount) && amount >= 1 && amount <= 1000000) { selectedAmount = amount; wallet.querySelectorAll('[data-wallet-package]').forEach((button) => { const active = Number(button.dataset.walletPackage) === selectedAmount; button.classList.toggle('is-selected', active); button.setAttribute('aria-pressed', String(active)); }); updateSelectedTotal(); feedback.hidden = true; } };\n  wallet.addEventListener('input', onInput);\n  wallet.addEventListener('click', onClick);
+  const onInput = (event) => { if (!event.target.matches('[data-wallet-custom-amount]')) return; const amount = Number(event.target.value); if (Number.isSafeInteger(amount) && amount >= 1 && amount <= 1000000) { selectedAmount = amount; wallet.querySelectorAll('[data-wallet-package]').forEach((button) => { const active = Number(button.dataset.walletPackage) === selectedAmount; button.classList.toggle('is-selected', active); button.setAttribute('aria-pressed', String(active)); }); updateSelectedTotal(); feedback.hidden = true; } };
+  wallet.addEventListener('input', onInput);
+  wallet.addEventListener('click', onClick);
   wallet.addEventListener('keydown', onKeydown);
   updateBalance();
   renderHistory();
