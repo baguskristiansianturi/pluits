@@ -40,9 +40,11 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Required before public uploads: scan/quarantine uploads, decode/re-encode supported image formats, validate actual container/codec structure, attach ownership and access-control metadata, and serve through a separate authenticated/signed delivery path with safe content headers.
 
 ### Medium — messaging abuse controls and block behavior need adversarial tests
-- Evidence: contact requests and message sends have account-scoped rate limits; direct-message sending checks both participants' block/disconnect settings. The contact-request creation path does not currently check either party's block setting.
-- Impact: a blocked account may still create or repeat contact-request records against the blocker, even though direct messages are rejected.
-- Required fix: enforce block checks atomically when creating and accepting contact requests, and add tests for both directions, race conditions, repeated requests, and blocked users.
+- Evidence: contact requests and message sends have account-scoped rate limits; direct-message sending checks both participants' block/disconnect settings. The original contact-request path did not check blocks.
+- Impact: a blocked account could create or repeat contact-request records against the blocker, even though direct messages were rejected.
+- Fix committed to `main`: contact-request creation now rejects a block in either direction; the pending-request list hides blocked pairs; accepting an old pending request rechecks both directions under the transaction.
+- Commit: `6141f96235e7192e15a76de0305a768dea8e5dff`.
+- Remaining verification: add PostgreSQL integration tests for both block directions, concurrent block/request races, and pending requests created before a block.
 
 ## Controls observed in source
 
