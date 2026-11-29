@@ -2497,3 +2497,21 @@
 @keyframes wallet-methods-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.social-profile-wallet-more-panel{animation:none}.social-profile-wallet-more-methods>.ui-icon{transition:none}}
 @media(max-width:360px){.social-profile-wallet-payment-primary .social-profile-wallet-payment-method{gap:6px;padding:8px}.social-profile-wallet-payment-primary .social-profile-wallet-payment-method>span:nth-child(2) strong{font-size:10px}}
+
+/* WALLET-COIN-PROFILE-005 — categorized transaction timeline preview. */
+.social-profile-wallet-history-note{margin:0 0 9px;color:var(--pl-color-muted);font-size:9px}
+.social-profile-wallet-history ul{gap:0}
+.social-profile-wallet-history-item{display:grid!important;grid-template-columns:34px minmax(0,1fr) auto;align-items:center!important;gap:9px!important;padding:10px 0;border-bottom:1px solid var(--pl-color-border)}
+.social-profile-wallet-history-icon{display:grid;width:32px;height:32px;place-items:center;border-radius:50%;background:var(--pl-color-canvas);color:var(--pl-color-brand)}
+.social-profile-wallet-history-icon .ui-icon{width:16px;height:16px}
+.social-profile-wallet-history-copy{display:grid;gap:3px;min-width:0}
+.social-profile-wallet-history-copy strong{font-size:11px}
+.social-profile-wallet-history-copy small{overflow-wrap:anywhere;color:var(--pl-color-muted);font-size:9px;line-height:1.4}
+.social-profile-wallet-history-copy em{width:max-content;padding:2px 6px;border-radius:99px;background:var(--pl-color-canvas);color:var(--pl-color-muted);font-size:8px;font-style:normal;font-weight:700}
+.social-profile-wallet-history-copy em.is-success{color:#16845b}
+.social-profile-wallet-history-copy em.is-failed{color:#c34b4b}
+.social-profile-wallet-history-copy em.is-processing{color:#a66b12}
+.social-profile-wallet-history-item>b{max-width:104px;overflow-wrap:anywhere;text-align:right;font-size:10px;font-variant-numeric:tabular-nums}
+.social-profile-wallet-history-item>b.is-in{color:#16845b}
+.social-profile-wallet-history-item>b.is-out{color:var(--pl-color-ink)}
+@media(max-width:360px){.social-profile-wallet-history-item{grid-template-columns:30px minmax(0,1fr) auto;gap:7px!important}.social-profile-wallet-history-icon{width:28px;height:28px}.social-profile-wallet-history-item>b{max-width:82px;font-size:9px}}
