@@ -2545,3 +2545,29 @@
 @media(max-width:360px){.social-profile-wallet-account{padding:10px}.social-profile-wallet-account-actions button{font-size:9px}}
 
 .social-profile-wallet-account-feedback{margin:0;padding:9px 10px;border-radius:8px;background:var(--pl-color-surface);color:var(--pl-color-muted);font-size:9px;line-height:1.5}.social-profile-wallet-account-feedback[hidden]{display:none}
+
+
+/* Koin and Rupiah wallet are distinct mutually-exclusive profile panels. */
+.social-profile-wallet{display:grid;gap:9px}
+.social-profile-wallet-card{min-width:0;overflow:hidden;border:1px solid var(--pl-color-border);border-radius:13px;background:var(--pl-color-surface)}
+.social-profile-wallet-card-toggle{display:flex;width:100%;min-height:65px;align-items:center;gap:10px;padding:11px 12px;border:0;background:transparent;color:var(--pl-color-ink);text-align:left;cursor:pointer}
+.social-profile-wallet-card-icon{display:grid;width:36px;height:36px;flex:0 0 36px;place-items:center;border-radius:11px;background:var(--pl-color-brand-soft);color:var(--pl-color-brand)}
+.social-profile-wallet-card-icon .ui-icon{width:19px;height:19px}
+.social-profile-wallet-card-title{display:grid;gap:3px;min-width:0;flex:1}
+.social-profile-wallet-card-title strong{font-size:12px;font-weight:800}
+.social-profile-wallet-card-title small{overflow:hidden;color:var(--pl-color-muted);font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.social-profile-wallet-card-chevron{display:grid;width:25px;height:25px;flex:0 0 25px;place-items:center;border-radius:50%;background:var(--pl-color-canvas);color:var(--pl-color-muted);transition:transform .2s ease}
+.social-profile-wallet-card-chevron .ui-icon{width:15px;height:15px}
+.social-profile-wallet-card.is-expanded .social-profile-wallet-card-chevron{transform:rotate(180deg)}
+.social-profile-wallet-card-toggle:focus-visible{outline:2px solid var(--pl-color-brand);outline-offset:-3px}
+.social-profile-wallet-card-content{display:grid;gap:11px;padding:0 12px 12px}
+.social-profile-wallet-card-content[hidden]{display:none}
+.social-profile-wallet-card-content>.social-profile-wallet-balance{margin-top:0}
+.social-profile-wallet-filter-row{display:flex;gap:6px;max-width:100%;margin:0 0 8px;padding:1px 0 5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.social-profile-wallet-filter-row::-webkit-scrollbar{display:none}
+.social-profile-wallet-filter-row button{flex:0 0 auto;min-height:29px;padding:0 11px;border:1px solid var(--pl-color-border);border-radius:99px;background:var(--pl-color-surface);color:var(--pl-color-muted);font:inherit;font-size:9px;font-weight:700;white-space:nowrap;cursor:pointer}
+.social-profile-wallet-filter-row button[aria-pressed=true]{border-color:var(--pl-color-brand);background:var(--pl-color-brand-soft);color:var(--pl-color-brand)}
+.social-profile-wallet-filter-row button:focus-visible{outline:2px solid var(--pl-color-brand);outline-offset:2px}
+.social-profile-wallet-history-empty{margin:6px 0;color:var(--pl-color-muted);font-size:10px}
+@media(max-width:360px){.social-profile-wallet-card-toggle{min-height:60px;padding:9px}.social-profile-wallet-card-content{padding:0 9px 10px}.social-profile-wallet-filter-row button{padding-inline:9px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.social-profile-wallet-card-chevron{transition:none}}
