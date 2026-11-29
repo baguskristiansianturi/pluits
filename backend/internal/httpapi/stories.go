@@ -35,9 +35,13 @@ func storyJSON(r *http.Request,dst any) error {
     if err:=d.Decode(dst); err!=nil{return err}; var extra any
     if err:=d.Decode(&extra); !errors.Is(err,io.EOF) { if err==nil{return errors.New("multiple JSON values")};return err };return nil
 }
-func storyAccessSQL() string { return `s.expires_at > NOW() AND (s.account_id=$2 OR s.audience='public' OR EXISTS (
- SELECT 1 FROM pluits.contacts c WHERE c.account_low=LEAST(s.account_id,$2::uuid)
- AND c.account_high=GREATEST(s.account_id,$2::uuid)))` }
+func storyAccessSQL() string { return `s.expires_at > NOW() AND (s.account_id=$2 OR
+ (s.audience='public' AND EXISTS (SELECT 1 FROM pluits.personal_profiles sp WHERE sp.account_id=s.account_id AND sp.profile_visibility='public')) OR
+ (EXISTS (SELECT 1 FROM pluits.contacts c WHERE c.account_low=LEAST(s.account_id,$2::uuid)
+ AND c.account_high=GREATEST(s.account_id,$2::uuid))
+ AND NOT EXISTS (SELECT 1 FROM pluits.contact_controls cc WHERE cc.relationship_status='blocked'
+ AND ((cc.owner_account_id=s.account_id AND cc.target_account_id=$2::uuid)
+ OR (cc.owner_account_id=$2::uuid AND cc.target_account_id=s.account_id)))))` }
 func (h *StoryHandler) create(w http.ResponseWriter,r *http.Request) {
     account:=AccountIDFromContext(r.Context()); if !h.allow(w,r,"stories.create",account,10){return}
     var in struct { Caption string `json:"caption"`; Duration int `json:"duration_seconds"`; Audience string `json:"audience"` }
