@@ -8,9 +8,9 @@ Runtime: `src/features/social/profile-wallet-preview.js`, `src/features/social/s
 Menampilkan modul Koin pada profil pemilik akun, tepat setelah identitas profil dan sebelum tab Feed/Reels/Trips/Blog. Tahap ini memvalidasi hierarki informasi dan alur Top Up sebelum backend dan pembayaran tersedia.
 
 ## Aturan visibilitas profil
-- Modul Koin dan pintasan Dompet Digital hanya tampil pada profil milik akun yang sedang masuk.
+- Modul Koin dan pintasan Dompet Digital hanya tampil pada halaman profil pribadi (termasuk mode penyiapan profil pribadi saat backend belum terhubung).
 - Saat profil dilihat pengguna lain, modul saldo Koin, riwayat transaksi, dan Dompet Digital tidak ditampilkan.
-- Profil publik hanya menampilkan identitas/foto profil dan tab konten yang memang publik.
+- Profil pengguna lain hanya menampilkan identitas/foto profil dan tab konten yang memang publik; pemanggil halaman profil pengguna lain wajib mengirim `isOwnProfile: false`.
 - Frontend visibility bukan pengganti otorisasi backend. Endpoint saldo dan ledger kelak wajib memverifikasi pemilik akun di server.
 
 ## Komposisi modul profil pribadi

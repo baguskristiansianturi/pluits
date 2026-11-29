@@ -52,7 +52,7 @@ export function createApp({ root, authService }) {
     // Public profile is intentionally mounted before auth routing. A visitor
     // must be able to inspect a profile even while backend/auth is unavailable.
     if (requested === 'profile') {
-      cleanupPage = mountWithNavigation('profile', () => mountProfilePage({ root, user: session?.user || null, accessToken: session?.access_token || null }));
+      cleanupPage = mountWithNavigation('profile', () => mountProfilePage({ root, user: session?.user || null, accessToken: session?.access_token || null, isOwnProfile: true }));
       return;
     }
 

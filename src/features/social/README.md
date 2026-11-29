@@ -19,7 +19,7 @@ Run `npm test` and `npm run build`. Browser visual regression across mobile/tabl
 
 ## Profile Koin & Digital Wallet preview
 - `profile-wallet-preview.js` owns the owner-only Koin top-up preview, in-memory transaction history, and locked Digital Wallet entry.
-- The module is mounted only for the signed-in account's own profile; public/other-user profile rendering must omit it.
+- The module is mounted only for the current user's own profile (including the guest personal-profile setup preview); public/other-user profile rendering must pass `isOwnProfile: false`.
 - Its presentation is scoped under `.social-profile-wallet` in `social-pages.css`.
 - Product behavior: `PLUITS-MASTER-MODEL-APP/02-PRODUCT-DESIGN/06-DIGITAL-WALLET/WALLET-GIFT-PROFILE-PREVIEW-001.md`.
 
