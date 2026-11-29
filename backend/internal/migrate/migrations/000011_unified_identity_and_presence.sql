@@ -1,5 +1,8 @@
 -- Unified PLUITS ID, username-first discovery, and realtime presence foundation.
 -- Phone numbers are optional verified attributes, never social identifiers.
+UPDATE pluits.personal_profiles SET username = lower(username)
+WHERE username IS NOT NULL;
+
 ALTER TABLE pluits.personal_profiles
     ADD CONSTRAINT personal_profiles_username_format_check
     CHECK (username IS NULL OR username ~ '^[a-z0-9_]{3,30}$');
@@ -24,6 +27,14 @@ CREATE TABLE pluits.presence_preferences (
     typing_indicators_enabled BOOLEAN NOT NULL DEFAULT TRUE,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+INSERT INTO pluits.presence_preferences (account_id)
+SELECT id FROM pluits.accounts
+ON CONFLICT (account_id) DO NOTHING;
+
+INSERT INTO pluits.account_presence (account_id)
+SELECT id FROM pluits.accounts
+ON CONFLICT (account_id) DO NOTHING;
+
 CREATE TABLE pluits.presence_connections (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     account_id UUID NOT NULL REFERENCES pluits.accounts(id) ON DELETE RESTRICT,
