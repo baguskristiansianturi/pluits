@@ -1,0 +1,281 @@
+package httpapi
+
+import (
+	"database/sql"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"io"
+	"net/http"
+	"strings"
+	"time"
+	"unicode/utf8"
+)
+
+type MessagingHandler struct {
+	db *sql.DB
+	limiter RequestLimiter
+}
+
+func NewMessagingHandler(db *sql.DB, limiter RequestLimiter) *MessagingHandler {
+	return &MessagingHandler{db: db, limiter: limiter}
+}
+
+func (h *MessagingHandler) Register(mux *http.ServeMux) {
+	mux.Handle("GET /v1/messaging/contacts", RequireAccount(h.db, http.HandlerFunc(h.contacts)))
+	mux.Handle("POST /v1/messaging/contact-requests", RequireAccount(h.db, http.HandlerFunc(h.createContactRequest)))
+	mux.Handle("GET /v1/messaging/contact-requests", RequireAccount(h.db, http.HandlerFunc(h.contactRequests)))
+	mux.Handle("POST /v1/messaging/contact-requests/{id}/accept", RequireAccount(h.db, http.HandlerFunc(h.acceptContactRequest)))
+	mux.Handle("GET /v1/messaging/conversations", RequireAccount(h.db, http.HandlerFunc(h.conversations)))
+	mux.Handle("GET /v1/messaging/conversations/{id}/messages", RequireAccount(h.db, http.HandlerFunc(h.messages)))
+	mux.Handle("POST /v1/messaging/conversations/{id}/messages", RequireAccount(h.db, http.HandlerFunc(h.sendMessage)))
+}
+
+func (h *MessagingHandler) allow(w http.ResponseWriter, r *http.Request, scope, accountID string, limit int) bool {
+	if h.limiter == nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"})
+		return false
+	}
+	ok, err := h.limiter.Allow(r.Context(), scope, accountID, limit, time.Minute)
+	if err != nil {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"})
+		return false
+	}
+	if !ok {
+		writeJSON(w, http.StatusTooManyRequests, map[string]string{"error":"rate_limit_exceeded"})
+		return false
+	}
+	return true
+}
+
+type contactRequestInput struct {
+	TargetAccountID string `json:"target_account_id"`
+}
+
+func decodeMessagingJSON(r *http.Request, dst any) error {
+	if r.Header.Get("Content-Type") != "application/json" { return errors.New("invalid content type") }
+	dec := json.NewDecoder(r.Body)
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(dst); err != nil { return err }
+	var extra any
+	if err := dec.Decode(&extra); !errors.Is(err, io.EOF) {
+		if err == nil { return errors.New("multiple JSON values") }
+		return err
+	}
+	return nil
+}
+
+func (h *MessagingHandler) contacts(w http.ResponseWriter, r *http.Request) {
+	accountID := AccountIDFromContext(r.Context())
+	rows, err := h.db.QueryContext(r.Context(), `
+		SELECT a.id::text, p.display_name, COALESCE(p.username, ''), c.created_at
+		FROM pluits.contacts c
+		JOIN pluits.accounts a ON a.id = CASE WHEN c.account_low = $1 THEN c.account_high ELSE c.account_low END
+		JOIN pluits.personal_profiles p ON p.account_id = a.id
+		WHERE (c.account_low = $1 OR c.account_high = $1) AND a.status = 'active'
+		ORDER BY p.display_name, a.id
+	`, accountID)
+	if err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+	defer rows.Close()
+	type item struct { AccountID string `json:"account_id"`; DisplayName string `json:"display_name"`; Username string `json:"username"`; Since time.Time `json:"since"` }
+	items := make([]item, 0)
+	for rows.Next() {
+		var v item
+		if err := rows.Scan(&v.AccountID, &v.DisplayName, &v.Username, &v.Since); err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+		items = append(items, v)
+	}
+	if rows.Err() != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+	writeJSON(w, http.StatusOK, map[string]any{"contacts":items, "total":len(items)})
+}
+
+func (h *MessagingHandler) createContactRequest(w http.ResponseWriter, r *http.Request) {
+	accountID := AccountIDFromContext(r.Context())
+	if !h.allow(w, r, "messaging.contact_request", accountID, 20) { return }
+	var input contactRequestInput
+	if err := decodeMessagingJSON(r, &input); err != nil || strings.TrimSpace(input.TargetAccountID) == "" || input.TargetAccountID == accountID {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error":"invalid_request"}); return
+	}
+	var id, status string
+	err := h.db.QueryRowContext(r.Context(), `
+		INSERT INTO pluits.contact_requests (requester_account_id, target_account_id)
+		SELECT $1::uuid, a.id FROM pluits.accounts a
+		WHERE a.id = $2::uuid AND a.status = 'active'
+		  AND NOT EXISTS (
+		    SELECT 1 FROM pluits.contacts c
+		    WHERE c.account_low = LEAST($1::uuid, a.id) AND c.account_high = GREATEST($1::uuid, a.id)
+		  )
+		ON CONFLICT (requester_account_id, target_account_id)
+		DO UPDATE SET request_status = CASE
+		  WHEN pluits.contact_requests.request_status IN ('declined','cancelled') THEN 'pending'
+		  ELSE pluits.contact_requests.request_status END,
+		  created_at = CASE
+		  WHEN pluits.contact_requests.request_status IN ('declined','cancelled') THEN NOW()
+		  ELSE pluits.contact_requests.created_at END
+		RETURNING id::text, request_status
+	`, accountID, input.TargetAccountID).Scan(&id, &status)
+	if errors.Is(err, sql.ErrNoRows) { writeJSON(w, http.StatusNotFound, map[string]string{"error":"account_not_found_or_already_contact"}); return }
+	if err != nil { writeJSON(w, http.StatusConflict, map[string]string{"error":"contact_request_unavailable"}); return }
+	writeJSON(w, http.StatusAccepted, map[string]string{"request_id":id,"status":status})
+}
+
+func (h *MessagingHandler) contactRequests(w http.ResponseWriter, r *http.Request) {
+	accountID := AccountIDFromContext(r.Context())
+	rows, err := h.db.QueryContext(r.Context(), `
+		SELECT cr.id::text, cr.requester_account_id::text, cr.target_account_id::text,
+		       p.display_name, COALESCE(p.username,''), cr.request_status, cr.created_at
+		FROM pluits.contact_requests cr
+		JOIN pluits.personal_profiles p ON p.account_id =
+		  CASE WHEN cr.target_account_id = $1 THEN cr.requester_account_id ELSE cr.target_account_id END
+		WHERE (cr.target_account_id = $1 OR cr.requester_account_id = $1)
+		  AND cr.request_status = 'pending'
+		ORDER BY cr.created_at DESC LIMIT 100
+	`, accountID)
+	if err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
+	defer rows.Close()
+	type item struct { ID string `json:"id"`; RequesterID string `json:"requester_account_id"`; TargetID string `json:"target_account_id"`; DisplayName string `json:"display_name"`; Username string `json:"username"`; Status string `json:"status"`; CreatedAt time.Time `json:"created_at"` }
+	items := make([]item, 0)
+	for rows.Next() { var v item; if err := rows.Scan(&v.ID,&v.RequesterID,&v.TargetID,&v.DisplayName,&v.Username,&v.Status,&v.CreatedAt); err != nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }; items=append(items,v) }
+	if rows.Err()!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	writeJSON(w,http.StatusOK,map[string]any{"requests":items,"total":len(items)})
+}
+
+func (h *MessagingHandler) acceptContactRequest(w http.ResponseWriter, r *http.Request) {
+	accountID := AccountIDFromContext(r.Context())
+	if !h.allow(w,r,"messaging.accept_contact",accountID,30) { return }
+	tx, err := h.db.BeginTx(r.Context(), nil)
+	if err != nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	defer tx.Rollback()
+	var requester string
+	err = tx.QueryRowContext(r.Context(), `
+		SELECT requester_account_id::text FROM pluits.contact_requests
+		WHERE id = $1::uuid AND target_account_id = $2::uuid AND request_status = 'pending'
+		FOR UPDATE
+	`, r.PathValue("id"), accountID).Scan(&requester)
+	if errors.Is(err,sql.ErrNoRows) { writeJSON(w,http.StatusNotFound,map[string]string{"error":"request_not_found"}); return }
+	if err != nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	_, err = tx.ExecContext(r.Context(), `
+		UPDATE pluits.contact_requests SET request_status='accepted', responded_at=NOW()
+		WHERE id=$1::uuid
+	`, r.PathValue("id"))
+	if err != nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	_, err = tx.ExecContext(r.Context(), `
+		INSERT INTO pluits.contacts (account_low, account_high, created_from_request_id)
+		VALUES (LEAST($1::uuid,$2::uuid), GREATEST($1::uuid,$2::uuid), $3::uuid)
+		ON CONFLICT DO NOTHING
+	`, requester, accountID, r.PathValue("id"))
+	if err != nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	var conversationID string
+	err = tx.QueryRowContext(r.Context(), `
+		INSERT INTO pluits.conversations
+		  (conversation_type, direct_account_low, direct_account_high, created_by_account_id)
+		VALUES ('direct', LEAST($1::uuid,$2::uuid), GREATEST($1::uuid,$2::uuid), $2::uuid)
+		ON CONFLICT (direct_account_low,direct_account_high) WHERE conversation_type='direct'
+		DO UPDATE SET updated_at=NOW()
+		RETURNING id::text
+	`, requester, accountID).Scan(&conversationID)
+	if err != nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	_, err = tx.ExecContext(r.Context(), `
+		INSERT INTO pluits.conversation_members (conversation_id, account_id, member_role, member_status, joined_at)
+		VALUES ($1::uuid,$2::uuid,'member','active',NOW()),($1::uuid,$3::uuid,'member','active',NOW())
+		ON CONFLICT (conversation_id,account_id) DO UPDATE SET member_status='active', joined_at=COALESCE(pluits.conversation_members.joined_at,NOW())
+	`, conversationID, requester, accountID)
+	if err != nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	if err := tx.Commit(); err != nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	writeJSON(w,http.StatusOK,map[string]string{"status":"accepted","conversation_id":conversationID})
+}
+
+func (h *MessagingHandler) conversations(w http.ResponseWriter, r *http.Request) {
+	accountID := AccountIDFromContext(r.Context())
+	rows, err := h.db.QueryContext(r.Context(), `
+		SELECT c.id::text,c.conversation_type,COALESCE(c.title,''),c.updated_at,
+		       (SELECT m.created_at FROM pluits.messages m WHERE m.conversation_id=c.id ORDER BY m.created_at DESC,m.id DESC LIMIT 1) AS last_message_at
+		FROM pluits.conversation_members cm
+		JOIN pluits.conversations c ON c.id=cm.conversation_id
+		WHERE cm.account_id=$1 AND cm.member_status='active'
+		ORDER BY COALESCE(last_message_at,c.updated_at) DESC LIMIT 100
+	`, accountID)
+	if err != nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
+	defer rows.Close()
+	type item struct { ID string `json:"id"`; Type string `json:"type"`; Title string `json:"title"`; UpdatedAt time.Time `json:"updated_at"`; LastMessageAt *time.Time `json:"last_message_at"` }
+	items:=make([]item,0)
+	for rows.Next(){var v item;if err:=rows.Scan(&v.ID,&v.Type,&v.Title,&v.UpdatedAt,&v.LastMessageAt);err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return};items=append(items,v)}
+	if rows.Err()!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return}
+	writeJSON(w,http.StatusOK,map[string]any{"conversations":items})
+}
+
+type sendMessageInput struct { ClientMessageID string `json:"client_message_id"`; Payload string `json:"payload"`; PayloadVersion int16 `json:"payload_version"` }
+
+func (h *MessagingHandler) sendMessage(w http.ResponseWriter,r *http.Request) {
+	accountID:=AccountIDFromContext(r.Context())
+	if !h.allow(w,r,"messaging.send",accountID,120){return}
+	var input sendMessageInput
+	if err:=decodeMessagingJSON(r,&input);err!=nil || input.ClientMessageID=="" || input.PayloadVersion<1 || input.PayloadVersion>32 {
+		writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_message"});return
+	}
+	payload,err:=base64.RawURLEncoding.DecodeString(input.Payload)
+	if err!=nil || len(payload)==0 || len(payload)>12288 || !utf8.ValidString(input.ClientMessageID) {
+		writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_message"});return
+	}
+	tx,err:=h.db.BeginTx(r.Context(),nil);if err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return};defer tx.Rollback()
+	conversationID:=r.PathValue("id")
+	var exists bool
+	err=tx.QueryRowContext(r.Context(),`
+		SELECT EXISTS(SELECT 1 FROM pluits.conversation_members
+		WHERE conversation_id=$1::uuid AND account_id=$2::uuid AND member_status='active')
+	`,conversationID,accountID).Scan(&exists)
+	if err!=nil{writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_conversation"});return}
+	if !exists{writeJSON(w,http.StatusForbidden,map[string]string{"error":"conversation_access_denied"});return}
+	var messageID string
+	err=tx.QueryRowContext(r.Context(),`
+		INSERT INTO pluits.messages (conversation_id,sender_account_id,client_message_id,payload_ciphertext,payload_version)
+		VALUES ($1::uuid,$2::uuid,$3::uuid,$4,$5)
+		ON CONFLICT (sender_account_id,client_message_id) DO NOTHING
+		RETURNING id::text
+	`,conversationID,accountID,input.ClientMessageID,payload,input.PayloadVersion).Scan(&messageID)
+	if errors.Is(err,sql.ErrNoRows) {
+		var same bool
+		err=tx.QueryRowContext(r.Context(),`
+			SELECT id::text, conversation_id=$2::uuid AND payload_ciphertext=$3 AND payload_version=$4
+			FROM pluits.messages WHERE sender_account_id=$1::uuid AND client_message_id=$5::uuid
+		`,accountID,conversationID,payload,input.PayloadVersion,input.ClientMessageID).Scan(&messageID,&same)
+		if err!=nil || !same { writeJSON(w,http.StatusConflict,map[string]string{"error":"idempotency_key_conflict"});return }
+		if err:=tx.Commit();err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return}
+		writeJSON(w,http.StatusOK,map[string]string{"message_id":messageID,"status":"accepted","duplicate":"true"});return
+	}
+	if err!=nil{writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_message"});return}
+	_,err=tx.ExecContext(r.Context(),`
+		INSERT INTO pluits.message_delivery_outbox (message_id,recipient_account_id)
+		SELECT $1::uuid, account_id FROM pluits.conversation_members
+		WHERE conversation_id=$2::uuid AND member_status='active' AND account_id<>$3::uuid
+		ON CONFLICT (message_id,recipient_account_id) DO NOTHING
+	`,messageID,conversationID,accountID)
+	if err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return}
+	_,err=tx.ExecContext(r.Context(),`UPDATE pluits.conversations SET updated_at=NOW() WHERE id=$1::uuid`,conversationID)
+	if err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return}
+	if err:=tx.Commit();err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return}
+	writeJSON(w,http.StatusAccepted,map[string]string{"message_id":messageID,"status":"queued"})
+}
+
+func (h *MessagingHandler) messages(w http.ResponseWriter,r *http.Request) {
+	accountID:=AccountIDFromContext(r.Context())
+	conversationID:=r.PathValue("id")
+	var allowed bool
+	err:=h.db.QueryRowContext(r.Context(),`
+		SELECT EXISTS(SELECT 1 FROM pluits.conversation_members WHERE conversation_id=$1::uuid AND account_id=$2::uuid AND member_status='active')
+	`,conversationID,accountID).Scan(&allowed)
+	if err!=nil{writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_conversation"});return}
+	if !allowed{writeJSON(w,http.StatusForbidden,map[string]string{"error":"conversation_access_denied"});return}
+	rows,err:=h.db.QueryContext(r.Context(),`
+		SELECT id::text,sender_account_id::text,client_message_id::text,
+		       encode(payload_ciphertext,'base64'),payload_version,created_at
+		FROM pluits.messages WHERE conversation_id=$1::uuid AND deleted_at IS NULL
+		ORDER BY created_at DESC,id DESC LIMIT 50
+	`,conversationID)
+	if err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return}
+	defer rows.Close()
+	type item struct{ID string `json:"id"`;SenderID string `json:"sender_account_id"`;ClientID string `json:"client_message_id"`;PayloadBase64 string `json:"payload_base64"`;PayloadVersion int16 `json:"payload_version"`;CreatedAt time.Time `json:"created_at"`}
+	items:=make([]item,0)
+	for rows.Next(){var v item;if err:=rows.Scan(&v.ID,&v.SenderID,&v.ClientID,&v.PayloadBase64,&v.PayloadVersion,&v.CreatedAt);err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return};items=append(items,v)}
+	if rows.Err()!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return}
+	writeJSON(w,http.StatusOK,map[string]any{"messages":items})
+}
