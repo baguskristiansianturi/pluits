@@ -48,34 +48,58 @@ export function createProfileWalletDemoState(initialBalance = DEFAULT_DEMO_COINS
 export function renderProfileWalletPreview() {
   return `
     <section class="social-profile-wallet" data-profile-wallet aria-labelledby="profile-wallet-title">
-      <div class="social-profile-wallet-heading">
-        <div class="social-profile-wallet-title"><span class="social-profile-wallet-icon" aria-hidden="true">${renderIcon('sparkles')}</span><div><h2 id="profile-wallet-title">Koin PLUITS</h2><p>Beli Koin untuk mengirim Gift kepada kreator.</p></div></div>
-        <span class="social-profile-wallet-preview-tag">PRATINJAU</span>
-      </div>
-      <div class="social-profile-wallet-balance">
-        <div><span class="social-profile-wallet-eyebrow">Saldo Koin</span><strong data-wallet-balance>0</strong><small>1 Koin = Rp1.000</small></div>
-        <span class="social-profile-wallet-balance-mark" aria-hidden="true">${renderIcon('sparkles')}</span>
-      </div>
-      <div class="social-profile-wallet-actions">
-        <button type="button" class="social-profile-wallet-topup" data-wallet-open>${renderIcon('plus')}<span>Top Up Koin</span><span class="social-profile-wallet-cta-coin" aria-hidden="true">${renderIcon('coin')}</span></button>
-        <button type="button" class="social-profile-wallet-history-toggle" data-wallet-history-toggle aria-expanded="false">${renderIcon('refresh')}<span>Riwayat</span></button>
-      </div>
-      <div class="social-profile-wallet-history" data-wallet-history hidden>
-        <p class="social-profile-wallet-history-empty" data-wallet-history-empty>Belum ada aktivitas Koin.</p>
-        <ul data-wallet-history-list></ul>
-      </div>
-      <p class="social-profile-wallet-disclaimer">Pratinjau front-end. Top Up hanya simulasi; belum ada pembayaran atau saldo produksi.</p>
-      <section class="social-profile-wallet-account" aria-label="Dompet PLUITS">
-        <div class="social-profile-wallet-account-heading"><span class="social-profile-wallet-locked-icon" aria-hidden="true">${renderIcon('wallet')}</span><span><strong>Dompet PLUITS</strong><small>Saldo Rupiah</small></span><b>AKTIF</b></div>
-        <strong class="social-profile-wallet-rupiah" data-wallet-rupiah>Rp0</strong>
-        <div class="social-profile-wallet-account-actions">
-          <button type="button" data-wallet-action="withdraw">${renderIcon('arrow')}<span>Withdraw</span></button>
-          <button type="button" data-wallet-action="transfer">${renderIcon('arrow')}<span>Transfer</span></button>
-          <button type="button" data-wallet-action="topup">${renderIcon('plus')}<span>Top Up</span></button>
+      <section class="social-profile-wallet-card is-expanded" data-coin-card>
+        <button type="button" class="social-profile-wallet-card-toggle" data-coin-card-toggle aria-expanded="true" aria-controls="wallet-coin-content">
+          <span class="social-profile-wallet-card-icon">${renderIcon('sparkles')}</span><span class="social-profile-wallet-card-title"><strong>Koin PLUITS</strong><small>Saldo Koin · Beli Koin untuk mengirim Gift</small></span><span class="social-profile-wallet-card-chevron">${renderIcon('chevronDown')}</span>
+        </button>
+        <div class="social-profile-wallet-card-content" id="wallet-coin-content" data-coin-content>
+          <div class="social-profile-wallet-balance">
+            <div><span class="social-profile-wallet-eyebrow">Saldo Koin</span><strong data-wallet-balance>0</strong><small>1 Koin = Rp1.000</small></div>
+            <span class="social-profile-wallet-balance-mark" aria-hidden="true">${renderIcon('sparkles')}</span>
+          </div>
+          <div class="social-profile-wallet-actions">
+            <button type="button" class="social-profile-wallet-topup" data-wallet-open>${renderIcon('plus')}<span>Top Up Koin</span><span class="social-profile-wallet-cta-coin" aria-hidden="true">${renderIcon('coin')}</span></button>
+            <button type="button" class="social-profile-wallet-history-toggle" data-wallet-history-toggle aria-expanded="false">${renderIcon('refresh')}<span>Riwayat</span></button>
+          </div>
+          <div class="social-profile-wallet-history" data-wallet-history hidden>
+            <div class="social-profile-wallet-filter-row" aria-label="Filter status transaksi Koin">
+              <button type="button" data-history-status="all" aria-pressed="true">Semua</button><button type="button" data-history-status="success" aria-pressed="false">Berhasil</button><button type="button" data-history-status="failed" aria-pressed="false">Gagal</button><button type="button" data-history-status="processing" aria-pressed="false">Diproses</button>
+            </div>
+            <div class="social-profile-wallet-filter-row" aria-label="Filter jenis transaksi Koin">
+              <button type="button" data-history-kind="all" aria-pressed="true">Semua</button><button type="button" data-history-kind="in" aria-pressed="false">Koin Masuk</button><button type="button" data-history-kind="out" aria-pressed="false">Koin Keluar</button>
+            </div>
+            <p class="social-profile-wallet-history-empty" data-wallet-history-empty>Belum ada aktivitas Koin.</p>
+            <ul data-wallet-history-list></ul>
+          </div>
+          <p class="social-profile-wallet-disclaimer">Pratinjau front-end. Top Up hanya simulasi; belum ada pembayaran atau saldo produksi.</p>
         </div>
-        <button type="button" class="social-profile-wallet-history-toggle" data-wallet-ledger-toggle aria-expanded="false">${renderIcon('fileText')}<span>Riwayat Dompet</span>${renderIcon('chevronDown')}</button>
-        <div class="social-profile-wallet-history" data-wallet-ledger hidden><p class="social-profile-wallet-history-empty" data-wallet-ledger-empty>Belum ada aktivitas Dompet.</p><ul data-wallet-ledger-list></ul></div>
-        <p class="social-profile-wallet-account-note">Tampilan dompet sudah disiapkan. Withdraw, transfer, top up, dan pembayaran belum memproses uang sungguhan.</p><p class="social-profile-wallet-account-feedback" data-wallet-account-feedback role="status" aria-live="polite" hidden></p>
+      </section>
+      <section class="social-profile-wallet-card" data-wallet-card>
+        <button type="button" class="social-profile-wallet-card-toggle" data-wallet-card-toggle aria-expanded="false" aria-controls="wallet-rupiah-content">
+          <span class="social-profile-wallet-card-icon">${renderIcon('wallet')}</span><span class="social-profile-wallet-card-title"><strong>Dompet PLUITS</strong><small>Saldo Rupiah · Pembayaran dan pengelolaan dana</small></span><span class="social-profile-wallet-card-chevron">${renderIcon('chevronDown')}</span>
+        </button>
+        <div class="social-profile-wallet-card-content" id="wallet-rupiah-content" data-wallet-content hidden>
+          <div class="social-profile-wallet-account">
+            <div class="social-profile-wallet-account-heading"><span class="social-profile-wallet-locked-icon" aria-hidden="true">${renderIcon('wallet')}</span><span><strong>Saldo Rupiah</strong><small>Dompet digital PLUITS</small></span><b>AKTIF</b></div>
+            <strong class="social-profile-wallet-rupiah" data-wallet-rupiah>Rp0</strong>
+            <div class="social-profile-wallet-account-actions">
+              <button type="button" data-wallet-action="withdraw">${renderIcon('arrow')}<span>Withdraw</span></button>
+              <button type="button" data-wallet-action="transfer">${renderIcon('arrow')}<span>Transfer</span></button>
+              <button type="button" data-wallet-action="topup">${renderIcon('plus')}<span>Top Up</span></button>
+            </div>
+            <button type="button" class="social-profile-wallet-history-toggle" data-wallet-ledger-toggle aria-expanded="false">${renderIcon('fileText')}<span>Riwayat Dompet</span>${renderIcon('chevronDown')}</button>
+            <div class="social-profile-wallet-history" data-wallet-ledger hidden>
+              <div class="social-profile-wallet-filter-row" aria-label="Filter status transaksi Dompet">
+                <button type="button" data-wallet-status="all" aria-pressed="true">Semua</button><button type="button" data-wallet-status="success" aria-pressed="false">Berhasil</button><button type="button" data-wallet-status="failed" aria-pressed="false">Gagal</button><button type="button" data-wallet-status="processing" aria-pressed="false">Diproses</button>
+              </div>
+              <div class="social-profile-wallet-filter-row" aria-label="Filter jenis transaksi Dompet">
+                <button type="button" data-wallet-kind="all" aria-pressed="true">Semua</button><button type="button" data-wallet-kind="in" aria-pressed="false">Uang Masuk</button><button type="button" data-wallet-kind="out" aria-pressed="false">Uang Keluar</button><button type="button" data-wallet-kind="transfer" aria-pressed="false">Transfer</button>
+              </div>
+              <p class="social-profile-wallet-history-empty" data-wallet-ledger-empty>Belum ada aktivitas Dompet.</p><ul data-wallet-ledger-list></ul>
+            </div>
+            <p class="social-profile-wallet-account-note">Tampilan dompet sudah disiapkan. Withdraw, transfer, top up, dan pembayaran belum memproses uang sungguhan.</p><p class="social-profile-wallet-account-feedback" data-wallet-account-feedback role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
       </section>
       <div class="social-profile-wallet-dialog" data-wallet-dialog hidden>
         <section class="social-profile-wallet-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="wallet-dialog-title">
@@ -126,14 +150,20 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
   const walletLedgerList = wallet.querySelector('[data-wallet-ledger-list]');
   const walletLedgerEmpty = wallet.querySelector('[data-wallet-ledger-empty]');
   const walletAccountFeedback = wallet.querySelector('[data-wallet-account-feedback]');
+  const coinContent = wallet.querySelector('[data-coin-content]');
+  const walletContent = wallet.querySelector('[data-wallet-content]');
+  const coinCard = wallet.querySelector('[data-coin-card]');
+  const walletCard = wallet.querySelector('[data-wallet-card]');
+  let coinStatusFilter = 'all', coinKindFilter = 'all', walletStatusFilter = 'all', walletKindFilter = 'all';
   let selectedAmount = 50;
   const customAmountInput = wallet.querySelector('[data-wallet-custom-amount]');
   const updateSelectedTotal = () => { selectedLabel.textContent = formatRupiah(selectedAmount * COIN_VALUE_IDR); };
   const updateBalance = () => { if (balanceNode) balanceNode.textContent = formatNumber(state.getBalance()); };
   const closeDialog = () => { dialog.hidden = true; wallet.querySelector('[data-wallet-open]')?.focus(); };
   const renderWalletHistory = () => {
-    const entries = state.getWalletHistory();
+    const entries = state.getWalletHistory().filter((entry) => (walletStatusFilter === 'all' || entry.status === walletStatusFilter) && (walletKindFilter === 'all' || (walletKindFilter === 'transfer' ? entry.type === 'transfer' : entry.direction === walletKindFilter)));
     walletLedgerEmpty.hidden = entries.length > 0;
+    walletLedgerEmpty.textContent = entries.length ? '' : 'Tidak ada transaksi yang sesuai filter.';
     walletLedgerList.innerHTML = entries.map((entry) => {
       const icon = ({ withdrawal: 'arrowUpRight', transfer: 'send', top_up: 'plus', payment: 'receipt' })[entry.type] || 'wallet';
       const status = ({ success: 'Berhasil', failed: 'Gagal', processing: 'Diproses', cancelled: 'Dibatalkan', refunded: 'Dikembalikan' })[entry.status] || 'Diproses';
@@ -143,8 +173,9 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     }).join('');
   };
   const renderHistory = () => {
-    const entries = state.getHistory();
+    const entries = state.getHistory().filter((entry) => (coinStatusFilter === 'all' || entry.status === coinStatusFilter) && (coinKindFilter === 'all' || entry.direction === coinKindFilter));
     historyEmpty.hidden = entries.length > 0;
+    historyEmpty.textContent = entries.length ? '' : 'Tidak ada transaksi yang sesuai filter.';
     historyList.innerHTML = entries.map((entry) => {
       const icon = ({ top_up: 'plus', top_up_demo: 'plus', received: 'arrow', sent: 'arrow', conversion: 'refresh' })[entry.type] || 'refresh';
       const status = ({ success: 'Berhasil', failed: 'Gagal', processing: 'Diproses', cancelled: 'Dibatalkan', refunded: 'Dikembalikan', simulasi: 'Simulasi' })[entry.status] || 'Diproses';
@@ -155,9 +186,32 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
       return `<li class="social-profile-wallet-history-item"><span class="social-profile-wallet-history-icon is-${entry.type}">${renderIcon(icon)}</span><span class="social-profile-wallet-history-copy"><strong>${entry.title || 'Top Up Koin'}</strong><small>${detail}</small><em class="is-${entry.status}">${status}</em></span><b class="is-${entry.direction}">${entry.unit === 'IDR' && entry.type === 'top_up' ? '' : sign}${amount}</b></li>`;
     }).join('');
   };
+  const setOpenCard = (which) => {
+    const coinOpen = which === 'coin';
+    coinContent.hidden = !coinOpen;
+    walletContent.hidden = coinOpen;
+    coinCard.classList.toggle('is-expanded', coinOpen);
+    walletCard.classList.toggle('is-expanded', !coinOpen);
+    wallet.querySelector('[data-coin-card-toggle]').setAttribute('aria-expanded', String(coinOpen));
+    wallet.querySelector('[data-wallet-card-toggle]').setAttribute('aria-expanded', String(!coinOpen));
+    historyPanel.hidden = true;
+    walletLedger.hidden = true;
+    wallet.querySelector('[data-wallet-history-toggle]').setAttribute('aria-expanded', 'false');
+    wallet.querySelector('[data-wallet-ledger-toggle]').setAttribute('aria-expanded', 'false');
+  };
   const onClick = (event) => {
+    if (event.target.closest('[data-coin-card-toggle]')) { setOpenCard('coin'); return; }
+    if (event.target.closest('[data-wallet-card-toggle]')) { setOpenCard('wallet'); return; }
+    const coinStatus = event.target.closest('[data-history-status]');
+    if (coinStatus) { coinStatusFilter = coinStatus.dataset.historyStatus; wallet.querySelectorAll('[data-history-status]').forEach((b) => b.setAttribute('aria-pressed', String(b === coinStatus))); renderHistory(); return; }
+    const coinKind = event.target.closest('[data-history-kind]');
+    if (coinKind) { coinKindFilter = coinKind.dataset.historyKind; wallet.querySelectorAll('[data-history-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b === coinKind))); renderHistory(); return; }
+    const walletStatus = event.target.closest('[data-wallet-status]');
+    if (walletStatus) { walletStatusFilter = walletStatus.dataset.walletStatus; wallet.querySelectorAll('[data-wallet-status]').forEach((b) => b.setAttribute('aria-pressed', String(b === walletStatus))); renderWalletHistory(); return; }
+    const walletKind = event.target.closest('[data-wallet-kind]');
+    if (walletKind) { walletKindFilter = walletKind.dataset.walletKind; wallet.querySelectorAll('[data-wallet-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b === walletKind))); renderWalletHistory(); return; }
     const open = event.target.closest('[data-wallet-open]');
-    if (open && wallet.contains(open)) { dialog.hidden = false; feedback.hidden = true; wallet.querySelector('[data-wallet-close]')?.focus(); return; }
+    if (open && wallet.contains(open)) { setOpenCard('coin'); dialog.hidden = false; feedback.hidden = true; wallet.querySelector('[data-wallet-close]')?.focus(); return; }
     if (event.target.closest('[data-wallet-close]') || event.target === dialog) { closeDialog(); return; }
     const packageButton = event.target.closest('[data-wallet-package]');
     if (packageButton && wallet.contains(packageButton)) {
@@ -205,5 +259,6 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
   updateBalance();
   renderHistory();
   renderWalletHistory();
+  setOpenCard('coin');
   return () => { wallet.removeEventListener('input', onInput); wallet.removeEventListener('click', onClick); wallet.removeEventListener('keydown', onKeydown); };
 }
