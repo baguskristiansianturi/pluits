@@ -141,6 +141,23 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Message payloads are stored as opaque ciphertext bytes; the server does not claim to provide end-to-end encryption unless client-side key management and cryptographic verification are independently implemented.
 - Rust media upload uses a constant-time comparison for its internal bearer token, random UUID storage names, a file-size ceiling, and basic file-signature checks.
 
+## Latest automated verification
+
+On 29 November 2026, the backend security workflow for commit `9b11610b20806307a4649ad40b9b53ab5f3fdb` completed these security jobs successfully:
+- Full-history Gitleaks scan.
+- Go `govulncheck` dependency/symbol scan after upgrading `pgx` and `x/text`.
+- Go CodeQL security-extended static analysis.
+
+The Go unit/PostgreSQL integration test step also passed in that run; API build and hardened container build were still running at the last inspection. Do not mark the whole backend CI complete until the final job concludes.
+
+My PLUITS security workflow on commit `e33d91a21610df361528e62389b36ec13c82717c` completed successfully:
+- Node media URL regression tests.
+- Full-history Gitleaks.
+- Trivy filesystem/configuration scan.
+- JavaScript CodeQL.
+
+The My PLUITS Pages deployment and Erlang workflow also completed successfully for that commit, including Erlang compilation/EUnit, Docker image build, WebSocket handshake and fail-closed invalid-token smoke test.
+
 ## Required release gates
 
 1. Keep repositories and deployment configuration private where intended; complete a full-history secret scan and rotate exposed credentials.
