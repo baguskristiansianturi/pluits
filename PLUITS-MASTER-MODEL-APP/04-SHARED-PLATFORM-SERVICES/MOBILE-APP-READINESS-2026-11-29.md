@@ -34,6 +34,23 @@ Do not add a package identifier until the permanent public domain and developer 
 - No signing key, certificate, provisioning profile or production token may be committed to Git.
 - This repository has no verified native build yet. Do not describe an APK, AAB, IPA or store submission as completed.
 
+## 2A. URL, naming and deep-link contract
+
+- User-facing app name: **PLUITS**. Keep the display name consistent on Android home screen, iOS SpringBoard, store listings, support and privacy pages.
+- Do not finalize the Android package ID, iOS Bundle ID, or production host until the legal operator controls the permanent domain and the relevant developer accounts.
+- Preferred canonical host is the PLUITS-owned domain once renewed/verified. Until then, the GitHub Pages host remains a prototype/testing address and must not be treated as permanent identity.
+- Suggested public URL patterns after domain ownership is verified:
+  - `https://<verified-domain>/` — public website and app download information.
+  - `https://<verified-domain>/u/{username}` — public profile.
+  - `https://<verified-domain>/post/{postId}` — public post.
+  - `https://<verified-domain>/place/{slug}` — public place/business page.
+  - `https://<verified-domain>/product/{slug}` — public product page.
+  - `https://<verified-domain>/chat/{opaqueConversationId}` — private app route; require authentication and membership, never reveal message text or sensitive metadata in web previews.
+  - `https://<verified-domain>/invite/{oneTimeToken}` — one-time invitation; token must be short-lived, single-use and revocable.
+- Do not place access tokens, reset codes, email addresses, phone numbers or private message content in URLs, query strings, analytics events or referrer headers.
+- Android verification file: `/.well-known/assetlinks.json`; iOS verification file: `/.well-known/apple-app-site-association`. Publish only after the package/bundle IDs, signing certificate fingerprint and Apple Team ID are final.
+- App links must validate host/path and authentication state, reject open redirects, and fall back safely to the website if the app is not installed.
+
 ## 3. Current repository findings
 
 | Area | Observed state | Release implication |
