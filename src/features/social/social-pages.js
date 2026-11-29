@@ -155,7 +155,7 @@ export function mountSettingsPage({root,user=null,onSignOut}={}) {
  const initialUsername=String(saved.username||user?.user_metadata?.username||'');
  const initialPrivacy=['public','private','friends'].includes(saved.privacy)?saved.privacy:'public';
  const accountLevel=String(user?.user_metadata?.account_level||user?.user_metadata?.tier||saved.accountLevel||'regular').toLowerCase();
- const messagingPricing=saved.messagingPricing&&typeof saved.messagingPricing==='object'?saved.messagingPricing:{};
+ let messagingPricing=saved.messagingPricing&&typeof saved.messagingPricing==='object'?saved.messagingPricing:{};
  const sections=[
   {id:'privacy',label:'Privasi',icon:'lock',title:'Privasi profil',desc:'Tentukan siapa yang dapat melihat profil dan aktivitas publik Anda.'},
   {id:'displayName',label:'Nama Profil',icon:'user',title:'Atur nama profil',desc:'Nama yang akan ditampilkan pada halaman profil Anda.'},
