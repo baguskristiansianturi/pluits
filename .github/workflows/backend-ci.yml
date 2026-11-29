@@ -64,3 +64,43 @@ jobs:
           docker build --target migrate -t pluits-migrate:ci .
           docker build --target email-worker -t pluits-email-worker:ci .
           docker build -t pluits-postgres-backup:ci ./infra/backup
+  secret-scan:
+    name: Full-history secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan Git history for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  go-vulnerability-scan:
+    name: Go dependency vulnerability scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+          cache: true
+          cache-dependency-path: backend/go.mod
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+      - name: Scan Go packages
+        working-directory: backend
+        run: "$(go env GOPATH)/bin/govulncheck" ./...
+
+  go-codeql:
+    name: Go static security analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: go
+          queries: security-extended
+      - name: Analyze Go
+        uses: github/codeql-action/analyze@v3
