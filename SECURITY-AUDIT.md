@@ -67,6 +67,36 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Commit: `6141f96235e7192e15a76de0305a768dea8e5dff`.
 - Remaining verification: add PostgreSQL integration tests for both block directions, concurrent block/request races, and pending requests created before a block.
 
+### High — production frontend currently contains a known local PIN and demo identity
+- Evidence: `my-pluits/modules/security/device-lock.js` provisions the local test PIN `1234` when no credential exists and its recovery action resets the lock to `1234`. The UI explicitly describes this as a local test account; the login is not backed by the Go identity API.
+- Impact: anyone with access to the prototype can enter the local UI. This is not a bypass of a real account because no real account authentication is connected in this client. It is a release blocker if real user data or production APIs are connected.
+- Required before release: remove the demo path from production builds, use Go-backed registration/login/recovery, keep tokens in OS secure storage in native apps, and ensure demo mode cannot reach real user data.
+
+### High — frontend embeds hard-coded sample conversations and user profiles
+- Evidence: `my-pluits/app.js` initializes conversation rows, message examples and profile data in the client bundle.
+- Impact: demo data can be mistaken for real account data and must not be used as a fallback when the backend is unavailable.
+- Required before release: replace demo state with authenticated API responses and explicit empty/error states; ensure production builds fail closed rather than silently falling back to sample content.
+
+### High — WebSocket transport is not TLS within the Erlang listener
+- Evidence: `my-pluits/messaging_backend/src/my_pluits_messaging_sup.erl` starts Cowboy using `cowboy:start_clear`.
+- Impact: if the cleartext listener is directly exposed, bearer tokens and message envelopes can be observed or modified in transit.
+- Required before release: private listener behind a trusted TLS-terminating reverse proxy, firewall direct public access, and verify WSS externally.
+
+### Medium — WebSocket sessions are not periodically revalidated
+- Evidence: `my_pluits_ws_handler.erl` validates the token at initial auth and stores it in connection state. It does not periodically introspect session expiry/revocation.
+- Impact: once private-message fanout is implemented, an expired/revoked session may remain connected unless delivery checks session status.
+- Required before fanout: bounded connection lifetime, periodic session introspection, close on revocation, and delivery-time authorization checks.
+
+### Medium — media acceptance pipeline is not ready for hostile uploads
+- Evidence: Rust Media performs size and limited file-signature checks but does not yet quarantine, malware scan, decode/re-encode, or implement ownership-aware media retrieval.
+- Impact: valid-looking signatures do not prove a file is safe or structurally valid.
+- Required before public uploads: quarantine, malware scanning, strict decode/re-encode, CPU/memory/time bounds, ownership metadata and authenticated delivery.
+
+### Automated security workflow setup
+- Added full-history Gitleaks, Go govulncheck, Rust cargo-audit, Trivy filesystem scanning, JavaScript CodeQL and Dependabot configuration to the two repositories.
+- The first My PLUITS run confirmed the full-history Gitleaks scan passed. The Trivy job initially failed because the action tag was invalid; both workflows were updated to the verified `v0.36.0` tag. Recheck the reruns before treating the pipeline as green.
+- Automated scanners are triage tools, not proof that no exploitable bug exists.
+
 ## Controls observed in source
 
 - Opaque cryptographically random access tokens; only token hashes are persisted.
