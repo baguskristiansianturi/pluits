@@ -18,6 +18,9 @@ func TestMessagingRoutesFailClosedWithoutDatabase(t *testing.T) {
 		{http.MethodGet, "/v1/messaging/conversations"},
 		{http.MethodGet, "/v1/messaging/conversations/00000000-0000-4000-8000-000000000000/messages"},
 		{http.MethodPost, "/v1/messaging/conversations/00000000-0000-4000-8000-000000000000/messages"},
+		{http.MethodPut, "/v1/messaging/contacts/00000000-0000-4000-8000-000000000000/controls"},
+		{http.MethodGet, "/v1/messaging/contacts/controls"},
+		{http.MethodPost, "/v1/messaging/conversations/00000000-0000-4000-8000-000000000000/messages/00000000-0000-4000-8000-000000000000/receipts"},
 	}
 	for _, tc := range cases {
 		req := httptest.NewRequest(tc.method, tc.path, strings.NewReader(`{}`))
