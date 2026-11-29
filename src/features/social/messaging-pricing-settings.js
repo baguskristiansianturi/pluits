@@ -8,7 +8,7 @@ export const MESSAGING_PRICING_LIMITS = Object.freeze({
 
 export function getMessagingPricingPolicy(level = 'regular') {
   const key = String(level || 'regular').toLowerCase().replace(/[\\s-]+/g, '');
-  const known = MESSAGING_PRICING_LIMITS[key] || MESSAGING_PRICING_LIMITS.regular;
+  const normalized = key === 'pluitspriority' ? 'priority' : key;\n  const known = MESSAGING_PRICING_LIMITS[normalized] || MESSAGING_PRICING_LIMITS.regular;
   return {
     level: known.label,
     messageMin: known.messageMin,
