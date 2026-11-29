@@ -81,6 +81,13 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Commits: `ebaf2d23fc2353d331970318ca1e8800da9e2d18`, `ddab22a9cabe0dc4f00b752f9cb697c99a051388`, `448a78da053dec3812e9036d2cad65d18297f1b6`.
 - Verification: media URL regression tests passed on the latest observed security run; later host allowlist/CSP changes triggered another run which must finish before release.
 
+### Medium — attachment previews previously duplicated entire files into base64 strings
+- Evidence: the frontend used `FileReader.readAsDataURL` for chat attachments and Story media, which copies the full file into a large base64 string held in JavaScript memory.
+- Impact: large media could multiply memory use on low-memory phones, freeze the tab or trigger an out-of-memory crash.
+- Fix committed to `my-pluits/main`: use browser object URLs for local previews, release them on page exit, enforce a 25 MiB prototype ceiling, and inline-preview only JPEG/PNG/WebP/GIF and MP4/WebM. Other files remain download-style local previews. No claim of server upload is made.
+- Commit: `1b50be474c43f3ab28546a43849d9e97cfa1cff5`.
+- Verification: latest frontend deployment and security workflows are running; this is a prototype preview optimization, not a resumable upload implementation.
+
 ### High — production frontend currently contains a known local PIN and demo identity
 - Evidence: `my-pluits/modules/security/device-lock.js` provisions the local test PIN `1234` when no credential exists and its recovery action resets the lock to `1234`. The UI explicitly describes this as a local test account; the login is not backed by the Go identity API.
 - Impact: anyone with access to the prototype can enter the local UI. This is not a bypass of a real account because no real account authentication is connected in this client. It is a release blocker if real user data or production APIs are connected.
