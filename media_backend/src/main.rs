@@ -185,6 +185,7 @@ async fn upload(
         return Err(failure(StatusCode::SERVICE_UNAVAILABLE, "storage_unavailable"));
     }
 
+    drop(field);
     let extra_field = match multipart.next_field().await {
         Ok(value) => value,
         Err(_) => {
