@@ -53,14 +53,17 @@ Identity routes are enabled only when the required encryption and rate-limit sec
 
 All routes require a valid PLUITS access token:
 - `GET /v1/messaging/contacts` lists accepted contacts and count.
+- `GET /v1/messaging/contacts/controls` lists per-contact block/disconnect and notification preferences.
+- `PUT /v1/messaging/contacts/{id}/controls` updates one person's relationship state (`connected`, `disconnected`, `blocked`) and notification preference. Blocking is enforced for direct messages; disconnecting pauses direct messaging with HTTP 402 until a future payment flow is connected.
 - `POST /v1/messaging/contact-requests` accepts `target_account_id`.
 - `GET /v1/messaging/contact-requests` lists pending incoming/outgoing requests.
 - `POST /v1/messaging/contact-requests/{id}/accept` accepts an incoming request and creates the direct conversation.
 - `GET /v1/messaging/conversations` lists active memberships.
 - `GET /v1/messaging/conversations/{id}/messages` returns the latest 50 opaque encrypted payloads.
 - `POST /v1/messaging/conversations/{id}/messages` accepts a UUID `client_message_id`, Base64URL ciphertext `payload`, and `payload_version`.
+- `POST /v1/messaging/conversations/{id}/messages/{message_id}/receipts` records `delivered` or `read` for a received message. Read receipts also advance the participant's last-read cursor.
 
-Go checks membership on every read/send, stores ciphertext only, enforces an idempotency key per sender, rate-limits writes, and atomically inserts per-recipient delivery outbox rows. The Erlang WebSocket gateway now forwards authenticated `send_message` envelopes to this API over verified HTTPS and acknowledges only after durable queue insertion. Live socket fan-out, outbox leasing/worker retries, delivery/read receipts, group membership administration, contact block/disconnect and notifications remain unfinished. This is not yet a complete realtime chat service.
+Go checks membership on every read/send, stores ciphertext only, enforces an idempotency key per sender, rate-limits writes, and atomically inserts per-recipient delivery outbox rows. The Erlang WebSocket gateway now forwards authenticated `send_message` envelopes to this API over verified HTTPS and acknowledges only after durable queue insertion. Live socket fan-out, outbox leasing/worker retries, live socket fan-out, outbox leasing/worker retries, group membership administration, payment collection for disconnected contacts, and push notifications remain unfinished. Per-contact block/disconnect state and delivery/read receipt recording are now implemented at the API/schema level. This is not yet a complete realtime chat service.
 
 ## Rust media ingestion — internal foundation
 
