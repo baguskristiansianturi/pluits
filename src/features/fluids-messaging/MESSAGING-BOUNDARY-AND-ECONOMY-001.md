@@ -123,3 +123,16 @@ Required tests include:
 - Koin purchase margin is accounted separately from gross top-up and Koin liability;
 - client tampering cannot change tariff, balance, contact status, or settlement.
 
+
+
+## 10. Messaging Contacts and Contact Stories
+
+- The Contacts surface is owned by Messaging and separates the accepted contact list from incoming contact requests. Each list shows its own count; counts must be sourced from relationship records when the backend is connected.
+- A contact relationship exists only after the recipient accepts the request. A pending request is not a contact and grants no contact-only privileges.
+- Removing a contact is a relationship action, not a block. It immediately removes contact-only access, including access to Messaging Contact Stories. The removed account may still request communication only under the owner's non-contact permissions and current tariffs.
+- Messaging Contact Stories are a distinct content surface from Social Media Stories. They are intended for sharing moments within active contact relationships, not for public discovery, follower distribution, or social-feed ranking.
+- Only currently active contacts may view a Messaging Contact Story, subject to the owner's explicit audience/visibility setting. A contact removal or block revokes future access. Story visibility must be checked by the service at read time; a cached client list is not an authorization source.
+- Social Media Stories remain owned by the Social feature and follow that feature's own audience, privacy, publishing, and distribution rules. A Story published in one module is not automatically copied, cross-posted, or made visible in the other.
+- The Messaging Story composer must clearly say that the audience is Messaging contacts. It must not imply public reach or reuse the Social Story audience selector.
+- Current frontend is an empty-state prototype only. It must not fabricate contacts, requests, or stories; live counts and content await authenticated relationship and story services.
+- Contact story media, retention period, replies/reactions, and per-story audience overrides require separate product/service decisions before backend implementation; do not silently inherit Social Story behavior.
