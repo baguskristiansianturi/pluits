@@ -7,6 +7,8 @@ on:
       - "media_backend/**"
       - ".github/workflows/media-backend-ci.yml"
   workflow_dispatch:
+  schedule:
+    - cron: "31 4 * * 1"
 
 permissions:
   contents: read
