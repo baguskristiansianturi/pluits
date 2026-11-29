@@ -22,6 +22,6 @@ This service is an internal foundation, not yet a production media platform. It 
 ## Build and test
 
 ```sh
-cargo test --locked
-cargo build --release --locked
+cargo test
+cargo build --release
 ```
