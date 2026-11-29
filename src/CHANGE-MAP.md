@@ -19,6 +19,7 @@ Scope: Public Business Homepage, authenticated Social App, Jelajah, Ruang Kerja,
 | Auth UI | src/features/auth/auth-page.js and auth-page.css | features/auth | App router |
 | Legal draft screens | src/features/legal/policy-page.js and policy-page.css | features/legal | App router |
 | Public footer information pages | src/features/public-info/pages/ grouped by company, support, community, marketplace and privacy; shared frame in public-info-page.js | features/public-info | Public homepage, Auth, legal and footer destinations |
+| Messaging domain boundary, contacts, privacy and Koin economy | src/features/fluids-messaging/MESSAGING-BOUNDARY-AND-ECONOMY-001.md | features/fluids-messaging | Profil Pusat, Wallet, real-time communication and notifications |
 | Auth operations | src/services/auth/auth-service.js | services/auth | App and Auth feature |
 | Supabase client | src/lib/supabase/client.js | lib/supabase | Auth and public social feed |
 | Global base styles | src/styles/global.css | styles | Entire frontend |
@@ -67,3 +68,12 @@ Run npm test and npm run build. Verify Public homepage, Social Home, legacy Circ
 - Product page contract: src/features/home/PAGE-SOCIAL-HOME-001.md.
 - Regression tests: tests/features/home-responsive-visuals.test.js.
 - The demo fixture is explicitly labelled, contains four sample posts, seeded comments/replies and short video previews capped at 10 seconds. All local actions reset on reload and do not write backend data.
+
+
+## Messaging Domain Contract — 29 November 2026
+- Canonical contract: `src/features/fluids-messaging/MESSAGING-BOUNDARY-AND-ECONOMY-001.md`.
+- Messaging owns conversations, contacts, requests, call admission orchestration, and histories. Profil Pusat owns canonical tariffs and privacy permissions; Wallet owns Koin balances, reservations, recipient earnings and ledger; real-time communications owns signaling and duration; notifications may deliver only admitted requests.
+- Accepted contacts communicate without message/call tariffs while the relationship remains active. Removing a contact is not blocking: future requests revert to the owner's non-contact permissions and tariffs. Blocking is a separate safety action.
+- Non-contact call attempts must pass a server-side balance gate before any recipient-facing signal. Minimum admission balance is one full billable minute at the recipient's current rate, even though connected duration may be settled per second. Insufficient balance means no ring, push notification, incoming-call event, or missed-call record.
+- The recipient receives 100% of paid communication tariffs; PLUITS takes no communication commission. PLUITS revenue is limited to Koin-sale margin, accounted separately from gross top-ups and outstanding Koin obligations.
+- This is a product/backend contract, not a claim that wallet, payments, contact persistence, or real-time calling are live. Go + PostgreSQL implementation and the listed server-side tests remain required before production enablement.
