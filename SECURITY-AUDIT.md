@@ -29,6 +29,16 @@ This is a source-level security review of the Go Core API, PostgreSQL messaging 
 - Fix committed to `main`: PUT added to the explicit method allowlist and a preflight regression test added.
 - Commits: `4465ad8dc6a6c63b9b08dc4021caafe281b27507`, `c0cdc82c6eb9aae2951c46175e6d705a7b25b1eb`.
 
+### High — Erlang WebSocket listener is configured as cleartext HTTP
+- Evidence: the Cowboy supervisor starts the listener with `cowboy:start_clear`; TLS is not configured in this service.
+- Impact: if this listener is reachable directly over an untrusted network, bearer tokens and message envelopes can be observed or modified in transit.
+- Required before production: bind the gateway behind a trusted TLS-terminating reverse proxy on a private network, or configure Cowboy TLS with managed certificates. Firewall the cleartext listener so it is never exposed publicly. Verify the public WebSocket URL is `wss://` and test certificate validation end-to-end.
+
+### High — frontend device PIN is not account authentication and has a known recovery bypass
+- Evidence: the prototype pre-provisions PIN `1234`; the “forgot PIN” action resets the local lock to that same known PIN. The architecture document correctly labels it a local browser privacy screen only.
+- Impact: anyone with access to the browser can bypass the local lock. This is not an account takeover of a real Go account because the prototype has no live account authentication, but it must never protect sensitive or production data.
+- Required before real users: replace the demo entry flow with Go-backed authentication and device/session revocation; remove the known PIN reset path. Do not store sensitive data or bearer credentials in browser localStorage.
+
 ### Medium — media internal transport must be private and encrypted
 - Evidence: Go accepts an HTTP or HTTPS media-service URL and sends the internal bearer token to it; the Rust listener binds to all interfaces.
 - Impact: if configured over an untrusted network or plain public HTTP, the internal token and uploaded content could be intercepted, and the media service may be exposed directly.
