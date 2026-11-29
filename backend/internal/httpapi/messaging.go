@@ -108,6 +108,12 @@ func (h *MessagingHandler) createContactRequest(w http.ResponseWriter, r *http.R
 		    SELECT 1 FROM pluits.contacts c
 		    WHERE c.account_low = LEAST($1::uuid, a.id) AND c.account_high = GREATEST($1::uuid, a.id)
 		  )
+		  AND NOT EXISTS (
+		    SELECT 1 FROM pluits.contact_controls cc
+		    WHERE cc.relationship_status = 'blocked'
+		      AND ((cc.owner_account_id = $1::uuid AND cc.target_account_id = a.id)
+		        OR (cc.owner_account_id = a.id AND cc.target_account_id = $1::uuid))
+		  )
 		ON CONFLICT (requester_account_id, target_account_id)
 		DO UPDATE SET request_status = CASE
 		  WHEN pluits.contact_requests.request_status IN ('declined','cancelled') THEN 'pending'
@@ -132,6 +138,12 @@ func (h *MessagingHandler) contactRequests(w http.ResponseWriter, r *http.Reques
 		  CASE WHEN cr.target_account_id = $1 THEN cr.requester_account_id ELSE cr.target_account_id END
 		WHERE (cr.target_account_id = $1 OR cr.requester_account_id = $1)
 		  AND cr.request_status = 'pending'
+		  AND NOT EXISTS (
+		    SELECT 1 FROM pluits.contact_controls cc
+		    WHERE cc.relationship_status = 'blocked'
+		      AND ((cc.owner_account_id = cr.requester_account_id AND cc.target_account_id = cr.target_account_id)
+		        OR (cc.owner_account_id = cr.target_account_id AND cc.target_account_id = cr.requester_account_id))
+		  )
 		ORDER BY cr.created_at DESC LIMIT 100
 	`, accountID)
 	if err != nil { writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status":"unavailable"}); return }
@@ -153,6 +165,12 @@ func (h *MessagingHandler) acceptContactRequest(w http.ResponseWriter, r *http.R
 	err = tx.QueryRowContext(r.Context(), `
 		SELECT requester_account_id::text FROM pluits.contact_requests
 		WHERE id = $1::uuid AND target_account_id = $2::uuid AND request_status = 'pending'
+		  AND NOT EXISTS (
+		    SELECT 1 FROM pluits.contact_controls cc
+		    WHERE cc.relationship_status = 'blocked'
+		      AND ((cc.owner_account_id = requester_account_id AND cc.target_account_id = target_account_id)
+		        OR (cc.owner_account_id = target_account_id AND cc.target_account_id = requester_account_id))
+		  )
 		FOR UPDATE
 	`, r.PathValue("id"), accountID).Scan(&requester)
 	if errors.Is(err,sql.ErrNoRows) { writeJSON(w,http.StatusNotFound,map[string]string{"error":"request_not_found"}); return }
