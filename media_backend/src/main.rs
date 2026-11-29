@@ -85,27 +85,73 @@ async fn upload(
     mut multipart: Multipart,
 ) -> Result<Json<UploadResult>, (StatusCode, Json<ErrorBody>)> {
     authorize(&state, &headers)?;
-    let mut upload: Option<(Vec<u8>, &'static str)> = None;
 
-    while let Some(field) = multipart.next_field().await
+    let mut field = multipart
+        .next_field()
+        .await
         .map_err(|_| failure(StatusCode::BAD_REQUEST, "invalid_multipart"))?
-    {
-        if field.name() != Some("file") || upload.is_some() {
-            return Err(failure(StatusCode::BAD_REQUEST, "expected_one_file_field"));
-        }
-        let bytes = field.bytes().await
-            .map_err(|_| failure(StatusCode::BAD_REQUEST, "invalid_file"))?;
-        if bytes.is_empty() || bytes.len() > MAX_UPLOAD_BYTES {
-            return Err(failure(StatusCode::PAYLOAD_TOO_LARGE, "file_size_out_of_range"));
-        }
-        let detected = detect_media_type(&bytes)
-            .ok_or_else(|| failure(StatusCode::UNSUPPORTED_MEDIA_TYPE, "unsupported_media_type"))?;
-        upload = Some((bytes.to_vec(), detected));
+        .ok_or_else(|| failure(StatusCode::BAD_REQUEST, "file_required"))?;
+    if field.name() != Some("file") {
+        return Err(failure(StatusCode::BAD_REQUEST, "expected_one_file_field"));
     }
 
-    let (bytes, content_type) = upload
-        .ok_or_else(|| failure(StatusCode::BAD_REQUEST, "file_required"))?;
     let media_id = Uuid::new_v4();
+    let temp_path = state.storage_dir.join(format!(".{media_id}.upload"));
+    let mut file = fs::File::create(&temp_path)
+        .await
+        .map_err(|_| failure(StatusCode::SERVICE_UNAVAILABLE, "storage_unavailable"))?;
+
+    let mut total = 0usize;
+    let mut prefix = Vec::with_capacity(12);
+    let mut hasher = Sha256::new();
+
+    loop {
+        let chunk = match field.chunk().await {
+            Ok(Some(chunk)) => chunk,
+            Ok(None) => break,
+            Err(_) => {
+                drop(file);
+                let _ = fs::remove_file(&temp_path).await;
+                return Err(failure(StatusCode::BAD_REQUEST, "invalid_file"));
+            }
+        };
+
+        total = total.saturating_add(chunk.len());
+        if total > MAX_UPLOAD_BYTES {
+            drop(file);
+            let _ = fs::remove_file(&temp_path).await;
+            return Err(failure(StatusCode::PAYLOAD_TOO_LARGE, "file_size_out_of_range"));
+        }
+
+        if prefix.len() < 12 {
+            let take = (12 - prefix.len()).min(chunk.len());
+            prefix.extend_from_slice(&chunk[..take]);
+        }
+
+        hasher.update(&chunk);
+        if let Err(err) = file.write_all(&chunk).await {
+            error!("media write failed: {err}");
+            drop(file);
+            let _ = fs::remove_file(&temp_path).await;
+            return Err(failure(StatusCode::SERVICE_UNAVAILABLE, "storage_unavailable"));
+        }
+    }
+
+    if total == 0 {
+        drop(file);
+        let _ = fs::remove_file(&temp_path).await;
+        return Err(failure(StatusCode::BAD_REQUEST, "file_size_out_of_range"));
+    }
+
+    let content_type = match detect_media_type(&prefix) {
+        Some(value) => value,
+        None => {
+            drop(file);
+            let _ = fs::remove_file(&temp_path).await;
+            return Err(failure(StatusCode::UNSUPPORTED_MEDIA_TYPE, "unsupported_media_type"));
+        }
+    };
+
     let extension = match content_type {
         "image/jpeg" => "jpg",
         "image/png" => "png",
@@ -116,34 +162,46 @@ async fn upload(
         "audio/wav" => "wav",
         "video/mp4" => "mp4",
         "video/webm" => "webm",
-        _ => return Err(failure(StatusCode::UNSUPPORTED_MEDIA_TYPE, "unsupported_media_type")),
+        _ => {
+            drop(file);
+            let _ = fs::remove_file(&temp_path).await;
+            return Err(failure(StatusCode::UNSUPPORTED_MEDIA_TYPE, "unsupported_media_type"));
+        }
     };
-    let storage_key = format!("{media_id}.{extension}");
-    let final_path = state.storage_dir.join(&storage_key);
-    let temp_path = state.storage_dir.join(format!(".{media_id}.upload"));
 
-    let mut file = fs::File::create(&temp_path).await
-        .map_err(|_| failure(StatusCode::SERVICE_UNAVAILABLE, "storage_unavailable"))?;
-    if let Err(err) = file.write_all(&bytes).await {
-        error!("media write failed: {err}");
+    if let Err(err) = file.sync_all().await {
+        error!("media sync failed: {err}");
+        drop(file);
         let _ = fs::remove_file(&temp_path).await;
         return Err(failure(StatusCode::SERVICE_UNAVAILABLE, "storage_unavailable"));
     }
-    file.sync_all().await
-        .map_err(|_| failure(StatusCode::SERVICE_UNAVAILABLE, "storage_unavailable"))?;
     drop(file);
+
+    let storage_key = format!("{media_id}.{extension}");
+    let final_path = state.storage_dir.join(&storage_key);
     if let Err(err) = fs::rename(&temp_path, &final_path).await {
         error!("media finalize failed: {err}");
         let _ = fs::remove_file(&temp_path).await;
         return Err(failure(StatusCode::SERVICE_UNAVAILABLE, "storage_unavailable"));
     }
 
-    let digest = hex::encode(Sha256::digest(&bytes));
+    let extra_field = match multipart.next_field().await {
+        Ok(value) => value,
+        Err(_) => {
+            let _ = fs::remove_file(&final_path).await;
+            return Err(failure(StatusCode::BAD_REQUEST, "invalid_multipart"));
+        }
+    };
+    if extra_field.is_some() {
+        let _ = fs::remove_file(&final_path).await;
+        return Err(failure(StatusCode::BAD_REQUEST, "expected_one_file_field"));
+    }
+
     Ok(Json(UploadResult {
         media_id,
         content_type,
-        size_bytes: bytes.len(),
-        sha256: digest,
+        size_bytes: total,
+        sha256: hex::encode(hasher.finalize()),
         storage_key,
     }))
 }
