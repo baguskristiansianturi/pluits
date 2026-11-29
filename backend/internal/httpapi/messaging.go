@@ -32,6 +32,7 @@ func (h *MessagingHandler) Register(mux *http.ServeMux) {
 	mux.Handle("PUT /v1/messaging/contacts/{id}/controls", RequireAccount(h.db, http.HandlerFunc(h.updateContactControls)))
 	mux.Handle("GET /v1/messaging/contacts/controls", RequireAccount(h.db, http.HandlerFunc(h.listContactControls)))
 	mux.Handle("POST /v1/messaging/conversations/{id}/messages/{message_id}/receipts", RequireAccount(h.db, http.HandlerFunc(h.createReceipt)))
+	mux.Handle("GET /v1/messaging/conversations/{id}/receipts", RequireAccount(h.db, http.HandlerFunc(h.listReceipts)))
 }
 
 func (h *MessagingHandler) allow(w http.ResponseWriter, r *http.Request, scope, accountID string, limit int) bool {
@@ -257,6 +258,31 @@ func (h *MessagingHandler) listContactControls(w http.ResponseWriter,r *http.Req
 	for rows.Next(){var v item;if err:=rows.Scan(&v.TargetID,&v.Status,&v.Notifications,&v.UpdatedAt);err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return};items=append(items,v)}
 	if rows.Err()!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"}); return }
 	writeJSON(w,http.StatusOK,map[string]any{"controls":items,"total":len(items)})
+}
+
+func (h *MessagingHandler) listReceipts(w http.ResponseWriter,r *http.Request) {
+	accountID:=AccountIDFromContext(r.Context())
+	conversationID:=r.PathValue("id")
+	var allowed bool
+	err:=h.db.QueryRowContext(r.Context(),`
+		SELECT EXISTS(SELECT 1 FROM pluits.conversation_members WHERE conversation_id=$1::uuid AND account_id=$2::uuid AND member_status='active')
+	`,conversationID,accountID).Scan(&allowed)
+	if err!=nil { writeJSON(w,http.StatusBadRequest,map[string]string{"error":"invalid_conversation"});return }
+	if !allowed { writeJSON(w,http.StatusForbidden,map[string]string{"error":"conversation_access_denied"});return }
+	rows,err:=h.db.QueryContext(r.Context(),`
+		SELECT mr.message_id::text,mr.account_id::text,mr.receipt_status,mr.occurred_at
+		FROM pluits.message_receipts mr
+		JOIN pluits.messages m ON m.id=mr.message_id
+		WHERE m.conversation_id=$1::uuid AND m.sender_account_id=$2::uuid
+		ORDER BY mr.occurred_at DESC LIMIT 500
+	`,conversationID,accountID)
+	if err!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return }
+	defer rows.Close()
+	type item struct { MessageID string `json:"message_id"`; AccountID string `json:"account_id"`; Status string `json:"status"`; OccurredAt time.Time `json:"occurred_at"` }
+	items:=make([]item,0)
+	for rows.Next(){var v item;if err:=rows.Scan(&v.MessageID,&v.AccountID,&v.Status,&v.OccurredAt);err!=nil{writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return};items=append(items,v)}
+	if rows.Err()!=nil { writeJSON(w,http.StatusServiceUnavailable,map[string]string{"status":"unavailable"});return }
+	writeJSON(w,http.StatusOK,map[string]any{"receipts":items})
 }
 
 type receiptInput struct { Status string `json:"status"` }
