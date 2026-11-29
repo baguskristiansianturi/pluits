@@ -5,6 +5,7 @@ import { renderIcon } from '../../design-system/icons.js';
 import { API_BASE_URL } from '../../config/runtime.js';
 import './social-pages.css';
 import { renderProfileCoverMenu, renderProfileCoverMenuTrigger, mountProfileCoverControls } from './profile-cover-controls.js';
+import { getMessagingPricingPolicy, renderMessagingPricingSettings } from './messaging-pricing-settings.js';
 import { renderProfileWalletPreview, mountProfileWalletPreview } from './profile-wallet-preview.js';
 
 // Short-lived in-memory cache prevents repeated profile navigation from
@@ -153,12 +154,15 @@ export function mountSettingsPage({root,user=null,onSignOut}={}) {
  const initialName=String(saved.displayName||user?.user_metadata?.display_name||user?.user_metadata?.full_name||user?.user_metadata?.name||'');
  const initialUsername=String(saved.username||user?.user_metadata?.username||'');
  const initialPrivacy=['public','private','friends'].includes(saved.privacy)?saved.privacy:'public';
+ const accountLevel=String(user?.user_metadata?.account_level||user?.user_metadata?.tier||saved.accountLevel||'regular').toLowerCase();
+ const messagingPricing=saved.messagingPricing&&typeof saved.messagingPricing==='object'?saved.messagingPricing:{};
  const sections=[
   {id:'privacy',label:'Privasi',icon:'lock',title:'Privasi profil',desc:'Tentukan siapa yang dapat melihat profil dan aktivitas publik Anda.'},
   {id:'displayName',label:'Nama Profil',icon:'user',title:'Atur nama profil',desc:'Nama yang akan ditampilkan pada halaman profil Anda.'},
   {id:'username',label:'Nama Pengguna',icon:'user',title:'Atur nama pengguna',desc:'Nama unik yang digunakan sebagai identitas @username Anda.'},
   {id:'account',label:'Akun',icon:'mail',title:'Akun & keamanan',desc:'Informasi akun yang digunakan untuk masuk ke PLUITS.'},
   {id:'notifications',label:'Notifikasi',icon:'bell',title:'Notifikasi',desc:'Preferensi pemberitahuan dari aktivitas PLUITS.'},
+  {id:'communication',label:'Tarif Komunikasi',icon:'message',title:'Pengaturan tarif komunikasi',desc:'Atur tarif pesan dan panggilan untuk pengguna yang belum menjadi kontak Anda.'},
   {id:'cover',label:'Tema Profil',icon:'image',title:'Tema & sampul profil',desc:'Pengaturan tampilan dan sampul profil Anda.'},
   {id:'app',label:'Aplikasi',icon:'book',title:'Preferensi aplikasi',desc:'Pengaturan pengalaman penggunaan aplikasi PLUITS.'}
  ];
@@ -182,6 +186,8 @@ export function mountSettingsPage({root,user=null,onSignOut}={}) {
    detail='<div class="social-settings-detail-row"><span>Email akun</span><strong>'+email+'</strong></div><div class="social-settings-detail-row"><span>Metode masuk</span><strong>Email & kata sandi</strong></div><div class="social-settings-note">Perubahan email dan kata sandi dikelola melalui alur keamanan akun. Kata sandi tidak ditampilkan di halaman ini.</div>';
   }else if(active==='notifications'){
    detail='<div class="social-settings-detail-row"><span>Notifikasi aplikasi</span><strong>Belum terhubung</strong></div><div class="social-settings-note">Preferensi notifikasi akan tersedia setelah layanan notifikasi PLUITS diaktifkan.</div>';
+  }else if(active==='communication'){
+   detail=renderMessagingPricingSettings({level:accountLevel,pricing:messagingPricing})+localNote;
   }else if(active==='cover'){
    detail='<div class="social-settings-detail-row"><span>Desain sampul profil</span><strong>Tetap tersedia</strong></div><div class="social-settings-note">Pengaturan sampul tetap dikelola melalui kontrol sampul pada halaman profil.</div>';
   }else{
