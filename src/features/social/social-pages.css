@@ -2571,3 +2571,28 @@
 .social-profile-wallet-history-empty{margin:6px 0;color:var(--pl-color-muted);font-size:10px}
 @media(max-width:360px){.social-profile-wallet-card-toggle{min-height:60px;padding:9px}.social-profile-wallet-card-content{padding:0 9px 10px}.social-profile-wallet-filter-row button{padding-inline:9px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.social-profile-wallet-card-chevron{transition:none}}
+
+
+/* Messaging price controls: compact, readable on narrow phones. */
+.social-message-pricing-form{display:grid;gap:13px;margin-top:18px}
+.social-message-tier-note{display:grid;gap:4px;padding:12px;border:1px solid var(--pl-color-border);border-radius:var(--pl-radius-md);background:var(--pl-color-canvas)}
+.social-message-tier-note strong{color:var(--pl-color-ink);font-size:12px}
+.social-message-tier-note span{color:var(--pl-color-muted);font-size:11px;line-height:1.5}
+.social-message-access-field,.social-message-price-field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--pl-color-border)}
+.social-message-access-field>span,.social-message-price-copy{display:grid;min-width:0;gap:4px}
+.social-message-access-field strong,.social-message-price-copy strong{color:var(--pl-color-ink);font-size:12px}
+.social-message-access-field small,.social-message-price-copy small{color:var(--pl-color-muted);font-size:10px;line-height:1.5}
+.social-message-access-field select{width:min(48%,210px);min-height:40px;padding:0 9px;border:1px solid var(--pl-color-border);border-radius:9px;background:var(--pl-color-surface);color:var(--pl-color-ink);font:inherit;font-size:11px}
+.social-message-price-input{display:grid;grid-template-columns:auto minmax(78px,105px);align-items:center;gap:5px 7px;flex:0 0 auto}
+.social-message-price-input>span{color:var(--pl-color-muted);font-size:11px;font-weight:700}
+.social-message-price-input input{width:100%;min-height:40px;box-sizing:border-box;padding:0 8px;border:1px solid var(--pl-color-border);border-radius:9px;background:var(--pl-color-surface);color:var(--pl-color-ink);font:inherit;font-size:12px;font-weight:750;text-align:right}
+.social-message-price-input>small{grid-column:2;color:var(--pl-color-muted);font-size:10px;text-align:right}
+.social-message-pricing-divider{height:1px;margin:4px 0;background:var(--pl-color-border)}
+.social-message-price-safety{margin:0;color:var(--pl-color-muted);font-size:10px;line-height:1.6}
+@media(max-width:380px){
+ .social-message-access-field{align-items:flex-start;flex-direction:column}
+ .social-message-access-field select{width:100%}
+ .social-message-price-field{align-items:flex-start}
+ .social-message-price-copy{flex:1}
+ .social-message-price-input{grid-template-columns:auto minmax(72px,88px)}
+}
