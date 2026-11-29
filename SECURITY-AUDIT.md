@@ -177,6 +177,16 @@ My PLUITS security workflow on commit `e33d91a21610df361528e62389b36ec13c82717c`
 
 The My PLUITS Pages deployment and Erlang workflow also completed successfully for that commit, including Erlang compilation/EUnit, Docker image build, WebSocket handshake and fail-closed invalid-token smoke test.
 
+### Responsive browser smoke verification
+- Added a Chromium-based Playwright viewport smoke test for 11 widths/heights spanning 320 px compact phones through 1280 px desktop/tablet layouts.
+- The latest run passed with no horizontal overflow or page-level JavaScript errors at all 11 tested viewport sizes.
+- This is a browser-layout smoke test only. It does not replace physical-device tests for iOS safe areas, Android keyboard/gesture insets, fold/unfold continuity, dynamic type, screen readers, battery, memory or native lifecycle.
+
+### Final Go backend verification after dependency and container hardening
+- Commit `c1c7549517cf1102d2eb4b7353e78cfb89f42fcc` completed Go unit/PostgreSQL integration tests, API and migration builds, Compose validation, hardened Docker target builds, govulncheck, CodeQL, Gitleaks and Trivy successfully.
+- The Trivy failure from the earlier run was corrected by explicit non-root USER directives and updated patched dependency versions.
+- The Rust media CI run completed `cargo audit`, tests and release build successfully after the bounded streaming-upload change.
+
 ## Required release gates
 
 1. Keep repositories and deployment configuration private where intended; complete a full-history secret scan and rotate exposed credentials.
