@@ -46,3 +46,10 @@ Menampilkan modul Koin pada profil pemilik akun, tepat setelah identitas profil 
 - Dompet Digital terlihat terkunci dengan ikon gembok.
 - Layout tidak menimbulkan horizontal overflow pada lebar 320–430px.
 - Tidak ada API, localStorage, IndexedDB, payment SDK, atau backend dependency baru.
+
+## Pembaruan visual & metode pembayaran (PROFILE-PREVIEW-003)
+- Ikon Koin kecil pada tombol Top Up berputar otomatis secara halus saat profil terbuka; animasi dinonaktifkan untuk preferensi reduced motion.
+- Setiap pilihan paket menampilkan ikon Koin proporsional di samping jumlahnya.
+- Dialog menampilkan pilihan metode pembayaran sebagai pratinjau terkunci: Virtual Account/transfer bank, QRIS, DANA, GoPay, OVO, dan ShopeePay.
+- Metode pembayaran adalah elemen non-interaktif berstatus terkunci; tidak ada deep link, checkout, atau klaim bahwa kanal sudah terintegrasi.
+- Profil pribadi menampilkan pintasan Dompet Digital dan Dompet Rupiah dengan ikon gembok; keduanya masih dalam pengembangan dan terpisah dari saldo Koin.

@@ -2409,3 +2409,37 @@
 .social-profile-wallet-feedback{padding:11px;border-radius:10px;background:var(--pl-color-canvas);color:var(--pl-color-ink);font-size:10px;line-height:1.5}
 .social-profile-wallet-feedback[hidden]{display:none}
 @media(max-width:360px){.social-profile-wallet{padding:11px}.social-profile-wallet-title h2{font-size:13px}.social-profile-wallet-title p{font-size:10px}.social-profile-wallet-actions button{font-size:10px}.social-profile-wallet-dialog-panel{padding:15px}.social-profile-wallet-package strong{font-size:13px}}
+
+/* WALLET-COIN-PROFILE-003 — animated Koin accents and locked payment previews. */
+.social-profile-wallet-topup{gap:7px!important}
+.social-profile-wallet-cta-coin{display:inline-grid;width:19px;height:19px;flex:0 0 19px;place-items:center}
+.social-profile-wallet-cta-coin .ui-icon{width:19px!important;height:19px!important;animation:pluits-coin-spin 2.8s linear infinite;transform-style:preserve-3d}
+.social-profile-wallet-package strong{display:flex;align-items:center;gap:7px;min-width:0}
+.social-profile-wallet-package-coin{display:inline-grid;width:23px;height:23px;flex:0 0 23px;place-items:center;border-radius:50%;background:var(--pl-color-brand-soft);color:var(--pl-color-brand)}
+.social-profile-wallet-package-coin .ui-icon{width:17px;height:17px}
+.social-profile-wallet-package-amount{font-size:15px;line-height:1.2}
+.social-profile-wallet-locked-icon .ui-icon{width:19px;height:19px}
+.social-profile-wallet-lock-label .ui-icon{width:13px;height:13px}
+.social-profile-wallet-payment-methods{display:grid;gap:10px}
+.social-profile-wallet-payment-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.social-profile-wallet-payment-heading strong{font-size:12px;color:var(--pl-color-ink)}
+.social-profile-wallet-payment-heading small{font-size:9px;color:var(--pl-color-muted);white-space:nowrap}
+.social-profile-wallet-payment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.social-profile-wallet-payment-method{display:flex;min-width:0;min-height:57px;align-items:center;gap:8px;padding:8px;border:1px solid var(--pl-color-border);border-radius:10px;background:var(--pl-color-canvas);opacity:.78}
+.social-profile-wallet-payment-method>span:nth-child(2){display:grid;gap:2px;min-width:0;flex:1}
+.social-profile-wallet-payment-method>span:nth-child(2) strong{font-size:10px;color:var(--pl-color-ink);white-space:nowrap}
+.social-profile-wallet-payment-method>span:nth-child(2) small{font-size:8px;color:var(--pl-color-muted)}
+.social-profile-wallet-payment-method>.ui-icon{width:13px;height:13px;flex:0 0 13px;color:var(--pl-color-muted)}
+.social-profile-wallet-payment-mark{display:grid;width:29px;height:29px;flex:0 0 29px;place-items:center;border-radius:8px;background:var(--pl-color-surface);font-size:11px;font-weight:900;color:var(--pl-color-ink)}
+.social-profile-wallet-payment-mark .ui-icon{width:18px;height:18px}
+.social-profile-wallet-payment-mark.is-bank{background:#e9eef6;color:#435b80;font-size:9px}
+.social-profile-wallet-payment-mark.is-qris{background:#f0edf8;color:#68519b}
+.social-profile-wallet-payment-mark.is-dana{background:#e8f1ff;color:#1670c5}
+.social-profile-wallet-payment-mark.is-gopay{background:#e7f4ff;color:#0878c9}
+.social-profile-wallet-payment-mark.is-ovo{background:#f0eafa;color:#6842a0}
+.social-profile-wallet-payment-mark.is-spay{background:#fff0e9;color:#c75c32}
+.social-profile-wallet-payment-caption{margin:0;color:var(--pl-color-muted);font-size:9px;line-height:1.5}
+.social-profile-wallet-locked+.social-profile-wallet-locked{margin-top:-4px}
+@keyframes pluits-coin-spin{0%{transform:perspective(80px) rotateY(0deg)}100%{transform:perspective(80px) rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.social-profile-wallet-cta-coin .ui-icon{animation:none}}
+@media(max-width:360px){.social-profile-wallet-payment-method{gap:6px;padding:7px}.social-profile-wallet-payment-mark{width:26px;height:26px;flex-basis:26px}.social-profile-wallet-payment-method>span:nth-child(2) strong{font-size:9px}}
