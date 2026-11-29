@@ -70,29 +70,31 @@ Menampilkan modul Koin pada profil pemilik akun, tepat setelah identitas profil 
 - Saldo dan tombol Top Up tetap menjadi elemen yang langsung terlihat pada kartu profil; rincian metode dan jumlah kustom muncul setelah dialog Top Up dibuka.
 - Semua perubahan tetap simulasi lokal sementara; tidak ada pembayaran, penagihan, atau penyimpanan saldo produksi.
 
-## Riwayat transaksi dan alur Dompet Rupiah (PROFILE-PREVIEW-005)
-### Kategori riwayat
-- **Top Up** — pembelian Koin melalui kanal pembayaran.
+## Pemisahan riwayat Koin dan Dompet (PROFILE-PREVIEW-006)
+### Riwayat Koin
+- **Top Up Koin** — pembelian Koin melalui kanal pembayaran.
 - **Koin Masuk** — transfer Koin dari teman yang sudah terhubung sebagai teman PLUITS.
 - **Koin Keluar** — Koin yang dikirim ke teman.
-- **Konversi Koin** — penukaran Koin menjadi saldo Rupiah di Dompet Rupiah.
-- **Penarikan Dana** — penarikan saldo Rupiah dari Dompet Rupiah ke rekening/metode pencairan yang didukung.
-### Status transaksi
-- **Diproses** — menunggu konfirmasi pembayaran, transfer, konversi, atau penarikan.
-- **Berhasil** — transaksi terkonfirmasi dan perubahan saldo sudah dibukukan.
-- **Gagal** — transaksi gagal; saldo tidak boleh berkurang permanen.
-- **Dibatalkan** — transaksi dihentikan sebelum selesai.
-- **Dikembalikan** — dana/Koin yang sebelumnya terdebit telah dikreditkan kembali.
-### Detail dan pencatatan
-- Setiap catatan memiliki jenis, ikon arah, nominal dan satuan, waktu, status, pihak terkait/metode, serta nomor referensi unik.
-- Riwayat bersumber dari ledger backend yang immutable; koreksi dilakukan melalui transaksi reversal/refund baru, bukan menghapus atau mengubah jejak transaksi lama.
-- Pembaruan status pembayaran dan penarikan harus berasal dari webhook/callback tervalidasi dan pembaruan backend real-time; UI tidak boleh menyimpulkan status hanya dari redirect aplikasi pembayaran.
+- **Konversi Koin** — proses mengubah Koin yang memenuhi syarat menjadi saldo Rupiah dan mengkreditkannya ke Dompet PLUITS.
+- Riwayat Koin tidak menampilkan Withdraw/Penarikan Dana, Transfer Rupiah, atau pembayaran Dompet.
+
+### Dompet PLUITS dan Riwayat Dompet
+- Dompet PLUITS ditampilkan aktif pada profil pemilik akun sebagai rancangan front-end, dengan ringkasan Saldo Rupiah dan pintasan **Withdraw**, **Transfer**, serta **Top Up**.
+- **Riwayat Dompet** mencatat aktivitas Rupiah: hasil kredit **Konversi Koin**, **Withdraw**, **Transfer**, **Top Up**, dan **Pembayaran**.
+- Withdraw adalah aktivitas keluar dari saldo Dompet PLUITS menuju rekening/metode pencairan; statusnya hanya berada di Riwayat Dompet.
+- Transfer adalah perpindahan saldo Rupiah ke pengguna lain; pembayaran adalah penggunaan saldo Dompet untuk transaksi PLUITS.
+- Tombol dan riwayat saat ini hanya ilustrasi UX/front-end. Tidak ada saldo Rupiah produksi, transaksi, penagihan, atau penyimpanan permanen.
+- Contoh riwayat pada UI merupakan data ilustrasi terpisah dari saldo awal; tidak boleh dianggap transaksi atau saldo sungguhan.
+
+### Status dan keamanan transaksi kelak
+- **Diproses**, **Berhasil**, **Gagal**, **Dibatalkan**, dan **Dikembalikan** berlaku pada transaksi di ledger yang sesuai.
+- Setiap catatan memiliki jenis, arah, nominal dan satuan, waktu, status, pihak/metode terkait, serta nomor referensi unik.
+- Riwayat bersumber dari ledger backend immutable; koreksi dilakukan melalui transaksi reversal/refund baru, bukan menghapus jejak lama.
+- Pembaruan status pembayaran dan penarikan harus berasal dari webhook/callback tervalidasi dan pembaruan backend real-time.
+- Rasio konversi Koin ke Rupiah, biaya, batas, kelayakan Koin Gift, verifikasi identitas, dan ketentuan pencairan belum ditetapkan. Kurs pembelian Koin Rp1.000/Koin tidak otomatis menjadi kurs konversi atau penarikan.
 - Koin Masuk/Keluar hanya dapat ditransfer antar akun yang sudah saling berteman; wajib ada konfirmasi penerima dan pencegahan transfer ganda.
-### Alur Koin ke Rupiah
-- **Konversi Koin** memindahkan nilai yang memenuhi syarat dari saldo Koin ke **Saldo Rupiah** di **Dompet Rupiah**.
-- Pengguna kemudian mengajukan **Penarikan Dana** dari Dompet Rupiah ke rekening/metode pencairan terverifikasi.
-- Konversi dan penarikan adalah dua transaksi berbeda, masing-masing memiliki biaya, batas, status, dan nomor referensi tersendiri jika kelak diberlakukan.
-- Rasio konversi, biaya, minimum/maksimum, kelayakan Koin Gift, verifikasi identitas, dan ketentuan pencairan harus ditetapkan sebelum fitur uang nyata diaktifkan.
-### Status implementasi
-- UI saat ini hanya menampilkan contoh data simulasi untuk memperlihatkan kategori dan status; contoh tersebut tidak mengubah saldo.
-- Belum ada transfer antar teman, konversi uang nyata, penarikan, gateway pembayaran, atau sinkronisasi real-time produksi.
+
+### Batas implementasi
+- Dompet PLUITS diaktifkan hanya pada tampilan front-end untuk mematangkan struktur, navigasi, hierarki, status, dan responsivitas UX.
+- Belum ada transfer Rupiah, konversi uang nyata, penarikan, gateway pembayaran, atau sinkronisasi real-time produksi.
+- Modul Koin dan Dompet tetap hanya tampil pada profil pemilik akun; profil publik pengguna lain tidak boleh menampilkan saldo/riwayat pribadi.
