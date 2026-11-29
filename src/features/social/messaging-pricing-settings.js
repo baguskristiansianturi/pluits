@@ -36,7 +36,7 @@ export function renderMessagingPricingSettings({ level = 'regular', pricing = {}
   const field = (name, title, description, min, max, value, suffix) => `
     <label class="social-message-price-field">
       <span class="social-message-price-copy"><strong>${title}</strong><small>${description}</small></span>
-      <span class="social-message-price-input"><span>Rp</span><input type="number" name="${name}" min="${min}" max="${max}" step="500" value="${escapeHtml(value)}" inputmode="numeric" required /><small>${suffix}</small></span>
+      <span class="social-message-price-input"><span>Rp</span><input type="number" name="${name}" min="${min}" max="${max}" step="1" value="${escapeHtml(value)}" inputmode="numeric" required /><small>${suffix}</small></span>
     </label>`;
   const messageLimitText = policy.higherTierNeedsPolicy
     ? 'Batas minimum untuk level ini akan mengikuti kebijakan level PLUITS yang ditetapkan.'
