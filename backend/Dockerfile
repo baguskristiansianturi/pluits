@@ -13,12 +13,15 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/email-w
 FROM gcr.io/distroless/static-debian12:nonroot AS api
 COPY --from=builder --chown=nonroot:nonroot /out/api /api
 EXPOSE 8080
+USER nonroot:nonroot
 ENTRYPOINT ["/api"]
 
 FROM gcr.io/distroless/static-debian12:nonroot AS migrate
 COPY --from=builder --chown=nonroot:nonroot /out/migrate /migrate
+USER nonroot:nonroot
 ENTRYPOINT ["/migrate"]
 
 FROM gcr.io/distroless/static-debian12:nonroot AS email-worker
 COPY --from=builder --chown=nonroot:nonroot /out/email-worker /email-worker
+USER nonroot:nonroot
 ENTRYPOINT ["/email-worker"]
