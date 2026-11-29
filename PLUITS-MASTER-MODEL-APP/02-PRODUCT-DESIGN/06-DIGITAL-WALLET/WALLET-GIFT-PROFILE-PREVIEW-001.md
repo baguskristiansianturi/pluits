@@ -60,3 +60,12 @@ Menampilkan modul Koin pada profil pemilik akun, tepat setelah identitas profil 
 - Dialog menampilkan pilihan metode pembayaran sebagai pratinjau terkunci: Virtual Account/transfer bank, QRIS, DANA, GoPay, OVO, dan ShopeePay.
 - Metode pembayaran adalah elemen non-interaktif berstatus terkunci; tidak ada deep link, checkout, atau klaim bahwa kanal sudah terintegrasi.
 - Profil pribadi menampilkan pintasan Dompet Digital dan Dompet Rupiah dengan ikon gembok; keduanya masih dalam pengembangan dan terpisah dari saldo Koin.
+
+## Pembaruan Top Up ringkas & jumlah kustom (PROFILE-PREVIEW-004)
+- Tampilan metode pembayaran utama hanya dua kartu sejajar: Virtual Account di kiri dan QRIS di kanan.
+- Setelah kedua kartu terdapat garis pemisah tipis dan baris “Metode pembayaran lainnya” yang dapat dibuka/tutup dengan transisi lembut.
+- DANA, GoPay, OVO, dan ShopeePay berada di panel tambahan; seluruh metode tetap terkunci pada prototipe ini.
+- Pengguna dapat memilih paket Koin yang tersedia atau mengetik jumlah Koin sendiri.
+- Jumlah kustom menerima bilangan bulat 1–1.000.000 Koin; ringkasan Rupiah dihitung otomatis pada kurs pratinjau Rp1.000/Koin.
+- Saldo dan tombol Top Up tetap menjadi elemen yang langsung terlihat pada kartu profil; rincian metode dan jumlah kustom muncul setelah dialog Top Up dibuka.
+- Semua perubahan tetap simulasi lokal sementara; tidak ada pembayaran, penagihan, atau penyimpanan saldo produksi.
