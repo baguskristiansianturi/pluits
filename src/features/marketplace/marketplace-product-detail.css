@@ -648,3 +648,24 @@
   .mpd-page .mpd-variant-top-row .mpd-stock-value,
   .mpd-page .mpd-variant-top-row .mpd-option-group--size .mpd-variant-option{min-height:38px}
 }
+
+
+/* Keep all three variant controls explicitly visible in the product detail */
+.mpd-page .mpd-variant-top-row>.mpd-option-group--model,
+.mpd-page .mpd-variant-top-row>.mpd-option-group--size,
+.mpd-page .mpd-variant-top-row>.mpd-option-group--stock{
+  display:grid!important;
+  position:relative!important;
+  visibility:visible!important;
+  opacity:1!important;
+  min-width:0!important;
+}
+.mpd-page .mpd-variant-top-row>.mpd-option-group--model .mpd-model-select,
+.mpd-page .mpd-variant-top-row>.mpd-option-group--size .mpd-variant-options,
+.mpd-page .mpd-variant-top-row>.mpd-option-group--stock .mpd-stock-value{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.mpd-page .mpd-variant-top-row>.mpd-option-group--size .mpd-variant-options{flex-wrap:nowrap!important}
+.mpd-page .mpd-variant-picker>.mpd-option-group--color{display:grid!important}
