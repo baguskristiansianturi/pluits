@@ -94,10 +94,9 @@
 .mp-home .mp-card-image{position:relative;isolation:isolate;flex:0 0 auto;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#f7f8f6}
 .mp-home .mp-card-image.has-no-image{background:linear-gradient(135deg,#f7f8f6,#eef1ed)}
 .mp-home .mp-card-image.has-no-image:after{position:absolute;inset:auto 0 12px;content:"Visual produk";color:#9aa39c;font-size:9px;text-align:center;letter-spacing:.04em}
-.mp-home .mp-card-photo-link{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;overflow:hidden}
+.mp-home .mp-card-photo-link{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit}
 .mp-home .mp-card-photo-link img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s ease}
-.mp-home .mp-card-photo-link>.mp-product-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;object-fit:cover;object-position:center;background:transparent;opacity:1;visibility:visible}
-.mp-home .mp-card--electronics .mp-card-photo-link>.mp-product-photo{object-fit:contain;padding:9%}
+.mp-home .mp-card-photo-link>.mp-product-photo{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:inherit;object-fit:cover;object-position:center;background:transparent;opacity:1;visibility:visible}
 .mp-home .mp-card-discount{position:absolute;z-index:2;left:8px;bottom:8px;padding:5px 7px;background:#fff;color:#202a27;font-size:9px;font-weight:800;line-height:1}
 .mp-home .mp-wish{position:absolute;z-index:3;top:8px;right:8px;display:grid;width:30px;height:30px;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#27352e;cursor:pointer;transition:color .18s ease,transform .18s ease}
 .mp-home .mp-wish .ui-icon{width:16px;height:16px}
