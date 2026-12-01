@@ -823,38 +823,62 @@
 }
 
 
-/* Final product-cover and color-variant layout safeguard */
-/* Preserve the existing gallery frame dimensions; only fit the full cover image inside it. */
+/* Preserve the gallery frame; fit the complete product image inside it. */
 .mpd-page .mpd-main-image>img{
   object-fit:contain!important;
   object-position:center center!important;
 }
+
+/* Compact horizontal color chips: swatch left, label right, each softly bordered. */
 .mpd-page .mpd-color-picker,
 .mpd-page .mpd-color-picker .mpd-option-group--color{
   display:block!important;
   width:100%!important;max-width:100%!important;min-width:0!important;
 }
 .mpd-page .mpd-color-picker .mpd-option-group--color>.mpd-variant-heading{
-  display:flex!important;width:100%!important;margin:0 0 8px!important;
+  display:flex!important;width:100%!important;margin:0 0 7px!important;
 }
 .mpd-page .mpd-color-picker .mpd-color-rail{
-  display:block!important;width:100%!important;max-width:100%!important;
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
   overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;
 }
+.mpd-page .mpd-color-picker .mpd-color-rail::-webkit-scrollbar{display:none}
 .mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-options{
   display:flex!important;width:max-content!important;min-width:100%!important;
-  flex-wrap:nowrap!important;align-items:flex-start!important;gap:12px!important;
+  flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;
+  padding:1px 1px 4px!important;
 }
 .mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-option{
-  display:flex!important;flex:0 0 48px!important;flex-direction:column!important;
+  display:inline-flex!important;flex:0 0 auto!important;flex-direction:row!important;
   align-items:center!important;justify-content:flex-start!important;
-  min-width:48px!important;min-height:0!important;gap:5px!important;
-  padding:3px 2px 5px!important;background:transparent!important;
+  gap:6px!important;min-width:0!important;min-height:33px!important;
+  padding:5px 9px!important;margin:0!important;
+  border:1px solid #e3e7e4!important;border-radius:8px!important;
+  background:#fff!important;white-space:nowrap!important;
+  scroll-snap-align:start;
+}
+.mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-option.is-active{
+  border-color:#789b8a!important;background:#f5f9f6!important;
+  box-shadow:inset 0 0 0 1px #789b8a!important;
 }
 .mpd-page .mpd-color-picker .mpd-color-rail .mpd-color-swatch{
-  width:25px!important;height:25px!important;flex:0 0 25px!important;
+  display:block!important;width:17px!important;height:17px!important;
+  flex:0 0 17px!important;border-radius:50%!important;
+  border:1px solid rgba(25,35,29,.15)!important;
 }
 .mpd-page .mpd-color-picker .mpd-color-rail .mpd-option-label{
-  display:block!important;max-width:100%;font-size:10px!important;
-  line-height:1.2;text-align:center!important;white-space:nowrap;
+  display:block!important;max-width:none!important;
+  font-size:11px!important;line-height:1.1!important;
+  text-align:left!important;white-space:nowrap!important;
+}
+@media(max-width:380px){
+  .mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-options{gap:6px!important}
+  .mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-option{
+    min-height:31px!important;padding:4px 8px!important;gap:5px!important;
+  }
+  .mpd-page .mpd-color-picker .mpd-color-rail .mpd-color-swatch{
+    width:16px!important;height:16px!important;flex-basis:16px!important;
+  }
+  .mpd-page .mpd-color-picker .mpd-color-rail .mpd-option-label{font-size:10px!important}
 }
