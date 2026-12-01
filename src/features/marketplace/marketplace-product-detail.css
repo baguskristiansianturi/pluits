@@ -669,3 +669,27 @@
 }
 .mpd-page .mpd-variant-top-row>.mpd-option-group--size .mpd-variant-options{flex-wrap:nowrap!important}
 .mpd-page .mpd-variant-picker>.mpd-option-group--color{display:grid!important}
+
+
+/* Variant dropdowns float above the page flow and never push lower content */
+.mpd-page .mpd-option-group--model{
+  position:relative!important;
+  align-self:start;
+}
+.mpd-page .mpd-model-menu{
+  position:absolute!important;
+  top:calc(100% + 4px)!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  max-height:min(42vh,260px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  z-index:30!important;
+  margin:0!important;
+  box-sizing:border-box;
+  box-shadow:0 10px 26px rgba(25,43,33,.16);
+}
+.mpd-page .mpd-model-menu[hidden]{display:none!important}
+.mpd-page .mpd-variant-top-row{position:relative;z-index:2}
+.mpd-page .mpd-option-group--model:has(.mpd-model-menu:not([hidden])){z-index:31}
