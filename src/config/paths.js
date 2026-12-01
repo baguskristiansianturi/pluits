@@ -46,3 +46,7 @@ export function routeHref(route) {
   const slug = APP_ROUTES[route];
   return BASE_PATH + (slug ? slug + '/' : '');
 }
+export function marketplaceProductHref(productId) {
+  const id = encodeURIComponent(String(productId));
+  return routeHref('marketplace') + 'product/' + id + '/';
+}
