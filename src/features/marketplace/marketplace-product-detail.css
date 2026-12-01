@@ -284,3 +284,37 @@
  .mpd-option-group--size .mpd-variant-option{min-width:39px}
  .mpd-main-image{aspect-ratio:1/1;border-radius:7px}
 }
+
+
+/* Compact, dependent variant layout for one-hand mobile selection */
+.mpd-variant-picker{gap:9px;margin:10px 0 12px;padding:0}
+.mpd-option-group{gap:5px;min-width:0}
+.mpd-option-group+.mpd-option-group{padding-top:7px}
+.mpd-variant-heading{margin:0 0 1px}
+.mpd-variant-heading strong{font-size:10px}
+.mpd-variant-heading>span{font-size:9px}
+.mpd-option-group--model .mpd-variant-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mpd-option-group--model .mpd-variant-option{min-height:36px;padding:6px 8px}
+.mpd-option-group--size,.mpd-option-group--color{display:inline-grid;width:calc(50% - 5px);vertical-align:top;align-content:start}
+.mpd-option-group--size{margin-right:6px}
+.mpd-option-group--size+.mpd-option-group--color{padding-top:7px;border-top:1px solid #f0f2f0}
+.mpd-option-group--size .mpd-variant-options,.mpd-option-group--color .mpd-variant-options{display:flex;flex-wrap:wrap;gap:5px}
+.mpd-option-group--size .mpd-variant-option,.mpd-option-group--color .mpd-variant-option{min-width:0;min-height:31px;padding:5px 7px;gap:4px;font-size:9px}
+.mpd-option-group--size .mpd-option-stock,.mpd-option-group--color .mpd-option-stock{display:none}
+.mpd-option-stock{font-size:8px}
+.mpd-variant-option:disabled,.mpd-variant-option.is-unavailable{opacity:.38;cursor:not-allowed;background:#f7f8f7;text-decoration:line-through}
+.mpd-stock-line{min-height:13px;margin-top:0;font-size:9px}
+.mpd-main-image{background:#f7f8f6}
+.mpd-main-image>img{object-fit:contain}
+@media(max-width:760px){
+ .mpd-variant-picker{gap:8px;margin:8px 0 10px}
+ .mpd-option-group{gap:4px}
+ .mpd-option-group+.mpd-option-group{padding-top:6px}
+ .mpd-variant-heading strong{font-size:10px}
+ .mpd-option-group--model .mpd-variant-option{min-height:34px;padding:5px 7px}
+ .mpd-option-group--size,.mpd-option-group--color{width:calc(50% - 4px)}
+ .mpd-option-group--size{margin-right:4px}
+ .mpd-option-group--size .mpd-variant-option,.mpd-option-group--color .mpd-variant-option{min-height:29px;padding:4px 6px;font-size:8px}
+ .mpd-option-stock{font-size:7px;padding-left:5px}
+ .mpd-main-image>img{object-fit:contain}
+}
