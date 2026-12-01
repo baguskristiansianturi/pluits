@@ -746,3 +746,65 @@
   .mpd-page .mpd-color-rail .mpd-variant-options{gap:7px}
   .mpd-page .mpd-color-rail .mpd-variant-option{gap:4px;padding-right:3px;padding-left:3px}
 }
+
+
+/* Browsing first: color sits directly below price; size/model stay in purchase stage */
+.mpd-page .mpd-variant-picker.mpd-color-picker{
+  margin:7px 0 13px!important;padding:0!important;border:0!important;
+}
+.mpd-page .mpd-color-picker .mpd-option-group--color{
+  display:grid!important;grid-template-columns: minmax(0,auto) minmax(0,1fr)!important;
+  align-items:center;column-gap:9px;width:100%;min-width:0;margin:0!important;
+  padding:0!important;border:0!important;
+}
+.mpd-page .mpd-color-picker .mpd-option-group--color>.mpd-variant-heading{
+  margin:0!important;justify-content:flex-start;white-space:nowrap;
+}
+.mpd-page .mpd-color-picker .mpd-option-group--color>.mpd-variant-heading strong{
+  font-size:11px;
+}
+.mpd-page .mpd-color-picker .mpd-color-rail{
+  min-width:0;width:100%;padding:2px 1px 5px;overflow-x:auto;overflow-y:hidden;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.mpd-page .mpd-color-picker .mpd-color-rail::-webkit-scrollbar{display:none}
+.mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-options{
+  display:flex!important;width:max-content;min-width:100%;flex-wrap:nowrap!important;
+  align-items:center;gap:9px;
+}
+.mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-option{
+  flex:0 0 auto;min-height:34px;padding:4px 5px;gap:5px;white-space:nowrap;
+}
+.mpd-page .mpd-color-picker .mpd-color-swatch{width:18px;height:18px;flex-basis:18px}
+.mpd-page .mpd-purchase-variants{
+  margin:15px 0 12px!important;padding:12px 0 0!important;
+  border-top:1px solid #edf0ed!important;
+}
+.mpd-purchase-variants-heading{
+  margin:0 0 9px;color:#526258;font-size:11px;font-weight:750;
+}
+.mpd-page .mpd-purchase-variants .mpd-variant-top-row{
+  display:grid!important;grid-template-columns:minmax(0,30fr) minmax(0,50fr) minmax(0,20fr)!important;
+  gap:5px;align-items:start;
+}
+.mpd-page .mpd-purchase-variants .mpd-option-group{min-width:0;padding-right:3px!important}
+.mpd-page .mpd-purchase-variants .mpd-option-group--size .mpd-variant-options{
+  display:flex;flex-wrap:nowrap!important;gap:4px;
+}
+.mpd-page .mpd-purchase-variants .mpd-option-group--size .mpd-variant-option{
+  min-width:0;min-height:38px;flex:1 1 0;justify-content:center;padding:4px 3px;
+  font-size:11px;
+}
+.mpd-page .mpd-purchase-variants .mpd-option-group--model .mpd-model-select{
+  width:100%;min-height:38px;
+}
+.mpd-page .mpd-purchase-variants .mpd-option-group--stock .mpd-stock-value{
+  min-height:38px;display:flex;align-items:center;justify-content:center;
+  color:#405248;font-size:11px;font-weight:750;
+}
+@media(max-width:380px){
+ .mpd-page .mpd-color-picker .mpd-option-group--color{column-gap:7px}
+ .mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-options{gap:6px}
+ .mpd-page .mpd-purchase-variants .mpd-variant-top-row{grid-template-columns:minmax(0,28fr) minmax(0,52fr) minmax(0,20fr)!important}
+ .mpd-page .mpd-purchase-variants .mpd-option-group--size .mpd-variant-option{font-size:10px}
+}
