@@ -458,3 +458,42 @@
  .mpd-option-group--color .mpd-variant-option{flex-basis:44px;min-width:44px}
  .mpd-option-group--color .mpd-color-swatch{width:27px;height:27px}
 }
+
+
+/* Proportional variant row: model 40%, size 40%, stock 20%; colors below */
+.mpd-variant-top-row{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr);
+  gap:8px;
+  align-items:start;
+}
+.mpd-option-group--stock{
+  display:grid;
+  min-width:0;
+  gap:5px;
+  margin:0;
+  padding:0!important;
+  border:0!important;
+}
+.mpd-stock-value{
+  display:flex;
+  min-height:34px;
+  align-items:center;
+  justify-content:center;
+  padding:5px 3px;
+  border:1px solid #e4eae5;
+  border-radius:6px;
+  background:#f8faf8;
+  color:#64736a;
+  font-size:11px;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+.mpd-option-group--stock .mpd-variant-heading strong{white-space:nowrap}
+.mpd-variant-picker>.mpd-option-group--color{grid-column:1/-1}
+.mpd-stock-line{display:none!important}
+@media(max-width:760px){
+  .mpd-variant-top-row{grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr);gap:6px}
+  .mpd-stock-value{min-height:34px;padding:4px 2px;font-size:10px}
+  .mpd-option-group--stock .mpd-variant-heading strong{font-size:10px}
+}
