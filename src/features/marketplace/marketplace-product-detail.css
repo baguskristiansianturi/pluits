@@ -693,3 +693,56 @@
 .mpd-page .mpd-model-menu[hidden]{display:none!important}
 .mpd-page .mpd-variant-top-row{position:relative;z-index:2}
 .mpd-page .mpd-option-group--model:has(.mpd-model-menu:not([hidden])){z-index:31}
+
+
+/* Product variants: 30 / 50 / 20 columns and inline swipeable color rail */
+.mpd-page .mpd-variant-top-row{
+  grid-template-columns:minmax(0,30fr) minmax(0,50fr) minmax(0,20fr)!important;
+}
+.mpd-page .mpd-variant-top-row>.mpd-option-group{padding-right:5px!important}
+.mpd-page .mpd-variant-top-row>.mpd-option-group:last-child{padding-right:0!important}
+.mpd-page .mpd-variant-picker>.mpd-option-group--color{
+  display:grid!important;
+  grid-template-columns:minmax(0,25%) minmax(0,1fr);
+  align-items:center;
+  column-gap:7px;
+  width:100%!important;
+  min-width:0!important;
+  margin-top:11px!important;
+  padding:10px 5px 4px!important;
+  border-top:1px solid #f0f2f0;
+  box-sizing:border-box;
+}
+.mpd-page .mpd-option-group--color>.mpd-variant-heading{
+  margin:0!important;
+  min-width:0;
+  justify-content:flex-start;
+}
+.mpd-page .mpd-color-rail{
+  width:100%;min-width:0;max-width:100%;
+  overflow-x:auto;overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:2px 5px 5px;
+  box-sizing:border-box;
+}
+.mpd-page .mpd-color-rail::-webkit-scrollbar{display:none}
+.mpd-page .mpd-color-rail .mpd-variant-options{
+  display:flex!important;width:max-content;min-width:100%;
+  flex-wrap:nowrap!important;align-items:center;gap:12px;
+}
+.mpd-page .mpd-color-rail .mpd-variant-option{
+  display:inline-flex;flex:0 0 auto;min-height:34px;
+  gap:6px;padding:4px 5px;white-space:nowrap;
+}
+.mpd-page .mpd-color-rail .mpd-color-swatch{width:17px;height:17px;flex-basis:17px}
+@media(max-width:380px){
+  .mpd-page .mpd-variant-top-row>.mpd-option-group{padding-right:3px!important}
+  .mpd-page .mpd-variant-picker>.mpd-option-group--color{
+    grid-template-columns:minmax(0,24%) minmax(0,1fr);
+    column-gap:5px;padding-right:3px!important;padding-left:3px!important;
+  }
+  .mpd-page .mpd-color-rail .mpd-variant-options{gap:7px}
+  .mpd-page .mpd-color-rail .mpd-variant-option{gap:4px;padding-right:3px;padding-left:3px}
+}
