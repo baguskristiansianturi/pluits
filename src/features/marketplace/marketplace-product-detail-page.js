@@ -36,6 +36,11 @@ export function mountMarketplaceProductPage({root,productId}={}){
  const toast=root.querySelector('.mpd-toast');
  const showToast=message=>{toast.textContent=message;toast.hidden=false;};
  let selectedVariant=product.variants?.[0]||null;let activeMediaIndex=0;renderGallery(root,product,selectedVariant,activeMediaIndex);
+ const mainMedia=root.querySelector('[data-main-media]');let swipeStart=null;
+ const showMedia=(next)=>{const list=productMedia(product,selectedVariant);if(list.length<2)return;activeMediaIndex=(next+list.length)%list.length;renderGallery(root,product,selectedVariant,activeMediaIndex);};
+ mainMedia?.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'||event.target.closest('video,button'))return;swipeStart={x:event.clientX,y:event.clientY};},{passive:true});
+ mainMedia?.addEventListener('pointerup',event=>{if(!swipeStart)return;const dx=event.clientX-swipeStart.x;const dy=event.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25)showMedia(activeMediaIndex+(dx<0?1:-1));},{passive:true});
+ mainMedia?.addEventListener('pointercancel',()=>{swipeStart=null;},{passive:true});
  root.addEventListener('click',event=>{
   const variantButton=event.target.closest('[data-variant]');if(variantButton){const index=Number(variantButton.dataset.variant);selectedVariant=product.variants?.[index]||null;activeMediaIndex=0;root.querySelectorAll('[data-variant]').forEach(button=>{const active=button===variantButton;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});const label=root.querySelector('[data-variant-label]');if(label&&selectedVariant)label.textContent=selectedVariant.label;renderGallery(root,product,selectedVariant,activeMediaIndex);return;}
   const mediaButton=event.target.closest('[data-media]');if(mediaButton){activeMediaIndex=Number(mediaButton.dataset.media);renderGallery(root,product,selectedVariant,activeMediaIndex);return;}

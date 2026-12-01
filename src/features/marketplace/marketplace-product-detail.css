@@ -227,3 +227,9 @@
 .mpd-variant-option.is-active{border-color:#27866c;background:#f4faf6;color:#285b47;box-shadow:inset 0 0 0 1px rgba(39,134,108,.08)}
 .mpd-color-swatch{width:15px;height:15px;flex:0 0 15px;border:1px solid rgba(45,60,50,.16);border-radius:50%;background:var(--swatch)}
 @media(max-width:760px){.mpd-gallery-thumbs{gap:7px;margin-top:7px}.mpd-gallery-thumb{width:58px;height:58px;flex-basis:58px}.mpd-variant-picker{margin:10px 0 12px;padding-top:9px}.mpd-variant-options{gap:6px}.mpd-variant-option{min-height:32px;padding:4px 8px;font-size:9px}}
+
+/* Main product image is the primary swipe surface */
+.mpd-main-image{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.mpd-main-image:active{cursor:grabbing}
+.mpd-main-image>img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.mpd-main-image>video{touch-action:pan-y}
