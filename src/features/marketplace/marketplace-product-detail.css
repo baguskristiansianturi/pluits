@@ -821,3 +821,48 @@
  .mpd-page .mpd-purchase-variants .mpd-variant-top-row{grid-template-columns:minmax(0,28fr) minmax(0,52fr) minmax(0,20fr)!important}
  .mpd-page .mpd-purchase-variants .mpd-option-group--size .mpd-variant-option{font-size:10px}
 }
+
+
+/* Final product-cover and color-variant layout safeguard */
+.mpd-page .mpd-main-image{
+  aspect-ratio:4/5!important;
+  min-height:0;
+  background:#f7f8f6!important;
+}
+.mpd-page .mpd-main-image>img{
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+.mpd-page .mpd-color-picker,
+.mpd-page .mpd-color-picker .mpd-option-group--color{
+  display:block!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+}
+.mpd-page .mpd-color-picker .mpd-option-group--color>.mpd-variant-heading{
+  display:flex!important;width:100%!important;margin:0 0 8px!important;
+}
+.mpd-page .mpd-color-picker .mpd-color-rail{
+  display:block!important;width:100%!important;max-width:100%!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+}
+.mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-options{
+  display:flex!important;width:max-content!important;min-width:100%!important;
+  flex-wrap:nowrap!important;align-items:flex-start!important;gap:12px!important;
+}
+.mpd-page .mpd-color-picker .mpd-color-rail .mpd-variant-option{
+  display:flex!important;flex:0 0 48px!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-start!important;
+  min-width:48px!important;min-height:0!important;gap:5px!important;
+  padding:3px 2px 5px!important;background:transparent!important;
+}
+.mpd-page .mpd-color-picker .mpd-color-rail .mpd-color-swatch{
+  width:25px!important;height:25px!important;flex:0 0 25px!important;
+}
+.mpd-page .mpd-color-picker .mpd-color-rail .mpd-option-label{
+  display:block!important;max-width:100%;font-size:10px!important;
+  line-height:1.2;text-align:center!important;white-space:nowrap;
+}
+@media(max-width:760px){
+  .mpd-page .mpd-main-image{aspect-ratio:4/5!important}
+}
