@@ -426,3 +426,35 @@
   .mpd-option-group--color .mpd-variant-option{flex-basis:45px;min-width:45px}
   .mpd-option-group--color .mpd-color-swatch{width:27px;height:27px}
 }
+
+
+/* Reusable model dropdown, direct size choices, swipeable color rail */
+.mpd-variant-picker{display:grid;gap:10px;margin:11px 0 13px}
+.mpd-variant-top-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.mpd-option-group--model,.mpd-option-group--size{display:grid;min-width:0;gap:5px;margin:0;padding:0!important;border:0!important}
+.mpd-model-select{display:flex;width:100%;min-height:36px;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid #e4eae5;border-radius:6px;background:#fff;color:#405248;font-size:10px;font-weight:700;text-align:left;cursor:pointer}
+.mpd-model-select .ui-icon{width:14px;height:14px;color:#7d8a81}
+.mpd-model-menu{position:relative;z-index:4;display:grid;gap:3px;margin-top:-1px;padding:5px;border:1px solid #e4eae5;border-radius:6px;background:#fff;box-shadow:0 8px 20px rgba(32,55,40,.09)}
+.mpd-model-menu[hidden]{display:none!important}
+.mpd-model-menu button{min-height:32px;padding:6px 8px;border:0;border-radius:4px;background:#fff;color:#526157;font-size:10px;text-align:left;cursor:pointer}
+.mpd-model-menu button.is-active{background:#eff7f1;color:#23765d;font-weight:750}
+.mpd-option-group--size .mpd-variant-options{display:flex;flex-wrap:nowrap;gap:5px}
+.mpd-option-group--size .mpd-variant-option{display:grid;flex:1 1 0;min-width:0;min-height:36px;justify-content:center;padding:5px 3px;font-size:10px}
+.mpd-option-group--color{display:grid;min-width:0;gap:5px;margin:0;padding-top:9px!important;border-top:1px solid #edf1ed!important}
+.mpd-option-group--color .mpd-variant-options{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 7px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.mpd-option-group--color .mpd-variant-option{display:grid;flex:0 0 47px;justify-items:center;gap:5px;min-width:47px;min-height:0;padding:4px 2px;border:1px solid transparent;border-radius:7px;background:transparent;scroll-snap-align:start}
+.mpd-option-group--color .mpd-color-swatch{width:29px;height:29px;border:1px solid rgba(35,50,40,.2);border-radius:50%}
+.mpd-option-group--color .mpd-option-label{max-width:100%;overflow:hidden;color:#65736a;font-size:8px;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+.mpd-option-group--color .mpd-variant-option.is-active{border-color:#23866b;background:#f4faf6;box-shadow:none}
+.mpd-stock-line{min-height:17px;margin:0;color:#89958d;font-size:9px;font-weight:600}
+@media(max-width:760px){
+ .mpd-variant-picker{gap:8px;margin:9px 0 11px}
+ .mpd-variant-top-row{gap:8px}
+ .mpd-model-select{min-height:34px;padding:6px 8px;font-size:9px}
+ .mpd-model-menu button{min-height:30px;font-size:9px}
+ .mpd-option-group--size .mpd-variant-option{min-height:34px;font-size:9px}
+ .mpd-option-group--color{padding-top:8px!important}
+ .mpd-option-group--color .mpd-variant-options{gap:7px}
+ .mpd-option-group--color .mpd-variant-option{flex-basis:44px;min-width:44px}
+ .mpd-option-group--color .mpd-color-swatch{width:27px;height:27px}
+}
