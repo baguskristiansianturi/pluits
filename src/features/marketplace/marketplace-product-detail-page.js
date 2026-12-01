@@ -10,7 +10,26 @@ const categories=[['Fashion','Gaya dan kebutuhan sehari-hari'],['Beauty','Perawa
 
 function mediaSource(item){const src=item?.src||item?.image||'';return String(src).startsWith('/')||/^https?:\/\//i.test(String(src))?src:photo(src);}
 function productMedia(product,variant){const source=variant?.media?.length?variant.media:(variant?.image?[{type:'image',src:variant.image,alt:variant.alt||product.alt}]:null);return source?.length?source:(product.media?.length?product.media:[{type:'image',src:product.image,alt:product.alt}]);}
-function renderVariantPicker(product,selectedOptions={}){if(product.optionGroups?.length)return '<div class="mpd-variant-picker">'+product.optionGroups.map(group=>'<section class="mpd-option-group" data-option-group="'+esc(group.key)+'"><div class="mpd-variant-heading"><strong>'+esc(group.label)+'</strong><span>'+esc(selectedOptions[group.key]||group.options[0].label)+'</span></div><div class="mpd-variant-options">'+group.options.map(option=>'<button type="button" class="mpd-variant-option'+((selectedOptions[group.key]||group.options[0].value)===option.value?' is-active':'')+'" data-option-value="'+esc(option.value)+'" data-option-key="'+esc(group.key)+'" aria-pressed="'+((selectedOptions[group.key]||group.options[0].value)===option.value?'true':'false')+'">'+(option.swatch?'<span class="mpd-color-swatch" style="--swatch:'+esc(option.swatch)+'"></span>':'')+'<span>'+esc(option.label)+'</span></button>').join('')+'</div></section>').join('')+'<div class="mpd-stock-line" data-variant-stock>Stok mengikuti kombinasi pilihan.</div></div>';if(!product.variants?.length)return '';return '<div class="mpd-variant-picker"><div class="mpd-variant-heading"><strong>Pilih warna</strong><span data-variant-label>'+esc(product.variants[0].label)+'</span></div><div class="mpd-variant-options">'+product.variants.map((variant,index)=>'<button type="button" class="mpd-variant-option'+(index===0?' is-active':'')+'" data-variant="'+index+'" aria-pressed="'+(index===0?'true':'false')+'" aria-label="'+esc(variant.label)+'"><span class="mpd-color-swatch" style="--swatch:'+esc(variant.swatch)+'"></span><span>'+esc(variant.label)+'</span></button>').join('')+'</div></div>';}
+function renderVariantPicker(product,selectedOptions={}){
+ if(product.optionGroups?.length){
+  const matrix=product.variantMatrix||[];
+  const groups=product.optionGroups;
+  const selected=Object.fromEntries(groups.map(group=>[group.key,selectedOptions[group.key]||group.options[0].value]));
+  const stockFor=(groupKey,value)=>{
+   const match=matrix.filter(item=>item.options[groupKey]===value&&Object.entries(selected).every(([key,current])=>key===groupKey||item.options[key]===current));
+   if(!match.length)return 'Cek stok';
+   const stock=match.reduce((sum,item)=>sum+Number(item.stock||0),0);
+   return stock>0?stock+' tersedia':'Habis';
+  };
+  return '<div class="mpd-variant-picker">'+groups.map((group,index)=>'<section class="mpd-option-group mpd-option-group--'+esc(group.key)+'" data-option-group="'+esc(group.key)+'"><div class="mpd-variant-heading"><strong>'+esc(group.label)+'</strong><span>'+esc(groups[index].options.find(option=>option.value===selected[group.key])?.label||'Pilih')+'</span></div><div class="mpd-variant-options">'+group.options.map(option=>{
+   const active=selected[group.key]===option.value;
+   const stock=group.key==='model'?stockFor(group.key,option.value):'';
+   return '<button type="button" class="mpd-variant-option'+(active?' is-active':'')+'" data-option-value="'+esc(option.value)+'" data-option-key="'+esc(group.key)+'" aria-pressed="'+active+'">'+(option.swatch?'<span class="mpd-color-swatch" style="--swatch:'+esc(option.swatch)+'"></span>':'')+'<span class="mpd-option-label">'+esc(option.label)+'</span>'+(stock?'<span class="mpd-option-stock">'+esc(stock)+'</span>':'')+'</button>';
+  }).join('')+'</div></section>').join('')+'<div class="mpd-stock-line" data-variant-stock>Stok mengikuti kombinasi pilihan.</div></div>';
+ }
+ if(!product.variants?.length)return '';
+ return '<div class="mpd-variant-picker"><div class="mpd-variant-heading"><strong>Pilih warna</strong><span data-variant-label>'+esc(product.variants[0].label)+'</span></div><div class="mpd-variant-options">'+product.variants.map((variant,index)=>'<button type="button" class="mpd-variant-option'+(index===0?' is-active':'')+'" data-variant="'+index+'" aria-pressed="'+(index===0?'true':'false')+'" aria-label="'+esc(variant.label)+'"><span class="mpd-color-swatch" style="--swatch:'+esc(variant.swatch)+'"></span><span>'+esc(variant.label)+'</span></button>').join('')+'</div></div>';
+}
 function renderGallery(root,product,variant,activeIndex=0){const media=productMedia(product,variant);const main=root.querySelector('[data-main-media]');if(!main)return;const index=Math.max(0,Math.min(activeIndex,media.length-1));const item=media[index];main.innerHTML=item.type==='video'?'<video src="'+esc(mediaSource(item))+'" poster="'+esc(item.poster?mediaSource({src:item.poster}):'')+'" controls playsinline preload="metadata" aria-label="'+esc(item.alt||product.name)+'"></video>':'<img src="'+esc(mediaSource(item))+'" alt="'+esc(item.alt||product.alt)+'">';main.insertAdjacentHTML('beforeend','<span class="mpd-media-type">'+renderIcon(item.type==='video'?'video':'image')+' '+(item.type==='video'?'Video':'Foto')+' '+(index+1)+'/'+media.length+'</span>');}
 function productCard(product){
  const discount=product.old>product.price?Math.round((1-product.price/product.old)*100):0;
