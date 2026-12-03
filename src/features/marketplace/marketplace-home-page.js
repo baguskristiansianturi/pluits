@@ -2,6 +2,7 @@ import { routeHref, marketplaceProductHref } from '../../config/paths.js';
 import { marketplaceCatalog } from './marketplace-catalog.js';
 import { renderIcon } from '../../design-system/icons.js';
 import './marketplace-home.css';
+import './marketplace-promo.css';
 
 const photo=id=>String(id).startsWith('/')?id:'https://images.unsplash.com/'+id+'?w=900&fit=crop&fm=jpg&q=90';
 const heroPhoto=id=>String(id).startsWith('/')?id:'https://images.unsplash.com/'+id+'?w=1600&fit=crop&fm=jpg&q=88';
