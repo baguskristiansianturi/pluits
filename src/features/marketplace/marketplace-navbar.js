@@ -1,6 +1,7 @@
 import { routeHref } from '../../config/paths.js';
 import { renderIcon } from '../../design-system/icons.js';
 import { marketplaceCatalog } from './marketplace-catalog.js';
+import { getCartCount } from '../../services/store/marketplace-cart.js';
 import './marketplace-navbar.css';
 const HISTORY_KEY='pluits.marketplace.search-history.v1';
 function readSearchHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]').filter(value=>typeof value==='string').slice(0,8);}catch{return [];}}
@@ -11,6 +12,9 @@ export function renderMarketplaceNavbar(){
 export function bindMarketplaceNavbar(root,{onSearch}={}){
  const header=root.querySelector('.mps-header'),form=header?.querySelector('.mps-search'),input=form?.querySelector('input'),suggestions=form?.querySelector('datalist'),open=header?.querySelector('[data-mps-open]'),close=header?.querySelector('[data-mps-close]');
  if(!header||!form||!input||!open||!close)return;
+ const cartBadge=header.querySelector('[data-cart] i');
+ const updateCartBadge=()=>{if(cartBadge)cartBadge.textContent=String(getCartCount());};
+ window.addEventListener('pluits:cart-updated',updateCartBadge);
  const closeSearch=({restoreFocus=true}={})=>{header.classList.remove('is-search-open');open.setAttribute('aria-expanded','false');if(restoreFocus)open.focus();};
  const refreshSuggestions=()=>{if(!suggestions)return;const query=input.value.trim().toLocaleLowerCase('id');const recent=readSearchHistory().filter(item=>!query||item.toLocaleLowerCase('id').includes(query));const products=marketplaceCatalog.map(item=>item.name).filter(name=>!query||name.toLocaleLowerCase('id').includes(query));const unique=[...new Set([...recent,...products])].slice(0,8);suggestions.innerHTML=unique.map(value=>'<option value="'+String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))+'"></option>').join('');};
  refreshSuggestions();input.addEventListener('input',refreshSuggestions);form.addEventListener('submit',()=>saveSearchHistory(input.value));
