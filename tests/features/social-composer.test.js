@@ -88,7 +88,11 @@ test('Blog workspace has a thumb-reachable Lihat Blog action and separate publis
   const blog = await readFile(new URL('../../src/features/social/blog/blog-page.js', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../../src/features/social/blog/blog-page.css', import.meta.url), 'utf8');
   const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
-  assert.match(blog, /sm-blog-view-link/);
+  assert.match(blog, /sm-blog-control-panel/);
+  assert.match(blog, /sm-blog-control-card--preview/);
+  assert.match(blog, /routeHref\('blog'\) \+ '\?preview=1'/);
+  const setupFlow = blog.slice(blog.indexOf('if (!blogProfile)'), blog.indexOf('let drafts = readDrafts()'));
+  assert.doesNotMatch(setupFlow, /Pratinjau Blog|Lihat Blog|Pengaturan Blog/);
   assert.match(blog, /Pratinjau Blog/);
   assert.match(blog, /data-open-blog-settings/);
   assert.match(blog, /data-blog-settings-form/);
@@ -100,6 +104,7 @@ test('Blog workspace has a thumb-reachable Lihat Blog action and separate publis
   assert.match(blog, /const BLOG_CATEGORIES = \['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'\]/);
   assert.doesNotMatch(blog, /templateForCategory|Sewa Mobil & Transportasi/);
   assert.match(styles, /sm-blog-view-link/);
-  assert.match(styles, /sm-blog-workspace-actions/);
+  assert.match(styles, /sm-blog-control-panel/);
+  assert.match(styles, /sm-blog-control-card/);
   assert.match(profile, /get\('tab'\) === 'blog'/);
 });
