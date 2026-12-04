@@ -3,7 +3,7 @@ import { renderIcon } from '../../design-system/icons.js';
 import { getMarketplaceProductDistanceLabel } from '../../services/location/marketplace-location-service.js';
 import './marketplace-product-card.css';
 
-const photo = id => String(id).startsWith('/') ? id : 'https://images.unsplash.com/' + id + '?w=900&h=900&fit=clip&fm=jpg&q=90&bg=ffffff';
+const photo = id => String(id).startsWith('/') ? id : 'https://images.unsplash.com/' + id + '?w=900&fit=contain&fm=jpg&q=90&bg=ffffff';
 const money = value => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
