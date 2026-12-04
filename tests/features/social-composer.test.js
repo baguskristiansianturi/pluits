@@ -56,3 +56,14 @@ test('local Feed posts use Instagram Feed frames and profile thumbnails open the
   assert.match(profile, /mountSocialPostInteractions/);
   assert.match(profile, /social-profile-post-viewer-scroll/);
 });
+
+
+test('profile Feed renders all posts in a continuous vertical stream without per-photo opening', async () => {
+  const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
+  assert.match(profile, /social-profile-feed-stream/);
+  assert.match(profile, /posts\.map\(renderProfileFeedPost\)/);
+  assert.match(profile, /mountSocialPostInteractions\(feedPanel\)/);
+  assert.doesNotMatch(profile, /data-profile-post-index/);
+  assert.doesNotMatch(profile, /data-profile-post-viewer/);
+  assert.doesNotMatch(profile, /openProfilePost/);
+});
