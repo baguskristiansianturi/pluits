@@ -2,13 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-test('social home uses the first-party Go API for feed and text post creation', async () => {
-  const source = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
-  assert.match(source, /API_BASE_URL\s*\+\s*'\/v1\/social\/feed/);
-  assert.match(source, /API_BASE_URL\s*\+\s*'\/v1\/social\/posts'/);
-  assert.match(source, /Authorization:\s*'Bearer '\s*\+\s*accessToken/);
-  assert.match(source, /visibility:\s*composer\.elements\.visibility\.value/);
-  assert.match(source, /maxlength="5000"/);
+test('Post creation stays in the Create workspace and stores browser-local media for the feed', async () => {
+  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
+  const dashboard = await readFile(new URL('../../src/features/dashboard/dashboard-page.js', import.meta.url), 'utf8');
+  assert.match(home, /API_BASE_URL\s*\+\s*'\/v1\/social\/feed/);
+  assert.match(home, /pluits:bagus-feed-posts:v1/);
+  assert.match(home, /localPostCard/);
+  assert.match(dashboard, /data-create-action="post"/);
+  assert.match(dashboard, /data-post-file[^>]*type="file"/);
+  assert.match(dashboard, /pluits:bagus-feed-posts:v1/);
+  assert.match(dashboard, /localStorage\.setItem\(key,JSON\.stringify\(posts\)\)/);
 });
 
 test('authenticated session token is passed only to the social home feature', async () => {
