@@ -1030,16 +1030,16 @@
 }
 
 
-/* Mobile detail-page ending: show the full category grid above the shared bottom navigation. */
+/* Mobile detail-page ending: reserve the fixed bottom-navigation height so the last category cards can scroll fully above it. */
 @media(max-width:760px){
-  .mpd-page{padding-bottom:20px!important}
+  .mpd-page{
+    padding-bottom:calc(80px + env(safe-area-inset-bottom, 0px))!important;
+  }
   .mpd-page .mpd-footer{display:none!important}
   .mpd-page .mp-category-discovery{
     margin-bottom:0!important;
-    padding-bottom:14px!important;
+    padding-bottom:12px!important;
     border-bottom:0!important;
   }
-  .mpd-page .mp-category-visual-grid{
-    margin-bottom:0!important;
-  }
+  .mpd-page .mp-category-visual-grid{margin-bottom:0!important}
 }
