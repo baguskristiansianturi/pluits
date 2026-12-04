@@ -8,6 +8,7 @@ import { mountVenueHomePage } from '../features/venue/venue-home-page.js';
 import { mountVenueProviderPage } from '../features/venue/venue-provider-page.js';
 import { mountMarketplaceHomePage } from '../features/marketplace/marketplace-home-page.js';
 import { mountMarketplaceProductPage } from '../features/marketplace/marketplace-product-detail-page.js';
+import { mountMarketplaceCartPage } from '../features/marketplace/marketplace-cart-page.js';
 import { mountBlogPage } from '../features/social/blog/blog-page.js';
 import { mountReelsPage } from '../features/social/reels/reels-page.js';
 import { mountDiscoverPage, mountProfilePage, mountSettingsPage } from '../features/social/social-pages.js';
@@ -67,6 +68,7 @@ export function createApp({ root, authService }) {
     if (route === 'venue') { cleanupPage = mountVenueHomePage({ root, user: session?.user || null }); return; }
     if (route === 'restaurant') { cleanupPage = mountVenueProviderPage({ root, user: session?.user || null }); return; }
     if (route === 'marketplace') { mountWithNavigation('discover', () => mountMarketplaceHomePage({ root })); return; }
+    if (route === 'marketplaceCart') { cleanupPage = mountMarketplaceCartPage({ root, hasSession: Boolean(session) }); return; }
     if (route === 'marketplaceProductDetail') { const match = window.location.pathname.match(/\/marketplace\/product\/([^/]+)\/?$/); cleanupPage = mountWithNavigation('discover', () => mountMarketplaceProductPage({ root, productId: decodeURIComponent(match?.[1] || '') })); return; }
     if (route === 'social') { cleanupPage = mountWithNavigation('social', () => mountHomePage({ root, user: session?.user || null, accessToken: session?.access_token || null, onSignOut: () => authService.signOut() })); return; }
     if (route === 'blog') { cleanupPage = mountWithNavigation('social', () => mountBlogPage({ root, user: session?.user || null })); return; }
@@ -95,6 +97,8 @@ export function createApp({ root, authService }) {
       hasRecoverySession: Boolean(session),
       onAuthenticated(nextSession) {
         session = nextSession;
+        const requestedNext = new URLSearchParams(window.location.search).get('next');
+        if (requestedNext && requestedNext.startsWith('/pluits/')) { window.history.replaceState({}, '', requestedNext); render(); return; }
         navigate('social');
       }
     }));
