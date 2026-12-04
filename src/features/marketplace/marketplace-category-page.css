@@ -1,0 +1,25 @@
+.mpc-page{min-height:100vh;background:#fff;color:#202a27}
+.mpc-page *{box-sizing:border-box}
+.mpc-page a{color:inherit;text-decoration:none}
+.mpc-main{width:min(1240px,calc(100% - 40px));margin:0 auto}
+.mpc-breadcrumb{display:flex;align-items:center;gap:9px;padding:16px 0;color:#7a857e;font-size:10px}
+.mpc-breadcrumb strong{color:#27362f;font-weight:700}
+.mpc-intro{padding:22px 0 24px;border-bottom:1px solid #e8ece8}
+.mpc-intro>small,.mpc-results-heading small{color:#078f83;font-size:9px;font-weight:850;letter-spacing:.13em}
+.mpc-intro h1{margin:8px 0 7px;color:#202a27;font-size:clamp(25px,4vw,36px);font-weight:780;letter-spacing:-.04em;line-height:1.12}
+.mpc-intro p{max-width:620px;margin:0;color:#707c75;font-size:12px;line-height:1.65}
+.mpc-intro>span{display:inline-block;margin-top:11px;color:#7a857e;font-size:10px;font-weight:700}
+.mpc-category-nav{display:flex;gap:7px;overflow-x:auto;padding:15px 0 12px;scrollbar-width:none;overscroll-behavior-inline:contain}
+.mpc-category-nav::-webkit-scrollbar{display:none}
+.mpc-category-nav a{flex:0 0 auto;padding:8px 12px;border:1px solid #e5eae5;background:#fff;color:#5e6b63;font-size:10px;font-weight:650;white-space:nowrap}
+.mpc-category-nav a.is-active{border-color:#243b34;background:#243b34;color:#fff}
+.mpc-results{padding:18px 0 42px}
+.mpc-results-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.mpc-results-heading h2{margin:6px 0 0;font-size:clamp(18px,2.6vw,24px);font-weight:750;letter-spacing:-.03em}
+.mpc-results-heading>span{color:#7a857e;font-size:10px;white-space:nowrap}
+.mpc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;align-items:stretch}
+.mpc-empty{padding:30px 12px;color:#77837b;text-align:center;font-size:12px}
+.mpc-footer{display:flex;justify-content:space-between;gap:12px;padding:18px max(20px,calc((100% - 1240px)/2));border-top:1px solid #e8ece8;background:#f8faf7;color:#718078;font-size:10px}
+.mpc-footer a{color:#078f83;font-weight:750}
+@media(max-width:900px){.mpc-main{width:calc(100% - 28px)}.mpc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}}
+@media(max-width:640px){.mpc-main{width:calc(100% - 12px)}.mpc-breadcrumb{padding:12px 2px}.mpc-intro{padding:18px 2px 20px}.mpc-category-nav{padding-inline:2px}.mpc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 8px}.mpc-results{padding-inline:2px}.mpc-footer{padding-inline:12px}}
