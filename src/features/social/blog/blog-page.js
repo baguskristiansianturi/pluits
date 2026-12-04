@@ -37,7 +37,6 @@ function openBlogTemplateLibrary(root, { onChoose, selected = BLOG_TEMPLATE } = 
   });
 }
 
-const BLOG_CATEGORIES = ['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'];
 
 const compressBlogImage = (file) => new Promise((resolve, reject) => {
   if (!file || !file.type?.startsWith('image/')) { reject(new Error('Pilih file gambar yang valid.')); return; }
@@ -138,6 +137,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<fieldset class="sm-blog-settings-fieldset sm-blog-block-settings"><legend>Pengaturan Blok</legend><div class="sm-blog-template-setting"><div><strong>Template Blog</strong><small>Pilih desain dan tinjau tampilan lengkap sebelum menerapkannya.</small></div><button type="button" class="sm-blog-settings-template-button" data-open-template-library>Jelajahi Pustaka Template</button></div></fieldset>'
       + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan pengaturan</button><a class="sm-blog-export" href="'+routeHref('blog')+'?preview=1">'+renderIcon('eye')+' Pratinjau Blog</a></div>'
       + '<p class="sm-blog-editor-status" data-blog-settings-status role="status">Logo, Hero, dan identitas akan diterapkan pada pratinjau setelah disimpan.</p></form></section></main></div>';
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const renderCards = () => {
@@ -163,13 +163,13 @@ export function mountBlogPage({ root, user = null } = {}) {
 
   const renderEditor = (article = null) => {
     editingId = article?.id || null;
-    const item = article || { title:'', category:'Cerita', excerpt:'', body:'' };
+    const item = article || { title:'', category:'', excerpt:'', body:'' };
     const editor = root.querySelector('[data-sm-blog-editor]');
     if (!editor) return;
     editor.hidden = false;
     editor.innerHTML = '<form class="sm-blog-editor-form" data-blog-editor-form><div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">BLOG STUDIO · RUANG TULIS BAGUS</span><h2>' + (article ? 'Lanjutkan tulisan' : 'Tulisan pertama Anda') + '</h2></div><button type="button" class="sm-blog-editor-close" data-close-editor aria-label="Tutup editor">×</button></div>'
       + '<label>Judul artikel<input name="title" maxlength="140" required value="' + escapeHtml(item.title) + '" placeholder="Tulis judul artikel Anda"></label>'
-      + '<label>Kategori artikel<select name="category">' + BLOG_CATEGORIES.map((category) => '<option value="' + category + '" ' + ((item.category === category || (!BLOG_CATEGORIES.includes(item.category) && category === 'Cerita')) ? 'selected' : '') + '>' + category + '</option>').join('') + '</select></label>'
+      + '<label>Subkategori (opsional)<input name="category" maxlength="40" value="' + escapeHtml(item.category || '') + '" placeholder="Buat subkategori sendiri"></label>'
       + '<label>Ringkasan<textarea name="excerpt" rows="2" maxlength="260" placeholder="Gambaran singkat tulisan untuk pembaca">' + escapeHtml(item.excerpt) + '</textarea></label>'
       + '<label>Gambar sampul<input type="file" name="coverImageFile" accept="image/*"><small>Unggah foto dari perangkat. Gambar akan diperkecil agar lebih ringan.</small></label>'
       + '<div class="sm-blog-cover-preview" data-blog-cover-preview>' + (item.coverImage ? '<img src="' + item.coverImage + '" alt="Pratinjau gambar sampul">' : '<span>Pratinjau gambar sampul</span>') + '</div>'
@@ -187,7 +187,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     + '<section class="sm-blog-control-panel" aria-label="Kelola Blog"><a class="sm-blog-control-card sm-blog-control-card--preview" href="' + routeHref('blog') + '?preview=1">' + renderIcon('eye') + '<span><strong>Pratinjau Blog</strong><small>Lihat tampilan Blog sebagai pengunjung</small></span></a><button type="button" class="sm-blog-control-card" data-open-blog-settings>' + renderIcon('settings') + '<span><strong>Pengaturan Blog</strong><small>Ubah nama, URL, dan deskripsi</small></span></button></section>'
     + '<section class="sm-blog-settings-panel" data-blog-settings-panel hidden></section>'
     + '<div class="sm-blog-workspace-create"><button type="button" class="sm-blog-create-button" data-new-article>' + renderIcon('plus') + '<span>Tulis artikel</span></button></div>'
-    + '<section class="sm-blog-library" aria-label="Tulisan Bagus"><div class="sm-blog-tools"><div class="sm-blog-categories" role="group" aria-label="Filter kategori">' + ['Semua','Cerita','Perjalanan','Pengalaman','Pemikiran'].map((category) => '<button type="button" data-sm-blog-category="' + category + '" class="' + (category === activeCategory ? 'is-active' : '') + '" aria-pressed="' + String(category === activeCategory) + '">' + category + '</button>').join('') + '</div><label class="sm-blog-search"><span class="sr-only">Cari tulisan</span>' + renderIcon('search') + '<input type="search" data-sm-blog-search placeholder="Cari tulisan…" autocomplete="off"></label></div>'
+    + '<section class="sm-blog-library" aria-label="Tulisan Bagus"><div class="sm-blog-tools"><div class="sm-blog-categories" role="group" aria-label="Filter kategori">' + ['Semua', ...new Set(drafts.map(article => String(article.category || '').trim()).filter(Boolean))].map((category) => '<button type="button" data-sm-blog-category="' + category + '" class="' + (category === activeCategory ? 'is-active' : '') + '" aria-pressed="' + String(category === activeCategory) + '">' + category + '</button>').join('') + '</div><label class="sm-blog-search"><span class="sr-only">Cari tulisan</span>' + renderIcon('search') + '<input type="search" data-sm-blog-search placeholder="Cari tulisan…" autocomplete="off"></label></div>'
     + '<div class="sm-blog-editor" data-sm-blog-editor hidden></div><div class="sm-blog-list-heading"><h2>Tulisan Terbit</h2><span data-sm-blog-published-count>0 artikel</span></div><div class="sm-blog-grid" data-sm-blog-published-list></div><div class="sm-blog-list-heading sm-blog-list-heading--draft"><h2>Draf</h2><span data-sm-blog-draft-count>0 draf</span></div><div class="sm-blog-grid" data-sm-blog-draft-list></div>'
     + '<p class="sm-blog-preview-note">Draf dan publikasi lokal tersimpan di browser ini. Artikel yang diterbitkan tampil pada tab Blog profil ini di browser yang sama. Tanggal terbit asli dipertahankan saat artikel diperbarui.</p></section></main></div>'
     + '';
@@ -195,7 +195,7 @@ export function mountBlogPage({ root, user = null } = {}) {
   root.querySelector('[data-new-article]')?.addEventListener('click', () => renderEditor());
   root.querySelector('[data-open-blog-settings]')?.addEventListener('click', () => renderBlogSettings());
   root.addEventListener('click', (event) => {
-    if (event.target.closest('[data-back-blog-workspace]')) { mountBlogPage({root,user}); return; }
+    if (event.target.closest('[data-back-blog-workspace]')) { mountBlogPage({root,user}); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     if (event.target.closest('[data-open-template-library]')) { openBlogTemplateLibrary(root,{selected:templateIdFor(blogProfile),onChoose:id=>{const next={...blogProfile,template:id,updatedAt:new Date().toISOString()};try{localStorage.setItem(BLOG_PROFILE_KEY,JSON.stringify(next));Object.assign(blogProfile,next);const status=root.querySelector('[data-blog-settings-status]');if(status)status.textContent='Template Personal Natural berhasil diterapkan.';}catch{}}}); return; }
   });
   root.addEventListener('submit', async (event) => {
@@ -249,7 +249,7 @@ export function mountBlogPage({ root, user = null } = {}) {
         try {
           const selectedFile = form.querySelector('[name="coverImageFile"]')?.files?.[0];
           const coverImage = selectedFile ? await compressBlogImage(selectedFile) : (previous?.coverImage || null);
-          const article = { id: previous?.id || makeId(), title, category:String(values.get('category')), template:templateIdFor(blogProfile), excerpt:String(values.get('excerpt') || '').trim(), body, coverImage, createdAt:previous?.createdAt || now, updatedAt:now, publishedAt:previous?.publishedAt || now, authorId:'pluits-first-user-bagus' };
+          const article = { id: previous?.id || makeId(), title, category:String(values.get('category') || '').trim(), template:templateIdFor(blogProfile), excerpt:String(values.get('excerpt') || '').trim(), body, coverImage, createdAt:previous?.createdAt || now, updatedAt:now, publishedAt:previous?.publishedAt || now, authorId:'pluits-first-user-bagus' };
           drafts = previous ? drafts.map((item) => item.id === editingId ? article : item) : [article, ...drafts];
           if (!saveDrafts()) { if (status) status.textContent = 'Penyimpanan browser penuh. Gunakan gambar lebih kecil atau ekspor tulisan.'; return; }
           if (status) status.textContent = 'Artikel berhasil diterbitkan dan masuk ke daftar Tulisan Terbit di browser ini.';
@@ -285,7 +285,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       try {
         const selectedFile = form.querySelector('[name="coverImageFile"]')?.files?.[0];
         const coverImage = selectedFile ? await compressBlogImage(selectedFile) : (previous?.coverImage || null);
-        const article = { id: previous?.id || makeId(), title, category: String(values.get('category')), template: templateIdFor(blogProfile), excerpt: String(values.get('excerpt') || '').trim(), body, coverImage, createdAt: previous?.createdAt || now, updatedAt: now, publishedAt: previous?.publishedAt || null, authorId:'pluits-first-user-bagus' };
+        const article = { id: previous?.id || makeId(), title, category: String(values.get('category') || '').trim(), template: templateIdFor(blogProfile), excerpt: String(values.get('excerpt') || '').trim(), body, coverImage, createdAt: previous?.createdAt || now, updatedAt: now, publishedAt: previous?.publishedAt || null, authorId:'pluits-first-user-bagus' };
         drafts = previous ? drafts.map((item) => item.id === editingId ? article : item) : [article, ...drafts];
         if (!saveDrafts()) { if (status) status.textContent = 'Penyimpanan browser penuh. Gunakan gambar lebih kecil atau ekspor tulisan.'; return; }
         if (status) status.textContent = 'Draf tersimpan di browser ini pada ' + formatDate(now) + '. Perangkat lain belum dapat melihatnya.';
@@ -304,7 +304,7 @@ export function mountProfileBlogPanel({ root, startInEditor = false } = {}) {
   if (!root) return () => {};
   let drafts = readDrafts(), editingId = null, category = 'Semua', query = '';
   const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts)); return true; } catch { return false; } };
-  root.innerHTML = '<div class="sm-blog-page sm-blog-profile-blog"><section class="sm-blog-hero"><span class="sm-blog-eyebrow">BLOG PERSONAL · BAGUS KRISTIAN SIANTURI</span><h1>Ruang cerita saya</h1><p>Tulis, simpan, dan kelola artikel dari ruang Create.</p><button type="button" class="sm-blog-create-button" data-profile-blog-new>' + renderIcon('plus') + '<span>Tulis artikel</span></button></section><section class="sm-blog-library" aria-label="Artikel blog"><div class="sm-blog-tools"><div class="sm-blog-categories" role="group" aria-label="Filter kategori">' + ['Semua','Cerita','Perjalanan','Pengalaman','Pemikiran'].map((v) => '<button type="button" data-profile-blog-category="' + v + '" class="' + (v === category ? 'is-active' : '') + '" aria-pressed="' + String(v === category) + '">' + v + '</button>').join('') + '</div><label class="sm-blog-search"><span class="sr-only">Cari tulisan</span>' + renderIcon('search') + '<input type="search" data-profile-blog-search placeholder="Cari tulisan…" autocomplete="off"></label></div><div class="sm-blog-editor" data-profile-blog-editor hidden></div><div class="sm-blog-list-heading"><h2>Tulisan saya</h2><span data-profile-blog-count>0 draf</span></div><div class="sm-blog-grid" data-profile-blog-list></div><p class="sm-blog-preview-note">Draf tersimpan di perangkat ini dan belum terlihat oleh pengunjung lain. Publikasi umum memerlukan layanan penyimpanan dan penerbitan yang aman.</p></section></div>';
+  root.innerHTML = '<div class="sm-blog-page sm-blog-profile-blog"><section class="sm-blog-hero"><span class="sm-blog-eyebrow">BLOG PERSONAL · BAGUS KRISTIAN SIANTURI</span><h1>Ruang cerita saya</h1><p>Tulis, simpan, dan kelola artikel dari ruang Create.</p><button type="button" class="sm-blog-create-button" data-profile-blog-new>' + renderIcon('plus') + '<span>Tulis artikel</span></button></section><section class="sm-blog-library" aria-label="Artikel blog"><div class="sm-blog-tools"><div class="sm-blog-categories" role="group" aria-label="Filter kategori">' + ['Semua', ...new Set(drafts.map(article => String(article.category || '').trim()).filter(Boolean))].map((v) => '<button type="button" data-profile-blog-category="' + v + '" class="' + (v === category ? 'is-active' : '') + '" aria-pressed="' + String(v === category) + '">' + v + '</button>').join('') + '</div><label class="sm-blog-search"><span class="sr-only">Cari tulisan</span>' + renderIcon('search') + '<input type="search" data-profile-blog-search placeholder="Cari tulisan…" autocomplete="off"></label></div><div class="sm-blog-editor" data-profile-blog-editor hidden></div><div class="sm-blog-list-heading"><h2>Tulisan saya</h2><span data-profile-blog-count>0 draf</span></div><div class="sm-blog-grid" data-profile-blog-list></div><p class="sm-blog-preview-note">Draf tersimpan di perangkat ini dan belum terlihat oleh pengunjung lain. Publikasi umum memerlukan layanan penyimpanan dan penerbitan yang aman.</p></section></div>';
   const list = () => {
     const filtered = drafts.filter((a) => (category === 'Semua' || a.category === category) && (a.title + ' ' + a.excerpt + ' ' + a.category).toLocaleLowerCase('id-ID').includes(query.toLocaleLowerCase('id-ID')));
     const target = root.querySelector('[data-profile-blog-list]');
@@ -313,10 +313,10 @@ export function mountProfileBlogPanel({ root, startInEditor = false } = {}) {
   };
   const openEditor = (a = null) => {
     editingId = a?.id || null;
-    const v = a || {title:'',category:'Cerita',excerpt:'',body:''};
+    const v = a || {title:'',category:'',excerpt:'',body:''};
     const target = root.querySelector('[data-profile-blog-editor]');
     target.hidden = false;
-    target.innerHTML = '<form class="sm-blog-editor-form" data-profile-blog-form><div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">EDITOR ARTIKEL</span><h2>' + (a ? 'Lanjutkan tulisan' : 'Artikel baru') + '</h2></div><button type="button" class="sm-blog-editor-close" data-profile-blog-close aria-label="Tutup editor">×</button></div><label>Judul artikel<input name="title" maxlength="140" required value="' + escapeHtml(v.title) + '" placeholder="Tulis judul artikel"></label><label>Kategori<select name="category">' + ['Cerita','Perjalanan','Pengalaman','Pemikiran'].map((c) => '<option ' + (v.category === c ? 'selected' : '') + '>' + c + '</option>').join('') + '</select></label><label>Ringkasan<textarea name="excerpt" rows="2" maxlength="260" placeholder="Ringkasan singkat untuk pembaca">' + escapeHtml(v.excerpt) + '</textarea></label><label class="sm-blog-body-label">Isi artikel<textarea name="body" rows="12" required placeholder="Mulai menulis cerita Anda…">' + escapeHtml(v.body) + '</textarea></label><div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan draf</button><button type="button" class="sm-blog-export" data-profile-blog-export>Ekspor Markdown</button></div><p class="sm-blog-editor-status" data-profile-blog-status role="status">Draf hanya tersimpan di browser/perangkat ini.</p></form>';
+    target.innerHTML = '<form class="sm-blog-editor-form" data-profile-blog-form><div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">EDITOR ARTIKEL</span><h2>' + (a ? 'Lanjutkan tulisan' : 'Artikel baru') + '</h2></div><button type="button" class="sm-blog-editor-close" data-profile-blog-close aria-label="Tutup editor">×</button></div><label>Judul artikel<input name="title" maxlength="140" required value="' + escapeHtml(v.title) + '" placeholder="Tulis judul artikel"></label><label>Subkategori (opsional)<input name="category" maxlength="40" value="' + escapeHtml(v.category || '') + '" placeholder="Buat subkategori sendiri"></label><label>Ringkasan<textarea name="excerpt" rows="2" maxlength="260" placeholder="Ringkasan singkat untuk pembaca">' + escapeHtml(v.excerpt) + '</textarea></label><label class="sm-blog-body-label">Isi artikel<textarea name="body" rows="12" required placeholder="Mulai menulis cerita Anda…">' + escapeHtml(v.body) + '</textarea></label><div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan draf</button><button type="button" class="sm-blog-export" data-profile-blog-export>Ekspor Markdown</button></div><p class="sm-blog-editor-status" data-profile-blog-status role="status">Draf hanya tersimpan di browser/perangkat ini.</p></form>';
     target.scrollIntoView({behavior:'smooth',block:'start'});
   };
   root.addEventListener('click', (event) => {
@@ -333,7 +333,7 @@ export function mountProfileBlogPanel({ root, startInEditor = false } = {}) {
     const form=event.target.closest('[data-profile-blog-form]');if(!form)return;event.preventDefault();
     const d=new FormData(form),title=String(d.get('title')||'').trim(),body=String(d.get('body')||'').trim();if(!title||!body)return;
     const now=new Date().toISOString(),previous=drafts.find((a)=>a.id===editingId);
-    const article={id:previous?.id||makeId(),title,category:String(d.get('category')),excerpt:String(d.get('excerpt')||'').trim(),body,createdAt:previous?.createdAt||now,updatedAt:now,authorId:'pluits-first-user-bagus'};
+    const article={id:previous?.id||makeId(),title,category:String(d.get('category') || '').trim(),excerpt:String(d.get('excerpt')||'').trim(),body,createdAt:previous?.createdAt||now,updatedAt:now,authorId:'pluits-first-user-bagus'};
     drafts=previous?drafts.map((a)=>a.id===editingId?article:a):[article,...drafts];
     if(!save()){root.querySelector('[data-profile-blog-status]').textContent='Penyimpanan perangkat tidak tersedia. Ekspor Markdown agar tulisan tidak hilang.';return;}
     root.querySelector('[data-profile-blog-status]').textContent='Draf tersimpan di perangkat ini · '+formatDate(now)+'. Belum diterbitkan untuk umum.';list();
