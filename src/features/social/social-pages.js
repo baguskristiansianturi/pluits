@@ -65,6 +65,8 @@ export function mountMessagesPage({root}={}) {
 }
 export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=Boolean(user?.id)}={}) {
  const safe=value=>String(value??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const localPublishedArticles=(()=>{try{const items=JSON.parse(localStorage.getItem('pluits:bagus-blog-drafts:v1')||'[]');return Array.isArray(items)?items.filter(item=>item&&item.publishedAt).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))):[];}catch{return [];}})();
+ const localBlogPanel=localPublishedArticles.length?localPublishedArticles.map(article=>'<article class="social-profile-post"><div class="social-profile-post-meta"><span>Blog · '+safe(article.category||'Cerita')+'</span><time>'+safe(new Date(article.publishedAt).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}))+'</time></div><h3>'+safe(article.title)+'</h3><p>'+safe(article.excerpt||article.body||'')+'</p></article>').join(''):emptyPanel('Belum ada artikel','Artikel yang diterbitkan melalui ruang Create di browser ini akan tampil di sini.');
  const metadata=user?.user_metadata||{};
  let localAccountSettings={};
  try{localAccountSettings=JSON.parse(localStorage.getItem('pluits:account-settings:v1')||'{}')||{};}catch{}
@@ -119,7 +121,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   +'<section class="social-profile-tab-panel is-active" role="tabpanel" id="profile-panel-feed" aria-labelledby="profile-tab-feed" data-profile-panel="feed">'+(guestPreview?emptyPanel('Belum ada postingan','Postingan publik profil akan tampil di sini setelah konten tersedia.'):emptyPanel('Memuat postingan Anda','Profil sedang mengambil Feed dari server PLUITS.',true))+'</section>'
   +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-reels" aria-labelledby="profile-tab-reels" data-profile-panel="reels" hidden>'+emptyPanel('Belum ada Reels','Video pendek yang dipublikasikan akan tampil di sini.')+'</section>'
   +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-trips" aria-labelledby="profile-tab-trips" data-profile-panel="trips" hidden>'+emptyPanel('Belum ada Trips','Perjalanan dan cerita perjalanan yang dipublikasikan akan tampil di sini.')+'</section>'
-  +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-blog" aria-labelledby="profile-tab-blog" data-profile-panel="blog" hidden>'+emptyPanel('Belum ada artikel','Artikel yang sudah diterbitkan akan tampil di sini.')+'</section>'
+  +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-blog" aria-labelledby="profile-tab-blog" data-profile-panel="blog" hidden>'+localBlogPanel+'</section>'
   +businessPanels()
   +'</section>';
  root.innerHTML='<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content social-shell social-profile-shell">'+renderPageHeader({brandHref:routeHref('home'),label:'PLUITS — Profil',rightContent:'<div class="social-header-tools"><span>'+(profileSetupMode?'Profil Saya':'Profil')+'</span><a href="'+routeHref('settings')+'">Pengaturan</a></div>',className:'social-header'})+'<main class="pl-page-main social-main">'+profileContent+'</main>'+bottomNav('profile')+'</div>';
