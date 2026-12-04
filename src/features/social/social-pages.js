@@ -7,7 +7,6 @@ import './social-pages.css';
 import { renderProfileCoverMenu, renderProfileCoverMenuTrigger, mountProfileCoverControls } from './profile-cover-controls.js';
 import { getMessagingPricingPolicy, renderMessagingPricingSettings } from './messaging-pricing-settings.js';
 import { renderProfileWalletPreview, mountProfileWalletPreview } from './profile-wallet-preview.js';
-import { mountProfileBlogPanel } from './blog/blog-page.js';
 
 // Short-lived in-memory cache prevents repeated profile navigation from
 // re-fetching the same business-presence data on every mount.
@@ -120,13 +119,12 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   +'<section class="social-profile-tab-panel is-active" role="tabpanel" id="profile-panel-feed" aria-labelledby="profile-tab-feed" data-profile-panel="feed">'+(guestPreview?emptyPanel('Belum ada postingan','Postingan publik profil akan tampil di sini setelah konten tersedia.'):emptyPanel('Memuat postingan Anda','Profil sedang mengambil Feed dari server PLUITS.',true))+'</section>'
   +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-reels" aria-labelledby="profile-tab-reels" data-profile-panel="reels" hidden>'+emptyPanel('Belum ada Reels','Video pendek yang dipublikasikan akan tampil di sini.')+'</section>'
   +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-trips" aria-labelledby="profile-tab-trips" data-profile-panel="trips" hidden>'+emptyPanel('Belum ada Trips','Perjalanan dan cerita perjalanan yang dipublikasikan akan tampil di sini.')+'</section>'
-  +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-blog" aria-labelledby="profile-tab-blog" data-profile-panel="blog" hidden><div data-profile-blog-root></div></section>'
+  +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-blog" aria-labelledby="profile-tab-blog" data-profile-panel="blog" hidden>'+emptyPanel('Belum ada artikel','Artikel yang sudah diterbitkan akan tampil di sini.')+'</section>'
   +businessPanels()
   +'</section>';
  root.innerHTML='<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content social-shell social-profile-shell">'+renderPageHeader({brandHref:routeHref('home'),label:'PLUITS — Profil',rightContent:'<div class="social-header-tools"><span>'+(profileSetupMode?'Profil Saya':'Profil')+'</span><a href="'+routeHref('settings')+'">Pengaturan</a></div>',className:'social-header'})+'<main class="pl-page-main social-main">'+profileContent+'</main>'+bottomNav('profile')+'</div>';
  const unmountCoverControls=mountProfileCoverControls({root,profileKey:user?.id||username});
  const unmountWalletPreview=isOwnProfile?mountProfileWalletPreview({root}):()=>{};
- const unmountBlogPanel=isOwnProfile?mountProfileBlogPanel({root:root.querySelector('[data-profile-blog-root]')}):()=>{};
  const controller=new AbortController();
  root.addEventListener('click',event=>{
   const tab=event.target.closest('[data-profile-tab]');
@@ -169,7 +167,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   }catch(error){if(error.name!=='AbortError')feedPanel.innerHTML=showFeedState('Feed belum dapat dimuat','Periksa koneksi lalu buka kembali halaman Profil.');}
  };
  loadOwnFeed();
- return ()=>{controller.abort();unmountCoverControls();unmountWalletPreview();unmountBlogPanel();};
+ return ()=>{controller.abort();unmountCoverControls();unmountWalletPreview();};
 
 }
 export function mountSettingsPage({root,user=null,onSignOut}={}) {
