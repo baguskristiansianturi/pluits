@@ -25,6 +25,6 @@ export function resolveRoute(pathname = window.location.pathname, search = windo
 // Signed-in visitors are directed away from account-entry pages.
 export function resolveAuthenticatedRoute(route, hasSession) {
   if (route === 'circle') return 'social';
-  if (hasSession && ['register', 'login', 'forgot'].includes(route) && !(route === 'login' && query.has('next'))) return 'social';
+  if (hasSession && ['register', 'login', 'forgot'].includes(route)) return 'social';
   return route;
 }
