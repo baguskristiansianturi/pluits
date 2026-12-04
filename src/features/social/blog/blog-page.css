@@ -71,3 +71,16 @@
 .sm-blog-page .sm-blog-editor-status { margin:0; color:var(--pl-color-muted); font-size:11px; line-height:1.6; }
 .sm-blog-page .sm-blog-edit-action { margin-top:14px; padding:8px 12px; border:1px solid var(--pl-color-border); border-radius:999px; background:transparent; color:var(--pl-color-ink); font-size:11px; font-weight:700; }
 @media(max-width:767px) { .sm-blog-page .sm-blog-editor { padding:14px; } .sm-blog-page .sm-blog-body-label textarea { min-height:260px; } }
+
+
+/* Blog identity setup belongs to the Blog module and reuses its editor controls. */
+.sm-blog-page .sm-blog-setup-card { max-width: 720px; margin: 0 auto 40px; padding: 22px; border: 1px solid var(--pl-color-border); border-radius: var(--pl-radius-md); background: var(--pl-color-surface); }
+.sm-blog-page .sm-blog-setup-card .sm-blog-editor-form { gap: 18px; }
+.sm-blog-page .sm-blog-setup-card .sm-blog-username-field { display: flex; align-items: center; gap: 8px; padding-left: 12px; border: 1px solid var(--pl-color-border); border-radius: 10px; color: var(--pl-color-muted); }
+.sm-blog-page .sm-blog-setup-card .sm-blog-username-field input { border: 0; padding-left: 0; }
+.sm-blog-page .sm-blog-setup-card .sm-blog-username-field:focus-within { outline: 2px solid var(--pl-color-ink); outline-offset: 1px; }
+.sm-blog-page .sm-blog-setup-card .sm-blog-username-field small { padding: 0 12px 10px; }
+.social-profile-blog-identity { padding: 18px 0; border-bottom: 1px solid var(--pl-color-border); }
+.social-profile-blog-identity h2 { margin: 6px 0; color: var(--pl-color-ink); font-size: 22px; }
+.social-profile-blog-identity p { margin: 4px 0; color: var(--pl-color-muted); font-size: 12px; line-height: 1.6; }
+@media (max-width: 767px) { .sm-blog-page .sm-blog-setup-card { padding: 14px; } }
