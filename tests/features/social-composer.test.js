@@ -8,7 +8,7 @@ test('Post creation stays in the Create workspace and stores browser-local media
   assert.match(home, /API_BASE_URL\s*\+\s*'\/v1\/social\/feed/);
   assert.match(home, /pluits:bagus-feed-posts:v1/);
   assert.match(home, /localPostCard/);
-  assert.match(dashboard, /data-create-action="post"/);
+  assert.match(dashboard, /id:'post', label:'Post'/);
   assert.match(dashboard, /data-post-file[^>]*type="file"/);
   assert.match(dashboard, /pluits:bagus-feed-posts:v1/);
   assert.match(dashboard, /localStorage\.setItem\(key,JSON\.stringify\(posts\)\)/);
