@@ -61,7 +61,7 @@ test('profile Feed keeps the three-column grid and opens a scrollable stream of 
   const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../../src/features/social/social-pages.css', import.meta.url), 'utf8');
   assert.match(profile, /social-profile-post-grid/);
-  assert.match(profile, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(styles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(profile, /data-profile-post-index/);
   assert.match(profile, /data-profile-post-viewer/);
   assert.match(profile, /profilePosts\.map\(\(post,postIndex\)=>/);
