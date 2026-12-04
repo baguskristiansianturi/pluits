@@ -84,3 +84,5 @@
 .pl-profile-blog-identity h2 { margin: 6px 0; color: var(--pl-color-ink); font-size: 22px; }
 .pl-profile-blog-identity p { margin: 4px 0; color: var(--pl-color-muted); font-size: 12px; line-height: 1.6; }
 @media (max-width: 767px) { .sm-blog-page .sm-blog-setup-card { padding: 14px; } }
+
+/* Blog identity setup and profile linkage release check. */
