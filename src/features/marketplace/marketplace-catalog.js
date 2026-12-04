@@ -206,7 +206,7 @@ marketplaceCatalog.forEach(product => {
   product.caption ||= product.shortDescription || product.tag || (product.name + " untuk kebutuhan sehari-hari.");
   product.shortDescription ||= product.caption;
   product.tag ||= product.caption;
-  const words = String(product.description || "").trim().split(/\\s+/).filter(Boolean).length;
+  const words = String(product.description || "").trim().split(/\s+/).filter(Boolean).length;
   if (words < 50) {
     product.description = [product.description || (product.name + "."), base, product.caption, "Periksa ukuran, bahan, fungsi, kelengkapan paket, dan petunjuk penggunaan sebelum memilih. Pastikan varian yang dipilih sesuai kebutuhan dan periksa kembali kondisi barang saat diterima."].join(" ");
   }
