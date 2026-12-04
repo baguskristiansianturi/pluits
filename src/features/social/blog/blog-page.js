@@ -178,10 +178,11 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<label>Judul artikel<input name="title" maxlength="140" required value="' + escapeHtml(item.title) + '" placeholder="Tulis judul artikel Anda"></label>'
       + '<label>Subkategori (opsional)<input name="category" maxlength="40" value="' + escapeHtml(item.category || '') + '" placeholder="Buat subkategori sendiri"></label>'
       + '<label>Ringkasan<textarea name="excerpt" rows="2" maxlength="260" placeholder="Gambaran singkat tulisan untuk pembaca">' + escapeHtml(item.excerpt) + '</textarea></label>'
+      + '<label>Jadwalkan terbit (opsional)<input type="datetime-local" name="scheduledAt" value="' + (item.scheduledAt ? escapeHtml(new Date(item.scheduledAt).toISOString().slice(0,16)) : '') + '"></label>'
       + '<label>Gambar sampul<input type="file" name="coverImageFile" accept="image/*"><small>Unggah foto dari perangkat. Gambar akan diperkecil agar lebih ringan.</small></label>'
       + '<div class="sm-blog-cover-preview" data-blog-cover-preview>' + (item.coverImage ? '<img src="' + item.coverImage + '" alt="Pratinjau gambar sampul">' : '<span>Pratinjau gambar sampul</span>') + '</div>'
       + '<label class="sm-blog-body-label">Isi tulisan<textarea name="body" rows="14" required placeholder="Mulai menulis dari sini…">' + escapeHtml(item.body) + '</textarea></label>'
-      + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan draf</button><button type="button" class="sm-blog-save-draft" data-publish-article>' + (item.publishedAt ? 'Perbarui publikasi' : 'Terbitkan artikel') + '</button><button type="button" class="sm-blog-export" data-export-draft>Ekspor Markdown</button></div>'
+      + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan draf</button><button type="button" class="sm-blog-export" data-schedule-article>Jadwalkan</button><button type="button" class="sm-blog-save-draft" data-publish-article>' + (item.publishedAt ? 'Perbarui publikasi' : 'Terbitkan artikel') + '</button><button type="button" class="sm-blog-export" data-export-draft>Ekspor Markdown</button></div>'
       + '<p class="sm-blog-editor-status" data-editor-status role="status">Draf tersimpan hanya di browser/perangkat ini. Belum diterbitkan untuk umum.</p></form>';
     editor.scrollIntoView({ behavior:'smooth', block:'start' });
     editor.querySelector('[name="title"]')?.focus();
@@ -241,6 +242,14 @@ export function mountBlogPage({ root, user = null } = {}) {
     const edit = event.target.closest('[data-edit-draft]');
     if (edit) { renderEditor(drafts.find((item) => item.id === edit.dataset.editDraft)); return; }
     if (event.target.closest('[data-close-editor]')) { const editor = root.querySelector('[data-sm-blog-editor]'); if (editor) editor.hidden = true; }
+    if (event.target.closest('[data-schedule-article]')) {
+      const form=root.querySelector('[data-blog-editor-form]'); if(!form)return;
+      const values=new FormData(form), title=String(values.get('title')||'').trim(), body=String(values.get('body')||'').trim(), when=String(values.get('scheduledAt')||'');
+      const scheduledAt=when ? new Date(when).toISOString() : '';
+      if(!title||!body||!when||!Number.isFinite(new Date(when).getTime())||new Date(when)<=new Date()){form.querySelector('[name="scheduledAt"]')?.setCustomValidity('Pilih waktu terbit di masa mendatang.');form.reportValidity();return;}
+      const previous=drafts.find(item=>item.id===editingId), now=new Date().toISOString(), status=root.querySelector('[data-editor-status]');
+      const scheduleArticle=async()=>{try{const file=form.querySelector('[name="coverImageFile"]')?.files?.[0];const coverImage=file?await compressBlogImage(file):(previous?.coverImage||null);const article={id:previous?.id||makeId(),title,category:String(values.get('category')||'').trim(),template:templateIdFor(blogProfile),excerpt:String(values.get('excerpt')||'').trim(),body,coverImage,createdAt:previous?.createdAt||now,updatedAt:now,publishedAt:null,scheduledAt,deletedAt:null,authorId:'pluits-first-user-bagus'};drafts=previous?drafts.map(item=>item.id===editingId?article:item):[article,...drafts];if(!saveDrafts()){if(status)status.textContent='Penyimpanan browser penuh.';return;}activeTab='scheduled';const titleNode=root.querySelector('[data-blog-list-title]');if(titleNode)titleNode.textContent='Artikel terjadwal';renderCards();if(status)status.textContent='Jadwal artikel tersimpan di browser ini.';}catch(error){if(status)status.textContent=error.message||'Jadwal gagal disimpan.';}};scheduleArticle();return;
+    }
     if (event.target.closest('[data-publish-article]')) {
       const form = root.querySelector('[data-blog-editor-form]');
       if (!form) return;

@@ -203,3 +203,40 @@
 .sm-blog-template-use{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;background:#fff;border-top:1px solid #e8e8e3}
 .sm-blog-template-use p{margin:0;color:#666;font-size:12px}
 @media(max-width:600px){.sm-blog-template-selected,.sm-blog-template-option,.sm-blog-template-use{align-items:stretch;flex-direction:column}.sm-blog-template-dialog>header{padding:17px}.sm-blog-template-option{margin:0 14px 16px}.sm-blog-template-use button{width:100%}.sm-blog-template-preview-content{max-height:58dvh}}
+
+
+/* Blog dashboard: identity, paired actions and status navigation. */
+.sm-blog-dashboard .sm-blog-dashboard-heading{padding:22px 0 10px}
+.sm-blog-dashboard .sm-blog-dashboard-heading h1{margin:5px 0 0;color:var(--pl-color-ink);font-size:28px;letter-spacing:-.035em}
+.sm-blog-dashboard .sm-blog-identity-card{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--pl-color-border);border-radius:var(--pl-radius-md);background:var(--pl-color-surface)}
+.sm-blog-dashboard .sm-blog-avatar{display:grid;width:62px;height:62px;flex:0 0 62px;place-items:center;overflow:hidden;border:1px solid var(--pl-color-border);border-radius:50%;background:var(--pl-color-canvas);color:var(--pl-color-ink);font-size:23px;font-weight:800}
+.sm-blog-dashboard .sm-blog-avatar img{width:100%;height:100%;object-fit:cover}
+.sm-blog-dashboard .sm-blog-identity-copy{min-width:0}
+.sm-blog-dashboard .sm-blog-identity-copy h2{margin:0 0 5px;color:var(--pl-color-ink);font-size:17px}
+.sm-blog-dashboard .sm-blog-url{display:block;overflow-wrap:anywhere;color:var(--pl-color-muted);font-size:11px;text-decoration:none}
+.sm-blog-dashboard .sm-blog-identity-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sm-blog-dashboard .sm-blog-identity-actions button{min-height:30px;padding:0 11px;border:1px solid var(--pl-color-border);border-radius:999px;background:var(--pl-color-surface);color:var(--pl-color-ink);font-size:10px;font-weight:700}
+.sm-blog-dashboard .sm-blog-control-panel{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+.sm-blog-dashboard .sm-blog-control-card{min-height:52px;justify-content:center;padding:10px}
+.sm-blog-dashboard .sm-blog-control-card>svg,.sm-blog-dashboard .sm-blog-control-card>.ui-icon{width:18px;height:18px;flex-basis:18px}
+.sm-blog-dashboard .sm-blog-workspace-create{margin:0 0 14px}
+.sm-blog-dashboard .sm-blog-status-tabs{display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;border-bottom:1px solid var(--pl-color-border);scrollbar-width:none}
+.sm-blog-dashboard .sm-blog-status-tabs::-webkit-scrollbar{display:none}
+.sm-blog-dashboard .sm-blog-status-tabs button{position:relative;flex:1 0 auto;min-height:46px;padding:0 13px;border:0;background:transparent;color:var(--pl-color-muted);font-size:12px;font-weight:700;white-space:nowrap}
+.sm-blog-dashboard .sm-blog-status-tabs button.is-active{color:var(--pl-color-ink)}
+.sm-blog-dashboard .sm-blog-status-tabs button.is-active:after{position:absolute;right:10px;bottom:-1px;left:10px;height:2px;background:var(--pl-color-brand);content:""}
+.sm-blog-dashboard .sm-blog-tools--search{justify-content:flex-end;padding:12px 0;border:0}
+.sm-blog-dashboard .sm-blog-tools--search .sm-blog-search{width:min(100%,320px)}
+.sm-blog-dashboard .sm-blog-card-actions{display:flex;flex-wrap:wrap;gap:6px}
+.sm-blog-dashboard .sm-blog-card-actions .sm-blog-edit-action{margin-top:12px}
+@media(max-width:560px){
+ .sm-blog-dashboard .sm-blog-main{padding-left:10px;padding-right:10px}
+ .sm-blog-dashboard .sm-blog-dashboard-heading{padding-top:18px}
+ .sm-blog-dashboard .sm-blog-identity-card{gap:11px;padding:12px}
+ .sm-blog-dashboard .sm-blog-avatar{width:52px;height:52px;flex-basis:52px}
+ .sm-blog-dashboard .sm-blog-identity-copy h2{font-size:15px}
+ .sm-blog-dashboard .sm-blog-control-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .sm-blog-dashboard .sm-blog-control-card{min-height:48px;gap:6px;padding:8px;font-size:11px}
+ .sm-blog-dashboard .sm-blog-control-card strong{font-size:11px}
+ .sm-blog-dashboard .sm-blog-status-tabs button{padding:0 10px;font-size:11px}
+}
