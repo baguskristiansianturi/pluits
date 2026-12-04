@@ -1028,3 +1028,16 @@
   .mpd-page .mpd-review-summary>p,
   .mpd-page .mpd-review-content p{font-size:12px!important}
 }
+
+
+/* Mobile detail-page ending: let the app navigation own the final divider. */
+@media(max-width:760px){
+  .mpd-page{padding-bottom:0!important}
+  .mpd-page .mpd-footer{display:none!important}
+  .mpd-page .mp-category-discovery{
+    margin-bottom:0!important;
+    padding-bottom:6px!important;
+    border-bottom:0!important;
+  }
+  .mpd-page .mp-category-visual-grid{margin-bottom:0!important}
+}
