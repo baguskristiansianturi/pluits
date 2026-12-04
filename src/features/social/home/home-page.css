@@ -17,6 +17,11 @@
 {color:var(--pl-color-brand);transform:translateY(-1px)}.global-section-heading a:active
 {color:var(--pl-color-brand);transform:translateY(0)}.global-section-heading a:focus-visible
 {color:var(--pl-color-brand);outline:2px solid var(--pl-color-brand);outline-offset:4px;border-radius:2px}
+/* Locally published feed photos retain the selected Instagram feed frame. */
+.pl-post-card[data-content-ratio="3:4"] .pl-post-media-wrap .pl-post-media{aspect-ratio:3/4;object-fit:cover}
+.pl-post-card[data-content-ratio="4:5"] .pl-post-media-wrap .pl-post-media{aspect-ratio:4/5;object-fit:cover}
+.pl-post-card[data-content-ratio="1:1"] .pl-post-media-wrap .pl-post-media{aspect-ratio:1/1;object-fit:cover}
+.pl-post-card[data-content-ratio="1.91:1"] .pl-post-media-wrap .pl-post-media{aspect-ratio:1.91/1;object-fit:cover}
 @media(hover:none){.global-section-heading a:active{color:var(--pl-color-brand);transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){.global-section-heading a{transition:none}}.global-bleed-wrap
 {width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden}.global-content-tabs
