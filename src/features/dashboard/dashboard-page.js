@@ -209,10 +209,10 @@ function openLocalPostComposer(root) {
     + '<header><button type="button" data-post-close aria-label="Tutup">×</button><h2 id="dashboard-post-title">Postingan baru</h2><button type="button" class="dashboard-post-next" data-post-next disabled>Selanjutnya</button></header>'
     + '<form id="dashboard-local-post-form" data-local-post-form>'
     + '<div class="dashboard-post-step dashboard-post-step--media" data-post-step="media">'
-    + '<div class="dashboard-post-library-bar"><span>Terbaru</span><button type="button" data-post-multi aria-pressed="false">' + renderIcon('image') + ' Pilih beberapa</button></div>'
-    + '<div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label></div><input type="file" data-post-file accept="image/*" multiple hidden>'
+    + '<div class="dashboard-post-library-bar"><span>Terbaru</span><label class="dashboard-post-multi" for="dashboard-post-file-input">' + renderIcon('image') + ' Pilih beberapa</label></div>'
+    + '<div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media" for="dashboard-post-file-input"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label><input id="dashboard-post-file-input" class="dashboard-post-file-input" type="file" data-post-file accept="image/*" multiple></div>'
     + '<div class="dashboard-post-selection" data-post-selection hidden></div>'
-    + '<div class="dashboard-post-media-tools"><button type="button" data-post-add-media>' + renderIcon('plus') + ' Tambah foto</button><span data-post-media-count>0/20</span></div></div>'
+    + '<div class="dashboard-post-media-tools"><label class="dashboard-post-add-more" for="dashboard-post-file-input">' + renderIcon('plus') + ' Tambah foto</label><span data-post-media-count>0/20</span></div></div>'
     + '<div class="dashboard-post-step dashboard-post-step--edit" data-post-step="edit" hidden>'
     + '<div class="dashboard-post-edit-preview" data-post-edit-preview></div>'
     + '<div class="dashboard-post-edit-controls"><div class="dashboard-post-control-group"><span>Ukuran</span><div class="dashboard-post-choice-row"><button type="button" data-post-ratio="original" class="is-active">Asli</button><button type="button" data-post-ratio="square">1:1</button><button type="button" data-post-ratio="portrait">4:5</button><button type="button" data-post-ratio="landscape">16:9</button></div></div>'
@@ -283,13 +283,11 @@ function openLocalPostComposer(root) {
     updateNext();
   };
   fileInput.addEventListener('change',()=>{addFiles(fileInput.files||[]);fileInput.value='';});
-  preview.addEventListener('click',event=>{if(event.target.closest('.dashboard-post-add-media'))fileInput.click();});
   layer.addEventListener('click',event=>{
     const target=event.target.closest('button');
     if(!target)return;
     if(target.matches('[data-post-close]')){layer.remove();return;}
-    if(target.matches('[data-post-add-media]')){fileInput.click();return;}
-    if(target.matches('[data-post-multi]')){target.classList.toggle('is-active');target.setAttribute('aria-pressed',String(target.classList.contains('is-active')));fileInput.multiple=true;fileInput.click();return;}
+    
     const remove=event.target.closest('[data-post-remove]');
     if(remove){const index=Number(remove.dataset.postRemove);const item=state.files.splice(index,1)[0];if(item)URL.revokeObjectURL(item.url);renderSelection();return;}
     const selected=target.closest('[data-post-select]');
