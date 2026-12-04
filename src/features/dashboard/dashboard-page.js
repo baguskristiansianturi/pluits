@@ -200,6 +200,13 @@ function renderTabContent(tab, context) {
     '<section class="dashboard-panel dashboard-applications"><div class="dashboard-panel-heading"><div><span class="dashboard-kicker">EKOSISTEM PLUITS</span><h2>Modul aplikasi</h2><p>Pilih modul untuk membuka ruang pengelolaannya.</p></div></div><div class="dashboard-application-list">' + ecosystem.map((item) => '<button type="button" data-open-tab="' + item.id + '" class="dashboard-application-item"><span class="dashboard-application-icon">' + renderIcon(item.icon) + '</span><span><strong>' + item.label + '</strong><small>' + item.status + '</small></span><span class="dashboard-application-arrow">›</span></button>').join('') + '</div></section></section>';
 }
 
+const POST_MEDIA_FORMATS = Object.freeze({
+  portrait34:{label:'3:4',ratio:3/4,width:1080,height:1440,cssRatio:'3 / 4'},
+  portrait45:{label:'4:5',ratio:4/5,width:1080,height:1350,cssRatio:'4 / 5'},
+  square:{label:'1:1',ratio:1,width:1080,height:1080,cssRatio:'1 / 1'},
+  landscape:{label:'1.91:1',ratio:1080/566,width:1080,height:566,cssRatio:'1.91 / 1'}
+});
+
 function openLocalPostComposer(root) {
   root.querySelector('[data-local-post-composer]')?.remove();
   const layer = document.createElement('div');
@@ -215,7 +222,7 @@ function openLocalPostComposer(root) {
     + '<div class="dashboard-post-media-tools"><label class="dashboard-post-add-more" for="dashboard-post-file-input">' + renderIcon('plus') + ' Tambah foto</label><span data-post-media-count>0/20</span></div></div>'
     + '<div class="dashboard-post-step dashboard-post-step--edit" data-post-step="edit" hidden>'
     + '<div class="dashboard-post-edit-preview" data-post-edit-preview></div>'
-    + '<div class="dashboard-post-edit-controls"><div class="dashboard-post-control-group"><span>Ukuran</span><div class="dashboard-post-choice-row"><button type="button" data-post-ratio="original" class="is-active">Asli</button><button type="button" data-post-ratio="square">1:1</button><button type="button" data-post-ratio="portrait">4:5</button><button type="button" data-post-ratio="landscape">16:9</button></div></div>'
+    + '<div class="dashboard-post-edit-controls"><div class="dashboard-post-control-group"><span>Ukuran</span><div class="dashboard-post-choice-row"><button type="button" data-post-ratio="portrait34" class="is-active">3:4</button><button type="button" data-post-ratio="portrait45">4:5</button><button type="button" data-post-ratio="square">1:1</button><button type="button" data-post-ratio="landscape">1.91:1</button></div></div>'
     + '<div class="dashboard-post-control-group"><span>Filter</span><div class="dashboard-post-filter-row"><button type="button" data-post-filter="none" class="is-active"><i class="filter-none"></i>Asli</button><button type="button" data-post-filter="warm"><i class="filter-warm"></i>Hangat</button><button type="button" data-post-filter="mono"><i class="filter-mono"></i>Mono</button><button type="button" data-post-filter="vivid"><i class="filter-vivid"></i>Cerah</button></div></div></div></div>'
     + '<div class="dashboard-post-step dashboard-post-step--details" data-post-step="details" hidden>'
     + '<div class="dashboard-post-details-top"><div class="dashboard-post-details-preview" data-post-details-preview></div><label class="dashboard-post-caption"><textarea name="caption" rows="5" maxlength="2200" placeholder="Tulis keterangan..."></textarea><span data-post-caption-count>0/2.200</span></label></div>'
@@ -235,7 +242,7 @@ function openLocalPostComposer(root) {
   const editPreview = layer.querySelector('[data-post-edit-preview]');
   const detailsPreview = layer.querySelector('[data-post-details-preview]');
   const captionInput = form.querySelector('[name="caption"]');
-  const state = { files:[], step:'media', ratio:'original', filter:'none', urls:[] };
+  const state = { files:[], step:'media', ratio:'portrait34', filter:'none', urls:[] };
   const filters = { none:'none', warm:'saturate(1.12) sepia(.12)', mono:'grayscale(1)', vivid:'saturate(1.45) contrast(1.05)' };
   const updateNext = () => { submit.disabled = state.step==='media' ? !state.files.length : false; };
   const renderSelection = () => {
@@ -243,9 +250,9 @@ function openLocalPostComposer(root) {
     selection.innerHTML = state.files.map((item,index)=>'<button type="button" class="dashboard-post-thumb'+(index===0?' is-active':'')+'" data-post-select="'+index+'" aria-label="Pilih foto '+(index+1)+'"><img src="'+item.url+'" alt=""><span>'+(index+1)+'</span><i data-post-remove="'+index+'" aria-label="Hapus foto">×</i></button>').join('');
     layer.querySelector('[data-post-media-count]').textContent=state.files.length+'/20';
     const first=state.files[0];
-    preview.innerHTML=first?'<img src="'+first.url+'" alt="Pratinjau postingan" style="aspect-ratio:'+ (state.ratio==='square'?'1 / 1':state.ratio==='portrait'?'4 / 5':state.ratio==='landscape'?'16 / 9':'auto') +';filter:'+filters[state.filter]+'"><button type="button" class="dashboard-post-preview-add" data-post-add-media aria-label="Tambah foto">+</button>':'<label class="dashboard-post-add-media" for="dashboard-post-file-input"><span class="dashboard-post-add-icon">'+renderIcon('image')+'</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label>';
+    preview.innerHTML=first?'<img src="'+first.url+'" alt="Pratinjau postingan" style="aspect-ratio:'+POST_MEDIA_FORMATS[state.ratio].cssRatio+';filter:'+filters[state.filter]+'"><button type="button" class="dashboard-post-preview-add" data-post-add-media aria-label="Tambah foto">+</button>':'<label class="dashboard-post-add-media" for="dashboard-post-file-input"><span class="dashboard-post-add-icon">'+renderIcon('image')+'</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label>';
     editPreview.innerHTML=state.files.map((item,index)=>'<button type="button" data-post-edit-select="'+index+'" class="'+(index===0?'is-active':'')+'"><img src="'+item.url+'" alt="" style="filter:'+filters[state.filter]+'"></button>').join('');
-    detailsPreview.innerHTML=first?'<img src="'+first.url+'" alt="" style="filter:'+filters[state.filter]+'">':'';
+    detailsPreview.innerHTML=first?'<img src="'+first.url+'" alt="" style="aspect-ratio:'+POST_MEDIA_FORMATS[state.ratio].cssRatio+';filter:'+filters[state.filter]+'">':'';
     updateNext();
   };
   const addFiles = (files) => {
@@ -260,12 +267,12 @@ function openLocalPostComposer(root) {
       const img=new Image();
       img.onerror=()=>reject(new Error('Foto tidak dapat dibuka.'));
       img.onload=()=>{
-        const ratio=state.ratio==='square'?1:state.ratio==='portrait'?4/5:state.ratio==='landscape'?16/9:img.width/img.height;
+        const format=POST_MEDIA_FORMATS[state.ratio];
+        const ratio=format.ratio;
         let sx=0,sy=0,sw=img.width,sh=img.height;
         if(img.width/img.height>ratio){sw=img.height*ratio;sx=(img.width-sw)/2;}else{sh=img.width/ratio;sy=(img.height-sh)/2;}
-        const scale=Math.min(1,1280/Math.max(sw,sh));
         const canvas=document.createElement('canvas');
-        canvas.width=Math.max(1,Math.round(sw*scale));canvas.height=Math.max(1,Math.round(sh*scale));
+        canvas.width=format.width;canvas.height=format.height;
         const ctx=canvas.getContext('2d');if(!ctx){reject(new Error('Foto gagal diproses.'));return;}
         ctx.filter=state.filter==='warm'?'saturate(1.12) sepia(.12)':state.filter==='mono'?'grayscale(1)':state.filter==='vivid'?'saturate(1.45) contrast(1.05)':'none';
         ctx.drawImage(img,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
