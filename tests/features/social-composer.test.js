@@ -29,3 +29,14 @@ test('authenticated profile loads only the current account posts from the Go API
   assert.match(profile, /controller\.abort\(\)/);
   assert.match(app, /mountProfilePage\(\{\s*root,\s*user:\s*session\?\.user\s*\|\|\s*null,\s*accessToken:\s*session\?\.access_token/);
 });
+
+
+test('new local photo posts reuse the exact Home demo post-card renderer', async () => {
+  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
+  assert.match(home, /const localPostCard = \(post\) => \{/);
+  assert.match(home, /return renderPostCard\(\{/);
+  assert.match(home, /isDemo:true/);
+  assert.match(home, /mediaUrl:images\[0\]/);
+  assert.match(home, /comments:\[\]/);
+  assert.doesNotMatch(home, /global-local-post-gallery/);
+});
