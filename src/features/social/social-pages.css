@@ -2633,3 +2633,10 @@
 @media(max-width:360px){.social-message-overview{gap:13px}.social-message-overview button{font-size:10px}}
 
 .pl-profile-blog-cover { display:block; width:100%; max-height:420px; object-fit:cover; border-radius:10px; margin:10px 0 14px; }
+
+
+/* Profile Feed is a continuous post stream, not a thumbnail grid. */
+.social-profile-feed-stream{display:flex;flex-direction:column;gap:18px;width:100%;min-width:0;padding:12px 0 28px}
+.social-profile-feed-stream>.pl-post-card{width:100%;max-width:100%;margin:0;border-left:0;border-right:0;border-radius:0}
+.social-profile-feed-stream .pl-post-media-wrap{width:100%}
+.social-profile-feed-stream .pl-post-comments{width:100%}
