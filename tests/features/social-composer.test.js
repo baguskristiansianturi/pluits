@@ -103,8 +103,8 @@ test('Blog uses one bespoke ARUNARA editorial template and keeps workspace contr
   assert.match(blog, /data-open-blog-settings/);
   assert.match(blog, /data-blog-settings-form/);
   assert.doesNotMatch(blog, /Template Blog<select|data-blog-template-preview/);
-  assert.match(blog, /const BLOG_CATEGORIES = \\['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'\\]/);
-  assert.match(styles, /\\.arunara-public/);
-  assert.match(styles, /\\.arunara-reader-body/);
+  assert.match(blog, /const BLOG_CATEGORIES = \['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'\\]/);
+  assert.match(styles, /\.arunara-public/);
+  assert.match(styles, /\.arunara-reader-body/);
   assert.match(profile, /get\\('tab'\\) === 'blog'/);
 });
