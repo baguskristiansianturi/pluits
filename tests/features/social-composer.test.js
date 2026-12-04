@@ -40,3 +40,19 @@ test('new local photo posts reuse the exact Home demo post-card renderer', async
   assert.match(home, /comments:\[\]/);
   assert.doesNotMatch(home, /global-local-post-gallery/);
 });
+
+
+test('local Feed posts use Instagram Feed frames and profile thumbnails open the full post viewer', async () => {
+  const dashboard = await readFile(new URL('../../src/features/dashboard/dashboard-page.js', import.meta.url), 'utf8');
+  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
+  const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
+  assert.match(dashboard, /portrait34:\{label:'3:4',ratio:3\/4,width:1080,height:1440/);
+  assert.match(dashboard, /portrait45:\{label:'4:5',ratio:4\/5,width:1080,height:1350/);
+  assert.match(dashboard, /square:\{label:'1:1',ratio:1,width:1080,height:1080/);
+  assert.match(dashboard, /landscape:\{label:'1\.91:1',ratio:1080\/566,width:1080,height:566/);
+  assert.match(home, /mediaAspectRatio:/);
+  assert.match(profile, /data-profile-post-index/);
+  assert.match(profile, /data-profile-post-viewer/);
+  assert.match(profile, /mountSocialPostInteractions/);
+  assert.match(profile, /social-profile-post-viewer-scroll/);
+});
