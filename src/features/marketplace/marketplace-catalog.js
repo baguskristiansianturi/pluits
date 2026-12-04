@@ -201,6 +201,23 @@ const detailDescriptions = {
   "Pertanian & Perkebunan": "Perlengkapan pertanian dan perkebunan ini membantu perawatan tanaman serta pekerjaan di lahan. Perhatikan kapasitas, material, ukuran, jenis tanaman, dan kondisi area penggunaan. Ikuti petunjuk pemakaian dan perawatan agar alat tetap berfungsi baik serta mendukung pekerjaan kebun secara lebih teratur."
 };
 marketplaceCatalog.forEach(product => {
+  const isFood = product.category === "Food" || product.kind === "Makanan" || product.kind === "Makanan & minuman";
+  if (isFood) {
+    product.caption ||= product.shortDescription || product.tag || (product.name + " untuk melengkapi pilihan Food.");
+    product.shortDescription ||= product.caption;
+    product.tag ||= product.caption;
+    const foodWords = String(product.description || "").trim().split(/\s+/).filter(Boolean).length;
+    if (foodWords < 50) product.description = [product.description || (product.name + "."), "Produk Food ini dapat dipilih sesuai kebutuhan penyajian atau persediaan. Periksa komposisi, berat atau volume bersih, informasi alergen, tanggal kedaluwarsa, kondisi segel, serta petunjuk penyimpanan pada kemasan. Pastikan produk diterima dalam kondisi baik dan ikuti saran penyajian dari produsen.", product.caption].join(" ");
+    product.seller ||= "PLUITS Food Store";
+    product.information ||= [
+      {label:"Jenis",value:product.kind || "Makanan"},
+      {label:"Kategori",value:"Food"},
+      {label:"Berat / volume",value:"Lihat informasi pada kemasan"},
+      {label:"Penyimpanan",value:"Ikuti petunjuk pada label"},
+      {label:"Informasi label",value:"Periksa komposisi dan alergen"}
+    ];
+    return;
+  }
   if (product.kind !== "Barang") return;
   const base = detailDescriptions[product.category] || "Produk ini dipilih untuk mendukung kebutuhan sehari-hari. Periksa spesifikasi, ukuran, bahan, fungsi, kelengkapan, dan petunjuk penggunaan sebelum membeli.";
   product.caption ||= product.shortDescription || product.tag || (product.name + " untuk kebutuhan sehari-hari.");
