@@ -114,7 +114,7 @@ export function createApp({ root, authService }) {
       navigate('home');
       return;
     }
-    if (ready && event === 'SIGNED_IN') { const next = new URLSearchParams(window.location.search).get('next'); if (next && next.startsWith('/pluits/')) { window.history.replaceState({}, '', next); render(); return; } }\n    if (ready && ['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT', 'PASSWORD_RECOVERY', 'USER_UPDATED'].includes(event)) render();
+    if (ready && event === 'SIGNED_IN') { const next = new URLSearchParams(window.location.search).get('next'); if (next && next.startsWith('/pluits/')) { window.history.replaceState({}, '', next); render(); return; } }    if (ready && ['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT', 'PASSWORD_RECOVERY', 'USER_UPDATED'].includes(event)) render();
   });
 
   const onRouteChange = () => render();
