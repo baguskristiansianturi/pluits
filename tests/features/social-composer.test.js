@@ -9,7 +9,7 @@ test('Post creation stays in the Create workspace and stores browser-local media
   assert.match(home, /pluits:bagus-feed-posts:v1/);
   assert.match(home, /localPostCard/);
   assert.match(dashboard, /id:'post', label:'Post'/);
-  assert.match(dashboard, /data-post-file[^>]*type="file"/);
+  assert.match(dashboard, /id="dashboard-post-file-input"[^>]*type="file"[^>]*data-post-file/);
   assert.match(dashboard, /pluits:bagus-feed-posts:v1/);
   assert.match(dashboard, /localStorage\.setItem\(key,JSON\.stringify\(posts\)\)/);
 });
