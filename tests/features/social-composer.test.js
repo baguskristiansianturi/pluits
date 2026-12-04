@@ -25,7 +25,7 @@ test('authenticated profile loads only the current account posts from the Go API
   const app = await readFile(new URL('../../src/app/create-app.js', import.meta.url), 'utf8');
   assert.match(profile, /API_BASE_URL\s*\+\s*'\/v1\/social\/posts\/me'/);
   assert.match(profile, /Authorization:\s*'Bearer '\s*\+\s*accessToken/);
-  assert.match(profile, /post\.visibility\s*===\s*'private'/);
+  assert.match(profile, /renderProfileFeed\(Array\.isArray\(payload\.posts\)\?payload\.posts:\[\]\)/);
   assert.match(profile, /controller\.abort\(\)/);
   assert.match(app, /mountProfilePage\(\{\s*root,\s*user:\s*session\?\.user\s*\|\|\s*null,\s*accessToken:\s*session\?\.access_token/);
 });
@@ -42,7 +42,7 @@ test('new local photo posts reuse the exact Home demo post-card renderer', async
 });
 
 
-test('local Feed posts use Instagram Feed frames and profile thumbnails open the full post viewer', async () => {
+test('local Feed posts use Instagram Feed frames and the profile uses the shared post card renderer', async () => {
   const dashboard = await readFile(new URL('../../src/features/dashboard/dashboard-page.js', import.meta.url), 'utf8');
   const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
   const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
@@ -51,10 +51,9 @@ test('local Feed posts use Instagram Feed frames and profile thumbnails open the
   assert.match(dashboard, /square:\{label:'1:1',ratio:1,width:1080,height:1080/);
   assert.match(dashboard, /landscape:\{label:'1\.91:1',ratio:1080\/566,width:1080,height:566/);
   assert.match(home, /mediaAspectRatio:/);
-  assert.match(profile, /data-profile-post-index/);
-  assert.match(profile, /data-profile-post-viewer/);
-  assert.match(profile, /mountSocialPostInteractions/);
-  assert.match(profile, /social-profile-post-viewer-scroll/);
+  assert.match(profile, /renderSocialPostCard\(/);
+  assert.match(profile, /social-profile-feed-stream/);
+  assert.match(profile, /mountSocialPostInteractions\(feedPanel\)/);
 });
 
 
