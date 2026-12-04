@@ -173,3 +173,13 @@
 
 
 /* Clear, selectable Blog template previews during first-time setup. */
+
+/* Blog appearance controls stay inside the private Blog workspace. */
+.sm-blog-settings-fieldset{display:grid;gap:12px;min-width:0;margin:8px 0;padding:14px;border:1px solid #e5e5df}
+.sm-blog-settings-fieldset legend{padding:0 6px;font-weight:700}
+.sm-blog-identity-options{display:flex;flex-wrap:wrap;gap:10px}
+.sm-blog-identity-options label{display:flex;align-items:center;gap:6px;font-weight:500}
+.sm-blog-settings-image-preview{display:grid;min-height:86px;place-items:center;overflow:hidden;background:#f2f2ee;color:#777;font-size:12px}
+.sm-blog-settings-image-preview img{display:block;max-width:100%;max-height:180px;object-fit:contain}
+.sm-blog-settings-image-preview--hero{min-height:120px}
+.sm-blog-settings-image-preview--hero img{width:100%;height:180px;object-fit:cover}
