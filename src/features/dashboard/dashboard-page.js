@@ -263,13 +263,13 @@ function openLocalPostComposer(root) {
         const ratio=state.ratio==='square'?1:state.ratio==='portrait'?4/5:state.ratio==='landscape'?16/9:img.width/img.height;
         let sx=0,sy=0,sw=img.width,sh=img.height;
         if(img.width/img.height>ratio){sw=img.height*ratio;sx=(img.width-sw)/2;}else{sh=img.width/ratio;sy=(img.height-sh)/2;}
-        const scale=Math.min(1,1600/Math.max(sw,sh));
+        const scale=Math.min(1,1280/Math.max(sw,sh));
         const canvas=document.createElement('canvas');
         canvas.width=Math.max(1,Math.round(sw*scale));canvas.height=Math.max(1,Math.round(sh*scale));
         const ctx=canvas.getContext('2d');if(!ctx){reject(new Error('Foto gagal diproses.'));return;}
         ctx.filter=state.filter==='warm'?'saturate(1.12) sepia(.12)':state.filter==='mono'?'grayscale(1)':state.filter==='vivid'?'saturate(1.45) contrast(1.05)':'none';
         ctx.drawImage(img,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
-        resolve(canvas.toDataURL('image/webp',.78));
+        resolve(canvas.toDataURL('image/webp',.66));
       };img.src=String(reader.result);
     };reader.readAsDataURL(file);
   });
@@ -283,6 +283,7 @@ function openLocalPostComposer(root) {
     updateNext();
   };
   fileInput.addEventListener('change',()=>{addFiles(fileInput.files||[]);fileInput.value='';});
+  preview.addEventListener('click',event=>{if(event.target.closest('.dashboard-post-add-media'))fileInput.click();});
   layer.addEventListener('click',event=>{
     const target=event.target.closest('button');
     if(!target)return;
@@ -312,7 +313,7 @@ function openLocalPostComposer(root) {
     try{
       const images=[];
       for(const item of state.files)images.push(await compress(item.file));
-      const post={id:'post-'+Date.now().toString(36),caption,image:images[0]||'',images,createdAt:new Date().toISOString(),authorId:'pluits-first-user-bagus',visibility:'public',taggedPeople:form.elements.taggedPeople.value.trim(),location:form.elements.location.value.trim(),altText:form.elements.altText.value.trim(),allowComments:form.elements.allowComments.checked,hideLikes:form.elements.hideLikes.checked,aspectRatio:state.ratio,filter:state.filter};
+      const post={id:'post-'+Date.now().toString(36),caption,image:images[0]||'',images:images.slice(1),createdAt:new Date().toISOString(),authorId:'pluits-first-user-bagus',visibility:'public',taggedPeople:form.elements.taggedPeople.value.trim(),location:form.elements.location.value.trim(),altText:form.elements.altText.value.trim(),allowComments:form.elements.allowComments.checked,hideLikes:form.elements.hideLikes.checked,aspectRatio:state.ratio,filter:state.filter};
       const key='pluits:bagus-feed-posts:v1';
       let posts=[];try{const stored=JSON.parse(localStorage.getItem(key)||'[]');posts=Array.isArray(stored)?stored:[];}catch{}
       posts.unshift(post);
