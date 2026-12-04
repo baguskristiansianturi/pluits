@@ -12,7 +12,7 @@ import './marketplace-product-detail.css';
 import './marketplace-category-discovery.css';
 
 const money=value=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value);
-const photo=id=>String(id).startsWith('/')?id:'https://images.unsplash.com/'+id+'?w=1100&fit=crop&fm=jpg&q=90';
+const photo=id=>String(id).startsWith('/')?id:'https://images.unsplash.com/'+id+'?w=1100&fit=contain&fm=jpg&q=90&bg=ffffff';
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const categories=[['Fashion','Gaya dan kebutuhan sehari-hari'],['Beauty','Perawatan diri dan kecantikan'],['Food','Makanan dan minuman pilihan'],['Rumah & Living','Lengkapi ruang dan kebutuhan rumah'],['Elektronik','Perangkat dan aksesori'],['Oleh-oleh','Pilihan khas dari berbagai daerah']];
 
