@@ -17,6 +17,8 @@
 .mp-home .mp-search input{width:100%;min-width:0;padding:0 14px;border:0;outline:0;background:transparent;color:var(--mp-ink);font-size:13px}
 .mp-home .mp-search button,.mp-home .mp-actions button{display:grid;place-items:center;border:0;background:transparent;color:var(--mp-ink);cursor:pointer}
 .mp-home .mp-search button{width:46px}
+.mp-home .mp-search .mp-search-close{display:none}
+.mp-home .mp-search-trigger{display:none}
 .mp-home .mp-search .ui-icon,.mp-home .mp-actions .ui-icon{width:19px;height:19px}
 .mp-home .mp-actions{display:flex;align-items:center;gap:22px}
 .mp-home .mp-actions>a,.mp-home .mp-actions>button{display:flex;align-items:center;gap:5px;color:var(--mp-ink)}
@@ -174,7 +176,7 @@
  .mp-home .mp-search input{padding-inline:10px;font-size:12px}
  .mp-home .mp-search button{width:34px}
  .mp-home .mp-search .mp-search-close{width:32px;font-size:22px;line-height:1;color:#64736c}
- .mp-home .mp-search-close{display:grid;place-items:center}
+ .mp-home .mp-search .mp-search-close{display:grid;place-items:center}
  .mp-home .mp-search-trigger{display:grid!important;width:36px;height:40px;place-items:center}
  .mp-home .mp-actions{gap:10px;margin-left:auto}
  .mp-home .mp-actions>a,.mp-home .mp-actions>button{justify-content:center;min-width:32px;height:40px}
