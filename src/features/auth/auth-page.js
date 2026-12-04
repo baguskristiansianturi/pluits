@@ -1,4 +1,4 @@
-import { assetUrl, PUBLIC_SIGNUP_ENABLED } from '../../config/runtime.js';
+import { assetUrl, API_BASE_URL, PUBLIC_SIGNUP_ENABLED } from '../../config/runtime.js';
 import { routeHref } from '../../config/paths.js';
 import { renderIcon } from '../../design-system/icons.js';
 import '../../design-system/page-shell.css';
@@ -91,6 +91,7 @@ export function mountAuthPage({ root, mode, authService, hasRecoverySession, onA
             '<p class="auth-status" data-auth-status role="status" aria-live="polite"></p>' +
             '<button class="auth-submit" type="submit">' + submitText + renderIcon('arrow') + '</button>' +
           '</form>' +
+          (!isRegister && !isForgot && !isReset && !isVerify && !API_BASE_URL ? '<button class="auth-secondary" type="button" data-first-user-mode>Masuk sebagai akun pertama</button><p class="auth-recovery-note">Ruang kerja akun Bagus di browser ini. Data lokal tidak dibagikan otomatis ke pengunjung lain.</p>' : '') +
           '<section class="auth-pending" data-auth-pending hidden aria-live="polite">' +
             '<div class="auth-pending-icon">' + renderIcon('mail') + '</div>' +
             '<span class="auth-step-label">SATU LANGKAH LAGI</span>' +
@@ -111,6 +112,12 @@ export function mountAuthPage({ root, mode, authService, hasRecoverySession, onA
     '</div>';
 
   const form = root.querySelector('[data-auth-form]');
+  root.querySelector('[data-first-user-mode]')?.addEventListener('click', () => {
+    const button = root.querySelector('[data-first-user-mode]');
+    if (button) { button.disabled = true; button.textContent = 'Membuka ruang kerja…'; }
+    try { const nextSession = authService.activateFirstUserMode(); onAuthenticated?.(nextSession); }
+    catch (error) { showStatus(root.querySelector('[data-auth-status]'), error.message || 'Ruang kerja belum dapat dibuka.'); if (button) { button.disabled = false; button.textContent = 'Coba lagi'; } }
+  });
   const submit = form?.querySelector('[type="submit"]');
   const status = root.querySelector('[data-auth-status]');
   const verifyStatus = root.querySelector('[data-verify-status]');
