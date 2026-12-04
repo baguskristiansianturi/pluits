@@ -92,7 +92,7 @@ test('Blog uses one bespoke ARUNARA editorial template and keeps workspace contr
   assert.doesNotMatch(blog, /AURELIA|STAVERO|BREWNOX|ROVANTA|LUNELLE|BLOG_TEMPLATES/);
   assert.match(blog, /arunara-masthead/);
   assert.match(blog, /arunara-lead/);
-  assert.match(blog, /arunara-reader-body/);
+  assert.match(blog, /arunara-article-content/);
   assert.match(blog, /data-arunara-open/);
   assert.match(blog, /sm-blog-control-panel/);
   assert.match(blog, /sm-blog-control-card--preview/);
@@ -105,6 +105,6 @@ test('Blog uses one bespoke ARUNARA editorial template and keeps workspace contr
   assert.doesNotMatch(blog, /Template Blog<select|data-blog-template-preview/);
   assert.match(blog, /const BLOG_CATEGORIES = \['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'\]/);
   assert.match(styles, /\.arunara-public/);
-  assert.match(styles, /\.arunara-reader-body/);
-  assert.match(profile, /get\\('tab'\\) === 'blog'/);
+  assert.match(styles, /\.arunara-article-content/);
+  assert.match(profile, /data-profile-panel="blog"/);
 });
