@@ -1,5 +1,5 @@
 /* Shared, isolated Marketplace navbar: used on homepage and product detail routes. */
-.mps-header{position:sticky;top:0;z-index:80;width:100%;min-height:var(--pl-shell-header-height,82px);background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);isolation:isolate}
+.mps-header{position:sticky;top:0;z-index:80;width:100%;min-height:var(--pl-shell-header-height,82px);background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);isolation:isolate}
 .mps-header::after{position:absolute;right:0;bottom:-12px;left:0;height:13px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));content:'';pointer-events:none}
 .mps-inner{display:flex;width:min(var(--pl-shell-content-max,1180px),calc(100% - 48px));min-height:var(--pl-shell-header-height,82px);align-items:center;gap:18px;margin-inline:auto}
 .mps-brand{display:flex;flex:0 0 auto;align-items:center;gap:var(--pl-brand-lockup-gap,4px);color:#202a27;text-decoration:none;font-size:19px;font-weight:850;letter-spacing:.1em;white-space:nowrap}
