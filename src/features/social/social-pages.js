@@ -131,14 +131,6 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
  const unmountWalletPreview=isOwnProfile?mountProfileWalletPreview({root}):()=>{};
  const controller=new AbortController();
  root.addEventListener('click',event=>{
-  const closeViewer=event.target.closest('[data-profile-view-close]');
-  if(closeViewer){const viewer=root.querySelector('[data-profile-post-viewer]');if(viewer)viewer.hidden=true;unmountViewerInteractions();unmountViewerInteractions=()=>{};return;}
-  const previousPost=event.target.closest('[data-profile-view-prev]');
-  if(previousPost){openProfilePost(activeProfilePost-1);return;}
-  const nextPost=event.target.closest('[data-profile-view-next]');
-  if(nextPost){openProfilePost(activeProfilePost+1);return;}
-  const postTile=event.target.closest('[data-profile-post-index]');
-  if(postTile){openProfilePost(Number(postTile.dataset.profilePostIndex));return;}
   const tab=event.target.closest('[data-profile-tab]');
   if(tab&&root.contains(tab)){
    const selected=tab.dataset.profileTab;
@@ -164,67 +156,57 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   }
  });
 
+
  const feedPanel=root.querySelector('[data-profile-panel="feed"]');
- let profilePosts=[];
- let unmountViewerInteractions=()=>{};
- let activeProfilePost=0;
- const openProfilePost=(index)=>{
-  if(!profilePosts.length)return;
-  activeProfilePost=Math.max(0,Math.min(profilePosts.length-1,index));
-  let viewer=root.querySelector('[data-profile-post-viewer]');
-  if(!viewer){
-   viewer=document.createElement('div');
-   viewer.className='social-profile-post-viewer';
-   viewer.dataset.profilePostViewer='';
-   viewer.hidden=true;
-   viewer.innerHTML='<section class="social-profile-post-viewer-panel" role="dialog" aria-modal="true" aria-label="Postingan profil"><header class="social-profile-post-viewer-header"><button type="button" data-profile-view-close aria-label="Tutup">×</button><strong data-profile-view-count></strong><div><button type="button" data-profile-view-prev aria-label="Postingan sebelumnya">‹</button><button type="button" data-profile-view-next aria-label="Postingan berikutnya">›</button></div></header><div class="social-profile-post-viewer-scroll" data-profile-view-scroll><div class="social-profile-post-viewer-content" data-profile-view-content></div></div></section>';
-   root.append(viewer);
-  }
-  const post=profilePosts[activeProfilePost]||{};
-  const images=[post.image,post.image_url,post.media_url,...(Array.isArray(post.images)?post.images:[])].filter(Boolean);
-  const ratio=['portrait34','portrait45','square','landscape'].includes(post.aspectRatio)?post.aspectRatio:'portrait34';
-  const orientation=ratio==='landscape'?'horizontal':'vertical';
-  const createdAt=post.createdAt||post.created_at||new Date().toISOString();
-  const card=renderSocialPostCard({
-   id:post.id||'profile-post-'+activeProfilePost,isDemo:true,type:'photo',orientation,
-   mediaAspectRatio:ratio==='portrait34'?'3:4':ratio==='portrait45'?'4:5':ratio==='square'?'1:1':'1.91:1',
-   authorName:name.replace(/&amp;/g,'&'),username:username.replace(/&amp;/g,'&'),avatar:'',
-   verification:'unverified',membership:'',membershipMark:'',premium:false,
-   time:new Date(createdAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA',
-   caption:post.caption||'',mediaUrl:images[0]||'',likes:0,likeLabel:'0',giftCount:0,commentsCount:0,comments:[]
-  });
-  viewer.querySelector('[data-profile-view-content]').innerHTML=card;
-  viewer.querySelector('[data-profile-view-count]').textContent=(activeProfilePost+1)+' / '+profilePosts.length;
-  viewer.querySelector('[data-profile-view-prev]').disabled=activeProfilePost===0;
-  viewer.querySelector('[data-profile-view-next]').disabled=activeProfilePost===profilePosts.length-1;
-  viewer.hidden=false;
-  viewer.querySelector('[data-profile-view-scroll]').scrollTop=0;
-  unmountViewerInteractions();
-  unmountViewerInteractions=mountSocialPostInteractions(viewer.querySelector('[data-profile-view-content]'));
-  viewer.querySelector('[data-profile-view-close]').focus();
- };
- const renderPost=post=>'<article class="social-profile-post"><div class="social-profile-post-meta"><span>'+safe(post.visibility==='private'?'Privat':'Publik')+'</span><time>'+safe(post.created_at?new Date(post.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'')+'</time></div><p>'+safe(post.caption)+'</p></article>';
+ const unmountProfileFeedInteractions=mountSocialPostInteractions(feedPanel);
  const showFeedState=(title,description)=>emptyPanel(title,description);
+ const renderProfileFeedPost=(post,index)=>{
+  const images=[post.image,post.image_url,post.media_url,...(Array.isArray(post.images)?post.images:[])].filter(Boolean);
+  const createdAt=post.createdAt||post.created_at||post.published_at||'';
+  const timestamp=createdAt?new Date(createdAt):null;
+  const authorName=post.authorName||post.author_name||post.user?.display_name||name.replace(/&amp;/g,'&');
+  const postUsername=post.username||post.author_username||post.user?.username||username.replace(/&amp;/g,'&');
+  const ratio=['portrait34','portrait45','square','landscape'].includes(post.aspectRatio)?post.aspectRatio:'portrait34';
+  const mediaAspectRatio=ratio==='portrait34'?'3:4':ratio==='portrait45'?'4:5':ratio==='square'?'1:1':'1.91:1';
+  const orientation=ratio==='landscape'?'horizontal':'vertical';
+  const time=post.time||post.relative_time||(timestamp&&!Number.isNaN(timestamp.getTime())?timestamp.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA':'');
+  const comments=Array.isArray(post.comments)?post.comments:[];
+  const count=Number(post.likes_count||post.likes||0);
+  return renderSocialPostCard({
+   id:post.id||'profile-post-'+index,isDemo:true,type:post.type||'photo',orientation,mediaAspectRatio,
+   authorName,username:postUsername,avatar:post.avatar||post.avatar_url||'',
+   verification:post.verification||'unverified',membership:post.membership||'',membershipMark:post.membershipMark||'',
+   premium:Boolean(post.premium),time,caption:post.caption||post.content||'',
+   mediaUrl:images[0]||'',mediaType:post.mediaType||post.media_type||'image',
+   likes:count,likeLabel:String(count),giftCount:Number(post.gift_count||post.giftCount||0),
+   commentsCount:Number(post.comments_count||post.commentsCount||comments.length),comments
+  });
+ };
+ const renderProfileFeed=(posts)=>{
+  if(!feedPanel)return;
+  feedPanel.innerHTML=posts.length
+   ?'<div class="social-profile-feed-stream" data-profile-feed-stream>'+posts.map(renderProfileFeedPost).join('')+'</div>'
+   :showFeedState('Belum ada postingan','Postingan yang Anda terbitkan akan tampil di Feed Profil ini.');
+ };
  const loadOwnFeed=async()=>{
   if(!feedPanel)return;
   if(!API_BASE_URL||!accessToken){
    let localPosts=[];
    try{const value=JSON.parse(localStorage.getItem('pluits:bagus-feed-posts:v1')||'[]');localPosts=Array.isArray(value)?value:[];}catch{}
-   profilePosts=localPosts;
-   feedPanel.innerHTML=localPosts.length?'<div class="social-profile-post-grid">'+localPosts.map((post,index)=>{const image=post.image||(Array.isArray(post.images)?post.images[0]:'');return '<button type="button" class="social-profile-grid-item" data-profile-post-index="'+index+'" aria-label="Buka postingan '+(index+1)+'">'+(image?'<img src="'+safe(image)+'" alt="'+safe(post.altText||post.caption||'Postingan Bagus')+'" loading="lazy">':'<span class="social-profile-grid-text"><span>'+safe(post.caption||'Postingan')+'</span></span>')+(post.images&&post.images.length>0?'<span class="social-profile-grid-stack" aria-label="Beberapa foto">▧</span>':'')+'</button>';}).join('')+'</div>':showFeedState('Belum ada postingan','Postingan yang Anda buat dari ruang Create akan tampil di sini pada browser ini.');
+   renderProfileFeed(localPosts);
    return;
   }
   try{
    const response=await fetch(API_BASE_URL+'/v1/social/posts/me',{headers:{Accept:'application/json',Authorization:'Bearer '+accessToken},mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});
    if(!response.ok)throw new Error('Feed pribadi belum dapat dimuat.');
    const payload=await response.json();
-   const posts=Array.isArray(payload.posts)?payload.posts:[];
-   profilePosts=posts;
-   feedPanel.innerHTML=posts.length?'<div class="social-profile-post-grid">'+posts.map((post,index)=>{const image=post.image_url||post.image||post.media_url||'';return '<button type="button" class="social-profile-grid-item" data-profile-post-index="'+index+'" aria-label="Buka postingan '+(index+1)+'">'+(image?'<img src="'+safe(image)+'" alt="'+safe(post.caption||'Postingan PLUITS')+'" loading="lazy">':'<span class="social-profile-grid-text"><span>'+safe(post.caption||'Postingan')+'</span></span>')+'</button>';}).join('')+'</div>':showFeedState('Belum ada postingan','Postingan yang Anda terbitkan akan tampil di sini.');
-  }catch(error){if(error.name!=='AbortError')feedPanel.innerHTML=showFeedState('Feed belum dapat dimuat','Periksa koneksi lalu buka kembali halaman Profil.');}
+   renderProfileFeed(Array.isArray(payload.posts)?payload.posts:[]);
+  }catch(error){
+   if(error.name!=='AbortError')feedPanel.innerHTML=showFeedState('Feed belum dapat dimuat','Periksa koneksi lalu buka kembali halaman Profil.');
+  }
  };
  loadOwnFeed();
- return ()=>{controller.abort();unmountViewerInteractions();unmountCoverControls();unmountWalletPreview();};
+ return ()=>{controller.abort();unmountProfileFeedInteractions();unmountCoverControls();unmountWalletPreview();};
 
 }
 export function mountSettingsPage({root,user=null,onSignOut}={}) {
