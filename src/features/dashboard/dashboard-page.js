@@ -2,6 +2,7 @@ import { routeHref } from '../../config/paths.js';
 import '../../design-system/page-shell.css';
 import { renderPageHeader } from '../../design-system/page-shell.js';
 import { renderIcon } from '../../design-system/icons.js';
+import { mountProfileBlogPanel } from '../social/blog/blog-page.js';
 import './dashboard-page.css';
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
@@ -184,7 +185,10 @@ function renderTabContent(tab, context) {
       (active.id === 'bank' ? '<div class="dashboard-field-grid"><label>Nama pemilik rekening<input placeholder="Belum ada rekening tersimpan" disabled></label><label>Nomor rekening<input placeholder="Belum tersedia" disabled></label></div>' : '') +
       '<div class="dashboard-inline-note">Pengaturan ini merupakan kerangka antarmuka. Penyimpanan dan perubahan data belum diaktifkan.</div></div></div></section>';
   }
-  if (tab === 'social' || tab === 'blog') {
+  if (tab === 'blog') {
+    return '<section class="dashboard-view dashboard-blog-view" aria-label="Blog Studio"><div data-dashboard-blog-root></div></section>';
+  }
+  if (tab === 'social') {
     return '<section class="dashboard-view" aria-labelledby="view-title"><div class="dashboard-view-heading"><div><span class="dashboard-kicker">PENERBITAN & INTERAKSI</span><h1 id="view-title">' + (tab === 'blog' ? 'Blog Studio' : 'Social Media') + '</h1><p>Kelola format konten sosial dari satu identitas personal PLUITS.</p></div></div>' +
       '<div class="dashboard-panel"><div class="dashboard-panel-heading"><div><h2>Jenis konten</h2><p>Setiap format memiliki alur pembuatan dan pengelolaan tersendiri.</p></div><button type="button" class="dashboard-text-action" data-open-tab="blog">Buka Blog Studio</button></div><div class="dashboard-content-types">' +
       '<article><span>01</span><strong>Feed</strong><p>Postingan foto, video, dan teks.</p></article><article><span>02</span><strong>Story</strong><p>Konten sementara.</p></article><article><span>03</span><strong>Reels</strong><p>Video pendek vertikal.</p></article><article><span>04</span><strong>Live</strong><p>Siaran langsung dan interaksi real-time.</p></article><article><span>05</span><strong>Blog</strong><p>Artikel dan publikasi editorial.</p></article>' +
@@ -274,6 +278,7 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
     notificationsOpen:false,
     selectedBusinessType:'',
     selectedTemplate:'AURELIA',
+    blogStartEditor:false,
     transactionMode:'purchase',
     transactionStatus:'all',
     settingsSection:'account',
@@ -349,6 +354,10 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
         '</main>' +
         renderPartnerLayers(state) +
       '</div>';
+    if (state.activeTab === 'blog') {
+      mountProfileBlogPanel({ root:root.querySelector('[data-dashboard-blog-root]'), startInEditor:state.blogStartEditor });
+      state.blogStartEditor = false;
+    }
   }
 
   root.addEventListener('input', (event) => {
@@ -371,7 +380,12 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
     const target = event.target.closest('button');
     if (!target || !root.contains(target)) return;
     if (target.matches('[data-create-action]')) {
-      openTab(target.dataset.createAction === 'blog' ? 'blog' : 'social');
+      if (target.dataset.createAction === 'blog') {
+        state.blogStartEditor = true;
+        openTab('blog');
+      } else {
+        openTab('social');
+      }
       return;
     }
     if (target.matches('[data-open-partner]')) { state.partnerLayer = 'parents'; state.selectedPartnerCategory = ''; render(); return; }
