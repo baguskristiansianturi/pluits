@@ -101,8 +101,16 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<label>Nama Blog<input name="blogName" maxlength="70" required value="'+escapeHtml(blogProfile.name||'')+'"></label>'
       + '<label>URL Blog<div class="sm-blog-username-field"><span>pluits.com/blog/</span><input name="blogUsername" maxlength="30" minlength="3" pattern="[a-zA-Z0-9._]+" required value="'+escapeHtml(blogProfile.username||'')+'"></div><small>Gunakan 3–30 karakter: huruf, angka, titik, atau garis bawah.</small></label>'
       + '<label>Deskripsi Blog<textarea name="description" rows="3" maxlength="240">'+escapeHtml(blogProfile.description||'')+'</textarea></label>'
+      + '<fieldset class="sm-blog-settings-fieldset"><legend>Identitas di bagian atas Blog</legend><div class="sm-blog-identity-options">'
+      + '<label><input type="radio" name="identityDisplay" value="logo-name" '+((blogProfile.identityDisplay||'logo-name')==='logo-name'?'checked':'')+'> Logo dan nama</label>'
+      + '<label><input type="radio" name="identityDisplay" value="logo" '+(blogProfile.identityDisplay==='logo'?'checked':'')+'> Logo saja</label>'
+      + '<label><input type="radio" name="identityDisplay" value="name" '+(blogProfile.identityDisplay==='name'?'checked':'')+'> Nama saja</label></div>'
+      + '<label>Logo Blog<input type="file" name="blogLogoFile" accept="image/*"><small>Unggah logo dari perangkat.</small></label>'
+      + '<div class="sm-blog-settings-image-preview" data-blog-logo-preview>'+(blogProfile.logoImage?'<img src="'+blogProfile.logoImage+'" alt="Logo Blog">':'<span>Pratinjau logo</span>')+'</div>'
+      + '<label>Gambar Hero<input type="file" name="blogHeroFile" accept="image/*"><small>Gambar utama di bagian atas halaman Blog.</small></label>'
+      + '<div class="sm-blog-settings-image-preview sm-blog-settings-image-preview--hero" data-blog-hero-preview>'+(blogProfile.heroImage?'<img src="'+blogProfile.heroImage+'" alt="Gambar Hero Blog">':'<span>Pratinjau gambar Hero</span>')+'</div></fieldset>'
       + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan pengaturan</button><a class="sm-blog-export" href="'+routeHref('blog')+'?preview=1">'+renderIcon('eye')+' Pratinjau Blog</a></div>'
-      + '<p class="sm-blog-editor-status" data-blog-settings-status role="status">Perubahan baru diterapkan setelah Anda menyimpan.</p></form>';
+      + '<p class="sm-blog-editor-status" data-blog-settings-status role="status">Logo, Hero, dan identitas akan diterapkan pada pratinjau setelah disimpan.</p></form>';
   };
 
   const renderCards = () => {
@@ -162,7 +170,7 @@ export function mountBlogPage({ root, user = null } = {}) {
   root.addEventListener('click', (event) => {
     if (event.target.closest('[data-close-blog-settings]')) { const panel=root.querySelector('[data-blog-settings-panel]'); if(panel)panel.hidden=true; }
   });
-  root.addEventListener('submit', (event) => {
+  root.addEventListener('submit', async (event) => {
     const form=event.target.closest('[data-blog-settings-form]');
     if(!form)return;
     event.preventDefault();
@@ -170,7 +178,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     const name=String(data.get('blogName')||'').trim();
     const username=String(data.get('blogUsername')||'').trim().toLowerCase();
     if(!name||!/^[a-z0-9._]{3,30}$/.test(username)){form.reportValidity();return;}
-    const next={...blogProfile,name,username,description:String(data.get('description')||'').trim(),template:BLOG_TEMPLATE,updatedAt:new Date().toISOString()};
+    const next={...blogProfile,name,username,description:String(data.get('description')||'').trim(),identityDisplay:String(data.get('identityDisplay')||'logo-name'),template:BLOG_TEMPLATE,updatedAt:new Date().toISOString()}; const logoFile=data.get('blogLogoFile'); const heroFile=data.get('blogHeroFile'); if(logoFile?.size)next.logoImage=await compressBlogImage(logoFile); if(heroFile?.size)next.heroImage=await compressBlogImage(heroFile);
     try{localStorage.setItem(BLOG_PROFILE_KEY,JSON.stringify(next));Object.assign(blogProfile,next);const status=form.querySelector('[data-blog-settings-status]');if(status)status.textContent='Pengaturan Blog berhasil disimpan di browser ini.';const heading=root.querySelector('.sm-blog-hero h1');if(heading)heading.textContent=name;renderCards();}
     catch{const status=form.querySelector('[data-blog-settings-status]');if(status)status.textContent='Pengaturan tidak dapat disimpan. Periksa ruang penyimpanan browser.';}
   });
@@ -178,13 +186,12 @@ export function mountBlogPage({ root, user = null } = {}) {
     if (event.target.matches('[name="category"]')) {
       return;
     }
-    if (!event.target.matches('[name="coverImageFile"]')) return;
-    const preview = root.querySelector('[data-blog-cover-preview]');
-    const file = event.target.files?.[0];
-    if (!preview || !file) return;
-    preview.textContent = 'Memproses gambar…';
-    try { const src = await compressBlogImage(file); preview.innerHTML = '<img src="' + src + '" alt="Pratinjau gambar sampul">'; }
-    catch (error) { preview.textContent = error.message || 'Gambar gagal diproses.'; }
+    const input=event.target; const file=input.files?.[0]; if(!file)return;
+    const selector=input.name==='blogLogoFile'?'[data-blog-logo-preview]':input.name==='blogHeroFile'?'[data-blog-hero-preview]':'[data-blog-cover-preview]';
+    if(!['blogLogoFile','blogHeroFile','coverImageFile'].includes(input.name))return;
+    const preview=root.querySelector(selector);if(!preview)return;preview.textContent='Memproses gambar…';
+    try{const src=await compressBlogImage(file);preview.innerHTML='<img src="'+src+'" alt="Pratinjau gambar">';}
+    catch(error){preview.textContent=error.message||'Gambar gagal diproses.';}
   });
   root.querySelectorAll('[data-sm-blog-category]').forEach((button) => button.addEventListener('click', () => {
     activeCategory = button.dataset.smBlogCategory;
