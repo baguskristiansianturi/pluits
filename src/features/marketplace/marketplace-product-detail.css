@@ -952,3 +952,26 @@
 @media(max-width:360px){
   .mpd-page .mpd-related-carousel .mpd-related-card{flex-basis:44vw}
 }
+
+
+/* Product shelf cards use a wide, full-bleed image rather than a square thumbnail. */
+.mpd-page .mpd-related-image{
+  width:100%;
+  aspect-ratio:16/10;
+  border-radius:0;
+  background:#f3f5f2;
+}
+.mpd-page .mpd-related-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.mpd-page .mpd-related-carousel{
+  scroll-behavior:smooth;
+  touch-action:pan-x pan-y;
+}
+@media(prefers-reduced-motion:reduce){
+  .mpd-page .mpd-related-carousel{scroll-behavior:auto}
+}
