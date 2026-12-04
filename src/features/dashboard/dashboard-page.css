@@ -820,3 +820,5 @@
 .dashboard-post-library-bar .dashboard-post-multi svg,.dashboard-post-media-tools .dashboard-post-add-more svg{width:16px;height:16px}
 .dashboard-post-preview-image{display:block;width:100%;height:auto;max-height:58dvh;object-fit:contain}
 @media(max-width:600px){.dashboard-post-file-input{inset:0!important;width:100%!important;height:100%!important}.dashboard-post-preview-image{max-height:54dvh}}
+
+.dashboard-post-selection[hidden]{display:none!important}
