@@ -220,11 +220,13 @@
   min-width: 0;
 }
 
-/* Profile Feed — text posts from the authenticated owner's API response. */
-.social-profile-post{padding:16px 0;border-bottom:1px solid var(--pl-color-border)}
-.social-profile-post-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--pl-color-muted);font-size:10px}
-.social-profile-post-meta>span{font-weight:750;text-transform:uppercase;letter-spacing:.06em}
-.social-profile-post p{margin:10px 0 2px;color:var(--pl-color-ink);font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+/* Profile Feed — preserve the original Instagram-style three-column media grid. */
+.social-profile-post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:100%}
+.social-profile-grid-item{position:relative;min-width:0;aspect-ratio:1/1;overflow:hidden;background:var(--pl-color-canvas)}
+.social-profile-grid-item>img{display:block;width:100%;height:100%;object-fit:cover}
+.social-profile-grid-text{display:flex;width:100%;height:100%;align-items:center;justify-content:center;overflow:hidden;padding:8px;background:var(--pl-color-canvas);color:var(--pl-color-ink);font-size:11px;line-height:1.4;text-align:center}
+.social-profile-grid-text>span{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:5}
+.social-profile-grid-stack{position:absolute;top:7px;right:7px;color:#fff;font-size:17px;text-shadow:0 1px 4px rgba(0,0,0,.65)}
 
 /* Profile foundation: cover, identity and preview layout. */
 .social-profile-card{grid-template-rows:auto auto auto auto;row-gap:0;padding-top:0}
