@@ -945,3 +945,86 @@
   .mpd-page .mpd-related-carousel .mp-card{flex-basis:calc((100% - 10px)/2);max-width:none}
 }
 @media(prefers-reduced-motion:reduce){.mpd-page .mpd-related-carousel{scroll-behavior:auto}}
+
+
+/* Product information hierarchy: clear eyebrow, compact tabs, and readable panel content. */
+.mpd-page .mpd-provider-section{margin-bottom:22px!important}
+.mpd-page .mpd-product-information{margin:0!important;padding:0!important}
+.mpd-page .mpd-product-information-title{
+  margin:0 0 5px!important;
+  color:#28745d!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase;
+}
+.mpd-page .mpd-detail-nav{
+  position:relative!important;
+  top:auto!important;
+  z-index:1!important;
+  gap:27px!important;
+  margin:0!important;
+  padding:0!important;
+  min-height:43px;
+  border-bottom:1px solid #e9eee9!important;
+  background:#fff!important;
+  backdrop-filter:none!important;
+}
+.mpd-page .mpd-detail-nav [role=tab]{
+  padding:10px 1px 11px!important;
+  font-size:12px!important;
+  line-height:1.35!important;
+}
+.mpd-page .mpd-info-section{
+  margin:10px 0 0!important;
+  padding:8px 0 17px!important;
+  border-bottom:1px solid #edf0ed!important;
+  scroll-margin-top:12px!important;
+}
+.mpd-page .mpd-info-section>p{
+  max-width:100%!important;
+  margin:0!important;
+  color:#68766e!important;
+  font-size:12px!important;
+  line-height:1.75!important;
+}
+.mpd-page .mpd-spec-grid{
+  margin-top:0!important;
+}
+.mpd-page .mpd-spec-grid>div{
+  gap:5px!important;
+  padding:11px!important;
+}
+.mpd-page .mpd-spec-grid span,
+.mpd-page .mpd-spec-grid strong{
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+.mpd-page .mpd-review-summary{
+  margin-top:0!important;
+}
+.mpd-page .mpd-review-summary>p,
+.mpd-page .mpd-review-content p{
+  font-size:12px!important;
+  line-height:1.65!important;
+}
+.mpd-page .mpd-review-content small,
+.mpd-page .mpd-review-summary>div small{
+  font-size:10px!important;
+}
+.mpd-page .mpd-review-top strong{font-size:12px!important}
+.mpd-page .mpd-review-item{padding:13px 2px!important}
+@media(max-width:760px){
+  .mpd-page .mpd-provider-section{margin-bottom:20px!important}
+  .mpd-page .mpd-product-information-title{margin-bottom:4px!important}
+  .mpd-page .mpd-detail-nav{gap:24px!important;min-height:42px}
+  .mpd-page .mpd-detail-nav [role=tab]{padding:10px 1px 11px!important;font-size:12px!important}
+  .mpd-page .mpd-info-section{margin-top:9px!important;padding:7px 0 15px!important}
+  .mpd-page .mpd-info-section>p{font-size:12px!important;line-height:1.75!important}
+  .mpd-page .mpd-spec-grid>div{padding:9px!important}
+  .mpd-page .mpd-spec-grid span,
+  .mpd-page .mpd-spec-grid strong{font-size:12px!important}
+  .mpd-page .mpd-review-summary>p,
+  .mpd-page .mpd-review-content p{font-size:12px!important}
+}
