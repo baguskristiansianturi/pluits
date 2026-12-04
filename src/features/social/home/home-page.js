@@ -12,7 +12,31 @@ const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => 
 
 const LOCAL_POSTS_KEY = 'pluits:bagus-feed-posts:v1';
 const readLocalPosts = () => { try { const value = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
-const localPostCard = (post) => { const images = [post.image, ...(Array.isArray(post.images) ? post.images : [])].filter(Boolean); const media = images.length ? '<div class="global-local-post-gallery">' + images.map((image,index) => '<img class="global-local-post-image" src="' + image + '" alt="' + escapeHtml(post.altText || ('Foto ' + (index+1) + ' dari postingan Bagus')) + '" loading="lazy">').join('') + '</div>' : ''; return '<article class="global-post-card global-local-post"><header class="global-post-author"><span class="global-post-avatar">B</span><span class="global-post-author-copy"><strong>Bagus Kristian Sianturi</strong><small>@baguskristian · ' + escapeHtml(new Date(post.createdAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})) + ' WITA' + (post.location ? ' · ' + escapeHtml(post.location) : '') + '</small></span><span class="global-local-post-label">Postingan pribadi</span></header>' + (post.caption ? '<p class="global-post-caption">' + escapeHtml(post.caption) + '</p>' : '') + media + '</article>'; };
+const localPostCard = (post) => {
+  const images = [post.image, ...(Array.isArray(post.images) ? post.images : [])].filter(Boolean);
+  const createdAt = post.createdAt || new Date().toISOString();
+  return renderPostCard({
+    id:post.id || 'local-post',
+    isDemo:true,
+    type:'photo',
+    orientation:'vertical',
+    authorName:'Bagus Kristian Sianturi',
+    username:'baguskristian',
+    avatar:'',
+    verification:'unverified',
+    membership:'',
+    membershipMark:'',
+    premium:false,
+    time:new Date(createdAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA',
+    caption:post.caption || '',
+    mediaUrl:images[0] || '',
+    likes:0,
+    likeLabel:'0',
+    giftCount:0,
+    commentsCount:0,
+    comments:[]
+  });
+};
 const contentTabs = [{id:'all',icon:'grid',label:'Semua'},{id:'reels',icon:'film',label:'Reel'},{id:'blog',icon:'book',label:'Blog'},{id:'live',icon:'radio',label:'Live'}];
 const heading = (title, note, action, href) => '<div class="global-section-heading"><div><h2>' + title + '</h2>' + (note ? '<p>' + note + '</p>' : '') + '</div>' + (action ? '<a href="' + href + '">' + action + ' ' + renderIcon('eye') + '</a>' : '') + '</div>';
 function quickSearchSheet() {
