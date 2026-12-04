@@ -89,6 +89,9 @@ test('Blog workspace has a thumb-reachable Lihat Blog action and separate publis
   const styles = await readFile(new URL('../../src/features/social/blog/blog-page.css', import.meta.url), 'utf8');
   const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
   assert.match(blog, /sm-blog-control-panel/);
+  assert.match(blog, /sm-blog-template-choice-grid/);
+  assert.match(blog, /name="template" value="' \+ template/);
+  assert.doesNotMatch(blog, /sm-blog-view-link/);
   assert.match(blog, /sm-blog-control-card--preview/);
   assert.match(blog, /preview=1/);
   const setupFlow = blog.slice(blog.indexOf('if (!blogProfile)'), blog.indexOf('let drafts = readDrafts()'));
