@@ -903,3 +903,9 @@
   border-color:#e7ebe7;background:#f8f9f8;color:#718077;
   font-weight:650;
 }
+
+
+/* Product discount badge: percentage on the image, cash savings beside the price */
+.mpd-image-discount{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-height:27px;padding:5px 9px;border:1px solid rgba(255,255,255,.72);border-radius:4px;background:#eaf5ef;color:#187e64;font-size:11px;font-weight:850;line-height:1;box-shadow:0 2px 8px rgba(30,50,38,.09);pointer-events:none}
+.mpd-discount{padding:5px 8px;border-radius:4px;background:#edf7f2;color:#18866c;font-size:10px;font-weight:800;white-space:nowrap}
+@media(max-width:760px){.mpd-image-discount{top:9px;left:9px;min-height:25px;padding:5px 8px;font-size:10px}}
