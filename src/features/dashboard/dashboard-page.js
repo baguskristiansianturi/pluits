@@ -208,7 +208,7 @@ function openLocalPostComposer(root) {
   layer.innerHTML = '<section class="dashboard-post-composer" role="dialog" aria-modal="true" aria-labelledby="dashboard-post-title">'
     + '<header><div><span class="dashboard-kicker">CREATE · FEED</span><h2 id="dashboard-post-title">Buat postingan</h2></div><button type="button" data-post-close aria-label="Tutup">×</button></header>'
     + '<form data-local-post-form><label class="dashboard-post-caption">Apa yang ingin Anda bagikan?<textarea name="caption" rows="4" maxlength="2200" placeholder="Tulis cerita atau keterangan foto Anda…"></textarea></label>'
-    + '<label class="dashboard-post-upload"><span>Tambahkan foto</span><input type="file" name="postImage" accept="image/*" required><small>Format gambar dari galeri perangkat Anda.</small></label>'
+    + '<label class="dashboard-post-upload"><span>Tambahkan foto</span><input type="file" name="postImage" accept="image/*"><small>Foto opsional. Anda juga bisa menerbitkan postingan teks.</small></label>'
     + '<div class="dashboard-post-preview" data-post-preview><span>Pratinjau foto akan tampil di sini</span></div>'
     + '<p class="dashboard-post-status" data-post-status role="status">Postingan disimpan di browser ini sebagai konten akun pertama PLUITS.</p>'
     + '<footer><button type="button" data-post-close class="dashboard-post-cancel">Batal</button><button type="submit" class="dashboard-post-submit">Terbitkan postingan</button></footer></form></section>';
@@ -253,12 +253,12 @@ function openLocalPostComposer(root) {
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const image = layer.dataset.image;
-    if (!image) { status.textContent = 'Pilih foto terlebih dahulu.'; fileInput.focus(); return; }
+    const image = layer.dataset.image || '';
+    const caption = String(new FormData(form).get('caption') || '').trim();
+    if (!caption && !image) { status.textContent = 'Tulis cerita atau pilih foto terlebih dahulu.'; form.querySelector('[name="caption"]').focus(); return; }
     const postsKey = 'pluits:bagus-feed-posts:v1';
     let posts = [];
     try { const stored = JSON.parse(localStorage.getItem(postsKey) || '[]'); posts = Array.isArray(stored) ? stored : []; } catch {}
-    const caption = String(new FormData(form).get('caption') || '').trim();
     posts.unshift({ id: 'post-' + Date.now().toString(36), caption, image, createdAt: new Date().toISOString(), authorId: 'pluits-first-user-bagus', visibility: 'public' });
     try {
       localStorage.setItem(postsKey, JSON.stringify(posts));
