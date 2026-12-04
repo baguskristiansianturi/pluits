@@ -34,7 +34,9 @@ function renderVariantPicker(product,selectedOptions={}){
 function renderGallery(root,product,variant,activeIndex=0,selectedOptions={}){const media=productMedia(product,variant,selectedOptions);const main=root.querySelector('[data-main-media]');if(!main)return;const index=Math.max(0,Math.min(activeIndex,media.length-1));const item=media[index];main.innerHTML=item.type==='video'?'<video src="'+esc(mediaSource(item))+'" poster="'+esc(item.poster?mediaSource({src:item.poster}):'')+'" controls playsinline preload="metadata" aria-label="'+esc(item.alt||product.name)+'"></video>':'<img src="'+esc(mediaSource(item))+'" alt="'+esc(item.alt||product.alt)+'">';main.insertAdjacentHTML('beforeend','<span class="mpd-media-type">'+renderIcon(item.type==='video'?'video':'image')+' '+(item.type==='video'?'Video':'Foto')+' '+(index+1)+'/'+media.length+'</span>');const discount=product.old>product.price?Math.round((1-product.price/product.old)*100):0;if(discount)main.insertAdjacentHTML('beforeend','<span class="mpd-image-discount">-'+discount+'%</span>');}
 function productCard(product){
  const discount=product.old>product.price?Math.round((1-product.price/product.old)*100):0;
- return '<a class="mpd-related-card" href="'+marketplaceProductHref(product.id)+'"><div class="mpd-related-image"><img src="'+photo(product.image)+'" alt="'+esc(product.alt)+'" loading="lazy">'+(discount?'<span>-'+discount+'%</span>':'')+'</div><div class="mpd-related-copy"><small>'+esc(product.category)+'</small><strong>'+esc(product.name)+'</strong><b>'+(product.price?money(product.price):'Lihat informasi')+'</b></div></a>';
+ const sold=Number.isFinite(Number(product.soldCount))?Number(product.soldCount):0;
+ const distance=getMarketplaceProductDistanceLabel(product)||product.distance||'1,5 km';
+ return '<a class="mpd-related-card" href="'+marketplaceProductHref(product.id)+'"><div class="mpd-related-image"><img src="'+photo(product.image)+'" alt="'+esc(product.alt)+'" loading="lazy">'+(discount?'<span class="mpd-related-discount">-'+discount+'%</span>':'')+'<span class="mpd-related-category">'+esc(product.category)+'</span></div><div class="mpd-related-copy"><strong>'+esc(product.name)+'</strong><div class="mpd-related-meta"><span>Terjual '+(sold?new Intl.NumberFormat('id-ID').format(sold):'—')+'</span><span class="mpd-related-distance">'+renderIcon('map-pin')+esc(distance)+'</span></div><b>'+(product.price?money(product.price):'Lihat informasi')+'</b></div></a>';
 }
 
 export function mountMarketplaceProductPage({root,productId}={}){
@@ -77,7 +79,7 @@ export function mountMarketplaceProductPage({root,productId}={}){
     similarCarousel.scrollBy({left:cards[0].getBoundingClientRect().width+gap,behavior:'smooth'});
    }
    scheduleSimilarAutoplay();
-  },1500);
+  },2000);
  };
  const pauseSimilarAutoplay=()=>{
   stopSimilarAutoplay();
