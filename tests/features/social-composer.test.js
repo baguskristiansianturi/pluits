@@ -82,3 +82,19 @@ test('multi-image posts render a horizontal swipe carousel in the shared post ca
   assert.match(profile, /mediaUrls:images\.slice\(1\)/);
   assert.match(styles, /scroll-snap-type:x mandatory/);
 });
+
+
+test('Blog workspace has a thumb-reachable Lihat Blog action and separate published and draft lists', async () => {
+  const blog = await readFile(new URL('../../src/features/social/blog/blog-page.js', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../../src/features/social/blog/blog-page.css', import.meta.url), 'utf8');
+  const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
+  assert.match(blog, /sm-blog-view-link/);
+  assert.match(blog, /\?tab=blog/);
+  assert.match(blog, /data-sm-blog-published-list/);
+  assert.match(blog, /data-sm-blog-draft-list/);
+  assert.match(blog, /Pilih template/);
+  assert.match(blog, /Sewa Mobil & Transportasi/);
+  assert.match(blog, /templateForCategory/);
+  assert.match(styles, /sm-blog-view-link/);
+  assert.match(profile, /get\('tab'\) === 'blog'/);
+});

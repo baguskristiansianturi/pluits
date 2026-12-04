@@ -159,7 +159,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
    return;
   }
  });
-
+  if (new URLSearchParams(window.location.search).get('tab') === 'blog') root.querySelector('[data-profile-tab="blog"]')?.click();
 
  const feedPanel=root.querySelector('[data-profile-panel="feed"]');
  let profilePosts=[];
