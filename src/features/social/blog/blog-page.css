@@ -80,7 +80,7 @@
 .sm-blog-page .sm-blog-setup-card .sm-blog-username-field input { border: 0; padding-left: 0; }
 .sm-blog-page .sm-blog-setup-card .sm-blog-username-field:focus-within { outline: 2px solid var(--pl-color-ink); outline-offset: 1px; }
 .sm-blog-page .sm-blog-setup-card .sm-blog-username-field small { padding: 0 12px 10px; }
-.social-profile-blog-identity { padding: 18px 0; border-bottom: 1px solid var(--pl-color-border); }
-.social-profile-blog-identity h2 { margin: 6px 0; color: var(--pl-color-ink); font-size: 22px; }
-.social-profile-blog-identity p { margin: 4px 0; color: var(--pl-color-muted); font-size: 12px; line-height: 1.6; }
+.pl-profile-blog-identity { padding: 18px 0; border-bottom: 1px solid var(--pl-color-border); }
+.pl-profile-blog-identity h2 { margin: 6px 0; color: var(--pl-color-ink); font-size: 22px; }
+.pl-profile-blog-identity p { margin: 4px 0; color: var(--pl-color-muted); font-size: 12px; line-height: 1.6; }
 @media (max-width: 767px) { .sm-blog-page .sm-blog-setup-card { padding: 14px; } }
