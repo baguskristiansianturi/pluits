@@ -58,7 +58,7 @@ export function marketplaceStoreHref(storeName) {
 export function marketplaceLiveHref(storeName) {
   return routeHref('marketplace') + 'live/' + encodeURIComponent(marketplaceStoreSlug(storeName)) + '/';
 }
-export function marketplaceProductHref(productId) {
+export function marketplaceCategorySlug(category) {\n  return String(category || '').normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');\n}\nexport function marketplaceCategoryHref(category) {\n  return routeHref('marketplace') + 'category/' + encodeURIComponent(marketplaceCategorySlug(category)) + '/';\n}\nexport function marketplaceProductHref(productId) {
   const id = encodeURIComponent(String(productId));
   return routeHref('marketplace') + 'product/' + id + '/';
 }
