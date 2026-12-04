@@ -907,7 +907,7 @@
 
 
 
-/* Product detail recommendations reuse the Marketplace product-card component. */
+/* Recommendation placement only: card appearance remains owned by the shared Marketplace card component. */
 .mpd-page .mpd-related-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -926,58 +926,18 @@
   overscroll-behavior-inline:contain;
   -webkit-overflow-scrolling:touch;
   scrollbar-width:thin;
-  scrollbar-color:#d7e1da transparent;
   scroll-behavior:smooth;
   touch-action:pan-x pan-y;
 }
 .mpd-page .mpd-related-carousel .mp-card{
-  flex:0 0 clamp(165px,21vw,220px);
-  width:auto;
+  flex:0 0 calc((100% - 42px)/4);
   min-width:0;
   scroll-snap-align:start;
 }
-.mpd-page .mp-card{
-  display:flex;
-  min-width:0;
-  min-height:0;
-  flex-direction:column;
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-}
-.mpd-page .mp-card-image{
-  position:relative;
-  flex:0 0 auto;
-  width:100%;
-  aspect-ratio:4/5;
-  overflow:hidden;
-  border-radius:4px;
-  background:#f7f8f6;
-}
-.mpd-page .mp-card-photo-link{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit}
-.mpd-page .mp-card-photo-link img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.mpd-page .mp-card-body{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:0;padding:8px 5px 3px;background:transparent}
-.mpd-page .mp-card-body .mp-card-open{display:flex;min-width:0;flex-direction:column;gap:3px;color:inherit;text-align:left;text-decoration:none}
-.mpd-page .mp-card-kicker{display:flex;align-items:center;gap:4px;color:#858d87;font-size:9px;letter-spacing:.015em}
-.mpd-page .mp-card-kicker .ui-icon{width:11px;height:11px}
-.mpd-page .mp-card-title{display:-webkit-box;min-height:0;max-height:2.6em;margin:0;overflow:hidden;color:#202a27;font-size:12px;font-weight:600;line-height:1.3;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.mpd-page .mp-price-line{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:5px}
-.mpd-page .mp-price-stack{display:flex;min-width:0;flex-direction:column;gap:1px}
-.mpd-page .mp-price-stack del{color:#929b95;font-size:9px;line-height:1.15}
-.mpd-page .mp-price-stack b{color:#273d32;font-size:12px;font-weight:800;line-height:1.25}
-.mpd-page .mp-price-discount{flex:0 0 auto;color:#18866c;font-size:9px;font-weight:800}
-.mpd-page .mp-card:hover .mp-card-photo-link img{transform:scale(1.025)}
-.mpd-page .mp-card:active .mp-card-photo-link img{transform:scale(1.015)}
 @media(max-width:760px){
   .mpd-page .mpd-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
-  .mpd-page .mp-related-carousel{gap:10px;padding-bottom:10px;scrollbar-width:none}
-  .mpd-page .mp-related-carousel::-webkit-scrollbar{display:none}
-  .mpd-page .mp-related-carousel .mp-card{flex-basis:44vw;max-width:205px}
-  .mpd-page .mp-card-body{padding:7px 4px 3px}
-  .mpd-page .mp-card-body .mp-card-open{gap:2px}
-  .mpd-page .mp-card-title{font-size:11px;line-height:1.28}
-  .mpd-page .mp-price-stack b{font-size:11px}
+  .mpd-page .mpd-related-carousel{gap:10px;padding-bottom:10px;scrollbar-width:none}
+  .mpd-page .mpd-related-carousel::-webkit-scrollbar{display:none}
+  .mpd-page .mpd-related-carousel .mp-card{flex-basis:calc((100% - 10px)/2);max-width:none}
 }
-@media(prefers-reduced-motion:reduce){.mpd-page .mp-related-carousel{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.mpd-page .mpd-related-carousel{scroll-behavior:auto}}
