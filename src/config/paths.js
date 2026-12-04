@@ -5,6 +5,7 @@ export const APP_ROUTES = Object.freeze({
   marketplace: 'marketplace',
   marketplaceCart: 'marketplace/cart',
   marketplaceStore: 'marketplace/store',
+  marketplaceLive: 'marketplace/live',
   social: 'social',
   blog: 'blog',
   reels: 'reels',
@@ -53,6 +54,9 @@ export function marketplaceStoreSlug(storeName) {
 }
 export function marketplaceStoreHref(storeName) {
   return routeHref('marketplace') + 'store/' + encodeURIComponent(marketplaceStoreSlug(storeName)) + '/';
+}
+export function marketplaceLiveHref(storeName) {
+  return routeHref('marketplace') + 'live/' + encodeURIComponent(marketplaceStoreSlug(storeName)) + '/';
 }
 export function marketplaceProductHref(productId) {
   const id = encodeURIComponent(String(productId));
