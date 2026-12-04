@@ -111,7 +111,7 @@ export function mountBlogPage({ root, user = null } = {}) {
 
 
 /** Mounts the editor in the existing Profil > Blog tab. Drafts are device-local. */
-export function mountProfileBlogPanel({ root } = {}) {
+export function mountProfileBlogPanel({ root, startInEditor = false } = {}) {
   if (!root) return () => {};
   let drafts = readDrafts(), editingId = null, category = 'Semua', query = '';
   const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts)); return true; } catch { return false; } };
@@ -150,5 +150,6 @@ export function mountProfileBlogPanel({ root } = {}) {
     root.querySelector('[data-profile-blog-status]').textContent='Draf tersimpan di perangkat ini · '+formatDate(now)+'. Belum diterbitkan untuk umum.';list();
   });
   list();
+  if (startInEditor) openEditor();
   return () => root.replaceChildren();
 }
