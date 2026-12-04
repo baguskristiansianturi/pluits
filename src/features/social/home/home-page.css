@@ -764,3 +764,9 @@
  .global-home-page .global-local-photo-picker { min-height:42px; }
  .global-home-page .global-local-post-image { max-height:520px; }
 }
+
+
+.global-local-post-gallery{display:flex;gap:3px;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.global-local-post-gallery .global-local-post-image{flex:0 0 100%;width:100%;max-width:100%;height:auto;max-height:680px;object-fit:contain;scroll-snap-align:start;background:#f2f3f3}
+.global-local-post-gallery::-webkit-scrollbar{height:4px}
+.global-local-post-gallery::-webkit-scrollbar-thumb{background:#c9d0d0;border-radius:4px}
