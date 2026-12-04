@@ -4,12 +4,12 @@
 .mps-inner{display:flex;width:min(var(--pl-shell-content-max,1180px),calc(100% - 48px));min-height:var(--pl-shell-header-height,82px);align-items:center;gap:18px;margin-inline:auto}
 .mps-brand{display:flex;flex:0 0 auto;align-items:center;gap:var(--pl-brand-lockup-gap,4px);color:#202a27;text-decoration:none;font-size:19px;font-weight:850;letter-spacing:.1em;white-space:nowrap}
 .mps-brand img{display:block;width:var(--pl-brand-logo-size,34px);height:var(--pl-brand-logo-size,34px);object-fit:contain}
-.mps-search{display:none;flex:1;min-width:0;max-width:650px;height:42px;align-items:center;margin:0 0 0 auto;border:1px solid rgba(116,139,130,.3);background:rgba(255,255,255,.78)}
-.mps-search input{width:100%;height:100%;min-width:0;padding:0 12px;border:0;outline:0;background:transparent;color:#26382f;font:inherit;font-size:12px}
+.mps-search{position:relative;display:none;flex:1;min-width:0;max-width:650px;height:42px;align-items:center;margin:0 0 0 auto;border:1px solid rgba(116,139,130,.24);border-radius:2px;background:rgba(255,255,255,.82);box-shadow:none;transition:border-color .16s ease,background .16s ease}
+.mps-search input{width:100%;height:100%;min-width:0;padding:0 12px;border:0!important;outline:0!important;box-shadow:none!important;background:transparent;color:#26382f;font:inherit;font-size:12px;border-radius:2px}
 .mps-search button,.mps-actions button{display:grid;width:40px;height:40px;flex:0 0 40px;place-items:center;border:0;background:transparent;color:#26382f;cursor:pointer}
 .mps-search .ui-icon,.mps-actions .ui-icon{width:19px;height:19px}
 .mps-search .mps-search-close{display:none;font-size:22px;line-height:1;color:#64736c}
-.mps-actions{display:flex;flex:0 0 auto;align-items:center;gap:12px;margin-left:auto}
+.mps-actions{display:flex;flex:0 0 auto;align-items:center;gap:8px;margin-left:auto}
 .mps-actions>a{display:grid;width:40px;height:40px;flex:0 0 40px;place-items:center;color:#26382f;text-decoration:none}
 .mps-cart{position:relative}
 .mps-cart i{position:absolute;top:1px;right:0;display:grid;min-width:16px;height:16px;place-items:center;border-radius:50%;background:#078f83;color:#fff;font-size:9px;font-style:normal}
@@ -20,23 +20,21 @@
 .mps-header.is-search-open .mps-search-trigger{display:none}
 .mps-header.is-search-open .mps-search .mps-search-close{display:grid;width:32px;flex-basis:32px}
 .mps-header.is-search-open .mps-inner{gap:10px}
-.mps-header :is(a,button,input):focus-visible{outline:2px solid #078f83;outline-offset:2px}
+.mps-header :is(a,button):focus-visible{outline:1px solid rgba(7,143,131,.55);outline-offset:1px}.mps-header .mps-search input:focus-visible{outline:0!important;box-shadow:none!important}.mps-search:focus-within{border-color:rgba(116,139,130,.32);box-shadow:none;background:rgba(255,255,255,.9)}
 .mps-header .mp-nav{width:min(var(--pl-shell-content-max,1180px),calc(100% - 48px));margin:0 auto}
 @media(max-width:767px){
  .mps-header{min-height:var(--pl-shell-header-height-mobile,68px);background:rgba(255,255,255,.62)}
  .mps-inner{width:calc(100% - 20px);min-height:var(--pl-shell-header-height-mobile,68px);gap:10px}
  .mps-brand{font-size:17px;letter-spacing:.1em}
  .mps-brand img{width:var(--pl-brand-logo-size,34px);height:var(--pl-brand-logo-size,34px)}
- .mps-search{height:40px}
+ .mps-search{height:40px;border-radius:2px}
  .mps-search input{padding-inline:9px;font-size:12px}
- .mps-search button,.mps-actions button,.mps-actions>a{width:34px;height:40px;flex-basis:34px}
+ .mps-search button,.mps-actions button,.mps-actions>a{width:40px;height:40px;flex-basis:40px}
  .mps-search .mps-search-close{width:30px;flex-basis:30px}
- .mps-actions{gap:8px}
+ .mps-actions{gap:4px}
  .mps-actions .ui-icon,.mps-search .ui-icon{width:19px;height:19px}
  .mps-cart i{top:2px;right:-1px}
- .mps-header.is-search-open .mps-inner{gap:8px}
+ .mps-header.is-search-open .mps-inner{gap:6px}
  .mps-header .mp-nav{width:calc(100% - 20px)}
 }
-@media(max-width:360px){.mps-inner{width:calc(100% - 16px);gap:7px}.mps-brand{gap:3px;font-size:15px}.mps-brand img{width:30px;height:30px}.mps-actions{gap:5px}}
-
-/* Pages deployment verification trigger */
+@media(max-width:360px){.mps-inner{width:calc(100% - 16px);gap:5px}.mps-brand{gap:3px;font-size:15px}.mps-brand img{width:30px;height:30px}.mps-actions{gap:2px}.mps-actions button,.mps-actions>a{width:38px;height:40px;flex-basis:38px}}
