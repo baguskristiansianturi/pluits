@@ -256,3 +256,5 @@
  .mp-home *{scroll-behavior:auto!important}
 }
 @media(hover:none){.mp-home .mp-card:hover .mp-product-photo,.mp-home .mp-food-card:hover .mp-food-photo{transform:none}.mp-home .mp-card:active .mp-product-photo{transform:scale(1.025)}}
+
+/* Keep Marketplace navbar deployment tied to the latest main revision. */
