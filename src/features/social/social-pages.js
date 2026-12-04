@@ -183,7 +183,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
    authorName,username:postUsername,avatar:post.avatar||post.avatar_url||'',
    verification:post.verification||'unverified',membership:post.membership||'',membershipMark:post.membershipMark||'',
    premium:Boolean(post.premium),time,caption:post.caption||post.content||'',
-   mediaUrl:images[0]||post.poster_url||post.thumbnail_url||'',mediaType:post.mediaType||post.media_type||'image',
+   mediaUrl:images[0]||post.poster_url||post.thumbnail_url||'',mediaUrls:images.slice(1),mediaType:post.mediaType||post.media_type||'image',
    likes:count,likeLabel:String(count),giftCount:Number(post.gift_count||post.giftCount||0),
    commentsCount:Number(post.comments_count||post.commentsCount||comments.length),comments
   });

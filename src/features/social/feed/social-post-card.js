@@ -169,9 +169,13 @@ function renderCaption(value) {
 function renderMedia(post) {
   const horizontal=post.orientation==='horizontal'||post.type==='blog';
   const hasVideoMedia=post.type==='video'||post.mediaType==='video'||post.media_type==='video';
+  const mediaUrls=[post.mediaUrl,...(Array.isArray(post.mediaUrls)?post.mediaUrls:[])].filter(Boolean);
+  const imageMarkup=(url,index)=>'<img class="pl-post-media" src="'+escapeHtml(url)+'" alt="'+(post.type==='blog'?'Sampul artikel ':'Foto postingan ')+escapeHtml(post.authorName)+' · '+(index+1)+'" loading="lazy" decoding="async">';
   const media=hasVideoMedia
     ? renderVideoMedia(post, escapeHtml)
-    : '<img class="pl-post-media" src="'+escapeHtml(post.mediaUrl)+'" alt="'+(post.type==='blog'?'Sampul artikel ':'Foto postingan ')+escapeHtml(post.authorName)+'" loading="lazy" decoding="async">';
+    : mediaUrls.length>1
+      ? '<div class="pl-post-carousel" data-post-carousel><div class="pl-post-carousel-track" data-post-carousel-track>'+mediaUrls.map(imageMarkup).join('')+'</div><div class="pl-post-carousel-meta"><span data-post-carousel-count>1 / '+mediaUrls.length+'</span><div class="pl-post-carousel-dots">'+mediaUrls.map((url,index)=>'<span class="'+(index===0?'is-active':'')+'" data-post-carousel-dot="'+index+'"></span>').join('')+'</div></div></div>'
+      : imageMarkup(mediaUrls[0]||'',0);
   const actions='<div class="pl-post-media-actions">'+
     '<button type="button" class="pl-post-media-action pl-post-media-action--reaction" data-reaction-trigger aria-expanded="false" aria-label="Like"><span class="pl-post-media-action-icon" data-reaction-icon>'+renderIcon('heart')+'</span><span class="pl-post-media-action-count" data-overlay-like-count>'+escapeHtml(post.likeLabel)+'</span></button>'+
     '<button type="button" class="pl-post-media-action" data-comment-focus aria-label="Komentar"><span class="pl-post-media-action-icon">'+renderIcon('message')+'</span><span class="pl-post-media-action-count" data-overlay-comment-count>'+post.commentsCount+'</span></button>'+

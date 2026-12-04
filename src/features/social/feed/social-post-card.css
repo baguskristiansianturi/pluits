@@ -228,3 +228,15 @@
 .pl-post-feed-more{display:inline-flex;min-height:40px;align-items:center;justify-content:center;padding:0 18px;border:1px solid var(--pl-color-border);border-radius:var(--pl-radius-pill);background:var(--pl-color-surface);color:var(--pl-color-muted);font:inherit;font-size:11px;font-weight:750;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
 .pl-post-feed-more:hover,.pl-post-feed-more:focus-visible{border-color:var(--pl-color-brand);background:var(--pl-color-brand-soft);color:var(--pl-color-ink)}
 .pl-post-feed-more[hidden]{display:none!important}
+
+
+/* Multi-image posts: horizontal swipe stays inside the media frame. */
+.pl-post-carousel{position:relative;width:100%;min-width:0;overflow:hidden;background:var(--pl-color-canvas)}
+.pl-post-carousel-track{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pl-post-carousel-track::-webkit-scrollbar{display:none}
+.pl-post-carousel-track>.pl-post-media{flex:0 0 100%;width:100%;min-width:100%;scroll-snap-align:center;object-fit:contain}
+.pl-post-carousel-meta{position:absolute;right:10px;bottom:10px;left:10px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.pl-post-carousel-meta>span{padding:4px 7px;border-radius:20px;background:rgba(0,0,0,.58);color:#fff;font-size:10px;font-weight:700}
+.pl-post-carousel-dots{display:flex;gap:4px;align-items:center}
+.pl-post-carousel-dots>span{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.pl-post-carousel-dots>span.is-active{background:#fff;transform:scale(1.25)}

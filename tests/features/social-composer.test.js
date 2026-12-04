@@ -70,3 +70,15 @@ test('profile Feed keeps the three-column grid and opens a scrollable stream of 
   assert.match(styles, /social-profile-post-viewer-scroll[^{]*\{[^}]*overflow-y:auto/s);
   assert.doesNotMatch(profile, /social-profile-feed-stream/);
 });
+
+
+test('multi-image posts render a horizontal swipe carousel in the shared post card', async () => {
+  const card = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
+  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
+  const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../../src/features/social/feed/social-post-card.css', import.meta.url), 'utf8');
+  assert.match(card, /data-post-carousel-track/);
+  assert.match(home, /mediaUrls:images\.slice\(1\)/);
+  assert.match(profile, /mediaUrls:images\.slice\(1\)/);
+  assert.match(styles, /scroll-snap-type:x mandatory/);
+});

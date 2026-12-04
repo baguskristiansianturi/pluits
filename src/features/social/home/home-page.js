@@ -33,6 +33,7 @@ const localPostCard = (post) => {
     time:new Date(createdAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA',
     caption:post.caption || '',
     mediaUrl:images[0] || '',
+    mediaUrls:images.slice(1),
     likes:0,
     likeLabel:'0',
     giftCount:0,
