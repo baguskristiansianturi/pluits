@@ -256,7 +256,7 @@ test('social content filters use a refined icon-first tab and labeled actions wi
   const dashboard = await readFile(new URL('../../src/features/dashboard/dashboard-page.js', import.meta.url), 'utf8');
   assert.doesNotMatch(home, /composerMarkup \+ '<nav class="global-content-tabs"/);
   assert.match(dashboard, /renderMobileCreate\(displayName, state\)/);
-  assert.match(dashboard, /data-create-action="post"/);
+  assert.match(dashboard, /id:'post', label:'Post'/);
   assert.match(home, /filter==='blog'&&kind==='blog'/);
   assert.match(styles, /\.global-content-tabs button\s*\{[^}]*display:flex/s);
   assert.match(home, /routeHref\('blog'\)/);
