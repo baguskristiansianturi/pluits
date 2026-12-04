@@ -201,9 +201,23 @@ const detailDescriptions = {
   "Pertanian & Perkebunan": "Perlengkapan pertanian dan perkebunan ini membantu perawatan tanaman serta pekerjaan di lahan. Perhatikan kapasitas, material, ukuran, jenis tanaman, dan kondisi area penggunaan. Ikuti petunjuk pemakaian dan perawatan agar alat tetap berfungsi baik serta mendukung pekerjaan kebun secara lebih teratur."
 };
 marketplaceCatalog.forEach(product => {
-  if (product.kind === "Barang" && !product.description) {
-    const base = detailDescriptions[product.category] || "Produk ini dipilih untuk mendukung kebutuhan sehari-hari. Periksa spesifikasi, ukuran, bahan, fungsi, kelengkapan, dan petunjuk penggunaan sebelum membeli. Sesuaikan pilihan dengan kebutuhan serta kondisi penggunaan agar produk dapat dimanfaatkan secara tepat, nyaman, dan efisien dalam aktivitas pribadi, keluarga, maupun pekerjaan.";
-    product.description = product.name + " — " + base;
-    product.shortDescription ||= product.tag + ". Pilihan produk untuk kebutuhan Anda.";
+  if (product.kind !== "Barang") return;
+  const base = detailDescriptions[product.category] || "Produk ini dipilih untuk mendukung kebutuhan sehari-hari. Periksa spesifikasi, ukuran, bahan, fungsi, kelengkapan, dan petunjuk penggunaan sebelum membeli.";
+  product.caption ||= product.shortDescription || product.tag || (product.name + " untuk kebutuhan sehari-hari.");
+  product.shortDescription ||= product.caption;
+  product.tag ||= product.caption;
+  const words = String(product.description || "").trim().split(/\\s+/).filter(Boolean).length;
+  if (words < 50) {
+    product.description = [product.description || (product.name + "."), base, product.caption, "Periksa ukuran, bahan, fungsi, kelengkapan paket, dan petunjuk penggunaan sebelum memilih. Pastikan varian yang dipilih sesuai kebutuhan dan periksa kembali kondisi barang saat diterima."].join(" ");
   }
+  product.seller ||= "PLUITS " + product.category + " Store";
+  product.soldCount ||= 35 + (Number(product.id) * 11 % 170);
+  product.distance ||= "Jarak belum tersedia";
+  product.information ||= [
+    {label:"Nama produk",value:product.name},
+    {label:"Kategori",value:product.category},
+    {label:"Material",value:product.category === "Fashion" ? "Bahan tekstil sesuai varian" : "Material sesuai spesifikasi produk"},
+    {label:"Varian",value:product.optionGroups?.map(group => group.label).join(", ") || "Sesuai pilihan produk"},
+    {label:"Kelengkapan",value:"Sesuai informasi pada kemasan"}
+  ];
 });
