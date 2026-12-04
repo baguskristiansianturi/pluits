@@ -5,7 +5,8 @@ Marketplace homepage and product-detail behavior are split by ownership. This RE
 ## Customer-facing modules
 
 - `marketplace-home-page.js` — homepage composition, section assembly, search/filter state, and interactions.
-- `marketplace-home.css` — homepage layout, hero, discovery shelves, category navigation, promotional areas, and footer.
+- `marketplace-home.css` — homepage layout, hero, discovery shelves, promotional areas, and footer.
+- `marketplace-category-discovery.js` / `marketplace-category-discovery.css` — isolated “Jelajah Lebih Jauh” taxonomy, subcategory rail, category cards, and expand/collapse interaction.
 - `marketplace-product-card.js` / `marketplace-product-card.css` — product-card markup and its isolated responsive presentation. Card changes must stay in these files.
 - `marketplace-catalog.js` — current catalog fixture source; store coordinates are not present in the current records.
 - `marketplace-product-detail-page.js` / `marketplace-product-detail.css` — dedicated product detail page and its owned presentation.
