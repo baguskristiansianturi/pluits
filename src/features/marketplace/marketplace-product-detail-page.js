@@ -1,9 +1,11 @@
-import { routeHref, marketplaceProductHref, marketplaceStoreHref } from '../../config/paths.js';
+import { routeHref, marketplaceProductHref, marketplaceStoreHref, marketplaceLiveHref } from '../../config/paths.js';
 import { renderIcon } from '../../design-system/icons.js';
 import { renderMarketplaceNavbar, bindMarketplaceNavbar } from './marketplace-navbar.js';
 import { marketplaceCatalog } from './marketplace-catalog.js';
 import { getMarketplaceProductDistanceLabel } from '../../services/location/marketplace-location-service.js';
 import { addToCart } from '../../services/store/marketplace-cart.js';
+import { isMarketplaceStoreLive } from './marketplace-live-state.js';
+import './marketplace-live.css';
 import './marketplace-product-detail.css';
 
 const money=value=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value);
@@ -48,7 +50,9 @@ export function mountMarketplaceProductPage({root,productId}={}){
  const distanceLabel=getMarketplaceProductDistanceLabel(product);
  const sellerName=product.seller||({Fashion:'Atelier Gaya',Beauty:'Lumière Beauty',Food:'Dapur Pilihan', 'Rumah & Living':'Ruang Rumah'}[product.category]||'PLUITS Partner Store');
  const storeHref=marketplaceStoreHref(sellerName);
- const seller='<section class="mpd-provider-section" aria-label="Penyedia produk"><div class="mpd-provider-heading"><h2>Penyedia</h2><a href="'+storeHref+'" class="mpd-provider-view">Lihat Toko '+renderIcon('store')+'</a></div><a class="mpd-provider-card" href="'+storeHref+'" aria-label="Kunjungi toko '+esc(sellerName)+'"><img class="mpd-provider-photo" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=240&h=240&fit=crop&fm=jpg&q=85" alt="Logo toko '+esc(sellerName)+'"><span class="mpd-provider-main"><span class="mpd-provider-name-row"><strong class="mpd-provider-name">'+esc(sellerName)+'</strong><span class="mpd-provider-status">New</span></span><span class="mpd-provider-location">'+renderIcon('map-pin')+' <span>Denpasar, Bali</span></span><span class="mpd-provider-stats"><span><b>450</b> produk</span><i></i><span><b>250</b> ulasan</span><i></i><span class="mpd-provider-rating">'+renderIcon('star')+' <b>4+</b></span></span></span></a></section>';
+ const storeIsLive=isMarketplaceStoreLive(sellerName);
+ const avatarHref=storeIsLive?marketplaceLiveHref(sellerName):storeHref;
+ const seller='<section class="mpd-provider-section" aria-label="Penyedia produk"><div class="mpd-provider-heading"><h2>Penyedia</h2><a href="'+storeHref+'" class="mpd-provider-view">Lihat Toko '+renderIcon('store')+'</a></div><div class="mpd-provider-card"><a class="mpd-provider-avatar-link'+(storeIsLive?' is-live':'')+'" href="'+avatarHref+'" aria-label="'+(storeIsLive?'Masuk ke siaran langsung '+esc(sellerName):'Kunjungi toko '+esc(sellerName))+'"><img class="mpd-provider-photo" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=240&h=240&fit=crop&fm=jpg&q=85" alt="Logo toko '+esc(sellerName)+'">'+(storeIsLive?'<span class="mpd-provider-live-indicator"><i></i></span>':'')+'</a><a class="mpd-provider-main mpd-provider-main-link" href="'+storeHref+'"><span class="mpd-provider-name-row"><strong class="mpd-provider-name">'+esc(sellerName)+'</strong>'+(storeIsLive?'<span class="mpd-provider-live-label"><i></i>Sedang Live</span>':'<span class="mpd-provider-status">New</span>')+'</span><span class="mpd-provider-location">'+renderIcon('map-pin')+' <span>Denpasar, Bali</span></span><span class="mpd-provider-stats"><span><b>450</b> produk</span><i></i><span><b>250</b> ulasan</span><i></i><span class="mpd-provider-rating">'+renderIcon('star')+' <b>4+</b></span></span></a></div></section>';
  const distance=distanceLabel?'<div class="mpd-fact"><span>Lokasi penyedia</span><strong>'+esc(distanceLabel)+' dari Anda</strong></div>':'';
  const price=product.price>0?'<div class="mpd-price">'+(discount?'<del>'+money(product.old)+'</del>':'')+'<strong>'+money(product.price)+'</strong>'+(discount?'<span class="mpd-discount">Hemat '+discount+'%</span>':'')+'</div>':'<div class="mpd-price"><strong>Harga menyesuaikan layanan</strong></div>';
  const purchase=product.kind==='Layanan'?'<button class="mpd-primary-action" type="button" data-select-service>Pilih layanan</button>':'<div class="mpd-buy-row"><button class="mpd-primary-action mpd-add-cart-action" type="button" data-add-cart>'+renderIcon('shopping-cart')+'<span>Tambah Keranjang</span></button><button class="mpd-primary-action mpd-buy-now-action" type="button" data-buy-now><span>Beli Sekarang</span></button></div>';
