@@ -8,6 +8,7 @@ import { mountVenueHomePage } from '../features/venue/venue-home-page.js';
 import { mountVenueProviderPage } from '../features/venue/venue-provider-page.js';
 import { mountMarketplaceHomePage } from '../features/marketplace/marketplace-home-page.js';
 import { mountMarketplaceProductPage } from '../features/marketplace/marketplace-product-detail-page.js';
+import { mountMarketplaceCategoryPage } from '../features/marketplace/marketplace-category-page.js';
 import { mountMarketplaceCartPage } from '../features/marketplace/marketplace-cart-page.js';
 import { mountMarketplaceStorePage } from '../features/marketplace/marketplace-store-page.js';
 import { mountMarketplaceLiveRoom } from '../features/marketplace/marketplace-live-room.js';
@@ -70,6 +71,7 @@ export function createApp({ root, authService }) {
     if (route === 'venue') { cleanupPage = mountVenueHomePage({ root, user: session?.user || null }); return; }
     if (route === 'restaurant') { cleanupPage = mountVenueProviderPage({ root, user: session?.user || null }); return; }
     if (route === 'marketplace') { mountWithNavigation('discover', () => mountMarketplaceHomePage({ root })); return; }
+    if (route === 'marketplaceCategory') { const match = window.location.pathname.match(/\/marketplace\/category\/([^/]+)\/?$/); cleanupPage = mountWithNavigation('discover', () => mountMarketplaceCategoryPage({ root, categorySlug: decodeURIComponent(match?.[1] || '') })); return; }
     if (route === 'marketplaceCart') { cleanupPage = mountMarketplaceCartPage({ root, hasSession: Boolean(session) }); return; }
     if (route === 'marketplaceStore') { const match = window.location.pathname.match(/\/marketplace\/store\/([^/]+)\/?$/); cleanupPage = mountMarketplaceStorePage({ root, storeSlug: decodeURIComponent(match?.[1] || '') }); return; }
     if (route === 'marketplaceLive') { const match = window.location.pathname.match(/\/marketplace\/live\/([^/]+)\/?$/); cleanupPage = mountMarketplaceLiveRoom({ root, storeSlug: decodeURIComponent(match?.[1] || '') }); return; }
