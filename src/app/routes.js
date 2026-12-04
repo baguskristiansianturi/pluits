@@ -18,6 +18,7 @@ export function resolveRoute(pathname = window.location.pathname, search = windo
   if (!path) return 'home';
   if (/^marketplace\/product\/[^/]+$/.test(path)) return 'marketplaceProductDetail';
   if (/^marketplace\/store\/[^/]+$/.test(path)) return 'marketplaceStore';
+  if (/^marketplace\/live\/[^/]+$/.test(path)) return 'marketplaceLive';
   if (path === 'marketplace/cart') return 'marketplaceCart';
   return ROUTE_KEYS_BY_PATH.get(path) || 'register';
 }
