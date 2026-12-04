@@ -132,7 +132,6 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   const tab=event.target.closest('[data-profile-tab]');
   if(tab&&root.contains(tab)){
    const selected=tab.dataset.profileTab;
-   if(selected==='blog'){window.location.href=routeHref('blog');return;}
    root.querySelectorAll('[data-profile-tab]').forEach(item=>{
     const active=item===tab;
     item.classList.toggle('is-active',active);
