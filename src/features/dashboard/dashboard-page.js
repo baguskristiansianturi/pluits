@@ -200,6 +200,80 @@ function renderTabContent(tab, context) {
     '<section class="dashboard-panel dashboard-applications"><div class="dashboard-panel-heading"><div><span class="dashboard-kicker">EKOSISTEM PLUITS</span><h2>Modul aplikasi</h2><p>Pilih modul untuk membuka ruang pengelolaannya.</p></div></div><div class="dashboard-application-list">' + ecosystem.map((item) => '<button type="button" data-open-tab="' + item.id + '" class="dashboard-application-item"><span class="dashboard-application-icon">' + renderIcon(item.icon) + '</span><span><strong>' + item.label + '</strong><small>' + item.status + '</small></span><span class="dashboard-application-arrow">›</span></button>').join('') + '</div></section></section>';
 }
 
+function openLocalPostComposer(root) {
+  root.querySelector('[data-local-post-composer]')?.remove();
+  const layer = document.createElement('div');
+  layer.className = 'dashboard-post-composer-layer';
+  layer.setAttribute('data-local-post-composer', '');
+  layer.innerHTML = '<section class="dashboard-post-composer" role="dialog" aria-modal="true" aria-labelledby="dashboard-post-title">'
+    + '<header><div><span class="dashboard-kicker">CREATE · FEED</span><h2 id="dashboard-post-title">Buat postingan</h2></div><button type="button" data-post-close aria-label="Tutup">×</button></header>'
+    + '<form data-local-post-form><label class="dashboard-post-caption">Apa yang ingin Anda bagikan?<textarea name="caption" rows="4" maxlength="2200" placeholder="Tulis cerita atau keterangan foto Anda…"></textarea></label>'
+    + '<label class="dashboard-post-upload"><span>Tambahkan foto</span><input type="file" name="postImage" accept="image/*" required><small>Format gambar dari galeri perangkat Anda.</small></label>'
+    + '<div class="dashboard-post-preview" data-post-preview><span>Pratinjau foto akan tampil di sini</span></div>'
+    + '<p class="dashboard-post-status" data-post-status role="status">Postingan disimpan di browser ini sebagai konten akun pertama PLUITS.</p>'
+    + '<footer><button type="button" data-post-close class="dashboard-post-cancel">Batal</button><button type="submit" class="dashboard-post-submit">Terbitkan postingan</button></footer></form></section>';
+  root.append(layer);
+  const form = layer.querySelector('[data-local-post-form]');
+  const fileInput = form.querySelector('[name="postImage"]');
+  const status = layer.querySelector('[data-post-status]');
+  const compress = (file) => new Promise((resolve, reject) => {
+    if (!file?.type?.startsWith('image/')) { reject(new Error('Pilih file gambar yang valid.')); return; }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Foto tidak dapat dibaca.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Format foto tidak dapat dibuka.'));
+      img.onload = () => {
+        const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('Perangkat tidak dapat memproses foto.')); return; }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/webp', 0.78));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    status.textContent = 'Memproses foto…';
+    try {
+      const image = await compress(file);
+      layer.querySelector('[data-post-preview]').innerHTML = '<img src="' + image + '" alt="Pratinjau postingan">';
+      layer.dataset.image = image;
+      status.textContent = 'Foto siap diterbitkan.';
+    } catch (error) { status.textContent = error.message || 'Foto gagal diproses.'; }
+  });
+  layer.addEventListener('click', (event) => {
+    if (event.target === layer || event.target.closest('[data-post-close]')) layer.remove();
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const image = layer.dataset.image;
+    if (!image) { status.textContent = 'Pilih foto terlebih dahulu.'; fileInput.focus(); return; }
+    const postsKey = 'pluits:bagus-feed-posts:v1';
+    let posts = [];
+    try { const stored = JSON.parse(localStorage.getItem(postsKey) || '[]'); posts = Array.isArray(stored) ? stored : []; } catch {}
+    const caption = String(new FormData(form).get('caption') || '').trim();
+    posts.unshift({ id: 'post-' + Date.now().toString(36), caption, image, createdAt: new Date().toISOString(), authorId: 'pluits-first-user-bagus', visibility: 'public' });
+    try {
+      localStorage.setItem(postsKey, JSON.stringify(posts));
+      status.textContent = 'Postingan berhasil disimpan di Feed profil pada browser ini.';
+      const submit = form.querySelector('[type="submit"]');
+      submit.disabled = true;
+      submit.textContent = 'Tersimpan';
+      window.setTimeout(() => layer.remove(), 900);
+    } catch {
+      status.textContent = 'Penyimpanan browser penuh. Coba foto berukuran lebih kecil.';
+    }
+  });
+  fileInput.focus();
+}
+
 function renderMobileCreate(displayName, state) {
   const hour = new Date().getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
@@ -372,6 +446,8 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
     if (target.matches('[data-create-action]')) {
       if (target.dataset.createAction === 'blog') {
         window.location.href = routeHref('blog');
+      } else if (target.dataset.createAction === 'post') {
+        openLocalPostComposer(root);
       } else {
         openTab('social');
       }
