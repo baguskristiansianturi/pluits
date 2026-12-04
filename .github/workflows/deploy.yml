@@ -65,6 +65,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
+          name: pluits-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist
 
       - name: Allow Pages artifact metadata to settle
@@ -73,7 +74,8 @@ jobs:
       - name: Deploy PLUITS to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        # Both Pages actions use their canonical default artifact name: github-pages.
+        with:
+          artifact_name: pluits-pages-${{ github.run_id }}-${{ github.run_attempt }}
  
   validate-pull-request:
     if: github.event_name == 'pull_request'
