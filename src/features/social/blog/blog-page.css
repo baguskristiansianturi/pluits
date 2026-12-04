@@ -271,3 +271,14 @@
   .sm-blog-dashboard .sm-blog-tools--search .sm-blog-search{width:min(100%,260px);min-height:36px;padding:0 10px;gap:8px}
   .sm-blog-dashboard .sm-blog-tools--search .sm-blog-search input{height:34px;line-height:34px;font-size:12px}
 }
+
+
+/* Neutral status icons and clear Blog trash retention information. */
+.sm-blog-dashboard .sm-blog-status-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.sm-blog-dashboard .sm-blog-status-tabs button>.ui-icon,.sm-blog-dashboard .sm-blog-status-tabs button>svg{width:15px;height:15px;flex:0 0 15px;color:#9aa39f;stroke-width:1.8}
+.sm-blog-dashboard .sm-blog-status-tabs button.is-active>.ui-icon,.sm-blog-dashboard .sm-blog-status-tabs button.is-active>svg{color:#737f79}
+.sm-blog-trash-notice{display:flex;align-items:flex-start;gap:10px;margin:14px 0;padding:12px 14px;border:1px solid #e7eae8;border-radius:9px;background:#f7f8f7;color:#77817c}
+.sm-blog-trash-notice>.ui-icon,.sm-blog-trash-notice>svg{width:17px;height:17px;flex:0 0 17px;margin-top:1px;color:#929c97}
+.sm-blog-trash-notice p{margin:0;font-size:11px;line-height:1.65}
+.sm-blog-trash-notice strong{color:#606b65;font-weight:750}
+@media(max-width:560px){.sm-blog-dashboard .sm-blog-status-tabs button{gap:5px;padding:0 9px;font-size:10px}.sm-blog-dashboard .sm-blog-status-tabs button>.ui-icon,.sm-blog-dashboard .sm-blog-status-tabs button>svg{width:14px;height:14px;flex-basis:14px}.sm-blog-trash-notice{padding:11px 12px}}
