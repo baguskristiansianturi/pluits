@@ -1,4 +1,4 @@
-import { marketplaceCatalog } from '../features/marketplace/marketplace-catalog.js';
+import { marketplaceCatalog } from '../../features/marketplace/marketplace-catalog.js';
 
 const KEY='pluits.marketplace.cart.v1';
 const read=()=>{try{const value=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(value)?value:[];}catch{return [];}};
