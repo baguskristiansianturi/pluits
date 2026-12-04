@@ -107,7 +107,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     });
     const published = filtered.filter(article => Boolean(article.publishedAt)).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)));
     const unpublished = filtered.filter(article => !article.publishedAt).sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
-    const card = (article, isPublished) => '<article class="sm-blog-card sm-blog-card--' + (isPublished ? 'published' : 'draft') + ' sm-blog-card--template-' + String(article.template || templateForCategory(article.category).template).toLowerCase() + '">' + (article.coverImage ? '<div class="sm-blog-card-art sm-blog-card-art--uploaded"><img src="' + article.coverImage + '" alt="' + escapeHtml(article.title) + '"></div>' : '<div class="sm-blog-card-art sm-blog-card-art--journal"><span>' + escapeHtml(article.category) + '</span></div>') + '<div class="sm-blog-card-copy"><div class="sm-blog-card-meta"><span>' + escapeHtml(article.category) + '</span><span>' + (isPublished ? 'Sudah terbit' : 'Draf pribadi') + '</span></div><h2>' + escapeHtml(article.title || 'Tulisan tanpa judul') + '</h2><p>' + escapeHtml(article.excerpt || 'Belum ada ringkasan.') + '</p><div class="sm-blog-card-byline"><span>' + escapeHtml(AUTHOR) + '</span><span>' + (isPublished ? 'Terbit ' + escapeHtml(formatDate(article.publishedAt)) : 'Diubah ' + escapeHtml(formatDate(article.updatedAt))) + '</span></div><button type="button" class="sm-blog-edit-action" data-edit-draft="' + escapeHtml(article.id) + '">' + (isPublished ? 'Edit artikel' : 'Lanjutkan menulis') + '</button></div></article>';
+    const card = (article, isPublished) => '<article class="sm-blog-card sm-blog-card--' + (isPublished ? 'published' : 'draft') + ' sm-blog-card--template-' + String(blogProfile.template || 'AURELIA').toLowerCase() + '">' + (article.coverImage ? '<div class="sm-blog-card-art sm-blog-card-art--uploaded"><img src="' + article.coverImage + '" alt="' + escapeHtml(article.title) + '"></div>' : '<div class="sm-blog-card-art sm-blog-card-art--journal"><span>' + escapeHtml(article.category) + '</span></div>') + '<div class="sm-blog-card-copy"><div class="sm-blog-card-meta"><span>' + escapeHtml(article.category) + '</span><span>' + (isPublished ? 'Sudah terbit' : 'Draf pribadi') + '</span></div><h2>' + escapeHtml(article.title || 'Tulisan tanpa judul') + '</h2><p>' + escapeHtml(article.excerpt || 'Belum ada ringkasan.') + '</p><div class="sm-blog-card-byline"><span>' + escapeHtml(AUTHOR) + '</span><span>' + (isPublished ? 'Terbit ' + escapeHtml(formatDate(article.publishedAt)) : 'Diubah ' + escapeHtml(formatDate(article.updatedAt))) + '</span></div><button type="button" class="sm-blog-edit-action" data-edit-draft="' + escapeHtml(article.id) + '">' + (isPublished ? 'Edit artikel' : 'Lanjutkan menulis') + '</button></div></article>';
     const publishedList = root.querySelector('[data-sm-blog-published-list]');
     const draftList = root.querySelector('[data-sm-blog-draft-list]');
     if (publishedList) publishedList.innerHTML = published.length ? published.map(article => card(article,true)).join('') : '<div class="sm-blog-empty" role="status"><strong>Belum ada blog yang diterbitkan.</strong><p>Artikel yang sudah Anda publikasikan akan tersusun rapi di bagian ini.</p></div>';
@@ -169,9 +169,6 @@ export function mountBlogPage({ root, user = null } = {}) {
   });
   root.addEventListener('change', async (event) => {
     if (event.target.matches('[name="category"]')) {
-      const preset = templateForCategory(event.target.value);
-      const preview = root.querySelector('[data-blog-template-preview]');
-      if (preview) { preview.className = 'sm-blog-template-preview sm-blog-template-preview--' + preset.template.toLowerCase(); preview.innerHTML = '<span>Template untuk kategori ini</span><strong>' + preset.template + '</strong><p>' + preset.description + '</p>'; }
       return;
     }
     if (!event.target.matches('[name="coverImageFile"]')) return;
@@ -246,7 +243,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       try {
         const selectedFile = form.querySelector('[name="coverImageFile"]')?.files?.[0];
         const coverImage = selectedFile ? await compressBlogImage(selectedFile) : (previous?.coverImage || null);
-        const article = { id: previous?.id || makeId(), title, category: String(values.get('category')), template: templateForCategory(String(values.get('category'))).template, excerpt: String(values.get('excerpt') || '').trim(), body, coverImage, createdAt: previous?.createdAt || now, updatedAt: now, publishedAt: previous?.publishedAt || null, authorId:'pluits-first-user-bagus' };
+        const article = { id: previous?.id || makeId(), title, category: String(values.get('category')), template: blogProfile.template || 'AURELIA', excerpt: String(values.get('excerpt') || '').trim(), body, coverImage, createdAt: previous?.createdAt || now, updatedAt: now, publishedAt: previous?.publishedAt || null, authorId:'pluits-first-user-bagus' };
         drafts = previous ? drafts.map((item) => item.id === editingId ? article : item) : [article, ...drafts];
         if (!saveDrafts()) { if (status) status.textContent = 'Penyimpanan browser penuh. Gunakan gambar lebih kecil atau ekspor tulisan.'; return; }
         if (status) status.textContent = 'Draf tersimpan di browser ini pada ' + formatDate(now) + '. Perangkat lain belum dapat melihatnya.';
