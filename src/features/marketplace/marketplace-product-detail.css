@@ -886,3 +886,20 @@
  .mpd-page .mpd-title-action{flex-basis:34px;width:34px;height:34px}
  .mpd-page .mpd-title-row>h1{font-size:clamp(21px,7vw,25px)}
 }
+
+
+/* Product context labels above the title; category replaces the generic marketplace eyebrow. */
+.mpd-page .mpd-category-labels{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  min-width:0;margin:0 0 1px;
+}
+.mpd-page .mpd-category-label{
+  display:inline-flex;align-items:center;min-height:21px;
+  padding:3px 8px;border:1px solid #dce9e1;border-radius:5px;
+  background:#f3f8f4;color:#28745b;
+  font-size:9px;font-weight:750;line-height:1.2;letter-spacing:.02em;
+}
+.mpd-page .mpd-category-label--kind{
+  border-color:#e7ebe7;background:#f8f9f8;color:#718077;
+  font-weight:650;
+}
