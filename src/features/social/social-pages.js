@@ -159,7 +159,12 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
  const showFeedState=(title,description)=>emptyPanel(title,description);
  const loadOwnFeed=async()=>{
   if(!feedPanel)return;
-  if(!API_BASE_URL||!accessToken){feedPanel.innerHTML=showFeedState('Feed belum terhubung','Sesi akun atau layanan backend PLUITS belum tersedia.');return;}
+  if(!API_BASE_URL||!accessToken){
+   let localPosts=[];
+   try{const value=JSON.parse(localStorage.getItem('pluits:bagus-feed-posts:v1')||'[]');localPosts=Array.isArray(value)?value:[];}catch{}
+   feedPanel.innerHTML=localPosts.length?localPosts.map(post=>'<article class="social-profile-post"><div class="social-profile-post-meta"><span>Feed · '+safe('Bagus Kristian Sianturi')+'</span><time>'+safe(post.createdAt?new Date(post.createdAt).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'')+'</time></div><p>'+safe(post.caption)+'</p>'+(post.image?'<img class="social-profile-post-image" src="'+safe(post.image)+'" alt="Foto postingan Bagus" loading="lazy">':'')+'</article>').join(''):showFeedState('Belum ada postingan','Postingan yang Anda buat dari ruang Feed akan tampil di sini pada browser ini.');
+   return;
+  }
   try{
    const response=await fetch(API_BASE_URL+'/v1/social/posts/me',{headers:{Accept:'application/json',Authorization:'Bearer '+accessToken},mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});
    if(!response.ok)throw new Error('Feed pribadi belum dapat dimuat.');
