@@ -70,7 +70,8 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
  try{localAccountSettings=JSON.parse(localStorage.getItem('pluits:account-settings:v1')||'{}')||{};}catch{}
  const profileSetupMode=!user;
  const guestPreview=false;
- const name=safe(localAccountSettings.displayName||metadata.display_name||metadata.full_name||metadata.name||(profileSetupMode?'Bagus Kristian Sianturi':'Pengguna PLUITS'));
+ const savedDisplayName=localAccountSettings.displayName||metadata.display_name||metadata.full_name||metadata.name||'';
+ const name=safe(savedDisplayName.trim().toLocaleLowerCase('id-ID')==='bagus'?'Bagus Kristian Sianturi':(savedDisplayName||(profileSetupMode?'Bagus Kristian Sianturi':'Pengguna PLUITS')));
  const username=safe(localAccountSettings.username||metadata.username||(profileSetupMode?'baguskristian':'nama_pengguna'));
  const location=safe(metadata.location||metadata.city||'Bali, Indonesia');
  const followers=Number(metadata.followers_count||0);
@@ -129,6 +130,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   const tab=event.target.closest('[data-profile-tab]');
   if(tab&&root.contains(tab)){
    const selected=tab.dataset.profileTab;
+   if(selected==='blog'){window.location.href=routeHref('blog');return;}
    root.querySelectorAll('[data-profile-tab]').forEach(item=>{
     const active=item===tab;
     item.classList.toggle('is-active',active);
@@ -177,7 +179,8 @@ export function mountSettingsPage({root,user=null,onSignOut}={}) {
   try{return JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch{return {};}
  };
  const saved=readSettings();
- const initialName=String(saved.displayName||user?.user_metadata?.display_name||user?.user_metadata?.full_name||user?.user_metadata?.name||'Bagus Kristian Sianturi');
+ const storedDisplayName=String(saved.displayName||user?.user_metadata?.display_name||user?.user_metadata?.full_name||user?.user_metadata?.name||'');
+ const initialName=storedDisplayName.trim().toLocaleLowerCase('id-ID')==='bagus'?'Bagus Kristian Sianturi':(storedDisplayName||'Bagus Kristian Sianturi');
  const initialUsername=String(saved.username||user?.user_metadata?.username||'baguskristian');
  const initialPrivacy=['public','private','friends'].includes(saved.privacy)?saved.privacy:'public';
  const accountLevel=String(user?.user_metadata?.account_level||user?.user_metadata?.tier||saved.accountLevel||'regular').toLowerCase();
