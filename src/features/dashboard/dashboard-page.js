@@ -210,7 +210,7 @@ function openLocalPostComposer(root) {
     + '<form id="dashboard-local-post-form" data-local-post-form>'
     + '<div class="dashboard-post-step dashboard-post-step--media" data-post-step="media">'
     + '<div class="dashboard-post-library-bar"><span>Terbaru</span><label class="dashboard-post-multi" for="dashboard-post-file-input">' + renderIcon('image') + ' Pilih beberapa</label></div>'
-    + '<div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media" for="dashboard-post-file-input"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label><input id="dashboard-post-file-input" class="dashboard-post-file-input" type="file" data-post-file name="postImage" accept="image/*" multiple></div>'
+    + '<input id="dashboard-post-file-input" class="dashboard-post-file-input" type="file" data-post-file name="postImage" accept="image/*" multiple><div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media" for="dashboard-post-file-input"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label></div>'
     + '<div class="dashboard-post-selection" data-post-selection hidden></div>'
     + '<div class="dashboard-post-media-tools"><label class="dashboard-post-add-more" for="dashboard-post-file-input">' + renderIcon('plus') + ' Tambah foto</label><span data-post-media-count>0/20</span></div></div>'
     + '<div class="dashboard-post-step dashboard-post-step--edit" data-post-step="edit" hidden>'
@@ -243,7 +243,7 @@ function openLocalPostComposer(root) {
     selection.innerHTML = state.files.map((item,index)=>'<button type="button" class="dashboard-post-thumb'+(index===0?' is-active':'')+'" data-post-select="'+index+'" aria-label="Pilih foto '+(index+1)+'"><img src="'+item.url+'" alt=""><span>'+(index+1)+'</span><i data-post-remove="'+index+'" aria-label="Hapus foto">×</i></button>').join('');
     layer.querySelector('[data-post-media-count]').textContent=state.files.length+'/20';
     const first=state.files[0];
-    preview.innerHTML=first?'<img src="'+first.url+'" alt="Pratinjau postingan" style="aspect-ratio:'+ (state.ratio==='square'?'1 / 1':state.ratio==='portrait'?'4 / 5':state.ratio==='landscape'?'16 / 9':'auto') +';filter:'+filters[state.filter]+'"><button type="button" class="dashboard-post-preview-add" data-post-add-media aria-label="Tambah foto">+</button>':'<label class="dashboard-post-add-media"><span class="dashboard-post-add-icon">'+renderIcon('image')+'</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small><input type="file" name="postImage" accept="image/*" multiple></label>';
+    preview.innerHTML=first?'<img src="'+first.url+'" alt="Pratinjau postingan" style="aspect-ratio:'+ (state.ratio==='square'?'1 / 1':state.ratio==='portrait'?'4 / 5':state.ratio==='landscape'?'16 / 9':'auto') +';filter:'+filters[state.filter]+'"><button type="button" class="dashboard-post-preview-add" data-post-add-media aria-label="Tambah foto">+</button>':'<label class="dashboard-post-add-media" for="dashboard-post-file-input"><span class="dashboard-post-add-icon">'+renderIcon('image')+'</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label>';
     editPreview.innerHTML=state.files.map((item,index)=>'<button type="button" data-post-edit-select="'+index+'" class="'+(index===0?'is-active':'')+'"><img src="'+item.url+'" alt="" style="filter:'+filters[state.filter]+'"></button>').join('');
     detailsPreview.innerHTML=first?'<img src="'+first.url+'" alt="" style="filter:'+filters[state.filter]+'">':'';
     updateNext();
@@ -330,9 +330,13 @@ function renderMobileCreate(displayName, state) {
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
   const firstName = escapeHtml(String(displayName || 'Pengguna').trim().split(/\s+/)[0]);
   const actions = [
-    { id:'post', label:'Post', icon:'image', description:'Bagikan foto dan keterangan' },
+    { id:'story', label:'Story', icon:'plus', description:'Bagikan momen yang sedang berlangsung' },
+    { id:'post', label:'Post', icon:'image', description:'Bagikan foto, video, atau cerita' },
+    { id:'reel', label:'Reel', icon:'film', description:'Bagikan video pendek vertikal' },
+    { id:'live', label:'Live', icon:'play', description:'Mulai siaran langsung' },
     { id:'blog', label:'Blog', icon:'fileText', description:'Tulis dan publikasikan artikel' }
-  ];  return '<section class="dashboard-mobile-create" aria-labelledby="mobile-create-title">' +
+  ];
+  return '<section class="dashboard-mobile-create" aria-labelledby="mobile-create-title">' +
     '<div class="dashboard-mobile-create-heading"><span class="dashboard-kicker">CREATE</span><h1 id="mobile-create-title">' + greeting + ', ' + firstName + '</h1><p>Apa yang ingin Anda bagikan hari ini?</p></div>' +
     '<section class="dashboard-mobile-social" aria-label="Buat konten sosial"><div class="dashboard-mobile-create-list">' +
       actions.map((item) => '<button type="button" class="dashboard-mobile-create-action" data-create-action="' + item.id + '"><span class="dashboard-mobile-create-icon">' + renderIcon(item.icon) + '</span><span class="dashboard-mobile-create-copy"><strong>' + item.label + '</strong><small>' + item.description + '</small></span></button>').join('') +
