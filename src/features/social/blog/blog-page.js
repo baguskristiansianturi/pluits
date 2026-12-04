@@ -118,11 +118,12 @@ export function mountBlogPage({ root, user = null } = {}) {
     catch { return false; }
   };
   const renderBlogSettings = () => {
-    const panel = root.querySelector('[data-blog-settings-panel]');
-    if (!panel) return;
-    panel.hidden = false;
-    panel.innerHTML = '<form class="sm-blog-editor-form sm-blog-settings-form" data-blog-settings-form>'
-      + '<div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">PENGATURAN BLOG</span><h2>Identitas dan tampilan Blog</h2></div><button type="button" class="sm-blog-editor-close" data-close-blog-settings aria-label="Tutup pengaturan">×</button></div>'
+    root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-settings-screen">'
+      + renderPageHeader({ brandHref: routeHref('social'), label: 'PLUITS — Pengaturan Blog', rightContent: '', className: 'sm-blog-header' })
+      + '<main class="pl-page-main sm-blog-main"><button type="button" class="sm-blog-back" data-back-blog-workspace>' + renderIcon('arrow') + '<span>Kembali ke Blog</span></button>'
+      + '<section class="sm-blog-hero"><span class="sm-blog-eyebrow">PENGATURAN BLOG</span><h1>Pengaturan Blog</h1><p>Atur identitas, tampilan, dan blok yang membentuk halaman Blog Anda.</p></section>'
+      + '<section class="sm-blog-settings-panel sm-blog-settings-panel--page"><form class="sm-blog-editor-form sm-blog-settings-form" data-blog-settings-form>'
+      + '<div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">IDENTITAS BLOG</span><h2>Identitas dan tampilan Blog</h2></div></div>'
       + '<label>Nama Blog<input name="blogName" maxlength="70" required value="'+escapeHtml(blogProfile.name||'')+'"></label>'
       + '<label>URL Blog<div class="sm-blog-username-field"><span>pluits.com/blog/</span><input name="blogUsername" maxlength="30" minlength="3" pattern="[a-zA-Z0-9._]+" required value="'+escapeHtml(blogProfile.username||'')+'"></div><small>Gunakan 3–30 karakter: huruf, angka, titik, atau garis bawah.</small></label>'
       + '<label>Deskripsi Blog<textarea name="description" rows="3" maxlength="240">'+escapeHtml(blogProfile.description||'')+'</textarea></label>'
@@ -136,7 +137,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<div class="sm-blog-settings-image-preview sm-blog-settings-image-preview--hero" data-blog-hero-preview>'+(blogProfile.heroImage?'<img src="'+blogProfile.heroImage+'" alt="Gambar Hero Blog">':'<span>Pratinjau gambar Hero</span>')+'</div></fieldset>'
       + '<fieldset class="sm-blog-settings-fieldset sm-blog-block-settings"><legend>Pengaturan Blok</legend><div class="sm-blog-template-setting"><div><strong>Template Blog</strong><small>Pilih desain dan tinjau tampilan lengkap sebelum menerapkannya.</small></div><button type="button" class="sm-blog-settings-template-button" data-open-template-library>Jelajahi Pustaka Template</button></div></fieldset>'
       + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan pengaturan</button><a class="sm-blog-export" href="'+routeHref('blog')+'?preview=1">'+renderIcon('eye')+' Pratinjau Blog</a></div>'
-      + '<p class="sm-blog-editor-status" data-blog-settings-status role="status">Logo, Hero, dan identitas akan diterapkan pada pratinjau setelah disimpan.</p></form>';
+      + '<p class="sm-blog-editor-status" data-blog-settings-status role="status">Logo, Hero, dan identitas akan diterapkan pada pratinjau setelah disimpan.</p></form></section></main></div>';
   };
 
   const renderCards = () => {
@@ -194,8 +195,8 @@ export function mountBlogPage({ root, user = null } = {}) {
   root.querySelector('[data-new-article]')?.addEventListener('click', () => renderEditor());
   root.querySelector('[data-open-blog-settings]')?.addEventListener('click', () => renderBlogSettings());
   root.addEventListener('click', (event) => {
-    if (event.target.closest('[data-open-template-library]')) { openBlogTemplateLibrary(root,{selected:templateIdFor(blogProfile),onChoose:id=>{const next={...blogProfile,template:id,updatedAt:new Date().toISOString()};try{localStorage.setItem(BLOG_PROFILE_KEY,JSON.stringify(next));Object.assign(blogProfile,next);const note=root.querySelector('.sm-blog-preview-note');if(note)note.textContent='Template aktif: Personal Natural. Atur logo dan gambar Hero melalui Pengaturan Blog, lalu buka Pratinjau Blog untuk melihat hasilnya.';}catch{}}}); return; }
-    if (event.target.closest('[data-close-blog-settings]')) { const panel=root.querySelector('[data-blog-settings-panel]'); if(panel)panel.hidden=true; }
+    if (event.target.closest('[data-back-blog-workspace]')) { mountBlogPage({root,user}); return; }
+    if (event.target.closest('[data-open-template-library]')) { openBlogTemplateLibrary(root,{selected:templateIdFor(blogProfile),onChoose:id=>{const next={...blogProfile,template:id,updatedAt:new Date().toISOString()};try{localStorage.setItem(BLOG_PROFILE_KEY,JSON.stringify(next));Object.assign(blogProfile,next);const status=root.querySelector('[data-blog-settings-status]');if(status)status.textContent='Template Personal Natural berhasil diterapkan.';}catch{}}}); return; }
   });
   root.addEventListener('submit', async (event) => {
     const form=event.target.closest('[data-blog-settings-form]');
