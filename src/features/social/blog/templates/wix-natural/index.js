@@ -29,7 +29,9 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
     + heroImage
     + '<div class="wix-natural-hero-shade"></div>'
     + '<header class="wix-natural-header"><a class="wix-natural-brand" href="#home">' + blogName + '</a>'
-    + '<nav class="wix-natural-nav" aria-label="Navigasi Blog"><a href="#home">Beranda</a><a href="#stories">Cerita</a><a href="#about">Tentang</a></nav>'
+    + '<nav class="wix-natural-nav" id="wix-natural-desktop-nav" aria-label="Navigasi Blog"><a href="#home">Beranda</a><a href="#stories">Cerita</a><a href="#about">Tentang</a></nav>'
+    + '<button type="button" class="wix-natural-menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="wix-natural-mobile-nav" data-natural-menu-toggle><span></span><span></span><span></span></button>'
+    + '<nav class="wix-natural-mobile-nav" id="wix-natural-mobile-nav" aria-label="Navigasi Blog" hidden><a href="#home">Beranda</a><a href="#stories">Cerita</a><a href="#about">Tentang</a><a href="' + routeHref('social') + '">Profil penulis ↗</a></nav>'
     + '<a class="wix-natural-author-link" href="' + routeHref('social') + '">Profil penulis <span aria-hidden="true">↗</span></a></header>'
     + '<div class="wix-natural-hero-copy"><span class="wix-natural-eyebrow">' + (featured ? escapeHtml(featured.category || 'CERITA TERBARU') : 'BLOG PERSONAL') + '</span>'
     + '<h1>' + (featured ? escapeHtml(featured.title || blogName) : blogName) + '</h1>'
@@ -45,6 +47,26 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
     + '<section class="wix-natural-reader" data-natural-reader hidden><div class="wix-natural-reader-top"><button type="button" data-natural-back>← Kembali ke cerita</button><a href="' + routeHref('social') + '">Profil penulis ↗</a></div><article data-natural-reader-content></article></section></div>';
 
   root.addEventListener('click', event => {
+    const menuToggle = event.target.closest('[data-natural-menu-toggle]');
+    if (menuToggle) {
+      const menu = root.querySelector('[data-natural-mobile-nav]');
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      menuToggle.setAttribute('aria-label', expanded ? 'Buka menu' : 'Tutup menu');
+      menu.hidden = expanded;
+      return;
+    }
+    const mobileNavLink = event.target.closest('.wix-natural-mobile-nav a');
+    if (mobileNavLink) {
+      const menu = root.querySelector('[data-natural-mobile-nav]');
+      const toggle = root.querySelector('[data-natural-menu-toggle]');
+      if (menu) menu.hidden = true;
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Buka menu');
+      }
+      return;
+    }
     const open = event.target.closest('[data-natural-open]');
     if (open) {
       const story = stories[Number(open.dataset.naturalOpen)];

@@ -94,6 +94,9 @@ test('Blog public preview uses the isolated Wix Personal Blog Natural template',
   assert.match(blog, /mountBlogTemplate/);
   assert.match(registry, /WIX_PERSONAL_NATURAL/);
   assert.match(template, /wix-natural-hero/);
+  assert.match(template, /data-natural-menu-toggle/);
+  assert.match(template, /wix-natural-mobile-nav/);
+  assert.match(template, /aria-expanded/);
   assert.match(template, /wix-natural-story-grid/);
   assert.match(template, /data-natural-open/);
   assert.match(styles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);

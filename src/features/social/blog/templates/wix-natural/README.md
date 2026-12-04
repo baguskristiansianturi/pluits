@@ -10,7 +10,7 @@ Recreated as a native PLUITS template; the Wix page, source code, assets, and pr
 - Large serif story headline, compact sans-serif metadata and navigation.
 - White / warm off-white canvas, charcoal text, muted gray, and restrained olive accents.
 - Image-led cards without heavy borders or rounded dashboard-card styling.
-- Desktop: three columns. Tablet: two columns. Mobile: one full-width card with landscape image crop.
+- Desktop: three columns. Tablet: two columns. Mobile: dedicated hamburger navigation (the desktop links are hidden), a re-composed hero with shorter viewport height and protected text space, and one full-width story card with landscape image crop.
 - Article reader uses a comfortable single reading column and a fluid cover image.
 
 ## Responsive targets
