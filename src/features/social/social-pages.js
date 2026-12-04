@@ -131,6 +131,10 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
  const unmountWalletPreview=isOwnProfile?mountProfileWalletPreview({root}):()=>{};
  const controller=new AbortController();
  root.addEventListener('click',event=>{
+  const closeViewer=event.target.closest('[data-profile-view-close]');
+  if(closeViewer){const viewer=root.querySelector('[data-profile-post-viewer]');if(viewer)viewer.hidden=true;unmountViewerInteractions();unmountViewerInteractions=()=>{};return;}
+  const postTile=event.target.closest('[data-profile-post-index]');
+  if(postTile&&root.contains(postTile)){openProfilePost(Number(postTile.dataset.profilePostIndex));return;}
   const tab=event.target.closest('[data-profile-tab]');
   if(tab&&root.contains(tab)){
    const selected=tab.dataset.profileTab;
@@ -158,7 +162,9 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
 
 
  const feedPanel=root.querySelector('[data-profile-panel="feed"]');
- const unmountProfileFeedInteractions=mountSocialPostInteractions(feedPanel);
+ let profilePosts=[];
+ let unmountViewerInteractions=()=>{};
+ let activeProfilePost=0;
  const showFeedState=(title,description)=>emptyPanel(title,description);
  const renderProfileFeedPost=(post,index)=>{
   const images=[post.image,post.image_url,post.media_url,...(Array.isArray(post.images)?post.images:[])].filter(Boolean);
@@ -177,16 +183,46 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
    authorName,username:postUsername,avatar:post.avatar||post.avatar_url||'',
    verification:post.verification||'unverified',membership:post.membership||'',membershipMark:post.membershipMark||'',
    premium:Boolean(post.premium),time,caption:post.caption||post.content||'',
-   mediaUrl:images[0]||'',mediaType:post.mediaType||post.media_type||'image',
+   mediaUrl:images[0]||post.poster_url||post.thumbnail_url||'',mediaType:post.mediaType||post.media_type||'image',
    likes:count,likeLabel:String(count),giftCount:Number(post.gift_count||post.giftCount||0),
    commentsCount:Number(post.comments_count||post.commentsCount||comments.length),comments
   });
  };
  const renderProfileFeed=(posts)=>{
   if(!feedPanel)return;
-  feedPanel.innerHTML=posts.length
-   ?'<div class="social-profile-feed-stream" data-profile-feed-stream>'+posts.map(renderProfileFeedPost).join('')+'</div>'
+  profilePosts=Array.isArray(posts)?posts:[];
+  feedPanel.innerHTML=profilePosts.length
+   ?'<div class="social-profile-post-grid">'+profilePosts.map((post,index)=>{
+     const image=post.image||post.image_url||post.media_url||(Array.isArray(post.images)?post.images[0]:'')||post.poster_url||post.thumbnail_url||'';
+     const label=post.caption||post.content||'Postingan PLUITS';
+     const stack=Array.isArray(post.images)&&post.images.length>1;
+     const video=String(post.type||post.media_type||'').toLowerCase().includes('video')||String(post.mediaType||'').toLowerCase()==='video';
+     return '<button type="button" class="social-profile-grid-item" data-profile-post-index="'+index+'" aria-label="Buka postingan '+(index+1)+'">'+(image?'<img src="'+safe(image)+'" alt="'+safe(label)+'" loading="lazy">':'<span class="social-profile-grid-text"><span>'+safe(label)+'</span></span>')+(stack?'<span class="social-profile-grid-stack" aria-label="Beberapa foto">▧</span>':'')+(video?'<span class="social-profile-grid-video" aria-label="Video">▶</span>':'')+'</button>';
+    }).join('')+'</div>'
    :showFeedState('Belum ada postingan','Postingan yang Anda terbitkan akan tampil di Feed Profil ini.');
+ };
+ const openProfilePost=(index)=>{
+  if(!profilePosts.length)return;
+  activeProfilePost=Math.max(0,Math.min(profilePosts.length-1,index));
+  let viewer=root.querySelector('[data-profile-post-viewer]');
+  if(!viewer){
+   viewer=document.createElement('div');
+   viewer.className='social-profile-post-viewer';
+   viewer.dataset.profilePostViewer='';
+   viewer.hidden=true;
+   viewer.innerHTML='<section class="social-profile-post-viewer-panel" role="dialog" aria-modal="true" aria-label="Feed postingan profil"><header class="social-profile-post-viewer-header"><button type="button" data-profile-view-close aria-label="Tutup Feed">×</button><strong>Feed Profil</strong><span data-profile-view-count></span></header><div class="social-profile-post-viewer-scroll" data-profile-view-scroll><div class="social-profile-post-viewer-content" data-profile-view-content></div></div></section>';
+   root.append(viewer);
+  }
+  const content=viewer.querySelector('[data-profile-view-content]');
+  content.innerHTML=profilePosts.map((post,postIndex)=>'<div class="social-profile-view-post" data-profile-view-post="'+postIndex+'">'+renderProfileFeedPost(post,postIndex)+'</div>').join('');
+  viewer.querySelector('[data-profile-view-count]').textContent=(activeProfilePost+1)+' / '+profilePosts.length;
+  viewer.hidden=false;
+  const scroll=viewer.querySelector('[data-profile-view-scroll]');
+  const selected=content.querySelector('[data-profile-view-post="'+activeProfilePost+'"]');
+  scroll.scrollTop=selected?selected.offsetTop:0;
+  unmountViewerInteractions();
+  unmountViewerInteractions=mountSocialPostInteractions(content);
+  viewer.querySelector('[data-profile-view-close]').focus();
  };
  const loadOwnFeed=async()=>{
   if(!feedPanel)return;
@@ -206,7 +242,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   }
  };
  loadOwnFeed();
- return ()=>{controller.abort();unmountProfileFeedInteractions();unmountCoverControls();unmountWalletPreview();};
+ return ()=>{controller.abort();unmountViewerInteractions();unmountCoverControls();unmountWalletPreview();};
 
 }
 export function mountSettingsPage({root,user=null,onSignOut}={}) {
