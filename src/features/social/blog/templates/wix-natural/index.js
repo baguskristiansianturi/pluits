@@ -9,9 +9,14 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
   const description = escapeHtml(blogProfile?.description || 'Cerita, pengalaman, dan hal-hal kecil yang ingin dibagikan.');
   const username = escapeHtml(blogProfile?.username || '');
   const authorName = escapeHtml(author || 'Penulis PLUITS');
-  const heroImage = featured?.coverImage
-    ? '<img class="wix-natural-hero-image" src="' + featured.coverImage + '" alt="" fetchpriority="high">'
+  const heroImage = blogProfile?.heroImage || featured?.coverImage;
+  const heroMarkup = heroImage
+    ? '<img class="wix-natural-hero-image" src="' + heroImage + '" alt="" fetchpriority="high">'
     : '<div class="wix-natural-hero-image wix-natural-hero-image--fallback" aria-hidden="true"></div>';
+  const display = blogProfile?.identityDisplay || 'logo-name';
+  const logo = blogProfile?.logoImage || '';
+  const brand = ((display !== 'name' && logo) ? '<img class="wix-natural-brand-logo" src="' + logo + '" alt="' + (display === 'logo' ? 'Logo Blog' : blogName) + '">' : '')
+    + (display !== 'logo' || !logo ? '<span class="wix-natural-brand-name">' + blogName + '</span>' : '');
   const thumbnails = stories.filter(story => story.coverImage).slice(0,3);
   const thumbnailMarkup = thumbnails.length
     ? '<div class="wix-natural-hero-peek" aria-hidden="true">' + thumbnails.map(story => '<img src="' + story.coverImage + '" alt="">').join('') + '</div>'
@@ -28,7 +33,8 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
     + '<section class="wix-natural-hero" id="home" aria-label="Blog ' + blogName + '">'
     + heroImage
     + '<div class="wix-natural-hero-shade"></div>'
-    + '<header class="wix-natural-header"><a class="wix-natural-brand" href="#home">' + blogName + '</a>'
+    + '<header class="wix-natural-header"><a class="wix-natural-brand" href="#home">' + brand + '</a>'
+    + '<div class="wix-natural-follow-actions"><button type="button" class="wix-natural-subscribe" data-natural-subscribe aria-pressed="false">Subscribe</button><button type="button" class="wix-natural-bell" data-natural-bell aria-label="Aktifkan notifikasi" aria-pressed="false">♧</button></div>'
     + '<nav class="wix-natural-nav" id="wix-natural-desktop-nav" aria-label="Navigasi Blog"><a href="#home">Beranda</a><a href="#stories">Cerita</a><a href="#about">Tentang</a></nav>'
     + '<button type="button" class="wix-natural-menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="wix-natural-mobile-nav" data-natural-menu-toggle><span></span><span></span><span></span></button>'
     + '<nav class="wix-natural-mobile-nav" id="wix-natural-mobile-nav" aria-label="Navigasi Blog" hidden><a href="#home">Beranda</a><a href="#stories">Cerita</a><a href="#about">Tentang</a><a href="' + routeHref('social') + '">Profil penulis ↗</a></nav>'
@@ -46,7 +52,21 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
     + '</section><footer class="wix-natural-footer"><a href="#home">' + blogName + '</a><span>Bagian dari PLUITS</span><a href="' + routeHref('social') + '">Kembali ke profil ↗</a></footer></main></div>'
     + '<section class="wix-natural-reader" data-natural-reader hidden><div class="wix-natural-reader-top"><button type="button" data-natural-back>← Kembali ke cerita</button><a href="' + routeHref('social') + '">Profil penulis ↗</a></div><article data-natural-reader-content></article></section></div>';
 
+  const blogId=String(blogProfile?.id||blogProfile?.username||'blog');
+  const subscribeKey='pluits:blog-subscriptions:v1';
+  const bellKey='pluits:blog-notification-settings:v1';
+  const readIds=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];}catch{return [];}};
+  const subscribed=readIds(subscribeKey).includes(blogId);
+  const bellOn=readIds(bellKey).includes(blogId);
+  const subscribeButton=root.querySelector('[data-natural-subscribe]');
+  const bellButton=root.querySelector('[data-natural-bell]');
+  if(subscribeButton){subscribeButton.textContent=subscribed?'Mengikuti':'Subscribe';subscribeButton.classList.toggle('is-active',subscribed);subscribeButton.setAttribute('aria-pressed',String(subscribed));}
+  if(bellButton){bellButton.classList.toggle('is-active',bellOn);bellButton.setAttribute('aria-pressed',String(bellOn));bellButton.setAttribute('aria-label',bellOn?'Matikan notifikasi':'Aktifkan notifikasi');}
   root.addEventListener('click', event => {
+    const subscribe=event.target.closest('[data-natural-subscribe]');
+    if(subscribe){const ids=readIds(subscribeKey);const active=ids.includes(blogId);const next=active?ids.filter(id=>id!==blogId):[...ids,blogId];try{localStorage.setItem(subscribeKey,JSON.stringify(next));subscribe.textContent=active?'Subscribe':'Mengikuti';subscribe.classList.toggle('is-active',!active);subscribe.setAttribute('aria-pressed',String(!active));}catch{}return;}
+    const bell=event.target.closest('[data-natural-bell]');
+    if(bell){const ids=readIds(bellKey);const active=ids.includes(blogId);const next=active?ids.filter(id=>id!==blogId):[...ids,blogId];try{localStorage.setItem(bellKey,JSON.stringify(next));bell.classList.toggle('is-active',!active);bell.setAttribute('aria-pressed',String(!active));bell.setAttribute('aria-label',active?'Aktifkan notifikasi':'Matikan notifikasi');}catch{}return;}
     const menuToggle = event.target.closest('[data-natural-menu-toggle]');
     if (menuToggle) {
       const menu = root.querySelector('[data-natural-mobile-nav]');
