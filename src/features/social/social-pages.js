@@ -163,7 +163,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   if(!API_BASE_URL||!accessToken){
    let localPosts=[];
    try{const value=JSON.parse(localStorage.getItem('pluits:bagus-feed-posts:v1')||'[]');localPosts=Array.isArray(value)?value:[];}catch{}
-   feedPanel.innerHTML=localPosts.length?localPosts.map(post=>'<article class="social-profile-post"><div class="social-profile-post-meta"><span>Feed · '+safe('Bagus Kristian Sianturi')+'</span><time>'+safe(post.createdAt?new Date(post.createdAt).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'')+'</time></div><p>'+safe(post.caption)+'</p>'+(post.image?'<img class="social-profile-post-image" src="'+safe(post.image)+'" alt="Foto postingan Bagus" loading="lazy">':'')+'</article>').join(''):showFeedState('Belum ada postingan','Postingan yang Anda buat dari ruang Feed akan tampil di sini pada browser ini.');
+   feedPanel.innerHTML=localPosts.length?'<div class="social-profile-post-grid">'+localPosts.map(post=>{const image=post.image||(Array.isArray(post.images)?post.images[0]:'');return '<article class="social-profile-grid-item">'+(image?'<img src="'+safe(image)+'" alt="'+safe(post.altText||post.caption||'Postingan Bagus')+'" loading="lazy">':'<div class="social-profile-grid-text"><span>'+safe(post.caption||'Postingan')+'</span></div>')+(post.images&&post.images.length>0?'<span class="social-profile-grid-stack" aria-label="Beberapa foto">▧</span>':'')+'</article>';}).join('')+'</div>':showFeedState('Belum ada postingan','Postingan yang Anda buat dari ruang Create akan tampil di sini pada browser ini.');
    return;
   }
   try{
@@ -171,7 +171,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
    if(!response.ok)throw new Error('Feed pribadi belum dapat dimuat.');
    const payload=await response.json();
    const posts=Array.isArray(payload.posts)?payload.posts:[];
-   feedPanel.innerHTML=posts.length?posts.map(renderPost).join(''):showFeedState('Belum ada postingan','Postingan yang Anda terbitkan akan tampil di sini.');
+   feedPanel.innerHTML=posts.length?'<div class="social-profile-post-grid">'+posts.map(post=>{const image=post.image_url||post.image||post.media_url||'';return '<article class="social-profile-grid-item">'+(image?'<img src="'+safe(image)+'" alt="'+safe(post.caption||'Postingan PLUITS')+'" loading="lazy">':'<div class="social-profile-grid-text"><span>'+safe(post.caption||'Postingan')+'</span></div>')+'</article>';}).join('')+'</div>':showFeedState('Belum ada postingan','Postingan yang Anda terbitkan akan tampil di sini.');
   }catch(error){if(error.name!=='AbortError')feedPanel.innerHTML=showFeedState('Feed belum dapat dimuat','Periksa koneksi lalu buka kembali halaman Profil.');}
  };
  loadOwnFeed();
