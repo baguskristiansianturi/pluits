@@ -210,7 +210,7 @@ function openLocalPostComposer(root) {
     + '<form id="dashboard-local-post-form" data-local-post-form>'
     + '<div class="dashboard-post-step dashboard-post-step--media" data-post-step="media">'
     + '<div class="dashboard-post-library-bar"><span>Terbaru</span><button type="button" data-post-multi aria-pressed="false">' + renderIcon('copy') + ' Pilih beberapa</button></div>'
-    + '<div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small><input type="file" name="postImage" accept="image/*" multiple></label></div>'
+    + '<div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label></div><input type="file" data-post-file accept="image/*" multiple hidden>'
     + '<div class="dashboard-post-selection" data-post-selection hidden></div>'
     + '<div class="dashboard-post-media-tools"><button type="button" data-post-add-media>' + renderIcon('plus') + ' Tambah foto</button><span data-post-media-count>0/20</span></div></div>'
     + '<div class="dashboard-post-step dashboard-post-step--edit" data-post-step="edit" hidden>'
@@ -227,7 +227,7 @@ function openLocalPostComposer(root) {
     + '</form></section>';
   root.append(layer);
   const form = layer.querySelector('[data-local-post-form]');
-  const fileInput = form.querySelector('[name="postImage"]');
+  const fileInput = form.querySelector('[data-post-file]');
   const submit = layer.querySelector('[data-post-next]');
   const status = layer.querySelector('[data-post-status]');
   const selection = layer.querySelector('[data-post-selection]');
