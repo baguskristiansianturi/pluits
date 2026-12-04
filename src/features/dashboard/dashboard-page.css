@@ -811,3 +811,12 @@
  .dashboard-post-caption textarea{min-height:100px}
  .dashboard-post-choice-row button{padding:9px 5px}
 }
+
+/* Native mobile gallery picker: keep a real file input associated with labels */
+.dashboard-post-file-input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;clip:auto!important;clip-path:none!important;overflow:hidden!important;white-space:nowrap!important;z-index:2!important;cursor:pointer!important}
+.dashboard-post-media{position:relative}
+.dashboard-post-add-media{position:relative;z-index:1}
+.dashboard-post-library-bar .dashboard-post-multi,.dashboard-post-media-tools .dashboard-post-add-more{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:#087f8c;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.dashboard-post-library-bar .dashboard-post-multi svg,.dashboard-post-media-tools .dashboard-post-add-more svg{width:16px;height:16px}
+.dashboard-post-preview-image{display:block;width:100%;height:auto;max-height:58dvh;object-fit:contain}
+@media(max-width:600px){.dashboard-post-file-input{inset:0!important;width:100%!important;height:100%!important}.dashboard-post-preview-image{max-height:54dvh}}
