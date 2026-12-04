@@ -2,7 +2,6 @@ import { routeHref } from '../../config/paths.js';
 import '../../design-system/page-shell.css';
 import { renderPageHeader } from '../../design-system/page-shell.js';
 import { renderIcon } from '../../design-system/icons.js';
-import { mountProfileBlogPanel } from '../social/blog/blog-page.js';
 import './dashboard-page.css';
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
@@ -14,7 +13,6 @@ const TABS = Object.freeze([
   { id:'transactions', label:'Transaksi' },
   { id:'settings', label:'Pengaturan' },
   { id:'social', label:'Social Media' },
-  { id:'blog', label:'Blog Studio' }
 ]);
 const MODULE_GROUPS = [
   { label:'UTAMA', items:[{ id:'dashboard', label:'Dashboard', icon:'book' }] },
@@ -185,9 +183,6 @@ function renderTabContent(tab, context) {
       (active.id === 'bank' ? '<div class="dashboard-field-grid"><label>Nama pemilik rekening<input placeholder="Belum ada rekening tersimpan" disabled></label><label>Nomor rekening<input placeholder="Belum tersedia" disabled></label></div>' : '') +
       '<div class="dashboard-inline-note">Pengaturan ini merupakan kerangka antarmuka. Penyimpanan dan perubahan data belum diaktifkan.</div></div></div></section>';
   }
-  if (tab === 'blog') {
-    return '<section class="dashboard-view dashboard-blog-view" aria-label="Blog Studio"><div data-dashboard-blog-root></div></section>';
-  }
   if (tab === 'social') {
     return '<section class="dashboard-view" aria-labelledby="view-title"><div class="dashboard-view-heading"><div><span class="dashboard-kicker">PENERBITAN & INTERAKSI</span><h1 id="view-title">' + (tab === 'blog' ? 'Blog Studio' : 'Social Media') + '</h1><p>Kelola format konten sosial dari satu identitas personal PLUITS.</p></div></div>' +
       '<div class="dashboard-panel"><div class="dashboard-panel-heading"><div><h2>Jenis konten</h2><p>Setiap format memiliki alur pembuatan dan pengelolaan tersendiri.</p></div><button type="button" class="dashboard-text-action" data-open-tab="blog">Buka Blog Studio</button></div><div class="dashboard-content-types">' +
@@ -206,9 +201,6 @@ function renderTabContent(tab, context) {
 }
 
 function renderMobileCreate(displayName, state) {
-  if (state.createView === 'blog') {
-    return '<section class="dashboard-mobile-create dashboard-mobile-create--blog" aria-label="Create Blog"><button type="button" class="dashboard-text-action" data-create-blog-back>' + renderIcon('arrow') + ' Kembali ke Create</button><div data-create-blog-root></div></section>';
-  }
   const hour = new Date().getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
   const firstName = escapeHtml(String(displayName || 'Pengguna').trim().split(/\s+/)[0]);
@@ -281,8 +273,6 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
     notificationsOpen:false,
     selectedBusinessType:'',
     selectedTemplate:'AURELIA',
-    blogStartEditor:false,
-    createView:'home',
     transactionMode:'purchase',
     transactionStatus:'all',
     settingsSection:'account',
@@ -358,13 +348,6 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
         '</main>' +
         renderPartnerLayers(state) +
       '</div>';
-    if (state.activeTab === 'blog') {
-      mountProfileBlogPanel({ root:root.querySelector('[data-dashboard-blog-root]'), startInEditor:state.blogStartEditor });
-      state.blogStartEditor = false;
-    }
-    if (state.createView === 'blog') {
-      mountProfileBlogPanel({ root:root.querySelector('[data-create-blog-root]'), startInEditor:true });
-    }
   }
 
   root.addEventListener('input', (event) => {
@@ -386,11 +369,9 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
     if (event.target.matches('[data-layer-backdrop]')) { state.partnerLayer = ''; state.selectedPartnerCategory = ''; render(); return; }
     const target = event.target.closest('button');
     if (!target || !root.contains(target)) return;
-    if (target.matches('[data-create-blog-back]')) { state.createView = 'home'; render(); return; }
     if (target.matches('[data-create-action]')) {
       if (target.dataset.createAction === 'blog') {
-        state.createView = 'blog';
-        render();
+        window.location.href = routeHref('blog');
       } else {
         openTab('social');
       }
@@ -403,7 +384,10 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
     if (target.matches('[data-open-classifieds]')) { state.partnerLayer = 'classifieds'; state.selectedClassifiedCategory = ''; render(); return; }
     if (target.matches('[data-classified-category]')) { state.selectedClassifiedCategory = target.dataset.classifiedCategory; render(); return; }
     if (target.matches('[data-create-location]')) { openTab('geo'); return; }
-    if (target.matches('[data-open-tab]')) { openTab(target.dataset.openTab); return; }
+    if (target.matches('[data-open-tab]')) {
+      if (target.dataset.openTab === 'blog') { window.location.href = routeHref('blog'); return; }
+      openTab(target.dataset.openTab); return;
+    }
     if (target.matches('[data-select-tab]')) { state.activeTab = target.dataset.selectTab; state.notificationsOpen = false; render(); return; }
     if (target.matches('[data-close-tab]')) { closeTab(target.dataset.closeTab); return; }
     if (target.matches('[data-toggle-left]')) { state.leftOpen = !state.leftOpen; saveLayout(); render(); return; }
