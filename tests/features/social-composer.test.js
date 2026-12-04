@@ -52,17 +52,21 @@ test('local Feed posts use Instagram Feed frames and the profile uses the shared
   assert.match(dashboard, /landscape:\{label:'1\.91:1',ratio:1080\/566,width:1080,height:566/);
   assert.match(home, /mediaAspectRatio:/);
   assert.match(profile, /renderSocialPostCard\(/);
-  assert.match(profile, /social-profile-feed-stream/);
-  assert.match(profile, /mountSocialPostInteractions\(feedPanel\)/);
+  assert.match(profile, /social-profile-post-grid/);
+  assert.match(profile, /mountSocialPostInteractions\(content\)/);
 });
 
 
-test('profile Feed renders all posts in a continuous vertical stream without per-photo opening', async () => {
+test('profile Feed keeps the three-column grid and opens a scrollable stream of posts', async () => {
   const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
-  assert.match(profile, /social-profile-feed-stream/);
-  assert.match(profile, /posts\.map\(renderProfileFeedPost\)/);
-  assert.match(profile, /mountSocialPostInteractions\(feedPanel\)/);
-  assert.doesNotMatch(profile, /data-profile-post-index/);
-  assert.doesNotMatch(profile, /data-profile-post-viewer/);
-  assert.doesNotMatch(profile, /openProfilePost/);
+  const styles = await readFile(new URL('../../src/features/social/social-pages.css', import.meta.url), 'utf8');
+  assert.match(profile, /social-profile-post-grid/);
+  assert.match(profile, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(profile, /data-profile-post-index/);
+  assert.match(profile, /data-profile-post-viewer/);
+  assert.match(profile, /profilePosts\.map\(\(post,postIndex\)=>/);
+  assert.match(profile, /mountSocialPostInteractions\(content\)/);
+  assert.match(profile, /scroll\.scrollTop=selected\?selected\.offsetTop:0/);
+  assert.match(styles, /social-profile-post-viewer-scroll[^{]*\{[^}]*overflow-y:auto/s);
+  assert.doesNotMatch(profile, /social-profile-feed-stream/);
 });
