@@ -68,7 +68,7 @@ export function mountMarketplaceProductPage({root,productId}={}){
   stopSimilarAutoplay();
   if(!similarCarousel||similarCarousel.children.length<2||document.hidden||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
   carouselTimer=setTimeout(()=>{
-   const cards=[...similarCarousel.querySelectorAll('.mpd-related-card')];
+   const cards=[...similarCarousel.querySelectorAll('.mp-card')];
    if(!cards.length)return;
    const atEnd=similarCarousel.scrollLeft+similarCarousel.clientWidth>=similarCarousel.scrollWidth-8;
    if(atEnd)similarCarousel.scrollTo({left:0,behavior:'smooth'});
