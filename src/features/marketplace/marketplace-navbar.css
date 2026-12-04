@@ -38,3 +38,5 @@
  .mps-header .mp-nav{width:calc(100% - 20px)}
 }
 @media(max-width:360px){.mps-inner{width:calc(100% - 16px);gap:5px}.mps-brand{gap:3px;font-size:15px}.mps-brand img{width:30px;height:30px}.mps-actions{gap:2px}.mps-actions button,.mps-actions>a{width:40px;height:40px;min-width:40px;min-height:40px;flex-basis:40px}}
+
+/* Deploy refresh: Marketplace navbar mobile refinements */
