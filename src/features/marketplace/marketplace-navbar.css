@@ -38,3 +38,5 @@
  .mps-header .mp-nav{width:calc(100% - 20px)}
 }
 @media(max-width:360px){.mps-inner{width:calc(100% - 16px);gap:7px}.mps-brand{gap:3px;font-size:15px}.mps-brand img{width:30px;height:30px}.mps-actions{gap:5px}}
+
+/* Pages deployment verification trigger */
