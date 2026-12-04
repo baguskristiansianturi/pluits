@@ -186,3 +186,23 @@
  .sm-blog-workspace-create{justify-content:stretch}
  .sm-blog-workspace-create .sm-blog-create-button{width:100%;justify-content:center}
 }
+
+
+/* Clear, selectable Blog template previews during first-time setup. */
+.sm-blog-page .sm-blog-template-choices{min-width:0;margin:0;padding:0;border:0}
+.sm-blog-page .sm-blog-template-choices>legend{margin-bottom:10px;color:var(--pl-color-ink);font-size:12px;font-weight:750}
+.sm-blog-page .sm-blog-template-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sm-blog-page .sm-blog-template-choice{display:grid;gap:8px;min-width:0;padding:10px;border:1px solid var(--pl-color-border);border-radius:var(--pl-radius-md);background:var(--pl-color-surface);cursor:pointer}
+.sm-blog-page .sm-blog-template-choice:has(input:checked){border:2px solid var(--pl-color-brand);padding:9px;background:var(--pl-color-canvas)}
+.sm-blog-page .sm-blog-template-choice input{position:absolute;width:1px;height:1px;opacity:0}
+.sm-blog-page .sm-blog-template-choice:focus-within{outline:2px solid var(--pl-color-ink);outline-offset:2px}
+.sm-blog-page .sm-blog-template-choice strong{font-size:11px;letter-spacing:.08em}
+.sm-blog-page .sm-blog-template-choice small{color:var(--pl-color-muted);font-size:10px;line-height:1.45}
+.sm-blog-page .sm-blog-template-choice-art{display:grid;gap:4px;min-height:54px;padding:8px;border-radius:6px;background:linear-gradient(135deg,#f1dfe2,#fff8f1)}
+.sm-blog-page .sm-blog-template-choice-art i{display:block;width:75%;height:4px;border-radius:3px;background:rgba(35,45,48,.22)}
+.sm-blog-page .sm-blog-template-choice-art i:first-child{width:42%;height:16px;background:rgba(35,45,48,.34)}
+.sm-blog-page .sm-blog-template-choice--stavero .sm-blog-template-choice-art{background:linear-gradient(135deg,#e5e7e8,#f8f8f6)}
+.sm-blog-page .sm-blog-template-choice--brewnox .sm-blog-template-choice-art{background:linear-gradient(135deg,#e9dfd1,#fbf3e7)}
+.sm-blog-page .sm-blog-template-choice--rovanta .sm-blog-template-choice-art{background:linear-gradient(135deg,#e4e9ed,#f7f1e7)}
+.sm-blog-page .sm-blog-template-choice--lunelle .sm-blog-template-choice-art{background:linear-gradient(135deg,#eee8f5,#fff8fb)}
+@media(max-width:420px){.sm-blog-page .sm-blog-template-choice-grid{grid-template-columns:1fr 1fr}}
