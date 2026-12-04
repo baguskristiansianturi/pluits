@@ -16,6 +16,7 @@ export function resolveRoute(pathname = window.location.pathname, search = windo
   path = path.replace(/^\/+|\/+$/g, '');
 
   if (!path) return 'home';
+  if (/^marketplace\/category\/[^/]+$/.test(path)) return 'marketplaceCategory';
   if (/^marketplace\/product\/[^/]+$/.test(path)) return 'marketplaceProductDetail';
   if (/^marketplace\/store\/[^/]+$/.test(path)) return 'marketplaceStore';
   if (/^marketplace\/live\/[^/]+$/.test(path)) return 'marketplaceLive';
