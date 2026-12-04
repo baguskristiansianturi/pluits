@@ -1030,14 +1030,16 @@
 }
 
 
-/* Mobile detail-page ending: let the app navigation own the final divider. */
+/* Mobile detail-page ending: show the full category grid above the shared bottom navigation. */
 @media(max-width:760px){
-  .mpd-page{padding-bottom:0!important}
+  .mpd-page{padding-bottom:20px!important}
   .mpd-page .mpd-footer{display:none!important}
   .mpd-page .mp-category-discovery{
     margin-bottom:0!important;
-    padding-bottom:6px!important;
+    padding-bottom:14px!important;
     border-bottom:0!important;
   }
-  .mpd-page .mp-category-visual-grid{margin-bottom:0!important}
+  .mpd-page .mp-category-visual-grid{
+    margin-bottom:0!important;
+  }
 }
