@@ -286,8 +286,8 @@ function openLocalPostComposer(root) {
   layer.addEventListener('click',event=>{
     const target=event.target.closest('button');
     if(!target)return;
-    if(target.matches('[data-post-close]')){layer.remove();return;}
-    
+    if(target.matches('[data-post-close]')){state.files.forEach(item=>URL.revokeObjectURL(item.url));layer.remove();return;}
+    if(target.matches('[data-post-add-media]')){fileInput.click();return;}
     const remove=event.target.closest('[data-post-remove]');
     if(remove){const index=Number(remove.dataset.postRemove);const item=state.files.splice(index,1)[0];if(item)URL.revokeObjectURL(item.url);renderSelection();return;}
     const selected=target.closest('[data-post-select]');
@@ -321,7 +321,7 @@ function openLocalPostComposer(root) {
       window.setTimeout(()=>layer.remove(),450);
     }catch(error){status.textContent=error.message||'Postingan belum berhasil disimpan.';submit.disabled=false;submit.textContent='Bagikan';}
   });
-  layer.addEventListener('keydown',event=>{if(event.key==='Escape')layer.remove();});
+  layer.addEventListener('keydown',event=>{if(event.key==='Escape'){state.files.forEach(item=>URL.revokeObjectURL(item.url));layer.remove();}});
   renderSelection();
   goTo('media');
 }
