@@ -110,7 +110,17 @@ export function mountMarketplaceProductPage({root,productId}={}){
     else showToast('Fitur berbagi belum tersedia di browser ini.');
     return;
   }
+  const cardWishlistButton=event.target.closest('.mp-wish');
   const wishlistButton=event.target.closest('[data-wishlist-product]');
+  if(cardWishlistButton){
+    event.preventDefault();event.stopPropagation();
+    const cardId=String(cardWishlistButton.closest('.mp-card')?.dataset.productId||'');if(!cardId)return;
+    let saved=[];try{saved=JSON.parse(localStorage.getItem('pluits-marketplace-wishlist')||'[]');if(!Array.isArray(saved))saved=[];}catch{}
+    const exists=saved.includes(cardId);saved=exists?saved.filter(item=>item!==cardId):[...saved,cardId];
+    try{localStorage.setItem('pluits-marketplace-wishlist',JSON.stringify(saved));}catch{}
+    cardWishlistButton.classList.toggle('is-saved',!exists);cardWishlistButton.setAttribute('aria-pressed',String(!exists));cardWishlistButton.setAttribute('aria-label',exists?'Hapus dari wishlist':'Simpan ke wishlist');
+    showToast(exists?'Produk dihapus dari wishlist.':'Produk ditambahkan ke wishlist.');return;
+  }
   if(wishlistButton){
     let saved=[];
     try{saved=JSON.parse(localStorage.getItem('pluits-marketplace-wishlist')||'[]');if(!Array.isArray(saved))saved=[];}catch{saved=[];}
