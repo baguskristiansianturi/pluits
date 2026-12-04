@@ -1,6 +1,6 @@
 import { routeHref, marketplaceProductHref } from '../../config/paths.js';
 import { renderIcon } from '../../design-system/icons.js';
-import { renderMarketplaceNavbar } from './marketplace-navbar.js';
+import { renderMarketplaceNavbar, bindMarketplaceNavbar } from './marketplace-navbar.js';
 import { marketplaceCatalog } from './marketplace-catalog.js';
 import { getMarketplaceProductDistanceLabel } from '../../services/location/marketplace-location-service.js';
 import './marketplace-product-detail.css';
@@ -38,6 +38,7 @@ export function mountMarketplaceProductPage({root,productId}={}){
  const product=marketplaceCatalog.find(item=>String(item.id)===String(productId));
  if(!product){
   root.innerHTML='<div class="mpd-page"><header class="mps-header">'+renderMarketplaceNavbar()+'</header><main class="mpd-not-found"><span>Produk tidak ditemukan</span><p>Produk yang Anda cari belum tersedia.</p><a href="'+routeHref('marketplace')+'">Kembali ke Marketplace</a></div></main>';
+  bindMarketplaceNavbar(root);
   return ()=>{};
  }
  const discount=product.old>product.price?Math.round((1-product.price/product.old)*100):0;
@@ -53,6 +54,7 @@ export function mountMarketplaceProductPage({root,productId}={}){
  let quantity=1;
  const toast=root.querySelector('.mpd-toast');
  const showToast=message=>{toast.textContent=message;toast.hidden=false;};
+ bindMarketplaceNavbar(root);
  let selectedVariant=product.variants?.[0]||null;let activeMediaIndex=0;let selectedOptions=Object.fromEntries((product.optionGroups||[]).map(group=>[group.key,group.key==='model'?'':group.options[0].value]));renderGallery(root,product,selectedVariant,activeMediaIndex,selectedOptions);const syncVariantState=()=>{const matrix=product.variantMatrix?.find(item=>Object.entries(selectedOptions).every(([key,value])=>Boolean(value)&&item.options[key]===value));const stock=root.querySelector('[data-variant-stock]');if(stock)stock.textContent=matrix?String(matrix.stock):'—';const priceNode=root.querySelector('.mpd-price strong');if(priceNode&&matrix)priceNode.textContent=money(matrix.price);};syncVariantState();
  const mainMedia=root.querySelector('[data-main-media]');let swipeStart=null;
  const showMedia=(next)=>{const list=productMedia(product,selectedVariant,selectedOptions);if(list.length<2)return;activeMediaIndex=(next+list.length)%list.length;renderGallery(root,product,selectedVariant,activeMediaIndex,selectedOptions);};
