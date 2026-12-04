@@ -4,7 +4,6 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
   if (!root) return () => {};
   const stories = Array.isArray(published) ? published : [];
   const featured = stories[0] || null;
-  const remaining = stories.slice(1);
   const blogName = escapeHtml(blogProfile?.name || 'Blog pribadi');
   const description = escapeHtml(blogProfile?.description || 'Cerita, pengalaman, dan hal-hal kecil yang ingin dibagikan.');
   const username = escapeHtml(blogProfile?.username || '');
@@ -47,8 +46,7 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
     + '<main class="wix-natural-content">'
     + '<section class="wix-natural-about" id="about"><div><span class="wix-natural-section-kicker">SELAMAT DATANG</span><h2>' + blogName + '</h2></div><div><p>' + description + '</p><span class="wix-natural-byline">Ditulis oleh ' + authorName + (username ? ' · @' + username : '') + '</span></div></section>'
     + '<section class="wix-natural-stories" id="stories"><div class="wix-natural-stories-heading"><h2>Cerita terbaru</h2><span>' + String(stories.length).padStart(2,'0') + ' cerita</span></div>'
-    + (remaining.length ? '<div class="wix-natural-story-grid">' + remaining.map((story,index)=>storyCard(story,index+1)).join('') + '</div>'
-      : (featured ? '<div class="wix-natural-single-story-note">Ikuti cerita berikutnya di sini.</div>' : '<div class="wix-natural-empty"><span class="wix-natural-empty-art" aria-hidden="true">✳</span><h3>Cerita pertama segera hadir.</h3><p>Ruang ini akan terisi dengan kisah, pengalaman, dan momen yang dibagikan penulis.</p></div>'))
+    + (stories.length ? '<div class="wix-natural-story-grid">' + stories.map((story,index)=>storyCard(story,index)).join('') + '</div>' : '<div class="wix-natural-empty"><span class="wix-natural-empty-art" aria-hidden="true">✳</span><h3>Cerita pertama segera hadir.</h3><p>Ruang ini akan terisi dengan kisah, pengalaman, dan momen yang dibagikan penulis.</p></div>')
     + '</section><footer class="wix-natural-footer"><a href="#home">' + blogName + '</a><span>Bagian dari PLUITS</span><a href="' + routeHref('social') + '">Kembali ke profil ↗</a></footer></main></div>'
     + '<section class="wix-natural-reader" data-natural-reader hidden><div class="wix-natural-reader-top"><button type="button" data-natural-back>← Kembali ke cerita</button><a href="' + routeHref('social') + '">Profil penulis ↗</a></div><article data-natural-reader-content></article></section></div>';
 
