@@ -10,6 +10,7 @@ import { mountMarketplaceHomePage } from '../features/marketplace/marketplace-ho
 import { mountMarketplaceProductPage } from '../features/marketplace/marketplace-product-detail-page.js';
 import { mountMarketplaceCartPage } from '../features/marketplace/marketplace-cart-page.js';
 import { mountMarketplaceStorePage } from '../features/marketplace/marketplace-store-page.js';
+import { mountMarketplaceLiveRoom } from '../features/marketplace/marketplace-live-room.js';
 import { mountBlogPage } from '../features/social/blog/blog-page.js';
 import { mountReelsPage } from '../features/social/reels/reels-page.js';
 import { mountDiscoverPage, mountProfilePage, mountSettingsPage } from '../features/social/social-pages.js';
@@ -71,6 +72,7 @@ export function createApp({ root, authService }) {
     if (route === 'marketplace') { mountWithNavigation('discover', () => mountMarketplaceHomePage({ root })); return; }
     if (route === 'marketplaceCart') { cleanupPage = mountMarketplaceCartPage({ root, hasSession: Boolean(session) }); return; }
     if (route === 'marketplaceStore') { const match = window.location.pathname.match(/\/marketplace\/store\/([^/]+)\/?$/); cleanupPage = mountMarketplaceStorePage({ root, storeSlug: decodeURIComponent(match?.[1] || '') }); return; }
+    if (route === 'marketplaceLive') { const match = window.location.pathname.match(/\/marketplace\/live\/([^/]+)\/?$/); cleanupPage = mountMarketplaceLiveRoom({ root, storeSlug: decodeURIComponent(match?.[1] || '') }); return; }
     if (route === 'marketplaceProductDetail') { const match = window.location.pathname.match(/\/marketplace\/product\/([^/]+)\/?$/); cleanupPage = mountWithNavigation('discover', () => mountMarketplaceProductPage({ root, productId: decodeURIComponent(match?.[1] || '') })); return; }
     if (route === 'social') { cleanupPage = mountWithNavigation('social', () => mountHomePage({ root, user: session?.user || null, accessToken: session?.access_token || null, onSignOut: () => authService.signOut() })); return; }
     if (route === 'blog') { cleanupPage = mountWithNavigation('social', () => mountBlogPage({ root, user: session?.user || null })); return; }
