@@ -70,7 +70,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<label>Pilih template<select name="template"><option value="AURELIA">AURELIA</option><option value="STAVERO">STAVERO</option><option value="BREWNOX">BREWNOX</option><option value="ROVANTA">ROVANTA</option><option value="LUNELLE">LUNELLE</option></select><small>Template menentukan susunan visual blog. Pilih gaya yang sesuai dengan tema tulisan Anda.</small></label>'
       + '<p class="sm-blog-editor-status" data-blog-setup-status>Blog ini terhubung ke profil PLUITS Bagus Kristian Sianturi. Pengaturan disimpan di browser ini untuk tahap awal.</p>'
       + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Buat Blog</button></div></form></section></main></div>'
-      + '<a class="sm-blog-view-link" href="' + routeHref('profile') + '?tab=blog">' + renderIcon('eye') + '<span>Lihat Blog</span></a>';
+      + '<a class="sm-blog-view-link" href="' + routeHref('blog') + '?preview=1">' + renderIcon('eye') + '<span>Lihat Blog</span></a>';
     root.querySelector('[data-blog-setup-form]')?.addEventListener('submit', (event) => {
       event.preventDefault();
       const form = event.currentTarget;
@@ -105,7 +105,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<label>URL Blog<div class="sm-blog-username-field"><span>pluits.com/blog/</span><input name="blogUsername" maxlength="30" minlength="3" pattern="[a-zA-Z0-9._]+" required value="'+escapeHtml(blogProfile.username||'')+'"></div><small>Gunakan 3–30 karakter: huruf, angka, titik, atau garis bawah.</small></label>'
       + '<label>Deskripsi Blog<textarea name="description" rows="3" maxlength="240">'+escapeHtml(blogProfile.description||'')+'</textarea></label>'
       + '<label>Template Blog<select name="template">'+BLOG_TEMPLATES.map(t=>'<option value="'+t+'" '+((blogProfile.template||'AURELIA')===t?'selected':'')+'>'+t+'</option>').join('')+'</select><small data-blog-template-description>'+templateDescription(blogProfile.template||'AURELIA')+'</small></label>'
-      + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan pengaturan</button><a class="sm-blog-export" href="'+routeHref('profile')+'?tab=blog">'+renderIcon('eye')+' Pratinjau Blog</a></div>'
+      + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan pengaturan</button><a class="sm-blog-export" href="'+routeHref('blog')+'?preview=1">'+renderIcon('eye')+' Pratinjau Blog</a></div>'
       + '<p class="sm-blog-editor-status" data-blog-settings-status role="status">Perubahan baru diterapkan setelah Anda menyimpan.</p></form>';
   };
 
@@ -158,7 +158,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     + '<section class="sm-blog-library" aria-label="Tulisan Bagus"><div class="sm-blog-tools"><div class="sm-blog-categories" role="group" aria-label="Filter kategori">' + ['Semua','Cerita','Perjalanan','Pengalaman','Pemikiran'].map((category) => '<button type="button" data-sm-blog-category="' + category + '" class="' + (category === activeCategory ? 'is-active' : '') + '" aria-pressed="' + String(category === activeCategory) + '">' + category + '</button>').join('') + '</div><label class="sm-blog-search"><span class="sr-only">Cari tulisan</span>' + renderIcon('search') + '<input type="search" data-sm-blog-search placeholder="Cari tulisan…" autocomplete="off"></label></div>'
     + '<div class="sm-blog-editor" data-sm-blog-editor hidden></div><div class="sm-blog-list-heading"><h2>Tulisan Terbit</h2><span data-sm-blog-published-count>0 artikel</span></div><div class="sm-blog-grid" data-sm-blog-published-list></div><div class="sm-blog-list-heading sm-blog-list-heading--draft"><h2>Draf</h2><span data-sm-blog-draft-count>0 draf</span></div><div class="sm-blog-grid" data-sm-blog-draft-list></div>'
     + '<p class="sm-blog-preview-note">Draf dan publikasi lokal tersimpan di browser ini. Artikel yang diterbitkan tampil pada tab Blog profil ini di browser yang sama. Tanggal terbit asli dipertahankan saat artikel diperbarui.</p></section></main></div>'
-    + '<a class="sm-blog-view-link" href="' + routeHref('profile') + '?tab=blog">' + renderIcon('eye') + '<span>Lihat Blog</span></a>';
+    + '<a class="sm-blog-view-link" href="' + routeHref('blog') + '?preview=1">' + renderIcon('eye') + '<span>Lihat Blog</span></a>';
 
   root.querySelector('[data-new-article]')?.addEventListener('click', () => renderEditor());
   root.querySelector('[data-open-blog-settings]')?.addEventListener('click', () => renderBlogSettings());
