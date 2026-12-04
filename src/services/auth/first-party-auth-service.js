@@ -1,5 +1,8 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const STORAGE_KEY = 'pluits-first-party-refresh-v1';
+const FIRST_USER_MODE_KEY = 'pluits:first-user-mode:v1';
+const FIRST_USER = Object.freeze({ id:'pluits-first-user-bagus', email:'', user_metadata:{ full_name:'Bagus Kristian Sianturi', display_name:'Bagus Kristian Sianturi', username:'baguskristian' }, app_metadata:{ provider:'pluits-static-first-user' } });
+function localFirstUserSession() { return { access_token:'pluits-local-first-user', refresh_token:null, token_type:'local', expires_at:null, user:FIRST_USER }; }
 
 function normalizeEmail(value) { return String(value || '').trim().toLowerCase(); }
 function assertEmail(email) {
@@ -88,6 +91,7 @@ export function createFirstPartyAuthService({ apiBaseUrl, appUrl, storage } = {}
       return error?.message || 'Permintaan belum berhasil. Periksa koneksi lalu coba lagi.';
     },
     async getSession() {
+      try { if (globalThis.localStorage?.getItem(FIRST_USER_MODE_KEY) === 'active') { const localSession = localFirstUserSession(); emit('INITIAL_SESSION', localSession); return localSession; } } catch {}
       if (!base) return null;
       const refreshToken = sessionStore?.getItem(STORAGE_KEY);
       if (!refreshToken) return null;
@@ -105,6 +109,14 @@ export function createFirstPartyAuthService({ apiBaseUrl, appUrl, storage } = {}
     subscribe(callback) {
       listeners.add(callback);
       return () => listeners.delete(callback);
+    },
+    activateFirstUserMode() {
+      if (base) throw new Error('Mode pengguna pertama hanya digunakan sebelum layanan akun PLUITS diaktifkan.');
+      try { globalThis.localStorage?.setItem(FIRST_USER_MODE_KEY, 'active'); }
+      catch { throw new Error('Penyimpanan browser tidak tersedia untuk mengaktifkan akun pertama.'); }
+      const localSession = localFirstUserSession();
+      emit('SIGNED_IN', localSession);
+      return localSession;
     },
     async register({ fullName, email, password, termsAccepted }) {
       const displayName = String(fullName || '').trim();
@@ -150,6 +162,7 @@ export function createFirstPartyAuthService({ apiBaseUrl, appUrl, storage } = {}
       session = null;
     },
     async signOut() {
+      try { globalThis.localStorage?.removeItem(FIRST_USER_MODE_KEY); } catch {}
       if (!base) {
         sessionStore?.removeItem(STORAGE_KEY);
         emit('SIGNED_OUT', null);
