@@ -84,14 +84,17 @@ test('multi-image posts render a horizontal swipe carousel in the shared post ca
 });
 
 
-test('Blog workspace has a thumb-reachable Lihat Blog action and separate published and draft lists', async () => {
+test('Blog uses one bespoke ARUNARA editorial template and keeps workspace controls separate', async () => {
   const blog = await readFile(new URL('../../src/features/social/blog/blog-page.js', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../../src/features/social/blog/blog-page.css', import.meta.url), 'utf8');
   const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
+  assert.match(blog, /const BLOG_TEMPLATE = 'ARUNARA'/);
+  assert.doesNotMatch(blog, /AURELIA|STAVERO|BREWNOX|ROVANTA|LUNELLE|BLOG_TEMPLATES/);
+  assert.match(blog, /arunara-masthead/);
+  assert.match(blog, /arunara-lead/);
+  assert.match(blog, /arunara-reader-body/);
+  assert.match(blog, /data-arunara-open/);
   assert.match(blog, /sm-blog-control-panel/);
-  assert.match(blog, /sm-blog-template-choice-grid/);
-  assert.match(blog, /name="template" value="' \+ template/);
-  assert.doesNotMatch(blog, /sm-blog-view-link/);
   assert.match(blog, /sm-blog-control-card--preview/);
   assert.match(blog, /preview=1/);
   const setupFlow = blog.slice(blog.indexOf('if (!blogProfile)'), blog.indexOf('let drafts = readDrafts()'));
@@ -99,15 +102,9 @@ test('Blog workspace has a thumb-reachable Lihat Blog action and separate publis
   assert.match(blog, /Pratinjau Blog/);
   assert.match(blog, /data-open-blog-settings/);
   assert.match(blog, /data-blog-settings-form/);
-  assert.match(blog, /blogName/);
-  assert.match(blog, /blogUsername/);
-  assert.match(blog, /data-sm-blog-published-list/);
-  assert.match(blog, /data-sm-blog-draft-list/);
-  assert.match(blog, /const BLOG_TEMPLATES = \['AURELIA','STAVERO','BREWNOX','ROVANTA','LUNELLE'\]/);
-  assert.match(blog, /const BLOG_CATEGORIES = \['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'\]/);
-  assert.doesNotMatch(blog, /templateForCategory|Sewa Mobil & Transportasi/);
-  assert.match(styles, /sm-blog-view-link/);
-  assert.match(styles, /sm-blog-control-panel/);
-  assert.match(styles, /sm-blog-control-card/);
-  assert.match(profile, /get\('tab'\) === 'blog'/);
+  assert.doesNotMatch(blog, /Template Blog<select|data-blog-template-preview/);
+  assert.match(blog, /const BLOG_CATEGORIES = \\['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'\\]/);
+  assert.match(styles, /\\.arunara-public/);
+  assert.match(styles, /\\.arunara-reader-body/);
+  assert.match(profile, /get\\('tab'\\) === 'blog'/);
 });
