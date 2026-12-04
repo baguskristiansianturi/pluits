@@ -19,10 +19,11 @@ export function mountMarketplaceCartPage({root,hasSession=false}={}){
  render();
  if(checkoutRequested&&!hasSession){const next=routeHref('marketplaceCart')+'?checkout=1';window.location.replace(routeHref('login')+'?next='+encodeURIComponent(next));}
  root.addEventListener('click',event=>{
+  if(event.target.closest('[data-checkout]')){const next=routeHref('marketplaceCart')+'?checkout=1';if(!hasSession){window.location.href=routeHref('login')+'?next='+encodeURIComponent(next);return;}const toast=root.querySelector('.mpc-toast');if(toast){toast.textContent='Anda sudah masuk. Keranjang siap dilanjutkan ke tahap checkout.';toast.hidden=false;}return;}
   const row=event.target.closest('[data-cart-item]');if(!row)return;const key=row.dataset.cartItem;
   const qty=event.target.closest('[data-qty]');if(qty){const current=getCartItems().find(item=>item.key===key);if(current)updateCartQuantity(key,current.quantity+Number(qty.dataset.qty));render();return;}
   if(event.target.closest('[data-remove]')){removeCartItem(key);render();return;}
-  if(event.target.closest('[data-checkout]')){const next=routeHref('marketplaceCart')+'?checkout=1';if(!hasSession){window.location.href=routeHref('login')+'?next='+encodeURIComponent(next);return;}const toast=root.querySelector('.mpc-toast');if(toast){toast.textContent='Anda sudah masuk. Keranjang siap dilanjutkan ke tahap checkout.';toast.hidden=false;}}
+
  });
  return ()=>{};
 }
