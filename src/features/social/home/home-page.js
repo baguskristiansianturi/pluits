@@ -17,11 +17,12 @@ const localPostCard = (post) => {
   const createdAt = post.createdAt || new Date().toISOString();
   const ratio = ['portrait34','portrait45','square','landscape'].includes(post.aspectRatio) ? post.aspectRatio : 'portrait34';
   const orientation = ratio === 'landscape' ? 'horizontal' : 'vertical';
-  const markup = renderPostCard({
+  return renderPostCard({
     id:post.id || 'local-post',
     isDemo:true,
     type:'photo',
     orientation,
+    mediaAspectRatio:ratio==='portrait34'?'3:4':ratio==='portrait45'?'4:5':ratio==='square'?'1:1':'1.91:1',
     authorName:'Bagus Kristian Sianturi',
     username:'baguskristian',
     avatar:'',
@@ -38,7 +39,6 @@ const localPostCard = (post) => {
     commentsCount:0,
     comments:[]
   });
-  return markup.replace('data-content-orientation="'+orientation+'"','data-content-orientation="'+orientation+'" data-content-ratio="'+(ratio==='portrait34'?'3:4':ratio==='portrait45'?'4:5':ratio==='square'?'1:1':'1.91:1')+'"');
 };
 const contentTabs = [{id:'all',icon:'grid',label:'Semua'},{id:'reels',icon:'film',label:'Reel'},{id:'blog',icon:'book',label:'Blog'},{id:'live',icon:'radio',label:'Live'}];
 const heading = (title, note, action, href) => '<div class="global-section-heading"><div><h2>' + title + '</h2>' + (note ? '<p>' + note + '</p>' : '') + '</div>' + (action ? '<a href="' + href + '">' + action + ' ' + renderIcon('eye') + '</a>' : '') + '</div>';
