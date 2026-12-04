@@ -187,11 +187,12 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   const createdAt=post.createdAt||post.created_at||new Date().toISOString();
   const card=renderSocialPostCard({
    id:post.id||'profile-post-'+activeProfilePost,isDemo:true,type:'photo',orientation,
+   mediaAspectRatio:ratio==='portrait34'?'3:4':ratio==='portrait45'?'4:5':ratio==='square'?'1:1':'1.91:1',
    authorName:name.replace(/&amp;/g,'&'),username:username.replace(/&amp;/g,'&'),avatar:'',
    verification:'unverified',membership:'',membershipMark:'',premium:false,
    time:new Date(createdAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA',
    caption:post.caption||'',mediaUrl:images[0]||'',likes:0,likeLabel:'0',giftCount:0,commentsCount:0,comments:[]
-  }).replace('data-content-orientation="'+orientation+'"','data-content-orientation="'+orientation+'" data-content-ratio="'+(ratio==='portrait34'?'3:4':ratio==='portrait45'?'4:5':ratio==='square'?'1:1':'1.91:1')+'"');
+  });
   viewer.querySelector('[data-profile-view-content]').innerHTML=card;
   viewer.querySelector('[data-profile-view-count]').textContent=(activeProfilePost+1)+' / '+profilePosts.length;
   viewer.querySelector('[data-profile-view-prev]').disabled=activeProfilePost===0;
