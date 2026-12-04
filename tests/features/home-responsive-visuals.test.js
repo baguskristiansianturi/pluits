@@ -253,7 +253,10 @@ test('social content filters use a refined icon-first tab and labeled actions wi
   assert.match(styles, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
   assert.match(styles, /\.global-home-page\.has-content-tabs-pinned \.global-content-tabs\s*\{[^}]*transform:\s*none/s);
   assert.doesNotMatch(styles, /translateY\(calc\(-1 \* var\(--pl-shell-header-height-mobile\)\)\)/);
-  assert.match(home, /composerMarkup \+ '<nav class="global-content-tabs"/);
+  const dashboard = await readFile(new URL('../../src/features/dashboard/dashboard-page.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(home, /composerMarkup \+ '<nav class="global-content-tabs"/);
+  assert.match(dashboard, /renderMobileCreate\(displayName, state\)/);
+  assert.match(dashboard, /data-create-action="post"/);
   assert.match(home, /filter==='blog'&&kind==='blog'/);
   assert.match(styles, /\.global-content-tabs button\s*\{[^}]*display:flex/s);
   assert.match(home, /routeHref\('blog'\)/);
