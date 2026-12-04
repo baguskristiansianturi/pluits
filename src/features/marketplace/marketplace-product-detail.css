@@ -32,10 +32,12 @@
 .mpd-facts{display:grid;gap:12px}
 .mpd-fact{display:grid;grid-template-columns:125px minmax(0,1fr);gap:12px;color:#8b968f;font-size:11px;line-height:1.5}
 .mpd-fact strong{color:#405148;font-size:11px;font-weight:700}
-.mpd-buy-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px}
-.mpd-quantity{display:flex;height:47px;align-items:center;justify-content:space-between;border:1px solid #e2e9e3;border-radius:6px}
-.mpd-quantity button{width:34px;height:100%;border:0;background:transparent;color:#344b3f;font-size:20px;cursor:pointer}
-.mpd-quantity output{color:#2c4035;font-size:12px;font-weight:800}
+.mpd-buy-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mpd-buy-row .mpd-primary-action{width:100%;min-width:0;white-space:nowrap}
+.mpd-buy-row .mpd-add-cart-action{background:#fff;color:#29483b;border:1px solid #cbd8cf}
+.mpd-buy-row .mpd-add-cart-action:hover{background:#f3f7f4}
+.mpd-buy-row .mpd-buy-now-action{background:#078f83;color:#fff}
+.mpd-buy-row .mpd-buy-now-action:hover{background:#087d72}
 .mpd-primary-action{display:flex;min-height:47px;align-items:center;justify-content:center;gap:9px;padding:0 16px;border:0;border-radius:6px;background:#253d33;color:#fff;font-size:12px;font-weight:800;cursor:pointer;transition:background .18s ease}
 .mpd-primary-action:hover{background:#167e67}
 .mpd-primary-action .ui-icon{width:17px;height:17px}
@@ -116,9 +118,8 @@
  .mpd-facts{gap:9px}
  .mpd-fact{grid-template-columns:105px minmax(0,1fr);font-size:10px}
  .mpd-fact strong{font-size:10px}
- .mpd-buy-row{grid-template-columns:96px minmax(0,1fr);gap:8px}
- .mpd-quantity,.mpd-primary-action{min-height:43px;height:43px}
- .mpd-primary-action{padding:0 9px;font-size:10px}
+ .mpd-buy-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mpd-buy-row .mpd-primary-action{min-height:43px;height:43px;padding:0 7px;font-size:10px}
  .mpd-assurance{font-size:9px}
  .mpd-store-card{margin:19px 0;padding:12px}
  .mpd-detail-nav{gap:22px;margin-top:17px;padding:13px 0}
