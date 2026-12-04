@@ -97,8 +97,7 @@ export function createApp({ root, authService }) {
       hasRecoverySession: Boolean(session),
       onAuthenticated(nextSession) {
         session = nextSession;
-        const requestedNext = new URLSearchParams(window.location.search).get('next');
-        if (requestedNext && requestedNext.startsWith('/pluits/')) { window.history.replaceState({}, '', requestedNext); render(); return; }
+        if (window.location.pathname.includes('/marketplace/cart/')) { render(); return; }
         navigate('social');
       }
     }));
@@ -115,7 +114,7 @@ export function createApp({ root, authService }) {
       navigate('home');
       return;
     }
-    if (ready && ['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT', 'PASSWORD_RECOVERY', 'USER_UPDATED'].includes(event)) render();
+    if (ready && event === 'SIGNED_IN') { const next = new URLSearchParams(window.location.search).get('next'); if (next && next.startsWith('/pluits/')) { window.history.replaceState({}, '', next); render(); return; } }\n    if (ready && ['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT', 'PASSWORD_RECOVERY', 'USER_UPDATED'].includes(event)) render();
   });
 
   const onRouteChange = () => render();
