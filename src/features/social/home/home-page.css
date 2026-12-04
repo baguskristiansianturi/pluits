@@ -742,3 +742,25 @@
   .global-home-page .global-content-tabs { margin-bottom: 4px; }
   .global-home-page .global-content-section { padding-top: 4px; }
 }
+
+
+/* FIRST USER LOCAL PHOTO COMPOSER — browser-only until secure publishing API is enabled. */
+.global-home-page .global-local-composer { display:grid; gap:14px; }
+.global-home-page .global-local-composer form { display:grid; gap:12px; }
+.global-home-page .global-local-photo-picker { display:inline-flex; width:max-content; max-width:100%; min-height:40px; align-items:center; gap:9px; padding:0 13px; border:1px solid var(--pl-color-border); border-radius:999px; color:var(--pl-color-ink); font-size:12px; font-weight:700; cursor:pointer; }
+.global-home-page .global-local-photo-picker .ui-icon { width:17px; height:17px; }
+.global-home-page .global-local-photo-picker input { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%); }
+.global-home-page .global-local-photo-preview { display:flex; align-items:flex-start; flex-wrap:wrap; gap:10px; }
+.global-home-page .global-local-photo-preview[hidden] { display:none; }
+.global-home-page .global-local-photo-preview img { display:block; width:min(100%,260px); max-height:280px; object-fit:contain; border-radius:10px; background:var(--pl-color-surface-muted); }
+.global-home-page .global-local-photo-preview button { min-height:34px; padding:0 11px; border:1px solid var(--pl-color-border); border-radius:999px; background:transparent; color:var(--pl-color-ink); font-size:11px; }
+.global-home-page .global-local-composer [data-local-post-submit] { min-height:38px; padding:0 17px; border:0; border-radius:999px; background:var(--pl-color-ink); color:#fff; font-size:12px; font-weight:750; }
+.global-home-page .global-local-composer [data-local-post-submit]:disabled { opacity:.55; }
+.global-home-page .global-local-post { overflow:hidden; }
+.global-home-page .global-local-post-label { margin-left:auto; color:var(--pl-color-muted); font-size:10px; }
+.global-home-page .global-local-post-image { display:block; width:100%; max-height:640px; object-fit:contain; background:var(--pl-color-surface-muted); }
+.global-home-page .global-local-post .global-post-caption { white-space:pre-wrap; }
+@media(max-width:767px) {
+ .global-home-page .global-local-photo-picker { min-height:42px; }
+ .global-home-page .global-local-post-image { max-height:520px; }
+}
