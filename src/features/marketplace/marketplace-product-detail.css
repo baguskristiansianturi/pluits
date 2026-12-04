@@ -275,7 +275,7 @@
 .mpd-variant-option:disabled,.mpd-variant-option.is-unavailable{opacity:.38;cursor:not-allowed;background:#f7f8f7;text-decoration:line-through}
 .mpd-stock-line{min-height:13px;margin-top:0;font-size:9px}
 .mpd-main-image{background:#f7f8f6}
-.mpd-main-image>img{object-fit:contain}
+.mpd-main-image>img{object-fit:cover}
 @media(max-width:760px){
  .mpd-variant-picker{gap:8px;margin:8px 0 10px}
  .mpd-option-group{gap:4px}
@@ -286,7 +286,7 @@
  .mpd-option-group--size{margin-right:4px}
  .mpd-option-group--size .mpd-variant-option,.mpd-option-group--color .mpd-variant-option{min-height:29px;padding:4px 6px;font-size:8px}
  .mpd-option-stock{font-size:7px;padding-left:5px}
- .mpd-main-image>img{object-fit:contain}
+ .mpd-main-image>img{object-fit:cover}
 }
 
 
@@ -795,7 +795,7 @@
 
 /* Preserve the gallery frame; fit the complete product image inside it. */
 .mpd-page .mpd-main-image>img{
-  object-fit:contain!important;
+  object-fit:cover!important;
   object-position:center center!important;
 }
 
