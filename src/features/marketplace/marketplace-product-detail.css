@@ -977,4 +977,4 @@
  .mpd-page .mpd-related-image .mpd-related-category{font-size:8px}
  .mpd-page .mpd-related-image .mpd-related-distance{font-size:8px}
 }
-@media(prefers-reduced-motion:reduce){.mpd-page .mpd-related-carousel{scroll-behavior:auto}}}
+@media(prefers-reduced-motion:reduce){.mpd-page .mpd-related-carousel{scroll-behavior:auto}}
