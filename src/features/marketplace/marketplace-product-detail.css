@@ -954,24 +954,17 @@
 }
 
 
-/* Product shelf cards use a wide, full-bleed image rather than a square thumbnail. */
-.mpd-page .mpd-related-image{
-  width:100%;
-  aspect-ratio:16/10;
-  border-radius:0;
-  background:#f3f5f2;
-}
-.mpd-page .mpd-related-image img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-}
-.mpd-page .mpd-related-carousel{
-  scroll-behavior:smooth;
-  touch-action:pan-x pan-y;
-}
-@media(prefers-reduced-motion:reduce){
-  .mpd-page .mpd-related-carousel{scroll-behavior:auto}
-}
+/* Product shelf cards: taller landscape media with clear image labels and compact facts. */
+.mpd-page .mpd-related-image{position:relative;width:100%;aspect-ratio:4/3;border-radius:0;background:#f3f5f2}
+.mpd-page .mpd-related-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.mpd-page .mpd-related-image .mpd-related-discount{position:absolute;top:8px;left:8px;z-index:1;padding:4px 6px;border-radius:3px;background:#eaf5ef;color:#187e64;font-size:9px;font-weight:800}
+.mpd-page .mpd-related-image .mpd-related-category{position:absolute;bottom:8px;left:8px;z-index:1;max-width:calc(100% - 16px);padding:4px 7px;overflow:hidden;border:1px solid rgba(255,255,255,.58);border-radius:3px;background:rgba(28,43,36,.78);color:#fff;font-size:8px;font-weight:750;line-height:1.2;text-overflow:ellipsis;white-space:nowrap;backdrop-filter:blur(5px)}
+.mpd-page .mpd-related-copy{display:grid;gap:6px;padding:10px}
+.mpd-page .mpd-related-copy>strong{min-height:2.6em;color:#35483d;font-size:11px;line-height:1.35}
+.mpd-page .mpd-related-meta{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:6px;color:#8a968e;font-size:9px;line-height:1.2}
+.mpd-page .mpd-related-distance{display:inline-flex;min-width:0;align-items:center;gap:3px;color:#3979a8;white-space:nowrap}
+.mpd-page .mpd-related-distance .ui-icon{width:11px;height:11px;flex:0 0 auto;color:#3979a8}
+.mpd-page .mpd-related-copy>b{color:#273d32;font-size:11px}
+.mpd-page .mpd-related-carousel{scroll-behavior:smooth;touch-action:pan-x pan-y}
+@media(max-width:760px){.mpd-page .mpd-related-copy{gap:5px;padding:8px}.mpd-page .mpd-related-copy>strong{font-size:10px}.mpd-page .mpd-related-meta{font-size:8px}.mpd-page .mpd-related-copy>b{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.mpd-page .mpd-related-carousel{scroll-behavior:auto}}
