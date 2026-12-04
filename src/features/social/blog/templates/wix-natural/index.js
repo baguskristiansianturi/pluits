@@ -1,0 +1,72 @@
+import './styles.css';
+
+export function mountWixNaturalTemplate({ root, blogProfile, published, author, escapeHtml, formatDate, routeHref }) {
+  if (!root) return () => {};
+  const stories = Array.isArray(published) ? published : [];
+  const featured = stories[0] || null;
+  const remaining = stories.slice(1);
+  const blogName = escapeHtml(blogProfile?.name || 'Blog pribadi');
+  const description = escapeHtml(blogProfile?.description || 'Cerita, pengalaman, dan hal-hal kecil yang ingin dibagikan.');
+  const username = escapeHtml(blogProfile?.username || '');
+  const authorName = escapeHtml(author || 'Penulis PLUITS');
+  const heroImage = featured?.coverImage
+    ? '<img class="wix-natural-hero-image" src="' + featured.coverImage + '" alt="" fetchpriority="high">'
+    : '<div class="wix-natural-hero-image wix-natural-hero-image--fallback" aria-hidden="true"></div>';
+  const thumbnails = stories.filter(story => story.coverImage).slice(0,3);
+  const thumbnailMarkup = thumbnails.length
+    ? '<div class="wix-natural-hero-peek" aria-hidden="true">' + thumbnails.map(story => '<img src="' + story.coverImage + '" alt="">').join('') + '</div>'
+    : '';
+  const storyCard = (story, index) => '<article class="wix-natural-story-card">'
+    + '<button type="button" class="wix-natural-story-open" data-natural-open="' + index + '" aria-label="Baca cerita: ' + escapeHtml(story.title || 'Tanpa judul') + '">'
+    + (story.coverImage ? '<img class="wix-natural-story-image" src="' + story.coverImage + '" alt="' + escapeHtml(story.title || 'Foto cerita') + '" loading="lazy">' : '<span class="wix-natural-story-image wix-natural-story-image--fallback" aria-hidden="true"></span>')
+    + '<span class="wix-natural-story-copy"><time datetime="' + escapeHtml(story.publishedAt || '') + '">' + escapeHtml(formatDate(story.publishedAt)) + '</time>'
+    + '<span class="wix-natural-story-title">' + escapeHtml(story.title || 'Cerita tanpa judul') + '</span>'
+    + (story.excerpt ? '<span class="wix-natural-story-excerpt">' + escapeHtml(story.excerpt) + '</span>' : '')
+    + '<span class="wix-natural-story-more">Baca cerita <span aria-hidden="true">↗</span></span></span></button></article>';
+  root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface wix-natural-blog">'
+    + '<div class="wix-natural-site" data-natural-site>'
+    + '<section class="wix-natural-hero" id="home" aria-label="Blog ' + blogName + '">'
+    + heroImage
+    + '<div class="wix-natural-hero-shade"></div>'
+    + '<header class="wix-natural-header"><a class="wix-natural-brand" href="#home">' + blogName + '</a>'
+    + '<nav class="wix-natural-nav" aria-label="Navigasi Blog"><a href="#home">Beranda</a><a href="#stories">Cerita</a><a href="#about">Tentang</a></nav>'
+    + '<a class="wix-natural-author-link" href="' + routeHref('social') + '">Profil penulis <span aria-hidden="true">↗</span></a></header>'
+    + '<div class="wix-natural-hero-copy"><span class="wix-natural-eyebrow">' + (featured ? escapeHtml(featured.category || 'CERITA TERBARU') : 'BLOG PERSONAL') + '</span>'
+    + '<h1>' + (featured ? escapeHtml(featured.title || blogName) : blogName) + '</h1>'
+    + '<p>' + (featured?.excerpt ? escapeHtml(featured.excerpt) : description) + '</p>'
+    + (featured ? '<button type="button" class="wix-natural-hero-cta" data-natural-open="0">Baca cerita <span aria-hidden="true">↗</span></button>' : '')
+    + '</div>' + thumbnailMarkup + '<a class="wix-natural-scroll-cue" href="#stories">Jelajahi cerita <span aria-hidden="true">↓</span></a></section>'
+    + '<main class="wix-natural-content">'
+    + '<section class="wix-natural-about" id="about"><div><span class="wix-natural-section-kicker">SELAMAT DATANG</span><h2>' + blogName + '</h2></div><div><p>' + description + '</p><span class="wix-natural-byline">Ditulis oleh ' + authorName + (username ? ' · @' + username : '') + '</span></div></section>'
+    + '<section class="wix-natural-stories" id="stories"><div class="wix-natural-stories-heading"><h2>Cerita terbaru</h2><span>' + String(stories.length).padStart(2,'0') + ' cerita</span></div>'
+    + (remaining.length ? '<div class="wix-natural-story-grid">' + remaining.map((story,index)=>storyCard(story,index+1)).join('') + '</div>'
+      : (featured ? '<div class="wix-natural-single-story-note">Ikuti cerita berikutnya di sini.</div>' : '<div class="wix-natural-empty"><span class="wix-natural-empty-art" aria-hidden="true">✳</span><h3>Cerita pertama segera hadir.</h3><p>Ruang ini akan terisi dengan kisah, pengalaman, dan momen yang dibagikan penulis.</p></div>'))
+    + '</section><footer class="wix-natural-footer"><a href="#home">' + blogName + '</a><span>Bagian dari PLUITS</span><a href="' + routeHref('social') + '">Kembali ke profil ↗</a></footer></main></div>'
+    + '<section class="wix-natural-reader" data-natural-reader hidden><div class="wix-natural-reader-top"><button type="button" data-natural-back>← Kembali ke cerita</button><a href="' + routeHref('social') + '">Profil penulis ↗</a></div><article data-natural-reader-content></article></section></div>';
+
+  root.addEventListener('click', event => {
+    const open = event.target.closest('[data-natural-open]');
+    if (open) {
+      const story = stories[Number(open.dataset.naturalOpen)];
+      if (!story) return;
+      const reader = root.querySelector('[data-natural-reader]');
+      const site = root.querySelector('[data-natural-site]');
+      const content = root.querySelector('[data-natural-reader-content]');
+      content.innerHTML = '<header class="wix-natural-article-head"><span class="wix-natural-section-kicker">' + escapeHtml(story.category || 'Cerita') + ' · ' + escapeHtml(formatDate(story.publishedAt)) + '</span><h1>' + escapeHtml(story.title || 'Cerita') + '</h1>'
+        + (story.excerpt ? '<p>' + escapeHtml(story.excerpt) + '</p>' : '')
+        + '<span class="wix-natural-byline">Ditulis oleh ' + authorName + '</span></header>'
+        + (story.coverImage ? '<img class="wix-natural-article-cover" src="' + story.coverImage + '" alt="' + escapeHtml(story.title || 'Foto cerita') + '">' : '')
+        + '<div class="wix-natural-article-body">' + escapeHtml(story.body || '').split(/\n{2,}/).map(paragraph=>'<p>' + paragraph.replace(/\n/g,'<br>') + '</p>').join('') + '</div>';
+      site.hidden = true;
+      reader.hidden = false;
+      window.scrollTo(0,0);
+      return;
+    }
+    if (event.target.closest('[data-natural-back]')) {
+      root.querySelector('[data-natural-reader]').hidden = true;
+      root.querySelector('[data-natural-site]').hidden = false;
+      window.scrollTo(0,0);
+    }
+  });
+  return () => root.replaceChildren();
+}

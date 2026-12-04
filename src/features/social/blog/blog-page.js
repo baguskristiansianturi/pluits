@@ -3,6 +3,7 @@ import '../../../design-system/page-shell.css';
 import { renderPageHeader } from '../../../design-system/page-shell.js';
 import { renderIcon } from '../../../design-system/icons.js';
 import './blog-page.css';
+import { mountBlogTemplate } from './templates/registry.js';
 
 const STORAGE_KEY = 'pluits:bagus-blog-drafts:v1';
 const BLOG_PROFILE_KEY = 'pluits:bagus-blog-profile:v1';
@@ -12,7 +13,7 @@ const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => 
 const readDrafts = () => { try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
 const formatDate = (value) => new Intl.DateTimeFormat('id-ID', { dateStyle:'long', timeStyle:'short', timeZone:'Asia/Makassar' }).format(new Date(value)) + ' WITA';
 const makeId = () => 'blog-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
-const BLOG_TEMPLATE = 'ARUNARA';
+const BLOG_TEMPLATE = 'WIX_PERSONAL_NATURAL';
 const BLOG_CATEGORIES = ['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'];
 
 const compressBlogImage = (file) => new Promise((resolve, reject) => {
@@ -43,37 +44,16 @@ export function mountBlogPage({ root, user = null } = {}) {
   const blogProfile = readBlogProfile();
   if (blogProfile && new URLSearchParams(window.location.search).get('preview') === '1') {
     const published = readDrafts().filter(article => Boolean(article.publishedAt)).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)));
-    const articleMarkup = (article, index) => '<article class="arunara-story">'
-      + (article.coverImage ? '<img class="arunara-story-image" src="' + article.coverImage + '" alt="' + escapeHtml(article.title) + '">' : '<div class="arunara-story-art"><span>ARUNARA</span></div>')
-      + '<div class="arunara-story-copy"><span class="arunara-kicker">' + escapeHtml(article.category || 'Cerita') + ' <i>·</i> ' + escapeHtml(formatDate(article.publishedAt)) + '</span><h2>' + escapeHtml(article.title) + '</h2>'
-      + (article.excerpt ? '<p>' + escapeHtml(article.excerpt) + '</p>' : '') + '<button type="button" class="arunara-read-link" data-arunara-open="' + index + '">Baca cerita <span>↗</span></button></div></article>';
-    const lead = published[0];
-    root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page arunara-public">'
-      + '<header class="arunara-masthead"><a class="arunara-wordmark" href="' + routeHref('social') + '">ARUNARA<span>JOURNAL</span></a><span class="arunara-masthead-note">SEBUAH RUANG UNTUK CERITA</span><a class="arunara-profile-link" href="' + routeHref('social') + '">Profil penulis ↗</a></header>'
-      + '<main class="arunara-main"><section class="arunara-intro"><div class="arunara-intro-label"><span>CATATAN PERSONAL</span><span>EST. ' + new Date(blogProfile.createdAt || Date.now()).getFullYear() + '</span></div><h1>' + escapeHtml(blogProfile.name) + '<span>.</span></h1><p>' + escapeHtml(blogProfile.description || 'Kumpulan cerita, pengalaman, dan hal-hal yang layak untuk dikenang.') + '</p><div class="arunara-author">@' + escapeHtml(blogProfile.username) + ' <span>—</span> oleh ' + AUTHOR + '</div></section>'
-      + (lead ? '<section class="arunara-featured"><div class="arunara-section-label"><span>01 / CERITA PILIHAN</span><span>YANG TERBARU</span></div><article class="arunara-lead">' + (lead.coverImage ? '<img class="arunara-lead-image" src="' + lead.coverImage + '" alt="' + escapeHtml(lead.title) + '">' : '<div class="arunara-lead-art"><span>ARUNARA</span></div>') + '<div class="arunara-lead-copy"><span class="arunara-kicker">' + escapeHtml(lead.category || 'Cerita') + ' <i>·</i> ' + escapeHtml(formatDate(lead.publishedAt)) + '</span><h2>' + escapeHtml(lead.title) + '</h2><p>' + escapeHtml(lead.excerpt || '') + '</p><button type="button" class="arunara-read-link" data-arunara-open="0">Baca cerita <span>↗</span></button></div></article></section>' : '<section class="arunara-empty"><span>HALAMAN PERTAMA</span><h2>Semua cerita dimulai dari sini.</h2><p>Artikel yang diterbitkan akan hadir di ruang ini.</p></section>')
-      + (published.length > 1 ? '<section class="arunara-latest"><div class="arunara-section-label"><span>02 / CATATAN LAINNYA</span><span>' + String(published.length - 1).padStart(2,'0') + ' CERITA</span></div><div class="arunara-story-grid">' + published.slice(1).map((article,index)=>articleMarkup(article,index+1)).join('') + '</div></section>' : '')
-      + '<footer class="arunara-footer"><span>ARUNARA JOURNAL</span><span>DITULIS DENGAN CERITA · PLUITS</span></footer></main>'
-      + '<section class="arunara-reader" data-arunara-reader hidden><button type="button" class="arunara-reader-back" data-arunara-back>← Kembali ke jurnal</button><article data-arunara-reader-content></article></section></div>';
-    root.addEventListener('click', event => {
-      const open = event.target.closest('[data-arunara-open]');
-      if (open) {
-        const article = published[Number(open.dataset.arunaraOpen)];
-        if (!article) return;
-        const reader = root.querySelector('[data-arunara-reader]');
-        const content = root.querySelector('[data-arunara-reader-content]');
-        content.innerHTML = '<div class="arunara-reader-head"><span class="arunara-kicker">' + escapeHtml(article.category || 'Cerita') + ' <i>·</i> ' + escapeHtml(formatDate(article.publishedAt)) + '</span><h1>' + escapeHtml(article.title) + '</h1>' + (article.excerpt ? '<p>' + escapeHtml(article.excerpt) + '</p>' : '') + '<span class="arunara-reader-byline">Ditulis oleh ' + AUTHOR + '</span></div>' + (article.coverImage ? '<img class="arunara-reader-cover" src="' + article.coverImage + '" alt="' + escapeHtml(article.title) + '">' : '') + '<div class="arunara-article-content">' + escapeHtml(article.body || '').split(/\n{2,}/).map(paragraph=>'<p>' + paragraph.replace(/\n/g,'<br>') + '</p>').join('') + '</div>';
-        reader.hidden = false;
-        root.querySelector('.arunara-main').hidden = true;
-        window.scrollTo(0,0);
-      }
-      if (event.target.closest('[data-arunara-back]')) {
-        root.querySelector('[data-arunara-reader]').hidden = true;
-        root.querySelector('.arunara-main').hidden = false;
-        window.scrollTo(0,0);
-      }
+    return mountBlogTemplate({
+      root,
+      templateId: BLOG_TEMPLATE,
+      blogProfile,
+      published,
+      author: AUTHOR,
+      escapeHtml,
+      formatDate,
+      routeHref
     });
-    return () => {};
   }
   if (!blogProfile) {
     root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-setup-page">'
@@ -81,7 +61,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<main class="pl-page-main sm-blog-main"><a class="sm-blog-back" href="' + routeHref('dashboard') + '">' + renderIcon('arrow') + '<span>Kembali ke Create</span></a>'
       + '<section class="sm-blog-hero"><span class="sm-blog-eyebrow">CREATE · IDENTITAS BLOG</span><h1>Buat Blog Anda</h1><p>Sebelum menulis artikel, siapkan nama dan identitas Blog yang akan menjadi bagian dari profil PLUITS Anda.</p></section>'
       + '<section class="sm-blog-setup-card"><form data-blog-setup-form class="sm-blog-editor-form">'
-      + '<input type="hidden" name="template" value="ARUNARA">'
+      + '<input type="hidden" name="template" value="WIX_PERSONAL_NATURAL">'
       + '<label>Nama pengguna Blog<div class="sm-blog-username-field"><span>@</span><input name="blogUsername" maxlength="30" minlength="3" pattern="[a-zA-Z0-9._]+" required placeholder="namablog"></div><small>Alamat Blog Anda: pluits.com/blog/namablog</small></label>'
       + '<label>Nama Blog<input name="blogName" maxlength="70" required placeholder="Contoh: Catatan Bagus"></label>'
       + '<label>Deskripsi Blog<textarea name="description" rows="3" maxlength="240" placeholder="Ceritakan tema dan hal yang akan dibagikan melalui Blog ini."></textarea></label>'
@@ -169,7 +149,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     + renderPageHeader({ brandHref: routeHref('social'), label: 'PLUITS — Blog', rightContent: '', className: 'sm-blog-header' })
     + '<main class="pl-page-main sm-blog-main"><a class="sm-blog-back" href="' + routeHref('dashboard') + '">' + renderIcon('arrow') + '<span>Kembali ke Create</span></a>'
     + '<section class="sm-blog-hero"><span class="sm-blog-eyebrow">BLOG SAYA</span><h1>' + escapeHtml(blogProfile.name) + '</h1><p>' + escapeHtml(blogProfile.description || '') + '</p></section>'
-    + '<section class="sm-blog-control-panel" aria-label="Kelola Blog"><a class="sm-blog-control-card sm-blog-control-card--preview" href="' + routeHref('blog') + '?preview=1">' + renderIcon('eye') + '<span><strong>Pratinjau Blog</strong><small>Lihat tampilan Blog sebagai pengunjung</small></span></a><button type="button" class="sm-blog-control-card" data-open-blog-settings>' + renderIcon('settings') + '<span><strong>Pengaturan Blog</strong><small>Ubah template, nama, URL, dan deskripsi</small></span></button></section>'
+    + '<section class="sm-blog-control-panel" aria-label="Kelola Blog"><a class="sm-blog-control-card sm-blog-control-card--preview" href="' + routeHref('blog') + '?preview=1">' + renderIcon('eye') + '<span><strong>Pratinjau Blog</strong><small>Lihat tampilan Blog sebagai pengunjung</small></span></a><button type="button" class="sm-blog-control-card" data-open-blog-settings>' + renderIcon('settings') + '<span><strong>Pengaturan Blog</strong><small>Ubah nama, URL, dan deskripsi</small></span></button></section>'
     + '<section class="sm-blog-settings-panel" data-blog-settings-panel hidden></section>'
     + '<div class="sm-blog-workspace-create"><button type="button" class="sm-blog-create-button" data-new-article>' + renderIcon('plus') + '<span>Tulis artikel</span></button></div>'
     + '<section class="sm-blog-library" aria-label="Tulisan Bagus"><div class="sm-blog-tools"><div class="sm-blog-categories" role="group" aria-label="Filter kategori">' + ['Semua','Cerita','Perjalanan','Pengalaman','Pemikiran'].map((category) => '<button type="button" data-sm-blog-category="' + category + '" class="' + (category === activeCategory ? 'is-active' : '') + '" aria-pressed="' + String(category === activeCategory) + '">' + category + '</button>').join('') + '</div><label class="sm-blog-search"><span class="sr-only">Cari tulisan</span>' + renderIcon('search') + '<input type="search" data-sm-blog-search placeholder="Cari tulisan…" autocomplete="off"></label></div>'

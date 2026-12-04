@@ -84,27 +84,26 @@ test('multi-image posts render a horizontal swipe carousel in the shared post ca
 });
 
 
-test('Blog uses one bespoke ARUNARA editorial template and keeps workspace controls separate', async () => {
+test('Blog public preview uses the isolated Wix Personal Blog Natural template', async () => {
   const blog = await readFile(new URL('../../src/features/social/blog/blog-page.js', import.meta.url), 'utf8');
-  const styles = await readFile(new URL('../../src/features/social/blog/blog-page.css', import.meta.url), 'utf8');
+  const registry = await readFile(new URL('../../src/features/social/blog/templates/registry.js', import.meta.url), 'utf8');
+  const template = await readFile(new URL('../../src/features/social/blog/templates/wix-natural/index.js', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../../src/features/social/blog/templates/wix-natural/styles.css', import.meta.url), 'utf8');
   const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
-  assert.match(blog, /const BLOG_TEMPLATE = 'ARUNARA'/);
-  assert.doesNotMatch(blog, /AURELIA|STAVERO|BREWNOX|ROVANTA|LUNELLE|BLOG_TEMPLATES/);
-  assert.match(blog, /arunara-masthead/);
-  assert.match(blog, /arunara-lead/);
-  assert.match(blog, /arunara-article-content/);
-  assert.match(blog, /data-arunara-open/);
+  assert.match(blog, /const BLOG_TEMPLATE = 'WIX_PERSONAL_NATURAL'/);
+  assert.match(blog, /mountBlogTemplate/);
+  assert.match(registry, /WIX_PERSONAL_NATURAL/);
+  assert.match(template, /wix-natural-hero/);
+  assert.match(template, /wix-natural-story-grid/);
+  assert.match(template, /data-natural-open/);
+  assert.match(styles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(styles, /@media\(max-width:767px\)/);
+  assert.match(styles, /grid-template-columns:minmax\(0,1fr\)/);
+  assert.doesNotMatch(blog, /ARUNARA|AURELIA|STAVERO|BREWNOX|ROVANTA|LUNELLE/);
   assert.match(blog, /sm-blog-control-panel/);
-  assert.match(blog, /sm-blog-control-card--preview/);
-  assert.match(blog, /preview=1/);
-  const setupFlow = blog.slice(blog.indexOf('if (!blogProfile)'), blog.indexOf('let drafts = readDrafts()'));
-  assert.doesNotMatch(setupFlow, /Pratinjau Blog|Lihat Blog|Pengaturan Blog/);
-  assert.match(blog, /Pratinjau Blog/);
   assert.match(blog, /data-open-blog-settings/);
   assert.match(blog, /data-blog-settings-form/);
   assert.doesNotMatch(blog, /Template Blog<select|data-blog-template-preview/);
   assert.match(blog, /const BLOG_CATEGORIES = \['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'\]/);
-  assert.match(styles, /\.arunara-public/);
-  assert.match(styles, /\.arunara-article-content/);
   assert.match(profile, /data-profile-panel="blog"/);
 });

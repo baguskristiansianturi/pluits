@@ -1,0 +1,107 @@
+/* Wix Personal Blog (Natural) visual recreation.
+   Scoped to this template; no global or profile styles are changed. */
+.wix-natural-blog{--wn-paper:#fff;--wn-soft:#f5f4ef;--wn-ink:#262922;--wn-muted:#777a70;--wn-olive:#70795f;--wn-line:#e7e5dc;background:var(--wn-paper);color:var(--wn-ink);padding:0 0 calc(78px + env(safe-area-inset-bottom,0px))!important;overflow:clip}
+.wix-natural-blog .wix-natural-site{width:100%;min-width:0}
+.wix-natural-blog .wix-natural-hero{position:relative;isolation:isolate;display:flex;min-height:min(760px,82vh);min-height:min(760px,82svh);align-items:flex-end;overflow:hidden;margin-inline:calc(var(--pl-page-gutter)*-1);background:#6e755f}
+.wix-natural-blog .wix-natural-hero-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.wix-natural-blog .wix-natural-hero-image--fallback{background:radial-gradient(ellipse at 70% 25%,rgba(235,228,205,.72),transparent 33%),linear-gradient(125deg,#7b856d 0%,#b5b49b 46%,#6b7561 100%)}
+.wix-natural-blog .wix-natural-hero-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(19,25,18,.38) 0%,rgba(19,25,18,.02) 36%,rgba(19,25,18,.58) 100%)}
+.wix-natural-blog .wix-natural-header{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px;min-height:76px;padding:14px clamp(22px,5vw,76px);color:#fff}
+.wix-natural-blog .wix-natural-brand{min-width:0;overflow:hidden;color:#fff;font:600 13px/1.2 var(--pl-font-sans);letter-spacing:.04em;text-decoration:none;text-overflow:ellipsis;white-space:nowrap}
+.wix-natural-blog .wix-natural-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,42px)}
+.wix-natural-blog .wix-natural-nav a,.wix-natural-blog .wix-natural-author-link{color:rgba(255,255,255,.96);font:500 11px/1.4 var(--pl-font-sans);text-decoration:none;text-shadow:0 1px 8px rgba(0,0,0,.2);white-space:nowrap}
+.wix-natural-blog .wix-natural-nav a:hover,.wix-natural-blog .wix-natural-author-link:hover{text-decoration:underline;text-underline-offset:5px}
+.wix-natural-blog .wix-natural-author-link{justify-self:end}
+.wix-natural-blog .wix-natural-hero-copy{width:min(100%,1180px);margin:0 auto;padding:0 32px 82px;color:#fff}
+.wix-natural-blog .wix-natural-eyebrow{display:block;margin-bottom:14px;font:700 10px/1.4 var(--pl-font-sans);letter-spacing:.18em;text-transform:uppercase}
+.wix-natural-blog .wix-natural-hero-copy h1{max-width:900px;margin:0;font:400 clamp(44px,7vw,88px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.045em;text-wrap:balance}
+.wix-natural-blog .wix-natural-hero-copy>p{max-width:590px;margin:18px 0 0;color:rgba(255,255,255,.92);font:400 clamp(14px,1.5vw,17px)/1.65 var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-hero-cta{display:inline-flex;align-items:center;gap:16px;margin-top:24px;padding:0 0 7px;border:0;border-bottom:1px solid rgba(255,255,255,.8);background:transparent;color:#fff;font:600 12px var(--pl-font-sans);cursor:pointer}
+.wix-natural-blog .wix-natural-hero-cta span{font-size:17px}
+.wix-natural-blog .wix-natural-hero-peek{position:absolute;right:clamp(22px,5vw,76px);bottom:28px;display:flex;gap:5px;padding:5px;background:rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.wix-natural-blog .wix-natural-hero-peek img{display:block;width:56px;height:48px;object-fit:cover}
+.wix-natural-blog .wix-natural-scroll-cue{position:absolute;bottom:34px;left:clamp(22px,5vw,76px);display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.88);font:500 9px var(--pl-font-sans);letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
+.wix-natural-blog .wix-natural-content{width:min(100%,1230px);margin:0 auto;padding:64px 28px 36px}
+.wix-natural-blog .wix-natural-about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start;padding:0 0 42px;border-bottom:1px solid var(--wn-line)}
+.wix-natural-blog .wix-natural-section-kicker{color:var(--wn-olive);font:700 9px/1.4 var(--pl-font-sans);letter-spacing:.17em;text-transform:uppercase}
+.wix-natural-blog .wix-natural-about h2{margin:11px 0 0;font:400 clamp(27px,3vw,38px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.025em}
+.wix-natural-blog .wix-natural-about p{max-width:650px;margin:0;color:#5f6259;font:400 15px/1.8 var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-byline{display:block;margin-top:16px;color:var(--wn-muted);font:500 10px/1.5 var(--pl-font-sans);letter-spacing:.02em}
+.wix-natural-blog .wix-natural-stories{padding-top:42px}
+.wix-natural-blog .wix-natural-stories-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px}
+.wix-natural-blog .wix-natural-stories-heading h2{margin:0;font:400 clamp(26px,3vw,36px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.025em}
+.wix-natural-blog .wix-natural-stories-heading>span{color:var(--wn-muted);font:500 10px var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px}
+.wix-natural-blog .wix-natural-story-card{min-width:0}
+.wix-natural-blog .wix-natural-story-open{display:flex;width:100%;min-width:0;height:100%;flex-direction:column;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.wix-natural-blog .wix-natural-story-image{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--wn-soft);transition:filter .2s ease}
+.wix-natural-blog .wix-natural-story-image--fallback{background:linear-gradient(135deg,#e6e4d9,#d9dfd3)}
+.wix-natural-blog .wix-natural-story-open:hover .wix-natural-story-image{filter:brightness(.94)}
+.wix-natural-blog .wix-natural-story-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:14px 2px 0}
+.wix-natural-blog .wix-natural-story-copy time{color:var(--wn-muted);font:500 9px/1.5 var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-story-title{display:block;margin-top:8px;color:var(--wn-ink);font:400 clamp(18px,2vw,23px)/1.25 Georgia,'Times New Roman',serif;letter-spacing:-.015em}
+.wix-natural-blog .wix-natural-story-excerpt{display:block;margin-top:8px;color:#777a70;font:400 12px/1.65 var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-story-more{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:14px;color:var(--wn-olive);font:600 10px/1.4 var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-empty{display:grid;justify-items:center;padding:54px 20px;background:var(--wn-soft);text-align:center}
+.wix-natural-blog .wix-natural-empty-art{color:var(--wn-olive);font-size:28px}
+.wix-natural-blog .wix-natural-empty h3{margin:14px 0 6px;font:400 27px Georgia,'Times New Roman',serif}
+.wix-natural-blog .wix-natural-empty p{max-width:420px;margin:0;color:var(--wn-muted);font:13px/1.7 var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-single-story-note{padding:24px 0;border-top:1px solid var(--wn-line);color:var(--wn-muted);font:12px var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:70px;padding:20px 0;border-top:1px solid var(--wn-line);color:var(--wn-muted);font:500 9px var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-footer a{color:inherit;text-decoration:none}
+.wix-natural-blog .wix-natural-footer a:hover{color:var(--wn-ink)}
+.wix-natural-blog .wix-natural-reader{width:min(100%,1180px);margin:0 auto;padding:30px 28px 80px}
+.wix-natural-blog .wix-natural-reader[hidden],.wix-natural-blog [hidden]{display:none!important}
+.wix-natural-blog .wix-natural-reader-top{display:flex;justify-content:space-between;gap:14px;margin-bottom:42px}
+.wix-natural-blog .wix-natural-reader-top button,.wix-natural-blog .wix-natural-reader-top a{padding:8px 0;border:0;border-bottom:1px solid var(--wn-line);background:transparent;color:var(--wn-muted);font:500 11px var(--pl-font-sans);text-decoration:none;cursor:pointer}
+.wix-natural-blog .wix-natural-article-head{max-width:760px;margin:0 auto 32px}
+.wix-natural-blog .wix-natural-article-head h1{margin:14px 0;font:400 clamp(34px,6vw,66px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.04em}
+.wix-natural-blog .wix-natural-article-head>p{margin:0;color:#666a61;font:400 17px/1.7 var(--pl-font-sans)}
+.wix-natural-blog .wix-natural-article-cover{display:block;width:100%;max-height:620px;aspect-ratio:16/9;margin:0 auto 42px;object-fit:cover}
+.wix-natural-blog .wix-natural-article-body{max-width:720px;margin:0 auto;color:#34372f;font:400 17px/1.85 var(--pl-font-sans);overflow-wrap:anywhere}
+.wix-natural-blog .wix-natural-article-body p{margin:0 0 1.35em}
+@media(max-width:1023px){
+ .wix-natural-blog .wix-natural-hero{min-height:min(650px,76vh);min-height:min(650px,76svh)}
+ .wix-natural-blog .wix-natural-hero-copy{padding-inline:26px}
+ .wix-natural-blog .wix-natural-content{padding:50px 22px 28px}
+ .wix-natural-blog .wix-natural-story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
+}
+@media(max-width:767px){
+ .wix-natural-blog .wix-natural-hero{min-height:610px;min-height:78svh;max-height:760px;align-items:flex-end}
+ .wix-natural-blog .wix-natural-header{grid-template-columns:minmax(0,1fr) auto;gap:10px;min-height:64px;padding:12px 16px}
+ .wix-natural-blog .wix-natural-brand{font-size:12px}
+ .wix-natural-blog .wix-natural-nav{gap:14px}
+ .wix-natural-blog .wix-natural-nav a{font-size:10px}
+ .wix-natural-blog .wix-natural-author-link{display:none}
+ .wix-natural-blog .wix-natural-hero-copy{padding:0 18px 74px}
+ .wix-natural-blog .wix-natural-hero-copy h1{font-size:clamp(38px,10vw,58px);line-height:1.02}
+ .wix-natural-blog .wix-natural-hero-copy>p{max-width:34rem;margin-top:12px;font-size:13px}
+ .wix-natural-blog .wix-natural-hero-peek{right:14px;bottom:15px;gap:3px;padding:3px}
+ .wix-natural-blog .wix-natural-hero-peek img{width:35px;height:30px}
+ .wix-natural-blog .wix-natural-scroll-cue{bottom:25px;left:18px;font-size:8px}
+ .wix-natural-blog .wix-natural-content{width:100%;padding:38px 16px 24px}
+ .wix-natural-blog .wix-natural-about{grid-template-columns:1fr;gap:12px;padding-bottom:28px}
+ .wix-natural-blog .wix-natural-about h2{font-size:28px}
+ .wix-natural-blog .wix-natural-about p{font-size:14px}
+ .wix-natural-blog .wix-natural-stories{padding-top:30px}
+ .wix-natural-blog .wix-natural-stories-heading{margin-bottom:16px}
+ .wix-natural-blog .wix-natural-story-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .wix-natural-blog .wix-natural-story-image{aspect-ratio:16/10}
+ .wix-natural-blog .wix-natural-story-copy{padding:12px 1px 0}
+ .wix-natural-blog .wix-natural-story-title{font-size:23px}
+ .wix-natural-blog .wix-natural-story-excerpt{font-size:13px}
+ .wix-natural-blog .wix-natural-footer{align-items:flex-start;flex-direction:column;gap:9px;margin-top:48px}
+ .wix-natural-blog .wix-natural-reader{padding:22px 16px 60px}
+ .wix-natural-blog .wix-natural-reader-top{margin-bottom:30px}
+ .wix-natural-blog .wix-natural-article-cover{aspect-ratio:4/3;margin-bottom:30px}
+ .wix-natural-blog .wix-natural-article-body{font-size:16px;line-height:1.8}
+}
+@media(max-width:380px){
+ .wix-natural-blog .wix-natural-hero{min-height:570px;min-height:76svh}
+ .wix-natural-blog .wix-natural-header{padding-inline:12px}
+ .wix-natural-blog .wix-natural-nav{gap:10px}
+ .wix-natural-blog .wix-natural-nav a{font-size:9px}
+ .wix-natural-blog .wix-natural-hero-copy{padding-inline:14px}
+ .wix-natural-blog .wix-natural-content{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){.wix-natural-blog *{scroll-behavior:auto!important;transition-duration:.01ms!important}}
