@@ -206,6 +206,9 @@ function renderTabContent(tab, context) {
 }
 
 function renderMobileCreate(displayName, state) {
+  if (state.createView === 'blog') {
+    return '<section class="dashboard-mobile-create dashboard-mobile-create--blog" aria-label="Create Blog"><button type="button" class="dashboard-text-action" data-create-blog-back>' + renderIcon('arrow') + ' Kembali ke Create</button><div data-create-blog-root></div></section>';
+  }
   const hour = new Date().getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
   const firstName = escapeHtml(String(displayName || 'Pengguna').trim().split(/\s+/)[0]);
@@ -279,6 +282,7 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
     selectedBusinessType:'',
     selectedTemplate:'AURELIA',
     blogStartEditor:false,
+    createView:'home',
     transactionMode:'purchase',
     transactionStatus:'all',
     settingsSection:'account',
@@ -358,6 +362,9 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
       mountProfileBlogPanel({ root:root.querySelector('[data-dashboard-blog-root]'), startInEditor:state.blogStartEditor });
       state.blogStartEditor = false;
     }
+    if (state.createView === 'blog') {
+      mountProfileBlogPanel({ root:root.querySelector('[data-create-blog-root]'), startInEditor:true });
+    }
   }
 
   root.addEventListener('input', (event) => {
@@ -379,10 +386,11 @@ export function mountDashboardPage({ root, user, onSignOut } = {}) {
     if (event.target.matches('[data-layer-backdrop]')) { state.partnerLayer = ''; state.selectedPartnerCategory = ''; render(); return; }
     const target = event.target.closest('button');
     if (!target || !root.contains(target)) return;
+    if (target.matches('[data-create-blog-back]')) { state.createView = 'home'; render(); return; }
     if (target.matches('[data-create-action]')) {
       if (target.dataset.createAction === 'blog') {
-        state.blogStartEditor = true;
-        openTab('blog');
+        state.createView = 'blog';
+        render();
       } else {
         openTab('social');
       }
