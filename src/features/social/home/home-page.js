@@ -86,19 +86,25 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
   const controller=new AbortController();
   const feedTarget=root.querySelector('[data-live-feed]');
 
+  const renderLocalFeedPosts = () => readLocalPosts().map(localPostCard).join('');
   const loadFeed = async () => {
     if (!feedTarget) return;
-    if (!API_BASE_URL) { feedTarget.innerHTML=renderDemoFeed('feed'); readLocalPosts().forEach(post=>feedTarget.insertAdjacentHTML('afterbegin',localPostCard(post))); applyContentFilter(activeContentFilter); return; }
-    feedTarget.innerHTML=renderFeedState('Memuat postingan publik…',true);
+    const localMarkup = renderLocalFeedPosts();
+    if (!API_BASE_URL) {
+      feedTarget.innerHTML=localMarkup+renderDemoFeed('feed');
+      applyContentFilter(activeContentFilter);
+      return;
+    }
+    feedTarget.innerHTML=localMarkup+renderFeedState('Memuat postingan publik…',true);
     try {
       const response=await fetch(API_BASE_URL+'/v1/social/feed?limit=20',{headers:{Accept:'application/json'},mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});
       if(!response.ok)throw new Error('Feed belum dapat dimuat.');
       const payload=await response.json();
       const posts=Array.isArray(payload.posts)?payload.posts:[];
-      feedTarget.innerHTML=(posts.length?posts.map(post=>renderPostCard({authorName:post.author_name,username:post.username,caption:post.caption,content_kind:post.content_kind,created_at:post.created_at})).join(''):'')+renderDemoFeed('feed');
+      feedTarget.innerHTML=renderLocalFeedPosts()+(posts.length?posts.map(post=>renderPostCard({authorName:post.author_name,username:post.username,caption:post.caption,content_kind:post.content_kind,created_at:post.created_at})).join(''):'')+renderDemoFeed('feed');
       applyContentFilter(activeContentFilter);
     } catch(error) {
-      if(error.name!=='AbortError'){feedTarget.innerHTML=renderDemoFeed('feed');applyContentFilter(activeContentFilter);}
+      if(error.name!=='AbortError'){feedTarget.innerHTML=renderLocalFeedPosts()+renderDemoFeed('feed');applyContentFilter(activeContentFilter);}
     }
   };
   const localComposer=root.querySelector('[data-local-social-composer]');
