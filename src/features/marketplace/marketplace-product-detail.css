@@ -971,7 +971,7 @@
 .mpd-page .mp-card:hover .mp-card-photo-link img{transform:scale(1.025)}
 .mpd-page .mp-card:active .mp-card-photo-link img{transform:scale(1.015)}
 @media(max-width:760px){
-  .mpd-page .mp-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+  .mpd-page .mpd-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
   .mpd-page .mp-related-carousel{gap:10px;padding-bottom:10px;scrollbar-width:none}
   .mpd-page .mp-related-carousel::-webkit-scrollbar{display:none}
   .mpd-page .mp-related-carousel .mp-card{flex-basis:44vw;max-width:205px}
