@@ -34,7 +34,7 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
     + heroImage
     + '<div class="wix-natural-hero-shade"></div>'
     + '<header class="wix-natural-header"><a class="wix-natural-brand" href="#home">' + brand + '</a>'
-    + '<div class="wix-natural-follow-actions"><button type="button" class="wix-natural-subscribe" data-natural-subscribe aria-pressed="false">Subscribe</button><button type="button" class="wix-natural-bell" data-natural-bell aria-label="Aktifkan notifikasi" aria-pressed="false">♧</button></div>'
+    + '<div class="wix-natural-follow-actions"><button type="button" class="wix-natural-subscribe" data-natural-subscribe aria-pressed="false">Subscribe</button><button type="button" class="wix-natural-bell" data-natural-bell aria-label="Aktifkan notifikasi" aria-pressed="false">🔔</button></div>'
     + '<nav class="wix-natural-nav" id="wix-natural-desktop-nav" aria-label="Navigasi Blog"><a href="#home">Beranda</a><a href="#stories">Cerita</a><a href="#about">Tentang</a></nav>'
     + '<button type="button" class="wix-natural-menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="wix-natural-mobile-nav" data-natural-menu-toggle><span></span><span></span><span></span></button>'
     + '<nav class="wix-natural-mobile-nav" id="wix-natural-mobile-nav" aria-label="Navigasi Blog" hidden><a href="#home">Beranda</a><a href="#stories">Cerita</a><a href="#about">Tentang</a><a href="' + routeHref('social') + '">Profil penulis ↗</a></nav>'
