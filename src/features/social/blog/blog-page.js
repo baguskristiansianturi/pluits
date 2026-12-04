@@ -164,6 +164,8 @@ export function mountBlogPage({ root, user = null } = {}) {
       button.classList.toggle('is-active',selected);
       button.setAttribute('aria-selected',String(selected));
     });
+    const heading = root.querySelector('[data-blog-list-title]');
+    if (heading) heading.textContent = ({published:'Artikel dipublikasikan',draft:'Draf',scheduled:'Artikel terjadwal',deleted:'Artikel dihapus'})[activeTab];
     const count = root.querySelector('[data-sm-blog-count]');
     if (count) count.textContent = filtered.length + (activeTab === 'published' ? ' artikel' : ' tulisan');
   };
@@ -246,7 +248,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       const form=root.querySelector('[data-blog-editor-form]'); if(!form)return;
       const values=new FormData(form), title=String(values.get('title')||'').trim(), body=String(values.get('body')||'').trim(), when=String(values.get('scheduledAt')||'');
       const scheduledAt=when ? new Date(when).toISOString() : '';
-      if(!title||!body||!when||!Number.isFinite(new Date(when).getTime())||new Date(when)<=new Date()){form.querySelector('[name="scheduledAt"]')?.setCustomValidity('Pilih waktu terbit di masa mendatang.');form.reportValidity();return;}
+      const dateInput=form.querySelector('[name="scheduledAt"]');dateInput?.setCustomValidity('');if(!title||!body||!when||!Number.isFinite(new Date(when).getTime())||new Date(when)<=new Date()){dateInput?.setCustomValidity('Pilih waktu terbit di masa mendatang.');form.reportValidity();return;}
       const previous=drafts.find(item=>item.id===editingId), now=new Date().toISOString(), status=root.querySelector('[data-editor-status]');
       const scheduleArticle=async()=>{try{const file=form.querySelector('[name="coverImageFile"]')?.files?.[0];const coverImage=file?await compressBlogImage(file):(previous?.coverImage||null);const article={id:previous?.id||makeId(),title,category:String(values.get('category')||'').trim(),template:templateIdFor(blogProfile),excerpt:String(values.get('excerpt')||'').trim(),body,coverImage,createdAt:previous?.createdAt||now,updatedAt:now,publishedAt:null,scheduledAt,deletedAt:null,authorId:'pluits-first-user-bagus'};drafts=previous?drafts.map(item=>item.id===editingId?article:item):[article,...drafts];if(!saveDrafts()){if(status)status.textContent='Penyimpanan browser penuh.';return;}activeTab='scheduled';const titleNode=root.querySelector('[data-blog-list-title]');if(titleNode)titleNode.textContent='Artikel terjadwal';renderCards();if(status)status.textContent='Jadwal artikel tersimpan di browser ini.';}catch(error){if(status)status.textContent=error.message||'Jadwal gagal disimpan.';}};scheduleArticle();return;
     }
