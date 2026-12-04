@@ -48,7 +48,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<label>Kategori<select name="category"><option ' + (item.category==='Cerita'?'selected':'') + '>Cerita</option><option ' + (item.category==='Perjalanan'?'selected':'') + '>Perjalanan</option><option ' + (item.category==='Pengalaman'?'selected':'') + '>Pengalaman</option><option ' + (item.category==='Pemikiran'?'selected':'') + '>Pemikiran</option></select></label>'
       + '<label>Ringkasan<textarea name="excerpt" rows="2" maxlength="260" placeholder="Gambaran singkat tulisan untuk pembaca">' + escapeHtml(item.excerpt) + '</textarea></label>'
       + '<label class="sm-blog-body-label">Isi tulisan<textarea name="body" rows="14" required placeholder="Mulai menulis dari sini…">' + escapeHtml(item.body) + '</textarea></label>'
-      + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan draf</button><button type="button" class="sm-blog-export" data-export-draft>Ekspor Markdown</button></div>'
+      + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan draf</button><button type="button" class="sm-blog-save-draft" data-publish-article>' + (item.publishedAt ? 'Perbarui publikasi' : 'Terbitkan artikel') + '</button><button type="button" class="sm-blog-export" data-export-draft>Ekspor Markdown</button></div>'
       + '<p class="sm-blog-editor-status" data-editor-status role="status">Draf tersimpan hanya di browser/perangkat ini. Belum diterbitkan untuk umum.</p></form>';
     editor.scrollIntoView({ behavior:'smooth', block:'start' });
     editor.querySelector('[name="title"]')?.focus();
@@ -77,6 +77,23 @@ export function mountBlogPage({ root, user = null } = {}) {
     const edit = event.target.closest('[data-edit-draft]');
     if (edit) { renderEditor(drafts.find((item) => item.id === edit.dataset.editDraft)); return; }
     if (event.target.closest('[data-close-editor]')) { const editor = root.querySelector('[data-sm-blog-editor]'); if (editor) editor.hidden = true; }
+    if (event.target.closest('[data-publish-article]')) {
+      const form = root.querySelector('[data-blog-editor-form]');
+      if (!form) return;
+      const values = new FormData(form);
+      const title = String(values.get('title') || '').trim();
+      const body = String(values.get('body') || '').trim();
+      if (!title || !body) { form.reportValidity(); return; }
+      const now = new Date().toISOString();
+      const previous = drafts.find((item) => item.id === editingId);
+      const article = { id: previous?.id || makeId(), title, category:String(values.get('category')), excerpt:String(values.get('excerpt') || '').trim(), body, createdAt:previous?.createdAt || now, updatedAt:now, publishedAt:previous?.publishedAt || now, authorId:'pluits-first-user-bagus' };
+      drafts = previous ? drafts.map((item) => item.id === editingId ? article : item) : [article, ...drafts];
+      const status = root.querySelector('[data-editor-status]');
+      if (!saveDrafts()) { if (status) status.textContent = 'Penyimpanan browser gagal. Ekspor Markdown agar tulisan tidak hilang.'; return; }
+      if (status) status.textContent = 'Artikel diterbitkan pada perangkat ini. Artikel akan terlihat di profil publik pada browser yang sama; belum tersedia untuk pengunjung dari perangkat lain.';
+      renderCards();
+      return;
+    }
     if (event.target.closest('[data-export-draft]')) {
       const form = root.querySelector('[data-blog-editor-form]');
       if (!form) return;
@@ -98,11 +115,11 @@ export function mountBlogPage({ root, user = null } = {}) {
     if (!title || !body) return;
     const now = new Date().toISOString();
     const previous = drafts.find((item) => item.id === editingId);
-    const article = { id: previous?.id || makeId(), title, category: String(values.get('category')), excerpt: String(values.get('excerpt') || '').trim(), body, createdAt: previous?.createdAt || now, updatedAt: now, authorId:'pluits-first-user-bagus' };
+    const article = { id: previous?.id || makeId(), title, category: String(values.get('category')), excerpt: String(values.get('excerpt') || '').trim(), body, createdAt: previous?.createdAt || now, updatedAt: now, publishedAt: previous?.publishedAt || null, authorId:'pluits-first-user-bagus' };
     drafts = previous ? drafts.map((item) => item.id === editingId ? article : item) : [article, ...drafts];
     const status = root.querySelector('[data-editor-status]');
     if (!saveDrafts()) { if (status) status.textContent = 'Penyimpanan perangkat tidak tersedia. Salin tulisan atau ekspor Markdown agar tidak hilang.'; return; }
-    if (status) status.textContent = 'Draf tersimpan di perangkat ini pada ' + formatDate(now) + '. Belum diterbitkan untuk umum.';
+    if (status) status.textContent = 'Draf tersimpan di browser ini pada ' + formatDate(now) + '. Perangkat lain belum dapat melihatnya.';
     renderCards();
   });
   renderCards();
