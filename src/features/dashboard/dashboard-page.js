@@ -210,7 +210,7 @@ function openLocalPostComposer(root) {
     + '<form id="dashboard-local-post-form" data-local-post-form>'
     + '<div class="dashboard-post-step dashboard-post-step--media" data-post-step="media">'
     + '<div class="dashboard-post-library-bar"><span>Terbaru</span><label class="dashboard-post-multi" for="dashboard-post-file-input">' + renderIcon('image') + ' Pilih beberapa</label></div>'
-    + '<div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media" for="dashboard-post-file-input"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label><input id="dashboard-post-file-input" class="dashboard-post-file-input" type="file" data-post-file accept="image/*" multiple></div>'
+    + '<div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media" for="dashboard-post-file-input"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small></label><input id="dashboard-post-file-input" class="dashboard-post-file-input" type="file" data-post-file name="postImage" accept="image/*" multiple></div>'
     + '<div class="dashboard-post-selection" data-post-selection hidden></div>'
     + '<div class="dashboard-post-media-tools"><label class="dashboard-post-add-more" for="dashboard-post-file-input">' + renderIcon('plus') + ' Tambah foto</label><span data-post-media-count>0/20</span></div></div>'
     + '<div class="dashboard-post-step dashboard-post-step--edit" data-post-step="edit" hidden>'
@@ -306,7 +306,8 @@ function openLocalPostComposer(root) {
     if(state.step==='media'){goTo('edit');return;}
     if(state.step==='edit'){goTo('details');return;}
     const caption=String(captionInput.value||'').trim();
-    if(!caption&&!state.files.length)return;
+    const image=state.files.length>0;
+    if (!caption && !image) return;
     submit.disabled=true;submit.textContent='Membagikan…';status.textContent='';
     try{
       const images=[];
