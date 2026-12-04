@@ -206,86 +206,125 @@ function openLocalPostComposer(root) {
   layer.className = 'dashboard-post-composer-layer';
   layer.setAttribute('data-local-post-composer', '');
   layer.innerHTML = '<section class="dashboard-post-composer" role="dialog" aria-modal="true" aria-labelledby="dashboard-post-title">'
-    + '<header><button type="button" data-post-close aria-label="Tutup">×</button><h2 id="dashboard-post-title">Postingan baru</h2><button type="submit" form="dashboard-local-post-form" class="dashboard-post-submit" disabled>Bagikan</button></header>'
+    + '<header><button type="button" data-post-close aria-label="Tutup">×</button><h2 id="dashboard-post-title">Postingan baru</h2><button type="button" class="dashboard-post-next" data-post-next disabled>Selanjutnya</button></header>'
     + '<form id="dashboard-local-post-form" data-local-post-form>'
-    + '<div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><span>Tambahkan foto</span><input type="file" name="postImage" accept="image/*"></label></div>'
-    + '<label class="dashboard-post-caption"><textarea name="caption" rows="4" maxlength="2200" placeholder="Tulis keterangan..."></textarea></label>'
-    + '<p class="dashboard-post-status" data-post-status role="status" aria-live="polite"></p>'
+    + '<div class="dashboard-post-step dashboard-post-step--media" data-post-step="media">'
+    + '<div class="dashboard-post-library-bar"><span>Terbaru</span><button type="button" data-post-multi aria-pressed="false">' + renderIcon('copy') + ' Pilih beberapa</button></div>'
+    + '<div class="dashboard-post-media" data-post-preview><label class="dashboard-post-add-media"><span class="dashboard-post-add-icon">' + renderIcon('image') + '</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small><input type="file" name="postImage" accept="image/*" multiple></label></div>'
+    + '<div class="dashboard-post-selection" data-post-selection hidden></div>'
+    + '<div class="dashboard-post-media-tools"><button type="button" data-post-add-media>' + renderIcon('plus') + ' Tambah foto</button><span data-post-media-count>0/20</span></div></div>'
+    + '<div class="dashboard-post-step dashboard-post-step--edit" data-post-step="edit" hidden>'
+    + '<div class="dashboard-post-edit-preview" data-post-edit-preview></div>'
+    + '<div class="dashboard-post-edit-controls"><div class="dashboard-post-control-group"><span>Ukuran</span><div class="dashboard-post-choice-row"><button type="button" data-post-ratio="original" class="is-active">Asli</button><button type="button" data-post-ratio="square">1:1</button><button type="button" data-post-ratio="portrait">4:5</button><button type="button" data-post-ratio="landscape">16:9</button></div></div>'
+    + '<div class="dashboard-post-control-group"><span>Filter</span><div class="dashboard-post-filter-row"><button type="button" data-post-filter="none" class="is-active"><i class="filter-none"></i>Asli</button><button type="button" data-post-filter="warm"><i class="filter-warm"></i>Hangat</button><button type="button" data-post-filter="mono"><i class="filter-mono"></i>Mono</button><button type="button" data-post-filter="vivid"><i class="filter-vivid"></i>Cerah</button></div></div></div></div>'
+    + '<div class="dashboard-post-step dashboard-post-step--details" data-post-step="details" hidden>'
+    + '<div class="dashboard-post-details-top"><div class="dashboard-post-details-preview" data-post-details-preview></div><label class="dashboard-post-caption"><textarea name="caption" rows="5" maxlength="2200" placeholder="Tulis keterangan..."></textarea><span data-post-caption-count>0/2.200</span></label></div>'
+    + '<div class="dashboard-post-detail-list"><button type="button" data-post-detail="people">' + renderIcon('user-plus') + '<span>Tag orang</span>' + renderIcon('chevron-right') + '</button><div class="dashboard-post-inline-field" data-post-people hidden><input type="text" name="taggedPeople" placeholder="Nama atau @username, pisahkan dengan koma"></div>'
+    + '<button type="button" data-post-detail="location">' + renderIcon('mapPin') + '<span>Tambahkan lokasi</span>' + renderIcon('chevron-right') + '</button><div class="dashboard-post-inline-field" data-post-location hidden><input type="text" name="location" placeholder="Cari lokasi"></div>'
+    + '<button type="button" data-post-detail="accessibility">' + renderIcon('accessibility') + '<span>Teks alternatif</span>' + renderIcon('chevron-right') + '</button><div class="dashboard-post-inline-field" data-post-accessibility hidden><textarea name="altText" rows="2" placeholder="Deskripsikan foto untuk aksesibilitas"></textarea></div>'
+    + '<button type="button" data-post-detail="advanced">' + renderIcon('settings') + '<span>Pengaturan lanjutan</span>' + renderIcon('chevron-right') + '</button><div class="dashboard-post-advanced" data-post-advanced hidden><label><span>Izinkan komentar</span><input type="checkbox" name="allowComments" checked></label><label><span>Sembunyikan jumlah suka</span><input type="checkbox" name="hideLikes"></label></div></div>'
+    + '<p class="dashboard-post-status" data-post-status role="status" aria-live="polite"></p></div>'
     + '</form></section>';
   root.append(layer);
   const form = layer.querySelector('[data-local-post-form]');
   const fileInput = form.querySelector('[name="postImage"]');
-  const captionInput = form.querySelector('[name="caption"]');
-  const submit = layer.querySelector('.dashboard-post-submit');
+  const submit = layer.querySelector('[data-post-next]');
   const status = layer.querySelector('[data-post-status]');
-  const updateSubmit = () => { submit.disabled = !(String(captionInput.value || '').trim() || layer.dataset.image); };
-  const compress = (file) => new Promise((resolve, reject) => {
-    if (!file?.type?.startsWith('image/')) { reject(new Error('Pilih foto yang valid.')); return; }
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Foto tidak dapat dibaca.'));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('Foto tidak dapat dibuka.'));
-      img.onload = () => {
-        const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(img.width * scale));
-        canvas.height = Math.max(1, Math.round(img.height * scale));
-        const ctx = canvas.getContext('2d');
-        if (!ctx) { reject(new Error('Foto gagal diproses.')); return; }
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/webp', 0.78));
-      };
-      img.src = String(reader.result);
-    };
-    reader.readAsDataURL(file);
+  const selection = layer.querySelector('[data-post-selection]');
+  const preview = layer.querySelector('[data-post-preview]');
+  const editPreview = layer.querySelector('[data-post-edit-preview]');
+  const detailsPreview = layer.querySelector('[data-post-details-preview]');
+  const captionInput = form.querySelector('[name="caption"]');
+  const state = { files:[], step:'media', ratio:'original', filter:'none', urls:[] };
+  const filters = { none:'none', warm:'saturate(1.12) sepia(.12)', mono:'grayscale(1)', vivid:'saturate(1.45) contrast(1.05)' };
+  const updateNext = () => { submit.disabled = state.step==='media' ? !state.files.length : false; };
+  const renderSelection = () => {
+    selection.hidden = !state.files.length;
+    selection.innerHTML = state.files.map((item,index)=>'<button type="button" class="dashboard-post-thumb'+(index===0?' is-active':'')+'" data-post-select="'+index+'" aria-label="Pilih foto '+(index+1)+'"><img src="'+item.url+'" alt=""><span>'+(index+1)+'</span><i data-post-remove="'+index+'" aria-label="Hapus foto">×</i></button>').join('');
+    layer.querySelector('[data-post-media-count]').textContent=state.files.length+'/20';
+    const first=state.files[0];
+    preview.innerHTML=first?'<img src="'+first.url+'" alt="Pratinjau postingan" style="aspect-ratio:'+ (state.ratio==='square'?'1 / 1':state.ratio==='portrait'?'4 / 5':state.ratio==='landscape'?'16 / 9':'auto') +';filter:'+filters[state.filter]+'"><button type="button" class="dashboard-post-preview-add" data-post-add-media aria-label="Tambah foto">+</button>':'<label class="dashboard-post-add-media"><span class="dashboard-post-add-icon">'+renderIcon('image')+'</span><strong>Pilih foto</strong><small>Ambil dari galeri perangkat</small><input type="file" name="postImage" accept="image/*" multiple></label>';
+    editPreview.innerHTML=state.files.map((item,index)=>'<button type="button" data-post-edit-select="'+index+'" class="'+(index===0?'is-active':'')+'"><img src="'+item.url+'" alt="" style="filter:'+filters[state.filter]+'"></button>').join('');
+    detailsPreview.innerHTML=first?'<img src="'+first.url+'" alt="" style="filter:'+filters[state.filter]+'">':'';
+    updateNext();
+  };
+  const addFiles = (files) => {
+    [...files].filter(file=>file.type.startsWith('image/')).slice(0,20-state.files.length).forEach(file=>state.files.push({file,url:URL.createObjectURL(file)}));
+    renderSelection();
+    if(!state.files.length&&files.length)status.textContent='Pilih file foto yang valid.';
+  };
+  const compress = (file) => new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('Foto tidak dapat dibaca.'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error('Foto tidak dapat dibuka.'));
+      img.onload=()=>{
+        const ratio=state.ratio==='square'?1:state.ratio==='portrait'?4/5:state.ratio==='landscape'?16/9:img.width/img.height;
+        let sx=0,sy=0,sw=img.width,sh=img.height;
+        if(img.width/img.height>ratio){sw=img.height*ratio;sx=(img.width-sw)/2;}else{sh=img.width/ratio;sy=(img.height-sh)/2;}
+        const scale=Math.min(1,1600/Math.max(sw,sh));
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(sw*scale));canvas.height=Math.max(1,Math.round(sh*scale));
+        const ctx=canvas.getContext('2d');if(!ctx){reject(new Error('Foto gagal diproses.'));return;}
+        ctx.filter=state.filter==='warm'?'saturate(1.12) sepia(.12)':state.filter==='mono'?'grayscale(1)':state.filter==='vivid'?'saturate(1.45) contrast(1.05)':'none';
+        ctx.drawImage(img,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL('image/webp',.78));
+      };img.src=String(reader.result);
+    };reader.readAsDataURL(file);
   });
-  fileInput.addEventListener('change', async () => {
-    const file = fileInput.files?.[0];
-    if (!file) return;
-    status.textContent = '';
-    try {
-      const image = await compress(file);
-      layer.dataset.image = image;
-      layer.querySelector('[data-post-preview]').innerHTML = '<img src="' + image + '" alt="Foto postingan"><label class="dashboard-post-change-media">Ganti foto<input type="file" name="postImageReplace" accept="image/*"></label>';
-      const replacementInput = layer.querySelector('[name="postImageReplace"]');
-      replacementInput.addEventListener('change', async () => {
-        const nextFile = replacementInput.files?.[0];
-        if (!nextFile) return;
-        try {
-          layer.dataset.image = await compress(nextFile);
-          layer.querySelector('[data-post-preview] img').src = layer.dataset.image;
-          updateSubmit();
-        } catch (error) { status.textContent = error.message || 'Foto gagal diproses.'; }
-      });
-      updateSubmit();
-    } catch (error) { status.textContent = error.message || 'Foto gagal diproses.'; }
+  const goTo = (step) => {
+    state.step=step;
+    layer.querySelectorAll('[data-post-step]').forEach(panel=>panel.hidden=panel.dataset.postStep!==step);
+    layer.querySelector('#dashboard-post-title').textContent=step==='media'?'Postingan baru':step==='edit'?'Edit':'Postingan baru';
+    submit.textContent=step==='details'?'Bagikan':'Selanjutnya';
+    submit.classList.toggle('is-share',step==='details');
+    if(step==='details')captionInput.focus();
+    updateNext();
+  };
+  fileInput.addEventListener('change',()=>{addFiles(fileInput.files||[]);fileInput.value='';});
+  layer.addEventListener('click',event=>{
+    const target=event.target.closest('button');
+    if(!target)return;
+    if(target.matches('[data-post-close]')){layer.remove();return;}
+    if(target.matches('[data-post-add-media]')){fileInput.click();return;}
+    if(target.matches('[data-post-multi]')){target.classList.toggle('is-active');target.setAttribute('aria-pressed',String(target.classList.contains('is-active')));fileInput.multiple=true;fileInput.click();return;}
+    const remove=event.target.closest('[data-post-remove]');
+    if(remove){const index=Number(remove.dataset.postRemove);const item=state.files.splice(index,1)[0];if(item)URL.revokeObjectURL(item.url);renderSelection();return;}
+    const selected=target.closest('[data-post-select]');
+    if(selected){const index=Number(selected.dataset.postSelect);const item=state.files.splice(index,1)[0];state.files.unshift(item);renderSelection();return;}
+    const ratio=target.dataset.postRatio;
+    if(ratio){state.ratio=ratio;layer.querySelectorAll('[data-post-ratio]').forEach(button=>button.classList.toggle('is-active',button===target));renderSelection();return;}
+    const filter=target.dataset.postFilter;
+    if(filter){state.filter=filter;layer.querySelectorAll('[data-post-filter]').forEach(button=>button.classList.toggle('is-active',button===target));renderSelection();return;}
+    const detail=target.dataset.postDetail;
+    if(detail){const panel=layer.querySelector('[data-post-'+(detail==='people'?'people':detail==='location'?'location':detail==='accessibility'?'accessibility':'advanced')+']');if(panel)panel.hidden=!panel.hidden;return;}
+    const editSelect=target.dataset.postEditSelect;
+    if(editSelect!==undefined){const item=state.files.splice(Number(editSelect),1)[0];state.files.unshift(item);renderSelection();}
   });
-  captionInput.addEventListener('input', updateSubmit);
-  layer.addEventListener('click', (event) => {
-    if (event.target === layer || event.target.closest('[data-post-close]')) layer.remove();
+  captionInput.addEventListener('input',()=>{layer.querySelector('[data-post-caption-count]').textContent=captionInput.value.length.toLocaleString('id-ID')+'/2.200';});
+  submit.addEventListener('click',async()=>{
+    if(state.step==='media'){goTo('edit');return;}
+    if(state.step==='edit'){goTo('details');return;}
+    const caption=String(captionInput.value||'').trim();
+    if(!caption&&!state.files.length)return;
+    submit.disabled=true;submit.textContent='Membagikan…';status.textContent='';
+    try{
+      const images=[];
+      for(const item of state.files)images.push(await compress(item.file));
+      const post={id:'post-'+Date.now().toString(36),caption,image:images[0]||'',images,createdAt:new Date().toISOString(),authorId:'pluits-first-user-bagus',visibility:'public',taggedPeople:form.elements.taggedPeople.value.trim(),location:form.elements.location.value.trim(),altText:form.elements.altText.value.trim(),allowComments:form.elements.allowComments.checked,hideLikes:form.elements.hideLikes.checked,aspectRatio:state.ratio,filter:state.filter};
+      const key='pluits:bagus-feed-posts:v1';
+      let posts=[];try{const stored=JSON.parse(localStorage.getItem(key)||'[]');posts=Array.isArray(stored)?stored:[];}catch{}
+      posts.unshift(post);
+      localStorage.setItem(key,JSON.stringify(posts));
+      submit.textContent='Dibagikan';
+      window.setTimeout(()=>layer.remove(),450);
+    }catch(error){status.textContent=error.message||'Postingan belum berhasil disimpan.';submit.disabled=false;submit.textContent='Bagikan';}
   });
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const image = layer.dataset.image || '';
-    const caption = String(new FormData(form).get('caption') || '').trim();
-    if (!caption && !image) return;
-    const postsKey = 'pluits:bagus-feed-posts:v1';
-    let posts = [];
-    try { const stored = JSON.parse(localStorage.getItem(postsKey) || '[]'); posts = Array.isArray(stored) ? stored : []; } catch {}
-    posts.unshift({ id: 'post-' + Date.now().toString(36), caption, image, createdAt: new Date().toISOString(), authorId: 'pluits-first-user-bagus', visibility: 'public' });
-    try {
-      localStorage.setItem(postsKey, JSON.stringify(posts));
-      submit.disabled = true;
-      submit.textContent = 'Terkirim';
-      window.setTimeout(() => layer.remove(), 500);
-    } catch {
-      status.textContent = 'Penyimpanan penuh. Coba foto yang lebih kecil.';
-    }
-  });
-  captionInput.focus();
+  layer.addEventListener('keydown',event=>{if(event.key==='Escape')layer.remove();});
+  renderSelection();
+  goTo('media');
 }
-
 function renderMobileCreate(displayName, state) {
   const hour = new Date().getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
