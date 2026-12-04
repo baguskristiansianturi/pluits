@@ -338,7 +338,7 @@ function renderMobileCreate(displayName, state) {
   ];
   return '<section class="dashboard-mobile-create" aria-labelledby="mobile-create-title">' +
     '<div class="dashboard-mobile-create-heading"><span class="dashboard-kicker">CREATE</span><h1 id="mobile-create-title">' + greeting + ', ' + firstName + '</h1><p>Apa yang ingin Anda bagikan hari ini?</p></div>' +
-    '<section class="dashboard-mobile-social" aria-label="Buat konten sosial"><div class="dashboard-mobile-create-list">' +
+    '<section class="dashboard-mobile-social" aria-label="Buat konten sosial"><div class="dashboard-mobile-create-grid">' +
       actions.map((item) => '<button type="button" class="dashboard-mobile-create-action" data-create-action="' + item.id + '"><span class="dashboard-mobile-create-icon">' + renderIcon(item.icon) + '</span><span class="dashboard-mobile-create-copy"><strong>' + item.label + '</strong><small>' + item.description + '</small></span></button>').join('') +
     '</div></section><div class="dashboard-mobile-create-divider" role="separator"></div>' +
     '<section class="dashboard-fluid-partner"><div class="dashboard-mobile-business-heading"><div><span class="dashboard-kicker">BUSINESS PARTNER</span><h2>Fluid Partner</h2><p>Bangun dan kelola kehadiran usaha atau layanan Anda.</p></div></div>' +
