@@ -344,9 +344,9 @@ export function mountBlogPage({ root, user = null } = {}) {
         ? '<div class="sm-blog-card-art sm-blog-card-art--uploaded"><img src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title || 'Sampul artikel') + '"><span class="sm-blog-card-category">' + escapeHtml(article.category || 'Artikel') + '</span></div>'
         : '<div class="sm-blog-card-art sm-blog-card-art--journal"><span class="sm-blog-card-category">' + escapeHtml(article.category || 'Artikel') + '</span></div>';
       return '<article class="sm-blog-card sm-blog-card--' + status + ' sm-blog-card--template-' + templateIdFor(blogProfile).toLowerCase() + '">' + image
-        + '<div class="sm-blog-card-copy"><div class="sm-blog-card-topline">'
-        + '<div class="sm-blog-card-menu"><button type="button" class="sm-blog-card-menu-trigger" data-article-menu aria-label="Opsi artikel" aria-expanded="false">⋮</button><div class="sm-blog-card-menu-popover" data-article-menu-popover hidden>' + menuActions + '</div></div></div>'
-        + '<h2>' + escapeHtml(article.title || 'Tulisan tanpa judul') + '</h2><p>' + escapeHtml(article.excerpt || 'Belum ada ringkasan.') + '</p>'
+        + '<div class="sm-blog-card-copy"><div class="sm-blog-card-title-row">'
+        + '<h2>' + escapeHtml(article.title || 'Tulisan tanpa judul') + '</h2>'
+        + '<div class="sm-blog-card-menu"><button type="button" class="sm-blog-card-menu-trigger" data-article-menu aria-label="Opsi artikel" aria-expanded="false">⋮</button><div class="sm-blog-card-menu-popover" data-article-menu-popover hidden>' + menuActions + '</div></div></div><p>' + escapeHtml(article.excerpt || 'Belum ada ringkasan.') + '</p>'
         + '<div class="sm-blog-card-details"><span>' + escapeHtml(dateMeta) + '</span>' + (status === 'deleted' ? '<span>' + trashDaysLeft + ' hari tersisa untuk memulihkan</span>' : status === 'scheduled' ? '<span>Waktu terbit yang dijadwalkan</span>' : '') + '</div></div></article>';
     };
     const list = root.querySelector('[data-sm-blog-article-list]');
