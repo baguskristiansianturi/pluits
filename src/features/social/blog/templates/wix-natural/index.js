@@ -99,13 +99,17 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
         + '<div class="wix-natural-article-body">' + escapeHtml(story.body || '').split(/\n{2,}/).map(paragraph=>'<p>' + paragraph.replace(/\n/g,'<br>') + '</p>').join('') + '</div>';
       site.hidden = true;
       reader.hidden = false;
-      window.scrollTo(0,0);
+      const previewScroller = root.closest('[data-phone-scroll]');
+      if (previewScroller) previewScroller.scrollTop = 0;
+      else window.scrollTo(0,0);
       return;
     }
     if (event.target.closest('[data-natural-back]')) {
       root.querySelector('[data-natural-reader]').hidden = true;
       root.querySelector('[data-natural-site]').hidden = false;
-      window.scrollTo(0,0);
+      const previewScroller = root.closest('[data-phone-scroll]');
+      if (previewScroller) previewScroller.scrollTop = 0;
+      else window.scrollTo(0,0);
     }
   });
   const requestedArticleId = new URLSearchParams(window.location.search).get('article');
