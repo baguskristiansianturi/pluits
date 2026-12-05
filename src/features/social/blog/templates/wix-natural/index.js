@@ -7,7 +7,7 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
   const description = escapeHtml(blogProfile?.description || 'Cerita, pengalaman, dan hal-hal kecil yang ingin dibagikan.');
   const username = escapeHtml(blogProfile?.username || '');
   const authorName = escapeHtml(author || 'Penulis PLUITS');
-  const heroImage = blogProfile?.heroImage || featured?.coverImage;
+  const heroImage = blogProfile?.heroImage || stories[0]?.coverImage || '';
   const heroMarkup = heroImage
     ? '<img class="wix-natural-hero-image" src="' + heroImage + '" alt="" fetchpriority="high">'
     : '<div class="wix-natural-hero-image wix-natural-hero-image--fallback" aria-hidden="true"></div>';
@@ -25,7 +25,7 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
   root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface wix-natural-blog">'
     + '<div class="wix-natural-site" data-natural-site>'
     + '<section class="wix-natural-hero" id="home" aria-label="Blog ' + blogName + '">'
-    + heroImage
+    + heroMarkup
     + '<div class="wix-natural-hero-shade"></div>'
     + '<header class="wix-natural-header"><a class="wix-natural-brand" href="#home">' + brand + '</a>'
     + '<div class="wix-natural-follow-actions"><button type="button" class="wix-natural-subscribe" data-natural-subscribe aria-pressed="false">Subscribe</button><button type="button" class="wix-natural-bell" data-natural-bell aria-label="Aktifkan notifikasi" aria-pressed="false">🔔</button></div>'
@@ -36,8 +36,10 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
     + '<a class="wix-natural-scroll-cue" href="#stories">Jelajahi cerita <span aria-hidden="true">↓</span></a></section>'
     + '<main class="wix-natural-content">'
     + '<section class="wix-natural-about" id="about"><div><span class="wix-natural-section-kicker">SELAMAT DATANG</span><h2>' + blogName + '</h2></div><div><p>' + description + '</p><span class="wix-natural-byline">Ditulis oleh ' + authorName + (username ? ' · @' + username : '') + '</span></div></section>'
-    + '<section class="wix-natural-stories" id="stories"><div class="wix-natural-stories-heading"><h2>Cerita terbaru</h2><span>' + String(stories.length).padStart(2,'0') + ' cerita</span></div>'
-    + (stories.length ? '<div class="wix-natural-story-grid">' + stories.map((story,index)=>storyCard(story,index)).join('') + '</div>' : '<div class="wix-natural-empty"><span class="wix-natural-empty-art" aria-hidden="true">✳</span><h3>Cerita pertama segera hadir.</h3><p>Ruang ini akan terisi dengan kisah, pengalaman, dan momen yang dibagikan penulis.</p></div>')
+    + '<section class="wix-natural-stories" id="stories"><div class="wix-natural-stories-heading"><div><span class="wix-natural-section-kicker">DARI JURNAL</span><h2>Cerita pilihan</h2></div><span>' + String(stories.length).padStart(2,'0') + ' cerita</span></div>'
+    + (stories.length ? '<button type="button" class="wix-natural-featured" data-natural-open="0"><span class="wix-natural-featured-image">' + (stories[0].coverImage ? '<img src="' + stories[0].coverImage + '" alt="" loading="lazy">' : '') + '</span><span class="wix-natural-featured-copy"><span class="wix-natural-featured-meta">' + escapeHtml(stories[0].category || 'CERITA') + ' · ' + escapeHtml(formatDate(stories[0].publishedAt)) + '</span><span class="wix-natural-featured-title">' + escapeHtml(stories[0].title || 'Cerita tanpa judul') + '</span>' + (stories[0].excerpt ? '<span class="wix-natural-featured-excerpt">' + escapeHtml(stories[0].excerpt) + '</span>' : '') + '<span class="wix-natural-story-more">Baca cerita <span aria-hidden="true">↗</span></span></span></button>'
+      + (stories.length > 1 ? '<div class="wix-natural-more-heading"><h3>Jelajahi tulisan lainnya</h3><span>' + String(stories.length-1).padStart(2,'0') + ' tulisan</span></div><div class="wix-natural-story-grid">' + stories.slice(1).map((story,index)=>storyCard(story,index+1)).join('') + '</div>' : '')
+      : '<div class="wix-natural-empty"><span class="wix-natural-empty-art" aria-hidden="true">✳</span><h3>Ruang cerita yang baru dimulai.</h3><p>Tulisan pertama akan hadir di sini. Nantikan kisah dan pengalaman dari penulis.</p></div>')
     + '</section><footer class="wix-natural-footer"><a href="#home">' + blogName + '</a><span>Bagian dari PLUITS</span><a href="' + routeHref('social') + '">Kembali ke profil ↗</a></footer></main></div>'
     + '<section class="wix-natural-reader" data-natural-reader hidden><div class="wix-natural-reader-top"><button type="button" data-natural-back>← Kembali ke cerita</button><a href="' + routeHref('social') + '">Profil penulis ↗</a></div><article data-natural-reader-content></article></section></div>';
 
