@@ -421,3 +421,48 @@
 .sm-blog-article-not-found h1{font-size:24px}
 .sm-blog-article-not-found p{color:var(--pl-color-muted)}
 @media(max-width:600px){.sm-blog-article-main{width:min(100% - 24px,820px);padding-top:14px}.sm-blog-article-heading h1{font-size:30px}.sm-blog-article-excerpt{font-size:14px}.sm-blog-article-content{font-size:16px;line-height:1.85}.sm-blog-article-cover{border-radius:7px;margin-bottom:22px}}
+
+
+/* Responsive article composer: mobile-first, isolated to the Blog workspace. */
+.sm-blog-dashboard .sm-blog-composer{display:grid;gap:16px;padding:clamp(14px,3vw,26px);background:var(--pl-color-surface);border:1px solid var(--pl-color-border);border-radius:14px}
+.sm-blog-composer .sm-blog-editor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 2px}
+.sm-blog-composer .sm-blog-editor-heading h2{margin:5px 0;font-size:clamp(22px,4vw,30px);letter-spacing:-.03em}
+.sm-blog-composer .sm-blog-editor-heading p{margin:0;color:var(--pl-color-muted);font-size:13px}
+.sm-blog-composer .sm-blog-field{display:grid;gap:7px;color:var(--pl-color-ink);font-size:13px;font-weight:700}
+.sm-blog-composer input:not([type=radio]):not([type=file]),.sm-blog-composer select,.sm-blog-composer textarea{box-sizing:border-box;width:100%;min-width:0;padding:12px 13px;border:1px solid var(--pl-color-border);border-radius:8px;background:var(--pl-color-surface);color:var(--pl-color-ink);font:inherit;font-size:14px;line-height:1.5;outline:none}
+.sm-blog-composer input:focus,.sm-blog-composer select:focus,.sm-blog-composer textarea:focus{border-color:var(--pl-color-brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--pl-color-brand) 12%,transparent)}
+.sm-blog-composer small{color:var(--pl-color-muted);font-size:11px;font-weight:400;line-height:1.5}
+.sm-blog-writing-module{display:grid;grid-template-columns:1fr minmax(145px,220px);align-items:center;gap:12px}
+.sm-blog-writing-module label{font-size:13px;font-weight:750}
+.sm-blog-writing-surface{min-width:0;border:1px solid var(--pl-color-border);border-radius:10px;overflow:hidden;background:var(--pl-color-surface)}
+.sm-blog-format-toolbar{position:sticky;top:56px;z-index:5;display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--pl-color-border);background:var(--pl-color-surface)}
+.sm-blog-format-toolbar button{display:grid;place-items:center;min-width:36px;height:36px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:var(--pl-color-ink);font-size:15px;cursor:pointer}
+.sm-blog-format-toolbar button:hover,.sm-blog-format-toolbar button:focus-visible{background:var(--pl-color-surface-muted)}
+.sm-blog-toolbar-divider{width:1px;height:22px;margin:0 3px;background:var(--pl-color-border)}
+.sm-blog-visual-editor,.sm-blog-html-editor{box-sizing:border-box;width:100%;min-height:280px;max-height:58vh;overflow:auto;padding:16px;border:0;border-radius:0;background:var(--pl-color-surface);color:var(--pl-color-ink);font:400 15px/1.8 inherit;outline:none;overflow-wrap:anywhere}
+.sm-blog-visual-editor:empty:before{content:"Mulai menulis artikel Anda di sini…";color:var(--pl-color-muted);pointer-events:none}
+.sm-blog-visual-editor[hidden],.sm-blog-html-editor[hidden]{display:none}
+.sm-blog-visual-editor h2{font-size:1.35em;line-height:1.35}
+.sm-blog-visual-editor blockquote{margin:16px 0;padding:10px 14px;border-left:3px solid var(--pl-color-brand);background:var(--pl-color-surface-muted)}
+.sm-blog-visual-editor img{display:block;max-width:100%;height:auto;margin:14px auto;border-radius:7px}
+.sm-blog-visual-editor table{width:100%;border-collapse:collapse}
+.sm-blog-visual-editor td,.sm-blog-visual-editor th{padding:8px;border:1px solid var(--pl-color-border)}
+.sm-blog-html-editor{min-height:280px;resize:vertical;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.sm-blog-editor-meter{display:flex;justify-content:space-between;gap:10px;padding:9px 13px;border-top:1px solid var(--pl-color-border);color:var(--pl-color-muted);font-size:11px}
+.sm-blog-editor-meter [data-word-count]{font-weight:800;color:var(--pl-color-ink)}
+.sm-blog-editor-meter [data-word-count].is-over-limit{color:#c0392b}
+.sm-blog-editor-details{display:grid;gap:15px;padding-top:4px}
+.sm-blog-editor-details h3{margin:0;font-size:17px}
+.sm-blog-url-input{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.sm-blog-url-input>span{overflow-wrap:anywhere;color:var(--pl-color-muted);font-size:11px;font-weight:500}
+.sm-blog-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sm-blog-detail-grid [hidden],.sm-blog-schedule-field[hidden]{display:none}
+.sm-blog-publish-options{display:grid;gap:12px;margin:0;padding:14px;border:1px solid var(--pl-color-border);border-radius:9px}
+.sm-blog-publish-options legend{padding:0 5px;font-size:13px;font-weight:800}
+.sm-blog-publish-options>label:not(.sm-blog-schedule-field){display:flex;align-items:center;gap:9px;font-size:13px}
+.sm-blog-publish-options input[type=radio]{width:17px;height:17px;accent-color:var(--pl-color-brand)}
+.sm-blog-schedule-field{display:grid;gap:7px;padding-top:5px;font-size:12px;font-weight:700}
+.sm-blog-composer .sm-blog-editor-actions{display:flex;flex-wrap:wrap;gap:9px;padding-top:4px}
+.sm-blog-composer .sm-blog-editor-actions button{min-height:42px;padding:0 16px;border-radius:8px}
+@media(min-width:760px){.sm-blog-dashboard .sm-blog-composer{gap:19px;padding:26px}.sm-blog-visual-editor,.sm-blog-html-editor{min-height:390px;padding:22px}.sm-blog-url-input{grid-template-columns:minmax(0,1fr) minmax(180px,1fr);align-items:center}.sm-blog-detail-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.sm-blog-dashboard .sm-blog-composer{padding:13px;border-radius:10px}.sm-blog-writing-module{grid-template-columns:1fr minmax(130px,45%)}.sm-blog-format-toolbar{top:50px;gap:2px;padding:6px}.sm-blog-format-toolbar button{min-width:32px;height:34px;padding:0 7px}.sm-blog-visual-editor,.sm-blog-html-editor{min-height:250px;padding:13px;font-size:14px}.sm-blog-editor-meter{font-size:10px}.sm-blog-detail-grid{grid-template-columns:1fr}.sm-blog-composer .sm-blog-editor-actions{display:grid;grid-template-columns:1fr 1fr}.sm-blog-composer .sm-blog-editor-actions button{width:100%;padding:0 9px;font-size:12px}}
