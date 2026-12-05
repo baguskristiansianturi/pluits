@@ -3,7 +3,6 @@ import './styles.css';
 export function mountWixNaturalTemplate({ root, blogProfile, published, author, escapeHtml, formatDate, routeHref }) {
   if (!root) return () => {};
   const stories = Array.isArray(published) ? published : [];
-  const featured = stories[0] || null;
   const blogName = escapeHtml(blogProfile?.name || 'Blog pribadi');
   const description = escapeHtml(blogProfile?.description || 'Cerita, pengalaman, dan hal-hal kecil yang ingin dibagikan.');
   const username = escapeHtml(blogProfile?.username || '');
@@ -16,10 +15,6 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
   const logo = blogProfile?.logoImage || '';
   const brand = ((display !== 'name' && logo) ? '<img class="wix-natural-brand-logo" src="' + logo + '" alt="' + (display === 'logo' ? 'Logo Blog' : blogName) + '">' : '')
     + (display !== 'logo' || !logo ? '<span class="wix-natural-brand-name">' + blogName + '</span>' : '');
-  const thumbnails = stories.filter(story => story.coverImage).slice(0,3);
-  const thumbnailMarkup = thumbnails.length
-    ? '<div class="wix-natural-hero-peek" aria-hidden="true">' + thumbnails.map(story => '<img src="' + story.coverImage + '" alt="">').join('') + '</div>'
-    : '';
   const storyCard = (story, index) => '<article class="wix-natural-story-card">'
     + '<button type="button" class="wix-natural-story-open" data-natural-open="' + index + '" aria-label="Baca cerita: ' + escapeHtml(story.title || 'Tanpa judul') + '">'
     + (story.coverImage ? '<img class="wix-natural-story-image" src="' + story.coverImage + '" alt="' + escapeHtml(story.title || 'Foto cerita') + '" loading="lazy">' : '<span class="wix-natural-story-image wix-natural-story-image--fallback" aria-hidden="true"></span>')
