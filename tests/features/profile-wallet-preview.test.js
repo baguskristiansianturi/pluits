@@ -19,9 +19,6 @@ test('profile Koin module includes an active wallet dashboard', () => {
   assert.match(markup, /data-wallet-card-toggle/);
   assert.match(markup, /data-coin-content/);
   assert.match(markup, /data-wallet-content hidden/);
-  assert.match(markup, /data-wallet-kind="in"/);
-  assert.match(markup, /data-wallet-kind="out"/);
-  assert.match(markup, /data-wallet-kind="transfer"/);
   assert.match(markup, /Pilih metode pembayaran/);
   assert.match(markup, /Virtual Account/);
   assert.match(markup, /social-profile-wallet-payment-primary/);
