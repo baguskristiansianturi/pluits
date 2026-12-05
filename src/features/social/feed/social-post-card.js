@@ -202,7 +202,7 @@ function renderMedia(post) {
   const giftsReceived='<button type="button" class="pl-post-received-gifts" data-gift-received-toggle aria-expanded="false" aria-label="'+post.giftCount+' gift diterima"><span class="pl-post-received-gifts-icon">'+renderIcon('sparkles')+'</span><span data-post-gift-count>'+post.giftCount+'</span><span>gift</span></button>';
   const panels=renderGiftPanel(post)+renderSharePanel(post);
   const blog=post.type==='blog'
-    ? '<section class="pl-post-blog-body"><div class="pl-post-blog-meta"><span>'+escapeHtml(post.blogCategory||'BLOG')+'</span><span>'+escapeHtml(post.readTime||'Artikel')+'</span></div><h2>'+escapeHtml(post.blogTitle||'Cerita dari komunitas')+'</h2><p>'+escapeHtml(post.blogExcerpt||post.caption)+'</p><a class="pl-post-blog-read" href="'+routeHref('blog')+'?article='+encodeURIComponent(String(post.id||''))+'">Baca selengkapnya '+renderIcon('arrowUpRight')+'</a></section>'
+    ? '<section class="pl-post-blog-body"><div class="pl-post-blog-meta"><span>'+escapeHtml(post.blogCategory||'BLOG')+'</span><span>'+escapeHtml(post.readTime||'Artikel')+'</span></div><h2>'+escapeHtml(post.blogTitle||'Cerita dari komunitas')+'</h2><p>'+escapeHtml(post.blogExcerpt||post.caption)+'</p><a class="pl-post-blog-read" href="'+routeHref('blog')+'?article='+encodeURIComponent(String(post.id||''))+'&slug='+encodeURIComponent(String(post.blogSlug||post.slug||''))+'">Baca selengkapnya '+renderIcon('arrowUpRight')+'</a></section>'
     : '';
   const mediaWrap='<div class="pl-post-media-wrap'+(hasVideoMedia?' pl-post-media-wrap--video':'')+'">'+media+'</div>';
   if(horizontal){
