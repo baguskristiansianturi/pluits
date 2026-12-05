@@ -64,7 +64,7 @@ test('profile Feed keeps the three-column grid and opens a scrollable stream of 
   assert.match(styles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(profile, /data-profile-post-index/);
   assert.match(profile, /data-profile-post-viewer/);
-  assert.match(profile, /profilePosts\.map\(\(post,postIndex\)=>/);
+  assert.match(profile, /selectedPosts\.map\(\(post,postIndex\)=>/);
   assert.match(profile, /mountSocialPostInteractions\(content\)/);
   assert.match(profile, /scroll\.scrollTop=selected\?selected\.offsetTop:0/);
   assert.match(styles, /social-profile-post-viewer-scroll[^{]*\{[^}]*overflow-y:auto/s);
