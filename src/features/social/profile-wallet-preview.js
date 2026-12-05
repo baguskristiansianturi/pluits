@@ -49,10 +49,11 @@ export function createProfileWalletDemoState(initialBalance = DEFAULT_DEMO_COINS
 export function renderProfileWalletPreview() {
   return `
     <section class="social-profile-wallet" data-profile-wallet aria-labelledby="profile-wallet-title">
+      <div class="social-profile-wallet-switch" role="group" aria-label="Pilih saldo">
+        <button type="button" class="is-active" data-coin-card-toggle aria-expanded="true" aria-controls="wallet-coin-content"><span>${renderIcon('sparkles')}</span><strong>Coin Fluids</strong></button>
+        <button type="button" data-wallet-card-toggle aria-expanded="false" aria-controls="wallet-rupiah-content"><span>${renderIcon('wallet')}</span><strong>Dompet</strong></button>
+      </div>
       <section class="social-profile-wallet-card is-expanded" data-coin-card>
-        <button type="button" class="social-profile-wallet-card-toggle" data-coin-card-toggle aria-expanded="true" aria-controls="wallet-coin-content">
-          <span class="social-profile-wallet-card-icon">${renderIcon('sparkles')}</span><span class="social-profile-wallet-card-title"><strong>Koin PLUITS</strong><small>Saldo Koin · Beli Koin untuk mengirim Gift</small></span><span class="social-profile-wallet-card-chevron">${renderIcon('chevronDown')}</span>
-        </button>
         <div class="social-profile-wallet-card-content" id="wallet-coin-content" data-coin-content>
           <div class="social-profile-wallet-balance">
             <div><span class="social-profile-wallet-eyebrow">Saldo Koin</span><strong data-wallet-balance>0</strong><small>1 Koin = Rp1.000</small></div>
@@ -76,9 +77,6 @@ export function renderProfileWalletPreview() {
         </div>
       </section>
       <section class="social-profile-wallet-card" data-wallet-card>
-        <button type="button" class="social-profile-wallet-card-toggle" data-wallet-card-toggle aria-expanded="false" aria-controls="wallet-rupiah-content">
-          <span class="social-profile-wallet-card-icon">${renderIcon('wallet')}</span><span class="social-profile-wallet-card-title"><strong>Dompet PLUITS</strong><small>Saldo Rupiah · Pembayaran dan pengelolaan dana</small></span><span class="social-profile-wallet-card-chevron">${renderIcon('chevronDown')}</span>
-        </button>
         <div class="social-profile-wallet-card-content" id="wallet-rupiah-content" data-wallet-content hidden>
           <div class="social-profile-wallet-account">
             <div class="social-profile-wallet-account-heading"><span class="social-profile-wallet-locked-icon" aria-hidden="true">${renderIcon('wallet')}</span><span><strong>Saldo Rupiah</strong><small>Dompet digital PLUITS</small></span><b>AKTIF</b></div>
@@ -195,6 +193,8 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     walletCard.classList.toggle('is-expanded', !coinOpen);
     wallet.querySelector('[data-coin-card-toggle]').setAttribute('aria-expanded', String(coinOpen));
     wallet.querySelector('[data-wallet-card-toggle]').setAttribute('aria-expanded', String(!coinOpen));
+    wallet.querySelector('[data-coin-card-toggle]').classList.toggle('is-active', coinOpen);
+    wallet.querySelector('[data-wallet-card-toggle]').classList.toggle('is-active', !coinOpen);
     historyPanel.hidden = true;
     walletLedger.hidden = true;
     wallet.querySelector('[data-wallet-history-toggle]').setAttribute('aria-expanded', 'false');
