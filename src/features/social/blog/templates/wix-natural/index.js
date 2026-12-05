@@ -1,6 +1,6 @@
 import './styles.css';
 
-export function mountWixNaturalTemplate({ root, blogProfile, published, author, escapeHtml, formatDate, routeHref }) {
+export function mountWixNaturalTemplate({ root, blogProfile, published, author, escapeHtml, formatDate, routeHref, renderArticleBody }) {
   if (!root) return () => {};
   const stories = Array.isArray(published) ? published : [];
   const blogName = escapeHtml(blogProfile?.name || 'Blog pribadi');
@@ -85,11 +85,16 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
       const reader = root.querySelector('[data-natural-reader]');
       const site = root.querySelector('[data-natural-site]');
       const content = root.querySelector('[data-natural-reader-content]');
+      const articleBody = typeof renderArticleBody === 'function'
+        ? renderArticleBody(story.body || '')
+        : String(story.body || '').split(/\n{2,}/).map(paragraph=>'<p>' + escapeHtml(paragraph).replace(/\n/g,'<br>') + '</p>').join('');
       content.innerHTML = '<header class="wix-natural-article-head"><span class="wix-natural-section-kicker">' + escapeHtml(story.category || 'Cerita') + ' · ' + escapeHtml(formatDate(story.publishedAt)) + '</span><h1>' + escapeHtml(story.title || 'Cerita') + '</h1>'
         + (story.excerpt ? '<p>' + escapeHtml(story.excerpt) + '</p>' : '')
         + '<span class="wix-natural-byline">Ditulis oleh ' + authorName + '</span></header>'
-        + (story.coverImage ? '<img class="wix-natural-article-cover" src="' + story.coverImage + '" alt="' + escapeHtml(story.title || 'Foto cerita') + '">' : '')
-        + '<div class="wix-natural-article-copy">' + escapeHtml(story.body || '').split(/\n{2,}/).map(paragraph=>'<p>' + paragraph.replace(/\n/g,'<br>') + '</p>').join('') + '</div>';
+        + (story.coverImage ? '<img class="wix-natural-article-cover" src="' + escapeHtml(story.coverImage) + '" alt="' + escapeHtml(story.title || 'Foto cerita') + '">' : '')
+        + '<div class="wix-natural-article-copy">' + articleBody + '</div>';
+      const articleCopy = content.querySelector('.wix-natural-article-copy');
+      if (articleCopy && story.fontFamily) articleCopy.style.fontFamily = '"' + String(story.fontFamily).replace(/["\\]/g,'') + '",sans-serif';
       site.hidden = true;
       reader.hidden = false;
       const previewScroller = root.closest('[data-phone-scroll]');
