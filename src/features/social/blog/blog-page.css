@@ -439,7 +439,7 @@
 .sm-blog-format-toolbar button{display:grid;place-items:center;min-width:36px;height:36px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:var(--pl-color-ink);font-size:15px;cursor:pointer}
 .sm-blog-format-toolbar button:hover,.sm-blog-format-toolbar button:focus-visible{background:var(--pl-color-surface-muted)}
 .sm-blog-toolbar-divider{width:1px;height:22px;margin:0 3px;background:var(--pl-color-border)}
-.sm-blog-visual-editor,.sm-blog-html-editor{box-sizing:border-box;width:100%;min-height:280px;max-height:58vh;overflow:auto;padding:16px;border:0;border-radius:0;background:var(--pl-color-surface);color:var(--pl-color-ink);font:400 15px/1.8 inherit;outline:none;overflow-wrap:anywhere}
+.sm-blog-visual-editor,.sm-blog-html-editor{box-sizing:border-box;width:100%;min-height:280px;max-height:58vh;overflow:auto;padding:16px;border:0;border-radius:0;background:var(--pl-color-surface);color:var(--pl-color-ink);font:inherit;font-size:15px;line-height:1.8;outline:none;overflow-wrap:anywhere}
 .sm-blog-visual-editor:empty:before{content:"Mulai menulis artikel Anda di sini…";color:var(--pl-color-muted);pointer-events:none}
 .sm-blog-visual-editor[hidden],.sm-blog-html-editor[hidden]{display:none}
 .sm-blog-visual-editor h2{font-size:1.35em;line-height:1.35}
