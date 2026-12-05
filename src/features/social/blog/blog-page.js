@@ -152,7 +152,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + renderPageHeader({ brandHref: routeHref('home'), label: 'PLUITS · Artikel', rightContent: '<a class="sm-blog-article-account-link" href="' + routeHref('blog') + '?preview=1">Blog @' + articleUsername + '</a>', className: 'sm-blog-header' })
       + '<main class="pl-page-main sm-blog-article-main"><a class="sm-blog-article-back" href="' + routeHref('blog') + '?preview=1">← Semua artikel Blog</a>'
       + '<article class="sm-blog-article"><header class="sm-blog-article-heading"><span class="sm-blog-article-category">' + escapeHtml(article.category || 'BLOG') + '</span><h1>' + escapeHtml(article.title || 'Artikel Blog') + '</h1><p class="sm-blog-article-excerpt">' + escapeHtml(article.excerpt || '') + '</p><div class="sm-blog-article-byline"><span class="sm-blog-article-avatar">' + articleAuthor.slice(0,1) + '</span><span><strong>' + articleAuthor + '</strong><small>@' + articleUsername + (publishedDate ? ' · ' + escapeHtml(publishedDate) : '') + '</small></span></div></header>'
-      + cover + '<div class="sm-blog-article-body">' + paragraphs + '</div>'
+      + cover + '<div class="sm-blog-article-content">' + paragraphs + '</div>'
       + '<footer class="sm-blog-article-footer"><a href="' + routeHref('blog') + '?preview=1">Kunjungi Blog ' + articleAuthor + ' →</a><a href="' + routeHref('profile') + '?tab=blog">Lihat profil penulis</a></footer></article></main></div>';
     const shareButton = root.querySelector('[data-blog-article-share]');
     shareButton?.addEventListener('click', () => {
