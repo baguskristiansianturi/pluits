@@ -134,16 +134,16 @@ export function mountBlogPage({ root, user = null } = {}) {
       root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-article-page"><main class="pl-page-main sm-blog-article-main"><a class="sm-blog-article-back" href="' + routeHref('blog') + '?preview=1">← Kembali ke Blog</a><section class="sm-blog-article-not-found"><h1>Artikel tidak ditemukan</h1><p>Artikel ini mungkin sudah tidak dipublikasikan atau tautannya sudah tidak berlaku.</p><a href="' + routeHref('profile') + '">Kembali ke profil</a></section></main></div>';
       return () => {};
     }
-    const profile = blogProfile || { name: AUTHOR, username: 'baguskristian', name: AUTHOR };
+    const profile = blogProfile || { name: AUTHOR, username: 'baguskristian' };
     const articleAuthor = escapeHtml(profile.name || AUTHOR);
     const articleUsername = escapeHtml(profile.username || 'baguskristian');
     const paragraphs = String(article.body || article.content || article.excerpt || '')
-      .split(/\\n\\s*\\n/)
+      .split(/\n\s*\n/)
       .map(part => part.trim())
       .filter(Boolean)
       .map(part => {
-        const safePart = escapeHtml(part).replace(/\\n/g, '<br>');
-        const isHeading = part.length <= 82 && !/[.!?…:]$/.test(part) && !/[\\n]/.test(part);
+        const safePart = escapeHtml(part).replace(/\n/g, '<br>');
+        const isHeading = part.length <= 82 && !/[.!?…:]$/.test(part) && !/[\n]/.test(part);
         return isHeading ? '<h2>' + safePart + '</h2>' : '<p>' + safePart + '</p>';
       }).join('');
     const publishedDate = article.publishedAt ? formatDate(article.publishedAt) : '';
