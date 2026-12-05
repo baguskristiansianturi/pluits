@@ -1164,3 +1164,21 @@
   .sm-blog-dashboard .sm-blog-card-copy h2{font-size:11px}
   .sm-blog-dashboard .sm-blog-card-copy>p{font-size:9px}
 }
+
+
+/* Compact category label on the upper-left corner of each article cover. */
+.sm-blog-dashboard .sm-blog-card-art{position:relative}
+.sm-blog-dashboard .sm-blog-card-category{
+  position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;
+  max-width:calc(100% - 16px);padding:4px 7px;border:1px solid rgba(255,255,255,.48);
+  border-radius:4px;background:rgba(20,35,31,.68);color:#fff;
+  font-size:9px;font-weight:650;line-height:1.2;letter-spacing:.01em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;backdrop-filter:blur(5px);
+}
+.sm-blog-dashboard .sm-blog-card-art--journal .sm-blog-card-category{
+  top:8px;left:8px;background:rgba(255,255,255,.86);border-color:rgba(30,60,50,.12);
+  color:#35564d;backdrop-filter:none;
+}
+@media(max-width:600px){
+  .sm-blog-dashboard .sm-blog-card-category{top:6px;left:6px;max-width:calc(100% - 12px);padding:3px 5px;font-size:8px}
+}
