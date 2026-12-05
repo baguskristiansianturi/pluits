@@ -38,11 +38,7 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
     + '<button type="button" class="wix-natural-menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="wix-natural-mobile-nav" data-natural-menu-toggle><span></span><span></span><span></span></button>'
     + '<nav class="wix-natural-mobile-nav" id="wix-natural-mobile-nav" aria-label="Navigasi Blog" hidden><a href="#home">Beranda</a><a href="#stories">Cerita</a><a href="#about">Tentang</a><a href="' + routeHref('social') + '">Profil penulis ↗</a></nav>'
     + '<a class="wix-natural-author-link" href="' + routeHref('social') + '">Profil penulis <span aria-hidden="true">↗</span></a></header>'
-    + '<div class="wix-natural-hero-copy"><span class="wix-natural-eyebrow">' + (featured ? escapeHtml(featured.category || 'CERITA TERBARU') : 'BLOG PERSONAL') + '</span>'
-    + '<h1>' + (featured ? escapeHtml(featured.title || blogName) : blogName) + '</h1>'
-    + '<p>' + (featured?.excerpt ? escapeHtml(featured.excerpt) : description) + '</p>'
-    + (featured ? '<button type="button" class="wix-natural-hero-cta" data-natural-open="0">Baca cerita <span aria-hidden="true">↗</span></button>' : '')
-    + '</div>' + thumbnailMarkup + '<a class="wix-natural-scroll-cue" href="#stories">Jelajahi cerita <span aria-hidden="true">↓</span></a></section>'
+    + '<a class="wix-natural-scroll-cue" href="#stories">Jelajahi cerita <span aria-hidden="true">↓</span></a></section>'
     + '<main class="wix-natural-content">'
     + '<section class="wix-natural-about" id="about"><div><span class="wix-natural-section-kicker">SELAMAT DATANG</span><h2>' + blogName + '</h2></div><div><p>' + description + '</p><span class="wix-natural-byline">Ditulis oleh ' + authorName + (username ? ' · @' + username : '') + '</span></div></section>'
     + '<section class="wix-natural-stories" id="stories"><div class="wix-natural-stories-heading"><h2>Cerita terbaru</h2><span>' + String(stories.length).padStart(2,'0') + ' cerita</span></div>'
