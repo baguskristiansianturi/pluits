@@ -60,14 +60,18 @@ export function mountDiscoverPage({root}={}) {
  distance?.addEventListener('change',()=>{const label=distance.selectedOptions[0]?.textContent||'';if(note)note.textContent='Cakupan dipilih: '+label+'. Hasil aktual akan mengikuti lokasi dan layanan rekomendasi setelah terhubung.';});
  const deck=root.querySelector('[data-people-deck]');
  const swipeFeedback=root.querySelector('[data-swipe-feedback]');
+ deck?.querySelector('[data-swipe-card]')?.classList.add('is-current');
  let swipeStart=null;
  const finishSwipe=(direction)=>{
   const card=deck?.querySelector('[data-swipe-card]:not(.is-dismissed)');
   if(!card)return;
+  card.classList.remove('is-current');
   card.classList.add('is-dismissed',direction==='like'?'is-liked':'is-passed');
   card.setAttribute('aria-hidden','true');
+  const next=deck.querySelector('[data-swipe-card]:not(.is-dismissed)');
+  next?.classList.add('is-current');
   if(swipeFeedback)swipeFeedback.textContent=direction==='like'?'Disukai':'Dilewati';
-  if(!deck.querySelector('[data-swipe-card]:not(.is-dismissed)')&&swipeFeedback)swipeFeedback.textContent='Semua profil sudah dilihat';
+  if(!next&&swipeFeedback)swipeFeedback.textContent='Semua profil sudah dilihat';
  };
  deck?.addEventListener('pointerdown',event=>{if(event.target.closest('button'))return;swipeStart={x:event.clientX,y:event.clientY};deck.setPointerCapture?.(event.pointerId);});
  deck?.addEventListener('pointerup',event=>{if(!swipeStart)return;const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.15)finishSwipe(dx>0?'like':'pass');});
