@@ -44,5 +44,5 @@ test('Home Blog tab filters the combined public feed and published articles join
   assert.match(socialHome, /\.sort\(\(a,b\)=>String\(b\.at\)\.localeCompare\(String\(a\.at\)\)\)/);
   assert.match(socialHome, /data-content-tab=\"' \+ tab\.id/);
   assert.doesNotMatch(socialHome, /tab\.id==='blog'\?<a class=\"global-content-tab-link\"/);
-  assert.match(socialHome, /article\?\.publishedAt && !article\.privateAt && !article\.deletedAt && !article\.scheduledAt/);
+  assert.match(socialHome, /article && article.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt/);
 });
