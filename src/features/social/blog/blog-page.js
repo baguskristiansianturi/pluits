@@ -212,7 +212,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     const articleAuthor = escapeHtml(profile.name || AUTHOR);
     const articleUsername = escapeHtml(profile.username || 'baguskristian');
     const paragraphs = renderSafeArticleBody(article.body || article.content || article.excerpt || '');
-    const publishedDate = (article.firstPublishedAt || article.publishedAt) ? formatDate(article.firstPublishedAt || article.publishedAt) : '';
+    const publishedDate = (article.firstPublishedAt || article.publishedAt || article.feedPostedAt) ? formatDate(article.firstPublishedAt || article.publishedAt || article.feedPostedAt) : '';
     const cover = article.coverImage ? '<img class="sm-blog-article-cover" src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title || 'Sampul artikel') + '">' : '';
     root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-article-page">'
       + renderPageHeader({ brandHref: routeHref('home'), label: 'PLUITS · Artikel', rightContent: '<a class="sm-blog-article-account-link" href="' + routeHref('blog') + '?preview=1">Blog @' + articleUsername + '</a>', className: 'sm-blog-header' })
