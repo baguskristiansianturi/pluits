@@ -89,7 +89,7 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
         + (story.excerpt ? '<p>' + escapeHtml(story.excerpt) + '</p>' : '')
         + '<span class="wix-natural-byline">Ditulis oleh ' + authorName + '</span></header>'
         + (story.coverImage ? '<img class="wix-natural-article-cover" src="' + story.coverImage + '" alt="' + escapeHtml(story.title || 'Foto cerita') + '">' : '')
-        + '<div class="wix-natural-article-content">' + escapeHtml(story.body || '').split(/\n{2,}/).map(paragraph=>'<p>' + paragraph.replace(/\n/g,'<br>') + '</p>').join('') + '</div>';
+        + '<div class="wix-natural-article-copy">' + escapeHtml(story.body || '').split(/\n{2,}/).map(paragraph=>'<p>' + paragraph.replace(/\n/g,'<br>') + '</p>').join('') + '</div>';
       site.hidden = true;
       reader.hidden = false;
       const previewScroller = root.closest('[data-phone-scroll]');
