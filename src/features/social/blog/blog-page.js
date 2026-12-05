@@ -402,7 +402,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     applyEditorFont();
     form.querySelector('[data-cover-trigger]')?.addEventListener('click',()=>form.querySelector('[name="coverImageFile"]')?.click());
     visual.addEventListener('input',syncBody); source.addEventListener('input',syncBody);
-    const makeArticleSlug=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100);
+    const makeArticleSlug=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100);
     const slugInput=form.querySelector('[name="slug"]');
     form.querySelector('[name="slug"]').addEventListener('input',event=>{slugInput.dataset.slugCustomized='true';event.target.value=makeArticleSlug(event.target.value);});
     form.querySelector('[name="title"]').addEventListener('input',event=>{
