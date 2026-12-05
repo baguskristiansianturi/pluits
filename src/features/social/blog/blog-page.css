@@ -466,3 +466,18 @@
 .sm-blog-composer .sm-blog-editor-actions button{min-height:42px;padding:0 16px;border-radius:8px}
 @media(min-width:760px){.sm-blog-dashboard .sm-blog-composer{gap:19px;padding:26px}.sm-blog-visual-editor,.sm-blog-html-editor{min-height:390px;padding:22px}.sm-blog-url-input{grid-template-columns:minmax(0,1fr) minmax(180px,1fr);align-items:center}.sm-blog-detail-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.sm-blog-dashboard .sm-blog-composer{padding:13px;border-radius:10px}.sm-blog-writing-module{grid-template-columns:1fr minmax(130px,45%)}.sm-blog-format-toolbar{top:50px;gap:2px;padding:6px}.sm-blog-format-toolbar button{min-width:32px;height:34px;padding:0 7px}.sm-blog-visual-editor,.sm-blog-html-editor{min-height:250px;padding:13px;font-size:14px}.sm-blog-editor-meter{font-size:10px}.sm-blog-detail-grid{grid-template-columns:1fr}.sm-blog-composer .sm-blog-editor-actions{display:grid;grid-template-columns:1fr 1fr}.sm-blog-composer .sm-blog-editor-actions button{width:100%;padding:0 9px;font-size:12px}}
+
+
+/* Standalone writing screen: the Blog dashboard is replaced while composing. */
+.sm-blog-editor-screen{min-height:100dvh;background:var(--pl-color-page,var(--pl-color-surface))}
+.sm-blog-editor-screen-main{width:min(100% - 24px,900px);margin:0 auto;padding:16px 0 max(32px,env(safe-area-inset-bottom))}
+.sm-blog-editor-screen-main>.sm-blog-back{margin:0 0 16px}
+.sm-blog-editor-screen-content{width:100%;min-width:0}
+.sm-blog-editor-screen-content .sm-blog-composer{width:100%;box-sizing:border-box;border:1px solid var(--pl-color-border);border-radius:12px;background:var(--pl-color-surface);box-shadow:0 8px 28px rgba(20,25,20,.045)}
+.sm-blog-editor-screen-content .sm-blog-editor-heading{align-items:center}
+.sm-blog-editor-screen-content .sm-blog-editor-heading h2{font-size:clamp(24px,4vw,34px)}
+@media(max-width:600px){
+ .sm-blog-editor-screen-main{width:calc(100% - 18px);padding-top:10px}
+ .sm-blog-editor-screen-content .sm-blog-composer{gap:13px;padding:12px;border-radius:9px;box-shadow:none}
+ .sm-blog-editor-screen-content .sm-blog-editor-heading{align-items:flex-start}
+}
