@@ -15,7 +15,42 @@ const LOCAL_POSTS_KEY = 'pluits:bagus-feed-posts:v1';
 const BLOG_DRAFTS_KEY = 'pluits:bagus-blog-drafts:v1';
 const BLOG_PROFILE_KEY = 'pluits:bagus-blog-profile:v1';
 const readLocalPosts = () => { try { const value = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
-const readPublishedBlogPosts = () => { try { const stored = JSON.parse(localStorage.getItem(BLOG_DRAFTS_KEY) || '[]'); const articles = Array.isArray(stored) ? stored : []; if (!articles.some(article => article?.id === BAGUSIN_MIGRATED_ARTICLE.id)) articles.push(BAGUSIN_MIGRATED_ARTICLE); const profile = JSON.parse(localStorage.getItem(BLOG_PROFILE_KEY) || 'null'); return articles.filter(article => article?.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt).map(article => ({ id:article.id, isDemo:true, type:'blog', orientation:'horizontal', authorName:profile?.name || 'Bagus Kristian Sianturi', username:profile?.username || 'baguskristian', avatar:profile?.avatar || '', verification:'unverified', membership:'', membershipMark:'', premium:false, time:new Date(article.publishedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA', blogCategory:article.category || 'BLOG', blogTitle:article.title || 'Artikel Blog', blogExcerpt:article.excerpt || '', blogBody:article.body || '', readTime:article.readTime || 'Artikel', mediaUrl:article.coverImage || '', caption:article.excerpt || article.title || '', likes:0, likeLabel:'0', giftCount:0, commentsCount:0, comments:[], publishedAt:article.publishedAt })); } catch { return []; } };
+const readStoredValue = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value ?? fallback; } catch { return fallback; } };
+const readPublishedBlogPosts = () => {
+  const stored = readStoredValue(BLOG_DRAFTS_KEY, []);
+  const articles = Array.isArray(stored) ? [...stored] : [];
+  if (!articles.some(article => article?.id === BAGUSIN_MIGRATED_ARTICLE.id)) articles.push(BAGUSIN_MIGRATED_ARTICLE);
+  const profile = readStoredValue(BLOG_PROFILE_KEY, {});
+  return articles
+    .filter(article => article && article.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt)
+    .map(article => ({
+      id:article.id,
+      isDemo:true,
+      type:'blog',
+      orientation:'horizontal',
+      authorName:profile?.name || 'Bagus Kristian Sianturi',
+      username:profile?.username || 'baguskristian',
+      avatar:profile?.avatar || '',
+      verification:'unverified',
+      membership:'',
+      membershipMark:'',
+      premium:false,
+      time:new Date(article.publishedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA',
+      blogCategory:article.category || 'BLOG',
+      blogTitle:article.title || 'Artikel Blog',
+      blogExcerpt:article.excerpt || '',
+      blogBody:article.body || '',
+      readTime:article.readTime || 'Artikel',
+      mediaUrl:article.coverImage || '',
+      caption:article.excerpt || article.title || '',
+      likes:0,
+      likeLabel:'0',
+      giftCount:0,
+      commentsCount:0,
+      comments:[],
+      publishedAt:article.publishedAt
+    }));
+};
 const localPostCard = (post) => {
   const images = [post.image, ...(Array.isArray(post.images) ? post.images : [])].filter(Boolean);
   const createdAt = post.createdAt || new Date().toISOString();
