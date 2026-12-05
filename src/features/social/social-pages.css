@@ -2903,3 +2903,20 @@
  .social-people-card-actions button,.social-people-card-actions a{min-height:38px;gap:4px;padding-inline:5px;font-size:9px}
  .social-people-card-actions button .ui-icon,.social-people-card-actions a .ui-icon{width:13px;height:13px;flex-basis:13px}
 }
+
+
+/* Badoo-inspired portrait sizing for the PLUITS people deck. */
+.social-people-featured{width:100%;max-width:420px;margin-inline:auto}
+.social-people-swipe-deck{width:100%;max-width:400px;aspect-ratio:5/7;margin-inline:auto}
+.social-people-swipe-deck .social-people-card{border-radius:18px}
+.social-people-swipe-deck .social-people-card>img{object-position:center 30%}
+.social-people-swipe-deck .social-people-card-copy{right:14px;bottom:14px;left:14px}
+@media(max-width:767px){
+ .social-people-featured{max-width:400px}
+ .social-people-swipe-deck{width:100%;max-width:400px;aspect-ratio:5/7}
+ .social-people-swipe-deck .social-people-card{border-radius:16px}
+}
+@media(max-width:380px){
+ .social-people-swipe-deck .social-people-card-copy{right:10px;bottom:10px;left:10px}
+ .social-people-swipe-deck .social-people-card-copy>strong{font-size:18px}
+}
