@@ -77,6 +77,7 @@ export function createApp({ root, authService }) {
     if (route === 'marketplaceLive') { const match = window.location.pathname.match(/\/marketplace\/live\/([^/]+)\/?$/); cleanupPage = mountMarketplaceLiveRoom({ root, storeSlug: decodeURIComponent(match?.[1] || '') }); return; }
     if (route === 'marketplaceProductDetail') { const match = window.location.pathname.match(/\/marketplace\/product\/([^/]+)\/?$/); cleanupPage = mountWithNavigation('discover', () => mountMarketplaceProductPage({ root, productId: decodeURIComponent(match?.[1] || '') })); return; }
     if (route === 'social') { cleanupPage = mountWithNavigation('social', () => mountHomePage({ root, user: session?.user || null, accessToken: session?.access_token || null, onSignOut: () => authService.signOut() })); return; }
+    if (route === 'blogEditor') { cleanupPage = mountBlogPage({ root, user: session?.user || null }); return; }
     if (route === 'blog') { cleanupPage = mountWithNavigation('social', () => mountBlogPage({ root, user: session?.user || null })); return; }
     if (route === 'reels') { cleanupPage = mountReelsPage({ root }); return; }
     if (route === 'circle') { navigate('social'); return; }
