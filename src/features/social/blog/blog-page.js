@@ -69,8 +69,8 @@ const renderSafeArticleBody = (value) => {
         if (!allowed.has(child.tagName)) { child.replaceWith(document.createTextNode(child.textContent || '')); return; }
         [...child.attributes].forEach(attr => {
           const name=attr.name.toLowerCase(), val=attr.value.trim();
-          const safeUrl=/^(https?:|mailto:|data:image\/(png|jpeg|webp);base64,)/i.test(val);
-          if ((child.tagName==='A' && name==='href' && safeUrl) || (child.tagName==='IMG' && ['src','alt'].includes(name) && (name==='alt'||safeUrl)) || (['TD','TH'].includes(child.tagName)&&['colspan','rowspan'].includes(name)) || (child.tagName==='DIV' && name==='class' && val==='sm-blog-table-scroll')) return;
+          const safeUrl=/^(https?:|mailto:|data:image\/(png|jpeg|webp);base64,)/i.test(val);\n          const safeInternalHref=child.tagName==='A' && name==='href' && val.startsWith('/') && !val.startsWith('//');
+          if (safeInternalHref || (child.tagName==='IMG' && ['src','alt'].includes(name) && (name==='alt'||safeUrl)) || (['TD','TH'].includes(child.tagName)&&['colspan','rowspan'].includes(name)) || (child.tagName==='DIV' && name==='class' && val==='sm-blog-table-scroll')) return;
           child.removeAttribute(attr.name);
         });
         clean(child);
@@ -347,7 +347,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<label class="sm-blog-field">Judul<input name="title" maxlength="140" required value="' + escapeHtml(item.title) + '" placeholder="Tulis judul artikel Anda"></label>'
       + '<section class="sm-blog-writing-surface" aria-label="Editor artikel"><div class="sm-blog-mode-row"><label class="sm-blog-mode-select-label"><span>Mode tulisan</span><select name="editorMode" data-editor-mode aria-label="Mode tulisan"><option value="visual" ' + (item.editorMode !== 'html' ? 'selected' : '') + '>Tulisan biasa</option><option value="html" ' + (item.editorMode === 'html' ? 'selected' : '') + '>HTML</option></select></label><label class="sm-blog-font-select-label"><span>Font</span><select name="fontFamily" data-font-family aria-label="Pilih font">' + BLOG_EDITOR_FONTS.map(([label]) => '<option value="' + escapeHtml(label) + '" ' + ((item.fontFamily || 'Inter') === label ? 'selected' : '') + '>' + escapeHtml(label) + '</option>').join('') + '</select></label><button type="button" data-format="preview" class="sm-blog-preview-button" aria-label="Pratinjau" title="Pratinjau">' + renderIcon('eye') + '<span>Pratinjau</span></button></div><div class="sm-blog-format-toolbar" role="toolbar" aria-label="Format tulisan">'
       + '<button type="button" data-format="bold" aria-label="Tebal" aria-pressed="false"><strong>B</strong></button><button type="button" data-format="italic" aria-label="Miring" aria-pressed="false"><em>I</em></button><button type="button" data-format="underline" aria-label="Garis bawah" aria-pressed="false"><u>U</u></button><button type="button" data-format="strikeThrough" aria-label="Coret" aria-pressed="false"><s>S</s></button><span class="sm-blog-toolbar-divider"></span>'
-      + '<button type="button" data-format="blockquote" aria-label="Petikan">❞</button><button type="button" data-format="ul" aria-label="Daftar">☷</button><button type="button" data-format="table" aria-label="Buat tabel">▦</button><button type="button" data-format="link" aria-label="Tautan">↗</button><button type="button" data-format="image" aria-label="Sisipkan gambar" title="Sisipkan gambar">' + renderIcon('image') + '</button><input type="file" accept="image/*" data-inline-image hidden></div>'
+      + '<button type="button" data-format="blockquote" aria-label="Petikan">❞</button><button type="button" data-format="ul" aria-label="Daftar">☷</button><button type="button" data-format="table" aria-label="Buat tabel">▦</button><button type="button" data-format="image" aria-label="Sisipkan gambar" title="Sisipkan gambar">' + renderIcon('image') + '</button><input type="file" accept="image/*" data-inline-image hidden></div>'
       + '<div class="sm-blog-visual-editor" data-visual-editor contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel" ' + (item.editorMode === 'html' ? 'hidden' : '') + '>' + initialVisual + '</div>'
       + '<textarea class="sm-blog-html-editor" data-html-editor aria-label="Kode HTML artikel" spellcheck="false" ' + (item.editorMode !== 'html' ? 'hidden' : '') + '>' + escapeHtml(initialIsHtml ? initialBody : initialVisual) + '</textarea>'
       + '<textarea name="body" data-blog-body-value hidden required>' + escapeHtml(initialBody || initialVisual) + '</textarea>'
@@ -438,11 +438,11 @@ export function mountBlogPage({ root, user = null } = {}) {
         else if(format==='h2')document.execCommand('formatBlock',false,'h2');
         else if(format==='blockquote')document.execCommand('formatBlock',false,'blockquote');
         else if(format==='ul')document.execCommand('insertUnorderedList',false,null);
-        else if(format==='link'){const url=window.prompt('Masukkan alamat tautan');if(url)document.execCommand('createLink',false,url);}
+        
       } else {
         const tags={bold:['<strong>','</strong>'],italic:['<em>','</em>'],underline:['<u>','</u>'],strikeThrough:['<s>','</s>'],h2:['<h2>','</h2>'],blockquote:['<blockquote>','</blockquote>'],ul:['<ul><li>','</li></ul>']};
         if(tags[format]){const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end)||'Teks';target.setRangeText(tags[format][0]+selected+tags[format][1],start,end,'select');}
-        else if(format==='link'){const url=window.prompt('Masukkan alamat tautan');if(url){const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end)||'Tautan';target.setRangeText('<a href="'+url.replace(/"/g,'&quot;')+'">'+selected+'</a>',start,end,'select');}}
+
       }
       syncBody();refreshFormatState();
     }));
