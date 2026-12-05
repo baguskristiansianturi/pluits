@@ -656,15 +656,6 @@ export function mountBlogPage({ root, user = null } = {}) {
   root.querySelectorAll('[data-blog-status-tab]').forEach(button => button.addEventListener('click', () => { activeTab = button.dataset.blogStatusTab; const title = root.querySelector('[data-blog-list-title]'); if (title) title.textContent = ({published:'Artikel dipublikasikan',draft:'Draf',scheduled:'Artikel terjadwal',private:'Artikel privat',deleted:'Artikel dihapus'})[activeTab]; renderCards(); }));
   root.querySelector('[data-sm-blog-search]')?.addEventListener('input', (event) => { query = event.target.value.trim(); renderCards(); });
   root.addEventListener('click', (event) => {
-    const menuTrigger = event.target.closest('[data-article-menu]');
-    if (menuTrigger) {
-      const popover = menuTrigger.parentElement?.querySelector('[data-article-menu-popover]');
-      const opening = Boolean(popover?.hidden);
-      root.querySelectorAll('[data-article-menu-popover]').forEach(menu => { menu.hidden = true; });
-      root.querySelectorAll('[data-article-menu]').forEach(button => button.setAttribute('aria-expanded','false'));
-      if (popover) { popover.hidden = !opening; menuTrigger.setAttribute('aria-expanded',String(opening)); }
-      return;
-    }
     const edit = event.target.closest('[data-edit-draft]');
     if (edit) { navigateToBlogEditor(edit.dataset.editDraft); return; }
     if (event.target.closest('[data-close-editor]')) { return; }
