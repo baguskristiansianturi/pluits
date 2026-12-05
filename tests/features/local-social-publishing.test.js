@@ -12,7 +12,7 @@ test('Create Post accepts text-only or photo posts and stores them in the shared
   assert.doesNotMatch(dashboard, /name="postImage" accept="image\/\*" required/);
   assert.match(dashboard, /if \(!caption && !image\)/);
   assert.match(dashboard, /pluits:bagus-feed-posts:v1/);
-  assert.match(socialHome, /const renderLocalFeedPosts = \(\) => readLocalPosts\(\)\.map\(localPostCard\)\.join\(''\)/);
+  assert.match(socialHome, /const renderLocalFeedPosts = \(\) => readLocalPosts\(\)\.map\(localPostCard\)\.join\(''\) \+ readPublishedBlogPosts\(\)\.map\(renderPostCard\)\.join\(''\)/);
   assert.match(socialHome, /feedTarget\.innerHTML=renderLocalFeedPosts\(\)\+/);
   assert.match(profile, /pluits:bagus-feed-posts:v1/);
 });
@@ -31,4 +31,14 @@ test('Blog setup, draft saving, publishing and same-browser profile display are 
   assert.match(profile, /pluits:bagus-blog-profile:v1/);
   assert.match(profile, /pluits:bagus-blog-drafts:v1/);
   assert.match(profile, /item\.publishedAt/);
+});
+
+
+test('Home Blog tab filters the combined public feed and published articles join the mixed stream', async () => {
+  const socialHome = await read('../../src/features/social/home/home-page.js');
+  assert.match(socialHome, /BLOG_DRAFTS_KEY = 'pluits:bagus-blog-drafts:v1'/);
+  assert.match(socialHome, /readPublishedBlogPosts/);
+  assert.match(socialHome, /data-content-tab=\"' \+ tab\.id/);
+  assert.doesNotMatch(socialHome, /tab\.id==='blog'\?<a class=\"global-content-tab-link\"/);
+  assert.match(socialHome, /article\?\.publishedAt && !article\.privateAt && !article\.deletedAt && !article\.scheduledAt/);
 });
