@@ -41,8 +41,8 @@ const formatDate = (value) => new Intl.DateTimeFormat('id-ID', { dateStyle:'long
 const makeId = () => 'blog-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
 const renderSafeArticleBody = (value) => {
   const raw = String(value || '');
-  if (!/<\\/?(p|h[1-6]|strong|b|em|i|u|blockquote|ul|ol|li|table|thead|tbody|tr|th|td|a|img|br)\\b/i.test(raw)) {
-    return raw.split(/\\n\\s*\\n/).map(part => '<p>' + escapeHtml(part).replace(/\\n/g,'<br>') + '</p>').join('');
+  if (!/<\/?(p|h[1-6]|strong|b|em|i|u|blockquote|ul|ol|li|table|thead|tbody|tr|th|td|a|img|br)\b/i.test(raw)) {
+    return raw.split(/\n\s*\n/).map(part => '<p>' + escapeHtml(part).replace(/\n/g,'<br>') + '</p>').join('');
   }
   const parsed = new DOMParser().parseFromString(raw, 'text/html');
   const allowed = new Set(['P','H2','H3','H4','STRONG','B','EM','I','U','BLOCKQUOTE','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','A','IMG','BR']);
@@ -52,7 +52,7 @@ const renderSafeArticleBody = (value) => {
         if (!allowed.has(child.tagName)) { child.replaceWith(document.createTextNode(child.textContent || '')); return; }
         [...child.attributes].forEach(attr => {
           const name=attr.name.toLowerCase(), val=attr.value.trim();
-          const safeUrl=/^(https?:|mailto:|data:image\\/(png|jpeg|webp);base64,)/i.test(val);
+          const safeUrl=/^(https?:|mailto:|data:image\/(png|jpeg|webp);base64,)/i.test(val);
           if ((child.tagName==='A' && name==='href' && safeUrl) || (child.tagName==='IMG' && ['src','alt'].includes(name) && (name==='alt'||safeUrl)) || (['TD','TH'].includes(child.tagName)&&['colspan','rowspan'].includes(name))) return;
           child.removeAttribute(attr.name);
         });
