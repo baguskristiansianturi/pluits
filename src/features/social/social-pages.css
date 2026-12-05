@@ -2671,14 +2671,124 @@
  .social-profile-tab-panel[data-profile-panel="blog"] .pl-profile-blog-card .pl-profile-blog-cover{width:100%;max-height:320px;aspect-ratio:16/9;object-fit:cover}
 }
 
-/* PROFILE-OWNER-TOOLS-004 — compact owner-only balance switch. */
-.social-profile-wallet{gap:9px;padding:10px;margin:12px 0 18px}
-.social-profile-wallet-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;border:1px solid var(--pl-color-border);border-radius:12px;background:var(--pl-color-canvas)}
-.social-profile-wallet-switch button{display:flex;min-width:0;min-height:38px;align-items:center;justify-content:center;gap:7px;padding:7px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--pl-color-muted);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
-.social-profile-wallet-switch button>span{display:grid;place-items:center}
-.social-profile-wallet-switch button .ui-icon{width:16px;height:16px}
-.social-profile-wallet-switch button.is-active{border-color:var(--pl-color-border);background:var(--pl-color-surface);color:var(--pl-color-ink);box-shadow:0 1px 3px rgba(20,35,50,.07)}
-.social-profile-wallet-card{min-width:0}
-.social-profile-wallet-card-content{display:grid;gap:12px}
 
-@media(max-width:360px){.social-profile-wallet{padding:9px}.social-profile-wallet-switch button{font-size:11px;gap:5px}}
+/* PROFILE-WALLET-RESPONSIVE-006 — isolated, consistent Coin Fluids / Dompet layout. */
+.social-profile-wallet,
+.social-profile-wallet *{box-sizing:border-box}
+.social-profile-wallet{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+  width:100%;max-width:100%;min-width:0;margin:14px 0 20px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--pl-color-ink);
+  overflow:visible
+}
+.social-profile-wallet-switch{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+  width:100%;min-width:0;padding:4px;border:1px solid var(--pl-color-border);
+  border-radius:11px;background:var(--pl-color-canvas)
+}
+.social-profile-wallet-switch button{
+  display:flex;min-width:0;width:100%;min-height:42px;align-items:center;justify-content:center;
+  gap:7px;padding:8px 10px;border:1px solid transparent;border-radius:8px;
+  background:transparent;color:var(--pl-color-muted);font:inherit;font-size:12px;
+  font-weight:750;line-height:1.25;white-space:normal;overflow-wrap:anywhere;cursor:pointer
+}
+.social-profile-wallet-switch button>span{display:grid;flex:0 0 auto;place-items:center}
+.social-profile-wallet-switch button .ui-icon{width:16px;height:16px}
+.social-profile-wallet-switch button.is-active{
+  border-color:var(--pl-color-border);background:var(--pl-color-surface);
+  color:var(--pl-color-ink);box-shadow:0 1px 3px rgba(20,35,50,.08)
+}
+.social-profile-wallet-switch button:focus-visible{outline:2px solid var(--pl-color-brand);outline-offset:2px}
+.social-profile-wallet-card{
+  display:block;width:100%;max-width:100%;min-width:0;margin:0;padding:0;
+  overflow:hidden;border:1px solid var(--pl-color-border);border-radius:12px;
+  background:var(--pl-color-surface)
+}
+.social-profile-wallet-card-content{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:13px;
+  width:100%;min-width:0;margin:0;padding:14px
+}
+.social-profile-wallet-card-content[hidden]{display:none!important}
+.social-profile-wallet-balance{
+  display:flex;min-width:0;align-items:center;justify-content:space-between;gap:12px;
+  margin:0;padding:16px;border:1px solid var(--pl-color-border);
+  border-radius:10px;background:var(--pl-color-canvas)
+}
+.social-profile-wallet-balance>div{display:grid;min-width:0;gap:5px}
+.social-profile-wallet-eyebrow{font-size:11px;line-height:1.35}
+.social-profile-wallet-balance strong{
+  display:block;max-width:100%;font-size:clamp(25px,7vw,34px);
+  line-height:1.15;letter-spacing:-.035em;font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere
+}
+.social-profile-wallet-balance small{font-size:10px;line-height:1.4}
+.social-profile-wallet-balance-mark{
+  display:grid;width:42px;height:42px;flex:0 0 42px;place-items:center;
+  border:1px solid var(--pl-color-border);border-radius:50%;
+  background:var(--pl-color-surface);color:var(--pl-color-brand)
+}
+.social-profile-wallet-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-width:0}
+.social-profile-wallet-actions button{
+  display:flex;min-width:0;min-height:44px;align-items:center;justify-content:center;
+  gap:7px;padding:9px 10px;border:1px solid var(--pl-color-border);
+  border-radius:9px;background:var(--pl-color-surface);font:inherit;
+  font-size:11px;font-weight:750;line-height:1.25;white-space:normal;cursor:pointer
+}
+.social-profile-wallet-account{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:13px;
+  width:100%;min-width:0;margin:0;padding:14px;border:1px solid var(--pl-color-border);
+  border-radius:10px;background:var(--pl-color-canvas)
+}
+.social-profile-wallet-account-heading{display:flex;min-width:0;align-items:center;gap:9px}
+.social-profile-wallet-account-heading>span:nth-child(2){display:grid;flex:1;min-width:0;gap:3px}
+.social-profile-wallet-account-heading>b{flex:0 0 auto}
+.social-profile-wallet-rupiah{
+  display:block;max-width:100%;margin:0;font-size:clamp(25px,7vw,33px);
+  line-height:1.15;letter-spacing:-.035em;font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere
+}
+.social-profile-wallet-account-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;min-width:0}
+.social-profile-wallet-account-actions button{
+  min-width:0;min-height:48px;padding:7px 4px;font-size:10px;line-height:1.25;
+  overflow-wrap:anywhere
+}
+.social-profile-wallet-history,.social-profile-wallet-history ul,
+.social-profile-wallet-history-item,.social-profile-wallet-history-copy{min-width:0;max-width:100%}
+.social-profile-wallet-history-item{grid-template-columns:32px minmax(0,1fr) minmax(0,auto);gap:8px!important}
+.social-profile-wallet-history-copy small{overflow-wrap:anywhere}
+.social-profile-wallet-history-item>b{max-width:100%;overflow-wrap:anywhere}
+.social-profile-wallet-disclaimer,.social-profile-wallet-account-note{
+  margin:0;color:var(--pl-color-muted);font-size:10px;line-height:1.55
+}
+.social-profile-wallet-dialog{box-sizing:border-box;padding:12px}
+.social-profile-wallet-dialog-panel{
+  box-sizing:border-box;width:min(100%,480px);max-width:100%;min-width:0;
+  max-height:min(88dvh,720px);padding:clamp(14px,4vw,20px);
+  overflow-x:hidden;overflow-y:auto
+}
+.social-profile-wallet-dialog-panel>*{min-width:0;max-width:100%}
+.social-profile-wallet-package-list,.social-profile-wallet-payment-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0
+}
+.social-profile-wallet-package,.social-profile-wallet-payment-method{min-width:0;max-width:100%}
+.social-profile-wallet-payment-method>span:nth-child(2){min-width:0}
+.social-profile-wallet-payment-method>span:nth-child(2) strong{white-space:normal;overflow-wrap:anywhere}
+.social-profile-wallet-custom-amount,.social-profile-wallet-custom-amount>div{min-width:0;max-width:100%}
+.social-profile-wallet-custom-amount input{box-sizing:border-box;min-width:0}
+@media(max-width:420px){
+  .social-profile-wallet{gap:10px}
+  .social-profile-wallet-card-content,.social-profile-wallet-account{padding:12px}
+  .social-profile-wallet-balance{padding:13px}
+  .social-profile-wallet-switch button{min-height:40px;font-size:11px}
+}
+@media(max-width:340px){
+  .social-profile-wallet-switch button{gap:5px;padding:7px 5px;font-size:10px}
+  .social-profile-wallet-card-content,.social-profile-wallet-account{padding:10px}
+  .social-profile-wallet-balance-mark{width:34px;height:34px;flex-basis:34px}
+  .social-profile-wallet-account-actions{gap:5px}
+  .social-profile-wallet-account-actions button{font-size:9px}
+  .social-profile-wallet-history-item{grid-template-columns:28px minmax(0,1fr) auto;gap:6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .social-profile-wallet *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
