@@ -161,32 +161,31 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
   const pageShell=root.querySelector('.global-home-page');
   const pageHeader=root.querySelector('[data-global-header]');
   const contentTabsNav=root.querySelector('[data-content-tabs]');
-  const socialArea=root.querySelector('.global-social-area');
-  let stickyHandoffFrame=0;
-  const updateStickyHandoff=()=>{
-    if(stickyHandoffFrame)return;
-    stickyHandoffFrame=window.requestAnimationFrame(()=>{
-      stickyHandoffFrame=0;
-      if(!pageShell||!pageHeader||!contentTabsNav||!socialArea)return;
-      if(!window.matchMedia('(max-width: 767px)').matches){
-        pageShell.classList.remove('has-content-tabs-pinned');
-        return;
-      }
-      const headerHeight=pageHeader.getBoundingClientRect().height;
-      const tabsRect=contentTabsNav.getBoundingClientRect();
-      const areaBottom=socialArea.getBoundingClientRect().bottom;
-      const bottomChromeSpace=parseFloat(getComputedStyle(pageShell).paddingBottom)||0;
-      const contentStillExtendsBelowViewport=areaBottom>window.innerHeight-bottomChromeSpace;
-      const tabsOwnStickyLayer=tabsRect.top<=headerHeight+1&&contentStillExtendsBelowViewport;
-      pageShell.classList.toggle('has-content-tabs-pinned',tabsOwnStickyLayer);
-    });
+  const stickySentinel=document.createElement('span');
+  stickySentinel.className='global-content-tabs-sentinel';
+  stickySentinel.setAttribute('aria-hidden','true');
+  contentTabsNav?.parentNode?.insertBefore(stickySentinel,contentTabsNav);
+  let stickyObserver=null;
+  const setupStickyHandoff=()=>{
+    stickyObserver?.disconnect();
+    stickyObserver=null;
+    if(!pageShell||!pageHeader||!contentTabsNav)return;
+    if(!window.matchMedia('(max-width: 767px)').matches){
+      pageShell.classList.remove('has-content-tabs-pinned');
+      return;
+    }
+    if(!('IntersectionObserver' in window))return;
+    const headerHeight=Math.ceil(pageHeader.getBoundingClientRect().height);
+    stickyObserver=new IntersectionObserver(([entry])=>{
+      pageShell.classList.toggle('has-content-tabs-pinned',!entry.isIntersecting);
+    },{root:null,rootMargin:'-'+headerHeight+'px 0px 0px 0px',threshold:0});
+    stickyObserver.observe(stickySentinel);
   };
-  window.addEventListener('scroll',updateStickyHandoff,{passive:true});
-  window.addEventListener('resize',updateStickyHandoff);
-  updateStickyHandoff();
+  window.addEventListener('resize',setupStickyHandoff);
+  setupStickyHandoff();
   loadFeed();
   const refreshPublishedContent = event => { if (event.key === null || event.key === LOCAL_POSTS_KEY || event.key === BLOG_DRAFTS_KEY || event.key === BLOG_PROFILE_KEY) loadFeed(); };
   window.addEventListener('storage', refreshPublishedContent);
   root.querySelector('[data-feed-refresh]')?.addEventListener('click',async()=>{const refresh=root.querySelector('[data-feed-refresh]');if(refresh?.classList.contains('is-refreshing'))return;refresh?.classList.add('is-refreshing');refresh?.setAttribute('aria-busy','true');try{await loadFeed();}finally{refresh?.classList.remove('is-refreshing');refresh?.removeAttribute('aria-busy');}});
-  return ()=>{controller.abort();observer?.disconnect();window.removeEventListener('storage',refreshPublishedContent);window.removeEventListener('scroll',updateStickyHandoff);window.removeEventListener('resize',updateStickyHandoff);if(stickyHandoffFrame)window.cancelAnimationFrame(stickyHandoffFrame);pageShell?.classList.remove('has-content-tabs-pinned');unmountSocialPostInteractions();document.body.classList.remove('global-search-open');};
+  return ()=>{controller.abort();stickyObserver?.disconnect();window.removeEventListener('storage',refreshPublishedContent);window.removeEventListener('resize',setupStickyHandoff);stickySentinel.remove();pageShell?.classList.remove('has-content-tabs-pinned');unmountSocialPostInteractions();document.body.classList.remove('global-search-open');};
 }
