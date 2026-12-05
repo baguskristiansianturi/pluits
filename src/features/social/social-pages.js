@@ -123,7 +123,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   +'<section class="social-profile-tab-panel is-active" role="tabpanel" id="profile-panel-feed" aria-labelledby="profile-tab-feed" data-profile-panel="feed">'+(guestPreview?emptyPanel('Belum ada postingan','Postingan publik profil akan tampil di sini setelah konten tersedia.'):emptyPanel('Memuat postingan Anda','Profil sedang mengambil Feed dari server PLUITS.',true))+'</section>'
   +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-reels" aria-labelledby="profile-tab-reels" data-profile-panel="reels" hidden>'+emptyPanel('Belum ada Reel','Reel yang Anda publikasikan akan tampil di sini.')+'</section>'
   +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-trips" aria-labelledby="profile-tab-trips" data-profile-panel="trips" hidden>'+emptyPanel('Belum ada Trip','Postingan perjalanan yang Anda publikasikan akan tampil di sini.')+'</section>'
-  +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-blog" aria-labelledby="profile-tab-blog" data-profile-panel="blog" hidden>'+localBlogPanel+'</section>'
+  +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-blog" aria-labelledby="profile-tab-blog" data-profile-panel="blog" hidden>'+(localBlogPanel||emptyPanel('Belum ada artikel','Artikel yang sudah dipublikasikan akan tampil di sini.'))+'</section>'
   +businessPanels()
   +'</section>';
  root.innerHTML='<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content social-shell social-profile-shell">'+renderPageHeader({brandHref:routeHref('home'),label:'PLUITS — Profil',rightContent:'<div class="social-header-tools"><span>'+(profileSetupMode?'Profil Saya':'Profil')+'</span><a href="'+routeHref('settings')+'">Pengaturan</a></div>',className:'social-header'})+'<main class="pl-page-main social-main">'+profileContent+'</main>'+bottomNav('profile')+'</div>';
@@ -191,10 +191,11 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   });
  };
  const postKind=(post)=>{
-  const raw=String(post?.content_type||post?.post_type||post?.type||post?.media_type||post?.mediaType||'').toLowerCase().replace(/[ _-]+/g,'');
-  if(post?.is_blog===true||['blog','article','blogpost'].includes(raw))return 'blog';
-  if(post?.is_trip===true||['trip','travel','travelpost'].includes(raw))return 'trips';
-  if(post?.is_reel===true||['reel','reels','shortvideo'].includes(raw))return 'reels';
+  const kinds=[post?.content_type,post?.post_type,post?.type,post?.media_type,post?.mediaType,post?.format]
+   .filter(Boolean).map(value=>String(value).toLowerCase().replace(/[ _-]+/g,''));
+  if(post?.is_blog===true||kinds.some(kind=>['blog','article','blogpost'].includes(kind)))return 'blog';
+  if(post?.is_trip===true||kinds.some(kind=>['trip','trips','travel','travelpost'].includes(kind)))return 'trips';
+  if(post?.is_reel===true||kinds.some(kind=>['reel','reels','shortvideo'].includes(kind)))return 'reels';
   return 'feed';
  };
  const renderProfileGrid=(panel,posts,kind,emptyTitle,emptyDescription)=>{
