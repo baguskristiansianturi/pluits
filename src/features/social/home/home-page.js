@@ -36,6 +36,7 @@ const readPublishedBlogPosts = () => {
       membershipMark:'',
       premium:false,
       time:'',
+      feedPostedAt:article.feedPostedAt || article.publishedAt,
       publishedAt:article.publishedAt,
       blogCategory:article.category || 'BLOG',
       blogTitle:article.title || 'Artikel Blog',
