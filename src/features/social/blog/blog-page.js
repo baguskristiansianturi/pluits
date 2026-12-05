@@ -221,6 +221,20 @@ export function mountBlogPage({ root, user = null } = {}) {
     }
     const profile = blogProfile || { name: 'Blog PLUITS' };
     const owner = readBlogOwner(user);
+    if (ownerPreview) {
+      return mountBlogTemplate({
+        root,
+        templateId: templateIdFor(profile),
+        blogProfile: profile,
+        published: [article],
+        author: owner.name,
+        authorUsername: owner.username,
+        escapeHtml,
+        formatDate,
+        routeHref,
+        renderArticleBody: renderSafeArticleBody
+      });
+    }
     const articleAuthor = escapeHtml(owner.name);
     const articleUsername = escapeHtml(owner.username);
     const publicationName = escapeHtml(profile.name || 'Blog PLUITS');
@@ -373,12 +387,16 @@ export function mountBlogPage({ root, user = null } = {}) {
               ? '<button type="button" data-publish-now="' + escapeHtml(article.id) + '">Publikasikan</button><button type="button" data-make-private="' + escapeHtml(article.id) + '">Simpan sebagai privat</button>'
               : '<button type="button" data-publish-now="' + escapeHtml(article.id) + '">Terbitkan sekarang</button>')
           + (status === 'deleted' ? '' : '<button type="button" data-edit-draft="' + escapeHtml(article.id) + '">Edit</button>');
-      const image = article.coverImage
+      const articleHref = status === 'deleted' ? '' : routeHref('blog') + '?article=' + encodeURIComponent(article.id) + '&owner=1';
+      const imageContent = article.coverImage
         ? '<div class="sm-blog-card-art sm-blog-card-art--uploaded"><img src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title || 'Sampul artikel') + '"><span class="sm-blog-card-category">' + escapeHtml(article.category || 'Artikel') + '</span></div>'
         : '<div class="sm-blog-card-art sm-blog-card-art--journal"><span class="sm-blog-card-category">' + escapeHtml(article.category || 'Artikel') + '</span></div>';
-      return '<article class="sm-blog-card sm-blog-card--' + status + ' sm-blog-card--template-' + templateIdFor(blogProfile).toLowerCase() + '" ' + (status === 'draft' || status === 'private' ? 'data-open-owner-article="' + escapeHtml(article.id) + '"' : '') + '>' + image
+      const image = articleHref ? '<a class="sm-blog-card-open sm-blog-card-open--image" href="' + articleHref + '">' + imageContent + '</a>' : imageContent;
+      const title = escapeHtml(article.title || 'Tulisan tanpa judul');
+      const titleContent = articleHref ? '<a class="sm-blog-card-open sm-blog-card-title-link" href="' + articleHref + '"><h2>' + title + '</h2></a>' : '<h2>' + title + '</h2>';
+      return '<article class="sm-blog-card sm-blog-card--' + status + ' sm-blog-card--template-' + templateIdFor(blogProfile).toLowerCase() + '">' + image
         + '<div class="sm-blog-card-copy"><div class="sm-blog-card-title-row">'
-        + '<h2>' + escapeHtml(article.title || 'Tulisan tanpa judul') + '</h2>'
+        + titleContent
         + '<div class="sm-blog-card-menu"><button type="button" class="sm-blog-card-menu-trigger" data-article-menu aria-label="Opsi artikel" aria-expanded="false">⋮</button><div class="sm-blog-card-menu-popover" data-article-menu-popover hidden>' + menuActions + '</div></div></div><p>' + escapeHtml(article.excerpt || 'Belum ada ringkasan.') + '</p>'
         + '<div class="sm-blog-card-details"><span>' + escapeHtml(dateMeta) + '</span>' + (status === 'deleted' ? '<span>' + trashDaysLeft + ' hari tersisa</span>' : status === 'scheduled' ? '<span>Waktu terbit terjadwal</span>' : '') + '<button type="button" class="sm-blog-card-trash" ' + (status === 'deleted' ? 'data-delete-forever="' + escapeHtml(article.id) + '" aria-label="Hapus permanen"' : 'data-trash-article="' + escapeHtml(article.id) + '" aria-label="Pindahkan ke tempat sampah"') + ' title="' + (status === 'deleted' ? 'Hapus permanen' : 'Pindahkan ke tempat sampah') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sm-trash-lid" d="M3 6h18M9 6V4h6v2M5 6l1 15h12l1-15"/></svg></button></div></div></article>';
     };
@@ -399,6 +417,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     editingId = article?.id || null;
     const item = article || { title:'', category:'', excerpt:'', body:'', metaDescription:'', slug:'', location:'', editorMode:'visual' };
     root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-editor-screen">'
+      + renderPageHeader({ brandHref: routeHref('social'), label: 'PLUITS Blog', rightContent: '', className: 'sm-blog-header' })
       + '<main class="pl-page-main sm-blog-main sm-blog-editor-screen-main"><div class="sm-blog-editor-topbar"><button type="button" class="sm-blog-back" data-close-editor><span aria-hidden="true">←</span><span>Kembali ke dashboard Blog</span></button></div><div class="sm-blog-editor-screen-content" data-sm-blog-editor></div></main></div>';
     const editor = root.querySelector('[data-sm-blog-editor]');
     if (!editor) return;
@@ -468,7 +487,7 @@ export function mountBlogPage({ root, user = null } = {}) {
         }
       });
     };
-    editor.querySelectorAll('[data-close-editor]').forEach(button => button.addEventListener('click', requestEditorExit));
+    root.querySelectorAll('[data-close-editor]').forEach(button => button.addEventListener('click', requestEditorExit));
     const visual = form.querySelector('[data-visual-editor]');
     const source = form.querySelector('[data-html-editor]');
     const bodyField = form.querySelector('[data-blog-body-value]');
@@ -669,8 +688,6 @@ export function mountBlogPage({ root, user = null } = {}) {
   root.addEventListener('click', (event) => {
     const edit = event.target.closest('[data-edit-draft]');
     if (edit) { navigateToBlogEditor(edit.dataset.editDraft); return; }
-    const openOwnerArticle = event.target.closest('[data-open-owner-article]');
-    if (openOwnerArticle && !event.target.closest('button,a,[data-article-menu]')) { window.location.href = routeHref('blog') + '?article=' + encodeURIComponent(openOwnerArticle.dataset.openOwnerArticle) + '&owner=1'; return; }
     if (event.target.closest('[data-close-editor]')) { return; }
     if (event.target.closest('[data-schedule-article]')) {
       const form=root.querySelector('[data-blog-editor-form]'); if(!form)return;
