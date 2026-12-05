@@ -121,3 +121,17 @@ test('Blog articles retain the approved shared Blog card composition and account
   assert.match(card, /const blog=post\.type==='blog'/);
   assert.doesNotMatch(card, /pl-post-blog-publication/);
 });
+
+test('Blog dashboard opens articles only from the cover and title, preserves menu controls, and uses the selected template for owner reading', async () => {
+  const blog = await readFile(new URL('../../src/features/social/blog/blog-page.js', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../../src/features/social/blog/blog-page.css', import.meta.url), 'utf8');
+  assert.match(blog, /sm-blog-card-open--image/);
+  assert.match(blog, /sm-blog-card-title-link/);
+  assert.match(blog, /const articleHref = status === 'deleted' \? '' : routeHref\('blog'\)/);
+  assert.doesNotMatch(blog, /data-open-owner-article/);
+  assert.match(blog, /if \(ownerPreview\)\s*\{\s*return mountBlogTemplate\(/);
+  assert.match(blog, /templateId: templateIdFor\(profile\)/);
+  assert.match(blog, /root\.querySelectorAll\('\[data-close-editor\]'\)\.forEach/);
+  assert.match(blog, /renderPageHeader\(\{ brandHref: routeHref\('social'\), label: 'PLUITS Blog'/);
+  assert.match(styles, /\.sm-blog-card-title-link/);
+});
