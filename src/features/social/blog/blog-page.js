@@ -315,13 +315,33 @@ export function mountBlogPage({ root, user = null } = {}) {
     const card = article => {
       const status = statusOf(article);
       const trashDaysLeft = status === 'deleted' ? Math.max(0, 30 - Math.floor((Date.now() - new Date(article.deletedAt).getTime()) / 86400000)) : null;
-      const publishedMeta = article.publishedAt ? 'Dipublikasikan: ' + formatDate(article.publishedAt) : 'Belum dipublikasikan';
-      const editedMeta = 'Terakhir diedit: ' + formatDate(article.updatedAt || article.createdAt);
-      const editCount = Number.isFinite(Number(article.editCount)) ? Number(article.editCount) : 0;
-      const actions = status === 'deleted'
-        ? '<button type="button" class="sm-blog-edit-action" data-restore-article="' + escapeHtml(article.id) + '">Pulihkan</button><button type="button" class="sm-blog-edit-action" data-delete-forever="' + escapeHtml(article.id) + '">Hapus permanen</button>'
-        : '<div class="sm-blog-card-menu"><button type="button" class="sm-blog-card-menu-trigger" data-article-menu aria-label="Opsi artikel" aria-expanded="false">⋯</button><div class="sm-blog-card-menu-popover" data-article-menu-popover hidden><button type="button" data-edit-draft="' + escapeHtml(article.id) + '">Edit</button>' + (status === 'draft' || status === 'scheduled' ? '<button type="button" data-publish-now="' + escapeHtml(article.id) + '">' + (status === 'scheduled' ? 'Terbitkan sekarang' : 'Publikasikan') + '</button>' : '') + (status === 'published' ? '<button type="button" data-make-draft="' + escapeHtml(article.id) + '">Simpan sebagai draf</button>' : '') + '<button type="button" data-trash-article="' + escapeHtml(article.id) + '" class="is-danger">Hapus</button></div></div>';
-      return '<article class="sm-blog-card sm-blog-card--' + status + ' sm-blog-card--template-' + templateIdFor(blogProfile).toLowerCase() + '">' + (article.coverImage ? '<div class="sm-blog-card-art sm-blog-card-art--uploaded"><img src="' + article.coverImage + '" alt="' + escapeHtml(article.title) + '"></div>' : '<div class="sm-blog-card-art sm-blog-card-art--journal"><span>' + escapeHtml(article.category || 'Blog') + '</span></div>') + '<div class="sm-blog-card-copy"><div class="sm-blog-card-meta"><span>' + escapeHtml(article.category || 'Tanpa subkategori') + '</span><span>' + labels[status] + '</span></div><h2>' + escapeHtml(article.title || 'Tulisan tanpa judul') + '</h2><p>' + escapeHtml(article.excerpt || 'Belum ada ringkasan.') + '</p><div class="sm-blog-card-details"><span>' + escapeHtml(publishedMeta) + '</span><span>' + escapeHtml(editedMeta) + '</span><span>Diedit ' + editCount + ' kali</span>' + (status === 'scheduled' ? '<span>Jadwal terbit: ' + escapeHtml(formatDate(article.scheduledAt)) + '</span>' : '') + (status === 'deleted' ? '<span>Dihapus: ' + escapeHtml(formatDate(article.deletedAt)) + ' · ' + trashDaysLeft + ' hari tersisa</span>' : '') + '</div><div class="sm-blog-card-byline"><span>' + escapeHtml(AUTHOR) + '</span></div><div class="sm-blog-card-actions">' + actions + '</div></div></article>';
+      const dateMeta = status === 'deleted'
+        ? 'Dihapus ' + formatDate(article.deletedAt)
+        : status === 'scheduled'
+          ? 'Dijadwalkan ' + formatDate(article.scheduledAt)
+          : status === 'published'
+            ? 'Dipublikasikan ' + formatDate(article.publishedAt)
+            : status === 'private'
+              ? 'Disimpan privat ' + formatDate(article.privateAt)
+              : 'Disimpan ' + formatDate(article.updatedAt || article.createdAt);
+      const menuActions = status === 'deleted'
+        ? '<button type="button" data-restore-article="' + escapeHtml(article.id) + '">Pulihkan ke draf</button><button type="button" data-delete-forever="' + escapeHtml(article.id) + '" class="is-danger">Hapus permanen</button>'
+        : (status === 'published'
+          ? '<button type="button" data-make-private="' + escapeHtml(article.id) + '">Jadikan privat</button><button type="button" data-make-draft="' + escapeHtml(article.id) + '">Simpan sebagai draf</button>'
+          : status === 'private'
+            ? '<button type="button" data-make-public="' + escapeHtml(article.id) + '">Publikasikan</button><button type="button" data-make-draft="' + escapeHtml(article.id) + '">Simpan sebagai draf</button>'
+            : status === 'draft'
+              ? '<button type="button" data-publish-now="' + escapeHtml(article.id) + '">Publikasikan</button><button type="button" data-make-private="' + escapeHtml(article.id) + '">Simpan sebagai privat</button>'
+              : '<button type="button" data-publish-now="' + escapeHtml(article.id) + '">Terbitkan sekarang</button>')
+          + '<button type="button" data-edit-draft="' + escapeHtml(article.id) + '">Edit</button><button type="button" data-trash-article="' + escapeHtml(article.id) + '" class="is-danger">Hapus</button>';
+      const image = article.coverImage
+        ? '<div class="sm-blog-card-art sm-blog-card-art--uploaded"><img src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title || 'Sampul artikel') + '"></div>'
+        : '<div class="sm-blog-card-art sm-blog-card-art--journal"><span>' + escapeHtml(article.category || 'Blog') + '</span></div>';
+      return '<article class="sm-blog-card sm-blog-card--' + status + ' sm-blog-card--template-' + templateIdFor(blogProfile).toLowerCase() + '">' + image
+        + '<div class="sm-blog-card-copy"><div class="sm-blog-card-topline"><div class="sm-blog-card-meta"><span>' + escapeHtml(article.category || 'Artikel') + '</span><span>' + labels[status] + '</span></div>'
+        + '<div class="sm-blog-card-menu"><button type="button" class="sm-blog-card-menu-trigger" data-article-menu aria-label="Opsi artikel" aria-expanded="false">⋯</button><div class="sm-blog-card-menu-popover" data-article-menu-popover hidden>' + menuActions + '</div></div></div>'
+        + '<h2>' + escapeHtml(article.title || 'Tulisan tanpa judul') + '</h2><p>' + escapeHtml(article.excerpt || 'Belum ada ringkasan.') + '</p>'
+        + '<div class="sm-blog-card-details"><span>' + escapeHtml(dateMeta) + '</span>' + (status === 'deleted' ? '<span>' + trashDaysLeft + ' hari tersisa untuk memulihkan</span>' : status === 'scheduled' ? '<span>Waktu terbit yang dijadwalkan</span>' : '') + '</div></div></article>';
     };
     const list = root.querySelector('[data-sm-blog-article-list]');
     if (list) list.innerHTML = (activeTab === 'deleted' ? '<div class="sm-blog-trash-notice" role="note">' + renderIcon('info') + '<p>Artikel di folder Dihapus disimpan selama <strong>30 hari</strong> sejak tanggal dihapus. Setelah itu, artikel akan dihapus permanen secara otomatis dan tidak dapat dipulihkan. Anda masih bisa memulihkannya sebelum batas waktu tersebut.</p></div>' : '') + (filtered.length ? filtered.map(card).join('') : '<div class="sm-blog-empty" role="status"><strong>' + (activeTab === 'published' ? 'Belum ada artikel yang dipublikasikan.' : activeTab === 'draft' ? 'Belum ada draf.' : activeTab === 'scheduled' ? 'Belum ada artikel terjadwal.' : activeTab === 'private' ? 'Belum ada artikel privat.' : 'Tempat sampah masih kosong.') + '</strong><p>' + (activeTab === 'published' ? 'Artikel yang diterbitkan akan tampil di sini.' : activeTab === 'draft' ? 'Tulisan yang disimpan sebagai draf akan tampil di sini.' : activeTab === 'scheduled' ? 'Artikel dengan waktu terbit mendatang akan tampil di sini.' : activeTab === 'private' ? 'Artikel privat hanya terlihat di dashboard pemilik.' : 'Artikel yang Anda hapus akan muncul di sini selama 30 hari. Setelah itu, artikel terhapus permanen secara otomatis.') + '</p></div>');
