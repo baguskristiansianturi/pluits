@@ -126,7 +126,43 @@ const compressBlogImage = (file) => new Promise((resolve, reject) => {
 export function mountBlogPage({ root, user = null } = {}) {
   if (!root) return () => {};
   let blogProfile = readBlogProfile();
-  if (blogProfile && new URLSearchParams(window.location.search).get('preview') === '1') {
+  const routeQuery = new URLSearchParams(window.location.search);
+  const requestedArticleId = routeQuery.get('article');
+  if (requestedArticleId) {
+    const article = readDrafts().find(item => String(item?.id || '') === requestedArticleId && item.publishedAt && !item.privateAt && !item.deletedAt && !item.scheduledAt);
+    if (!article) {
+      root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-article-page"><main class="pl-page-main sm-blog-article-main"><a class="sm-blog-article-back" href="' + routeHref('blog') + '?preview=1">← Kembali ke Blog</a><section class="sm-blog-article-not-found"><h1>Artikel tidak ditemukan</h1><p>Artikel ini mungkin sudah tidak dipublikasikan atau tautannya sudah tidak berlaku.</p><a href="' + routeHref('profile') + '">Kembali ke profil</a></section></main></div>';
+      return () => {};
+    }
+    const profile = blogProfile || { name: AUTHOR, username: 'baguskristian', name: AUTHOR };
+    const articleAuthor = escapeHtml(profile.name || AUTHOR);
+    const articleUsername = escapeHtml(profile.username || 'baguskristian');
+    const paragraphs = String(article.body || article.content || article.excerpt || '')
+      .split(/\\n\\s*\\n/)
+      .map(part => part.trim())
+      .filter(Boolean)
+      .map(part => {
+        const safePart = escapeHtml(part).replace(/\\n/g, '<br>');
+        const isHeading = part.length <= 82 && !/[.!?…:]$/.test(part) && !/[\\n]/.test(part);
+        return isHeading ? '<h2>' + safePart + '</h2>' : '<p>' + safePart + '</p>';
+      }).join('');
+    const publishedDate = article.publishedAt ? formatDate(article.publishedAt) : '';
+    const cover = article.coverImage ? '<img class="sm-blog-article-cover" src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title || 'Sampul artikel') + '">' : '';
+    root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-article-page">'
+      + renderPageHeader({ brandHref: routeHref('home'), label: 'PLUITS · Artikel', rightContent: '<a class="sm-blog-article-account-link" href="' + routeHref('blog') + '?preview=1">Blog @' + articleUsername + '</a>', className: 'sm-blog-header' })
+      + '<main class="pl-page-main sm-blog-article-main"><a class="sm-blog-article-back" href="' + routeHref('blog') + '?preview=1">← Semua artikel Blog</a>'
+      + '<article class="sm-blog-article"><header class="sm-blog-article-heading"><span class="sm-blog-article-category">' + escapeHtml(article.category || 'BLOG') + '</span><h1>' + escapeHtml(article.title || 'Artikel Blog') + '</h1><p class="sm-blog-article-excerpt">' + escapeHtml(article.excerpt || '') + '</p><div class="sm-blog-article-byline"><span class="sm-blog-article-avatar">' + articleAuthor.slice(0,1) + '</span><span><strong>' + articleAuthor + '</strong><small>@' + articleUsername + (publishedDate ? ' · ' + escapeHtml(publishedDate) : '') + '</small></span></div></header>'
+      + cover + '<div class="sm-blog-article-body">' + paragraphs + '</div>'
+      + '<footer class="sm-blog-article-footer"><a href="' + routeHref('blog') + '?preview=1">Kunjungi Blog ' + articleAuthor + ' →</a><a href="' + routeHref('profile') + '?tab=blog">Lihat profil penulis</a></footer></article></main></div>';
+    const shareButton = root.querySelector('[data-blog-article-share]');
+    shareButton?.addEventListener('click', () => {
+      const shareData = { title: article.title || 'Artikel PLUITS', text: article.excerpt || '', url: window.location.href };
+      if (navigator.share) navigator.share(shareData).catch(() => {});
+      else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(window.location.href).catch(() => {});
+    });
+    return () => {};
+  }
+  if (blogProfile && routeQuery.get('preview') === '1') {
     const renderPublicBlog = () => {
       const currentProfile = readBlogProfile() || blogProfile;
       const published = readDrafts().filter(article => Boolean(article.publishedAt) && !article.privateAt && !article.deletedAt && !article.scheduledAt).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)));
