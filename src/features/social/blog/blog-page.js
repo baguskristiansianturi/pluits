@@ -54,7 +54,7 @@ function openBlogTemplateLibrary(root, { onChoose, selected = BLOG_TEMPLATE } = 
     + '<header><div><span class="sm-blog-eyebrow">PUSTAKA TEMPLATE</span><h2>Pilih tampilan Blog</h2><p>Kenali tampilan blog sebelum menggunakannya.</p></div><button type="button" data-template-close aria-label="Tutup">×</button></header>'
     + '<div class="sm-blog-template-option"><div><strong>Personal Natural</strong><span>Tampilan blog personal yang hangat dan editorial</span></div><button type="button" data-template-preview>Preview</button></div>'
     + '<div class="sm-blog-template-preview" data-template-preview-stage hidden>'
-    + '<div class="sm-blog-template-preview-toolbar"><span>Preview</span><button type="button" data-template-back>‹ Semua template</button></div>'
+    + '<div class="sm-blog-template-preview-toolbar"><button type="button" data-template-back aria-label="Kembali ke pustaka">‹</button><strong>Preview</strong><span></span></div>'
     + '<div class="sm-blog-phone-wrap"><div class="sm-blog-phone" aria-label="Preview blog dalam iPhone">'
     + '<div class="sm-blog-phone-status"><span>9:41</span><span class="sm-blog-phone-status-icons"><i></i><i></i><b></b></span></div>'
     + '<div class="sm-blog-phone-screen" data-phone-scroll><div class="sm-blog-phone-content" data-template-preview-content></div></div>'
@@ -68,6 +68,8 @@ function openBlogTemplateLibrary(root, { onChoose, selected = BLOG_TEMPLATE } = 
   overlay.addEventListener('click', event => {
     if (event.target === overlay || event.target.closest('[data-template-close]')) { close(); return; }
     if (event.target.closest('[data-template-preview]')) {
+      overlay.classList.add('is-template-preview');
+      overlay.querySelector('header').hidden = true;
       overlay.querySelector('.sm-blog-template-option').hidden = true;
       stage.hidden = false;
       unmountPreview = mountBlogTemplate({
@@ -86,6 +88,8 @@ function openBlogTemplateLibrary(root, { onChoose, selected = BLOG_TEMPLATE } = 
       if (typeof unmountPreview === 'function') unmountPreview();
       unmountPreview = null;
       stage.hidden = true;
+      overlay.classList.remove('is-template-preview');
+      overlay.querySelector('header').hidden = false;
       overlay.querySelector('.sm-blog-template-option').hidden = false;
       return;
     }
