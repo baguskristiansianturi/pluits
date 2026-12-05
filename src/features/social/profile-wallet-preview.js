@@ -53,7 +53,7 @@ export function renderProfileWalletPreview() {
         <button type="button" class="is-active" data-coin-card-toggle aria-label="Koin PLUITS · Coin Fluids" aria-expanded="true" aria-controls="wallet-coin-content"><span>${renderIcon('sparkles')}</span><strong>Coin Fluids</strong></button>
         <button type="button" data-wallet-card-toggle aria-label="Dompet PLUITS" aria-expanded="false" aria-controls="wallet-rupiah-content"><span>${renderIcon('wallet')}</span><strong>Dompet</strong></button>
       </div>
-      <section class="social-profile-wallet-card is-expanded" data-coin-card>
+      <section class="social-profile-wallet-card" aria-label="Saldo PLUITS">
         <div class="social-profile-wallet-card-content" id="wallet-coin-content" data-coin-content>
           <div class="social-profile-wallet-balance">
             <div><span class="social-profile-wallet-eyebrow">Saldo Koin</span><strong data-wallet-balance>0</strong><small>1 Koin = Rp1.000</small></div>
@@ -75,8 +75,6 @@ export function renderProfileWalletPreview() {
           </div>
           <p class="social-profile-wallet-disclaimer">Pratinjau front-end. Top Up hanya simulasi; belum ada pembayaran atau saldo produksi.</p>
         </div>
-      </section>
-      <section class="social-profile-wallet-card" data-wallet-card>
         <div class="social-profile-wallet-card-content" id="wallet-rupiah-content" data-wallet-content hidden>
           <div class="social-profile-wallet-account">
             <div class="social-profile-wallet-account-heading"><span class="social-profile-wallet-locked-icon" aria-hidden="true">${renderIcon('wallet')}</span><span><strong>Saldo Rupiah</strong><small>Dompet digital PLUITS</small></span><b>AKTIF</b></div>
@@ -151,8 +149,6 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
   const walletAccountFeedback = wallet.querySelector('[data-wallet-account-feedback]');
   const coinContent = wallet.querySelector('[data-coin-content]');
   const walletContent = wallet.querySelector('[data-wallet-content]');
-  const coinCard = wallet.querySelector('[data-coin-card]');
-  const walletCard = wallet.querySelector('[data-wallet-card]');
   let coinStatusFilter = 'all', coinKindFilter = 'all', walletStatusFilter = 'all', walletKindFilter = 'all';
   let selectedAmount = 50;
   const customAmountInput = wallet.querySelector('[data-wallet-custom-amount]');
@@ -189,8 +185,6 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     const coinOpen = which === 'coin';
     coinContent.hidden = !coinOpen;
     walletContent.hidden = coinOpen;
-    coinCard.classList.toggle('is-expanded', coinOpen);
-    walletCard.classList.toggle('is-expanded', !coinOpen);
     wallet.querySelector('[data-coin-card-toggle]').setAttribute('aria-expanded', String(coinOpen));
     wallet.querySelector('[data-wallet-card-toggle]').setAttribute('aria-expanded', String(!coinOpen));
     wallet.querySelector('[data-coin-card-toggle]').classList.toggle('is-active', coinOpen);
