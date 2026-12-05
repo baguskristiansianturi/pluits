@@ -5,6 +5,23 @@ import { getVideoContentKind, isReelPost, renderVideoMedia, mountReelPlayback } 
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
 
+export function formatRelativePostTime(value, now = Date.now()) {
+  const timestamp = new Date(value).getTime();
+  if (!Number.isFinite(timestamp)) return '';
+  const seconds = Math.max(0, Math.floor((now - timestamp) / 1000));
+  if (seconds < 60) return 'Baru saja';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return minutes + ' menit lalu';
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours + ' jam lalu';
+  const days = Math.floor(hours / 24);
+  if (days < 30) return days + ' hari lalu';
+  const months = Math.floor(days / 30);
+  if (months < 12) return months + ' bulan lalu';
+  const years = Math.floor(days / 365);
+  return years + ' tahun lalu';
+}
+
 export const demoFeedPosts = [
   {
     id:'demo-post-alya',authorName:'Alya Prameswari',username:'alya.prameswari',avatar:'photo-1534528741775-53994a69daeb',
@@ -195,10 +212,10 @@ function renderMedia(post) {
 }
 export function renderSocialPostCard(post) {
   if (!post.isDemo) {
-    return '<article class="global-post-card"><header class="global-post-author"><span class="global-post-avatar">' + escapeHtml((post.authorName || 'P').slice(0,1)) + '</span><span class="global-post-author-copy"><strong>' + escapeHtml(post.authorName || 'Pengguna PLUITS') + '</strong><small>@' + escapeHtml(post.username || 'pengguna') + ' · ' + escapeHtml(post.created_at ? new Date(post.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'short'}) : '') + '</small></span></header><p class="global-post-caption">' + escapeHtml(post.caption || '') + '</p></article>';
+    return '<article class="global-post-card"><header class="global-post-author"><span class="global-post-avatar">' + escapeHtml((post.authorName || 'P').slice(0,1)) + '</span><span class="global-post-author-copy"><strong>' + escapeHtml(post.authorName || 'Pengguna PLUITS') + '</strong><small>@' + escapeHtml(post.username || 'pengguna') + ' · ' + escapeHtml(formatRelativePostTime(post.created_at) || '') + '</small></span></header><p class="global-post-caption">' + escapeHtml(post.caption || '') + '</p></article>';
   }
   return '<article class="global-post-card pl-post-card is-demo' + (isReelPost(post) ? ' is-reel' : '') + (post.orientation === 'horizontal' || post.type === 'blog' ? ' is-horizontal' : ' is-vertical') + (post.type === 'blog' ? ' is-blog' : '') + '" data-post-card data-content-kind="' + (post.type === 'blog' ? 'blog' : post.type === 'video' ? getVideoContentKind(post) : 'photo') + '" data-content-orientation="' + (post.orientation || 'vertical') + '"' + (post.mediaAspectRatio ? ' data-content-ratio="' + escapeHtml(post.mediaAspectRatio) + '"' : '') + ' data-post-id="' + escapeHtml(post.id) + '" data-base-likes="' + post.likes + '" data-base-gifts="' + post.giftCount + '" data-base-comments="' + post.commentsCount + '">' +
-    '<header class="global-post-author pl-post-author"><span class="global-post-avatar pl-post-avatar-shell">' + avatarMarkup(post) + '</span><span class="global-post-author-copy pl-post-author-copy"><strong>' + escapeHtml(post.authorName) + ' ' + statusMarkup(post) + '</strong><small>@' + escapeHtml(post.username) + ' · ' + escapeHtml(post.time) + '</small></span><button type="button" class="pl-post-more" data-post-more aria-label="Opsi postingan">' + renderIcon('moreVertical') + '</button>' + renderMenu() + '</header>' +
+    '<header class="global-post-author pl-post-author"><span class="global-post-avatar pl-post-avatar-shell">' + avatarMarkup(post) + '</span><span class="global-post-author-copy pl-post-author-copy"><strong>' + escapeHtml(post.authorName) + ' ' + statusMarkup(post) + '</strong><small>@' + escapeHtml(post.username) + ' · <time data-post-time' + ((post.publishedAt || post.createdAt) ? ' data-post-timestamp="' + escapeHtml(post.publishedAt || post.createdAt) + '"' : '') + '>' + escapeHtml((post.publishedAt || post.createdAt) ? formatRelativePostTime(post.publishedAt || post.createdAt) : post.time) + '</time></small></span><button type="button" class="pl-post-more" data-post-more aria-label="Opsi postingan">' + renderIcon('moreVertical') + '</button>' + renderMenu() + '</header>' +
     '<div class="global-post-caption pl-post-caption" data-caption-content>' + renderCaption(post.caption) + '</div><button type="button" class="pl-post-caption-more" data-caption-expand' + (String(post.caption||'').length<=150?' hidden':'') + ' aria-expanded="false">Selengkapnya ' + renderIcon('chevronDown') + '</button>' + renderMedia(post) +
     '<div class="pl-post-social-proof"><button type="button" data-reaction-summary aria-label="Lihat reaksi">' + renderIcon('heart') + '<span data-post-like-count>' + escapeHtml(post.likeLabel) + '</span> <small>reaksi</small></button><span><b data-post-comment-count>' + post.commentsCount + '</b> komentar</span></div>' +
     '<section class="pl-post-comments" data-comments-section><div class="pl-post-comments-heading"><strong>Komentar</strong><button type="button" data-comments-toggle aria-expanded="true">Sembunyikan</button></div><div class="pl-post-comments-list" data-comment-list>' + post.comments.map((comment,index) => { const markup=renderComment(comment, post.authorName); return index>=6 ? markup.replace('class="pl-post-comment"','class="pl-post-comment" hidden data-comment-extra') : markup; }).join('') + '</div><button type="button" class="pl-post-comments-more" data-comments-more' + (post.comments.length<=6?' hidden':'') + '>Lihat semua komentar (' + Math.max(0,post.comments.length-6) + ')</button><form class="pl-post-comment-form" data-comment-form><input type="text" maxlength="500" placeholder="Tulis komentar..." aria-label="Tulis komentar" data-comment-input><button type="submit">Kirim</button></form></section>' +
@@ -235,6 +252,13 @@ export function mountSocialPostInteractions(root) {
   root.querySelectorAll('[data-demo-wallet]').forEach((wallet)=>wallet.textContent=demoWallet);
   const controller=new AbortController();
   const unmountReelPlayback=mountReelPlayback(root);
+  const refreshRelativeTimes = () => root.querySelectorAll('[data-post-time][data-post-timestamp]').forEach(node => {
+    const label = formatRelativePostTime(node.dataset.postTimestamp);
+    if (label) node.textContent = label;
+  });
+  refreshRelativeTimes();
+  const relativeTimeTimer = window.setInterval(refreshRelativeTimes, 30000);
+  controller.signal.addEventListener('abort', () => window.clearInterval(relativeTimeTimer), { once:true });
   root.addEventListener('click',(event)=>{
     const reelVideo=event.target.closest?.('video[data-reel-autoplay]');
     if(reelVideo){const reelCard=reelVideo.closest('[data-post-card]');window.location.href=routeHref('reels')+(reelCard?.dataset.postId?'?id='+encodeURIComponent(reelCard.dataset.postId):'');return;}
