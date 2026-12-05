@@ -287,20 +287,57 @@ export function mountBlogPage({ root, user = null } = {}) {
 
   const renderEditor = (article = null) => {
     editingId = article?.id || null;
-    const item = article || { title:'', category:'', excerpt:'', body:'' };
+    const item = article || { title:'', category:'', excerpt:'', body:'', metaDescription:'', slug:'', location:'', editorMode:'visual' };
     const editor = root.querySelector('[data-sm-blog-editor]');
     if (!editor) return;
+    const categories = [...new Set(drafts.map(entry => String(entry.category || '').trim()).filter(Boolean))];
+    const categoryOptions = [...new Set([...categories, String(item.category || '').trim()].filter(Boolean))];
+    const initialBody = String(item.body || '');
+    const initialIsHtml = /<\/?(p|h[1-6]|strong|b|em|i|blockquote|ul|ol|li|table|a|img|br)\b/i.test(initialBody);
+    const initialVisual = initialIsHtml ? initialBody : initialBody.split(/\n\s*\n/).map(part => '<p>' + escapeHtml(part).replace(/\n/g,'<br>') + '</p>').join('');
     editor.hidden = false;
-    editor.innerHTML = '<form class="sm-blog-editor-form" data-blog-editor-form><div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">BLOG STUDIO · RUANG TULIS BAGUS</span><h2>' + (article ? 'Lanjutkan tulisan' : 'Tulisan pertama Anda') + '</h2></div><button type="button" class="sm-blog-editor-close" data-close-editor aria-label="Tutup editor">×</button></div>'
-      + '<label>Judul artikel<input name="title" maxlength="140" required value="' + escapeHtml(item.title) + '" placeholder="Tulis judul artikel Anda"></label>'
-      + '<label>Subkategori (opsional)<input name="category" maxlength="40" value="' + escapeHtml(item.category || '') + '" placeholder="Buat subkategori sendiri"></label>'
-      + '<label>Ringkasan<textarea name="excerpt" rows="2" maxlength="260" placeholder="Gambaran singkat tulisan untuk pembaca">' + escapeHtml(item.excerpt) + '</textarea></label>'
-      + '<label>Jadwalkan terbit (opsional)<input type="datetime-local" name="scheduledAt" value="' + (item.scheduledAt ? escapeHtml(new Date(item.scheduledAt).toISOString().slice(0,16)) : '') + '"></label>'
-      + '<label>Gambar sampul<input type="file" name="coverImageFile" accept="image/*"><small>Unggah foto dari perangkat. Gambar akan diperkecil agar lebih ringan.</small></label>'
-      + '<div class="sm-blog-cover-preview" data-blog-cover-preview>' + (item.coverImage ? '<img src="' + item.coverImage + '" alt="Pratinjau gambar sampul">' : '<span>Pratinjau gambar sampul</span>') + '</div>'
-      + '<label class="sm-blog-body-label">Isi tulisan<textarea name="body" rows="14" required placeholder="Mulai menulis dari sini…">' + escapeHtml(item.body) + '</textarea></label>'
-      + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan draf</button><button type="button" class="sm-blog-export" data-schedule-article>Jadwalkan</button><button type="button" class="sm-blog-save-draft" data-publish-article>' + (item.publishedAt ? 'Perbarui publikasi' : 'Terbitkan artikel') + '</button><button type="button" class="sm-blog-export" data-export-draft>Ekspor Markdown</button></div>'
-      + '<p class="sm-blog-editor-status" data-editor-status role="status">Draf tersimpan hanya di browser/perangkat ini. Belum diterbitkan untuk umum.</p></form>';
+    editor.innerHTML = '<form class="sm-blog-editor-form sm-blog-composer" data-blog-editor-form>'
+      + '<div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">BLOG STUDIO · RUANG TULIS BAGUS</span><h2>' + (article ? 'Edit artikel' : 'Artikel baru') + '</h2><p>Ruang menulis yang nyaman di semua perangkat.</p></div><button type="button" class="sm-blog-editor-close" data-close-editor aria-label="Tutup editor">×</button></div>'
+      + '<label class="sm-blog-field">Judul<input name="title" maxlength="140" required value="' + escapeHtml(item.title) + '" placeholder="Tulis judul artikel Anda"></label>'
+      + '<section class="sm-blog-writing-module"><label for="blog-editor-mode">Modul</label><select id="blog-editor-mode" name="editorMode" data-editor-mode><option value="visual" ' + (item.editorMode !== 'html' ? 'selected' : '') + '>Tulis biasa</option><option value="html" ' + (item.editorMode === 'html' ? 'selected' : '') + '>HTML</option></select></section>'
+      + '<section class="sm-blog-writing-surface" aria-label="Editor artikel"><div class="sm-blog-format-toolbar" role="toolbar" aria-label="Format tulisan">'
+      + '<button type="button" data-format="bold" aria-label="Tebal"><strong>B</strong></button><button type="button" data-format="italic" aria-label="Miring"><em>I</em></button><button type="button" data-format="underline" aria-label="Garis bawah"><u>U</u></button><span class="sm-blog-toolbar-divider"></span>'
+      + '<button type="button" data-format="h2" aria-label="Judul bagian">H</button><button type="button" data-format="blockquote" aria-label="Petikan">❞</button><button type="button" data-format="ul" aria-label="Daftar">☷</button><button type="button" data-format="table" aria-label="Tabel">▦</button><button type="button" data-format="link" aria-label="Tautan">↗</button><button type="button" data-format="image" aria-label="Gambar">▧</button>'
+      + '<input type="file" accept="image/*" data-inline-image hidden></div>'
+      + '<div class="sm-blog-visual-editor" data-visual-editor contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel" ' + (item.editorMode === 'html' ? 'hidden' : '') + '>' + initialVisual + '</div>'
+      + '<textarea class="sm-blog-html-editor" data-html-editor aria-label="Kode HTML artikel" spellcheck="false" ' + (item.editorMode !== 'html' ? 'hidden' : '') + '>' + escapeHtml(initialIsHtml ? initialBody : initialVisual) + '</textarea>'
+      + '<textarea name="body" data-blog-body-value hidden required>' + escapeHtml(initialBody || initialVisual) + '</textarea>'
+      + '<div class="sm-blog-editor-meter"><span data-word-count>0 / 1.000 kata</span><span data-word-limit-note>Maksimal 1.000 kata</span></div></section>'
+      + '<section class="sm-blog-editor-details"><h3>Detail artikel</h3>'
+      + '<label class="sm-blog-field">Meta deskripsi<textarea name="metaDescription" rows="3" maxlength="160" placeholder="Ringkasan untuk hasil pencarian (maksimal 160 karakter)">' + escapeHtml(item.metaDescription || item.excerpt || '') + '</textarea><small>Disarankan singkat dan jelas, maksimal 160 karakter.</small></label>'
+      + '<label class="sm-blog-field">URL artikel<div class="sm-blog-url-input"><span>' + escapeHtml(window.location.origin + routeHref('blog') + '?article=') + '</span><input name="slug" maxlength="100" value="' + escapeHtml(item.slug || String(item.title || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')) + '" placeholder="judul-artikel"></div></label>'
+      + '<div class="sm-blog-detail-grid"><label class="sm-blog-field">Kategori<select name="category"><option value="">Pilih kategori</option>' + categoryOptions.map(value => '<option value="' + escapeHtml(value) + '" ' + (value === item.category ? 'selected' : '') + '>' + escapeHtml(value) + '</option>').join('') + '<option value="__new__">＋ Buat kategori baru</option></select></label><label class="sm-blog-field" data-new-category-wrap hidden>Kategori baru<input name="newCategory" maxlength="40" placeholder="Nama kategori baru"></label></div>'
+      + '<label class="sm-blog-field">Lokasi<input name="location" maxlength="100" value="' + escapeHtml(item.location || '') + '" placeholder="Contoh: Ubud, Bali"></label>'
+      + '<fieldset class="sm-blog-publish-options"><legend>Waktu publikasi</legend><label><input type="radio" name="publishMode" value="now" ' + (!item.scheduledAt ? 'checked' : '') + '> Otomatis — langsung publikasikan</label><label><input type="radio" name="publishMode" value="schedule" ' + (item.scheduledAt ? 'checked' : '') + '> Atur waktu — jadwalkan publikasi</label><label class="sm-blog-schedule-field" data-schedule-field ' + (!item.scheduledAt ? 'hidden' : '') + '>Tanggal dan waktu<input type="datetime-local" name="scheduledAt" value="' + (item.scheduledAt ? escapeHtml(new Date(item.scheduledAt).toISOString().slice(0,16)) : '') + '"></label></fieldset>'
+      + '<label class="sm-blog-field">Gambar sampul<input type="file" name="coverImageFile" accept="image/*"><small>Foto sampul artikel. Gambar akan dioptimalkan agar lebih ringan.</small></label>'
+      + '<div class="sm-blog-cover-preview" data-blog-cover-preview>' + (item.coverImage ? '<img src="' + item.coverImage + '" alt="Pratinjau gambar sampul">' : '<span>Pratinjau gambar sampul</span>') + '</div></section>'
+      + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan draf</button><button type="button" class="sm-blog-save-draft" data-publish-article">' + (item.publishedAt ? 'Perbarui publikasi' : 'Terbitkan artikel') + '</button><button type="button" class="sm-blog-export" data-export-draft>Ekspor Markdown</button></div>'
+      + '<p class="sm-blog-editor-status" data-editor-status role="status">Draf tersimpan hanya di browser/perangkat ini.</p></form>';
+    const form = editor.querySelector('[data-blog-editor-form]');
+    const visual = form.querySelector('[data-visual-editor]');
+    const source = form.querySelector('[data-html-editor]');
+    const bodyField = form.querySelector('[data-blog-body-value]');
+    const countWords = value => (String(value || '').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim().match(/\S+/g) || []).length;
+    const currentContent = () => form.querySelector('[data-editor-mode]').value === 'html' ? source.value : visual.innerHTML;
+    const syncBody = () => { bodyField.value = currentContent(); const count = countWords(bodyField.value); const meter=form.querySelector('[data-word-count]'); if(meter) meter.textContent=count.toLocaleString('id-ID')+' / 1.000 kata'; meter?.classList.toggle('is-over-limit',count>1000); };
+    const setMode = mode => { if(mode==='html'){source.value=visual.innerHTML;visual.hidden=true;source.hidden=false;} else {visual.innerHTML=source.value;source.hidden=true;visual.hidden=false;} syncBody(); };
+    form.querySelector('[data-editor-mode]').addEventListener('change',event=>setMode(event.target.value));
+    visual.addEventListener('input',syncBody); source.addEventListener('input',syncBody);
+    form.querySelector('[name="category"]').addEventListener('change',event=>{const wrap=form.querySelector('[data-new-category-wrap]');wrap.hidden=event.target.value!=='__new__';if(wrap.hidden)form.querySelector('[name="newCategory"]').value='';});
+    form.querySelectorAll('[name="publishMode"]').forEach(input=>input.addEventListener('change',()=>{form.querySelector('[data-schedule-field]').hidden=form.querySelector('[name="publishMode"]:checked').value!=='schedule';}));
+    form.querySelectorAll('[data-format]').forEach(button=>button.addEventListener('click',()=>{
+      const format=button.dataset.format, target=form.querySelector('[data-editor-mode]').value==='html'?source:visual;
+      if(target===visual){visual.focus();if(['bold','italic','underline'].includes(format)){document.execCommand(format,false,null);}else if(format==='h2')document.execCommand('formatBlock',false,'h2');else if(format==='blockquote')document.execCommand('formatBlock',false,'blockquote');else if(format==='ul')document.execCommand('insertUnorderedList',false,null);else if(format==='table')document.execCommand('insertHTML',false,'<table><tbody><tr><td>Isi</td><td>Isi</td></tr><tr><td>Isi</td><td>Isi</td></tr></tbody></table><p></p>');else if(format==='link'){const url=window.prompt('Masukkan alamat tautan');if(url)document.execCommand('createLink',false,url);}else if(format==='image')form.querySelector('[data-inline-image]').click();}
+      else {const tags={bold:['<strong>','</strong>'],italic:['<em>','</em>'],underline:['<u>','</u>'],h2:['<h2>','</h2>'],blockquote:['<blockquote>','</blockquote>'],ul:['<ul><li>','</li></ul>'],table:['<table><tbody><tr><td>','</td><td>Isi</td></tr></tbody></table>']};if(tags[format]){const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end)||'Teks';target.setRangeText(tags[format][0]+selected+tags[format][1],start,end,'select');}else if(format==='link'){const url=window.prompt('Masukkan alamat tautan');if(url){const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end)||'Tautan';target.setRangeText('<a href="'+url.replace(/"/g,'&quot;')+'">'+selected+'</a>',start,end,'select');}}else if(format==='image')form.querySelector('[data-inline-image]').click();}
+      syncBody();
+    }));
+    form.querySelector('[data-inline-image]').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const src=await compressBlogImage(file);if(form.querySelector('[data-editor-mode]').value==='html'){const at=source.selectionStart;source.setRangeText('<img src="'+src+'" alt="Gambar artikel">',at,source.selectionEnd,'end');}else{visual.focus();document.execCommand('insertHTML',false,'<img src="'+src+'" alt="Gambar artikel">');}syncBody();}catch(error){const status=form.querySelector('[data-editor-status]');if(status)status.textContent=error.message||'Gambar gagal dimasukkan.';}event.target.value='';});
+    syncBody();
     editor.scrollIntoView({ behavior:'smooth', block:'start' });
     editor.querySelector('[name="title"]')?.focus();
   };
