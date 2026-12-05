@@ -244,7 +244,7 @@ export function mountBlogPage({ root, user = null } = {}) {
   let activeTab = 'published';
   let query = '';
   const navigateToBlogEditor = (articleId = null) => {
-    const href = routeHref('blogEditor') + (articleId ? '?article=' + encodeURIComponent(articleId) : '');
+    const href = routeHref('blog') + 'editor/' + (articleId ? '?article=' + encodeURIComponent(articleId) : '');
     window.history.pushState({}, '', href);
     window.dispatchEvent(new PopStateEvent('popstate'));
   };
