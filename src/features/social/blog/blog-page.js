@@ -25,6 +25,12 @@ const loadBlogEditorFont = family => {
   link.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(family).replace(/%20/g,'+')+':wght@400;500;600;700&display=swap';
   document.head.append(link);
 };
+const loadBlogFontCatalog = () => {
+  if(document.getElementById('sm-blog-font-catalog')) return;
+  const families=BLOG_EDITOR_FONTS.map(([label])=>'family='+encodeURIComponent(label).replace(/%20/g,'+')+':wght@400').join('&');
+  const link=document.createElement('link');link.id='sm-blog-font-catalog';link.rel='stylesheet';
+  link.href='https://fonts.googleapis.com/css2?'+families+'&display=swap';document.head.append(link);
+};
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const BAGUSIN_MIGRATION_KEY = 'pluits:bagusin-article-migration:v1';
@@ -71,7 +77,7 @@ const renderSafeArticleBody = (value) => {
           const name=attr.name.toLowerCase(), val=attr.value.trim();
           const safeUrl=/^(https?:|mailto:|data:image\/(png|jpeg|webp);base64,)/i.test(val);
           const safeInternalHref=child.tagName==='A' && name==='href' && val.startsWith('/') && !val.startsWith('//');
-          if (safeInternalHref || (child.tagName==='IMG' && ['src','alt'].includes(name) && (name==='alt'||safeUrl)) || (['TD','TH'].includes(child.tagName)&&['colspan','rowspan'].includes(name)) || (child.tagName==='DIV' && name==='class' && val==='sm-blog-table-scroll')) return;
+          if ((child.tagName==='UL' && name==='class' && val==='sm-blog-list-arrow') || (child.tagName==='OL' && name==='type' && ['1','A'].includes(val)) || safeInternalHref || (child.tagName==='IMG' && ['src','alt'].includes(name) && (name==='alt'||safeUrl)) || (['TD','TH'].includes(child.tagName)&&['colspan','rowspan'].includes(name)) || (child.tagName==='DIV' && name==='class' && val==='sm-blog-table-scroll')) return;
           child.removeAttribute(attr.name);
         });
         clean(child);
@@ -346,9 +352,9 @@ export function mountBlogPage({ root, user = null } = {}) {
     editor.innerHTML = '<form class="sm-blog-editor-form sm-blog-composer" data-blog-editor-form>'
       + '<div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">BLOG STUDIO · RUANG TULIS BAGUS</span><h2>' + (article ? 'Edit artikel' : 'Artikel baru') + '</h2><p>Ruang menulis yang nyaman di semua perangkat.</p></div><button type="button" class="sm-blog-editor-close" data-close-editor aria-label="Tutup editor">×</button></div>'
       + '<label class="sm-blog-field">Judul<input name="title" maxlength="140" required value="' + escapeHtml(item.title) + '" placeholder="Tulis judul artikel Anda"></label>'
-      + '<section class="sm-blog-writing-surface" aria-label="Editor artikel"><div class="sm-blog-mode-row"><label class="sm-blog-mode-select-label"><span>Mode tulisan</span><select name="editorMode" data-editor-mode aria-label="Mode tulisan"><option value="visual" ' + (item.editorMode !== 'html' ? 'selected' : '') + '>Tulisan biasa</option><option value="html" ' + (item.editorMode === 'html' ? 'selected' : '') + '>HTML</option></select></label><label class="sm-blog-font-select-label"><span>Font</span><select name="fontFamily" data-font-family aria-label="Pilih font">' + BLOG_EDITOR_FONTS.map(([label]) => '<option value="' + escapeHtml(label) + '" ' + ((item.fontFamily || 'Inter') === label ? 'selected' : '') + '>' + escapeHtml(label) + '</option>').join('') + '</select></label><button type="button" data-format="preview" class="sm-blog-preview-button" aria-label="Pratinjau" title="Pratinjau">' + renderIcon('eye') + '<span>Pratinjau</span></button></div><div class="sm-blog-format-toolbar" role="toolbar" aria-label="Format tulisan">'
+      + '<section class="sm-blog-writing-surface" aria-label="Editor artikel"><div class="sm-blog-mode-row"><label class="sm-blog-mode-select-label"><span>Mode tulisan</span><select name="editorMode" data-editor-mode aria-label="Mode tulisan"><option value="visual" ' + (item.editorMode !== 'html' ? 'selected' : '') + '>Tulisan biasa</option><option value="html" ' + (item.editorMode === 'html' ? 'selected' : '') + '>HTML</option></select></label><label class="sm-blog-font-select-label"><span>Font</span><select name="fontFamily" data-font-family aria-label="Pilih font">' + BLOG_EDITOR_FONTS.map(([label]) => '<option value="' + escapeHtml(label) + '" style="font-family:&quot;' + escapeHtml(label) + '&quot;,sans-serif" ' + ((item.fontFamily || 'Inter') === label ? 'selected' : '') + '>' + escapeHtml(label) + '</option>').join('') + '</select></label><button type="button" data-format="preview" class="sm-blog-preview-button" aria-label="Pratinjau" title="Pratinjau">' + renderIcon('eye') + '<span>Pratinjau</span></button></div><div class="sm-blog-format-toolbar" role="toolbar" aria-label="Format tulisan">'
       + '<button type="button" data-format="bold" aria-label="Tebal" aria-pressed="false"><strong>B</strong></button><button type="button" data-format="italic" aria-label="Miring" aria-pressed="false"><em>I</em></button><button type="button" data-format="underline" aria-label="Garis bawah" aria-pressed="false"><u>U</u></button><button type="button" data-format="strikeThrough" aria-label="Coret" aria-pressed="false"><s>S</s></button><span class="sm-blog-toolbar-divider"></span>'
-      + '<button type="button" data-format="blockquote" aria-label="Petikan">❞</button><button type="button" data-format="ul" aria-label="Daftar">☷</button><button type="button" data-format="table" aria-label="Buat tabel">▦</button><button type="button" data-format="image" aria-label="Sisipkan gambar" title="Sisipkan gambar">' + renderIcon('image') + '</button><input type="file" accept="image/*" data-inline-image hidden></div>'
+      + '<button type="button" data-format="blockquote" aria-label="Petikan">❞</button><div class="sm-blog-list-control"><button type="button" data-format="list" aria-label="Jenis daftar" aria-expanded="false" title="Jenis daftar">☷</button><div class="sm-blog-list-menu" data-list-menu hidden><button type="button" data-list-type="bullet">• <span>Titik</span></button><button type="button" data-list-type="arrow">➤ <span>Panah</span></button><button type="button" data-list-type="number">1. <span>Angka</span></button><button type="button" data-list-type="alpha">A. <span>Huruf</span></button></div></div><button type="button" data-format="table" aria-label="Buat tabel">▦</button><button type="button" data-format="image" aria-label="Sisipkan gambar" title="Sisipkan gambar">' + renderIcon('image') + '</button><input type="file" accept="image/*" data-inline-image hidden></div>'
       + '<div class="sm-blog-visual-editor" data-visual-editor contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel" ' + (item.editorMode === 'html' ? 'hidden' : '') + '>' + initialVisual + '</div>'
       + '<textarea class="sm-blog-html-editor" data-html-editor aria-label="Kode HTML artikel" spellcheck="false" ' + (item.editorMode !== 'html' ? 'hidden' : '') + '>' + escapeHtml(initialIsHtml ? initialBody : initialVisual) + '</textarea>'
       + '<textarea name="body" data-blog-body-value hidden required>' + escapeHtml(initialBody || initialVisual) + '</textarea>'
@@ -380,7 +386,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       visual.style.fontFamily='"'+family.replace(/"/g,'')+'",sans-serif';
       source.style.fontFamily='"'+family.replace(/"/g,'')+'",sans-serif';
     };
-    if(fontField){fontField.value=BLOG_EDITOR_FONT_MAP.has(item.fontFamily)?item.fontFamily:'Inter';fontField.addEventListener('change',applyEditorFont);}
+    if(fontField){fontField.value=BLOG_EDITOR_FONT_MAP.has(item.fontFamily)?item.fontFamily:'Inter';fontField.addEventListener('focus',loadBlogFontCatalog);fontField.addEventListener('pointerdown',loadBlogFontCatalog);fontField.addEventListener('change',applyEditorFont);}
     applyEditorFont();
     form.querySelector('[data-cover-trigger]')?.addEventListener('click',()=>form.querySelector('[name="coverImageFile"]')?.click());
     visual.addEventListener('input',syncBody); source.addEventListener('input',syncBody);
@@ -426,6 +432,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     };
     formatButtons.forEach(button=>button.addEventListener('click',()=>{
       const format=button.dataset.format, target=form.querySelector('[data-editor-mode]').value==='html'?source:visual;
+      if(format==='list'){const menu=form.querySelector('[data-list-menu]');menu.hidden=!menu.hidden;button.setAttribute('aria-expanded',String(!menu.hidden));return;}
       if(format==='preview'){showArticlePreview();return;}
       if(format==='image'){
         if(target===visual){const selection=window.getSelection();inlineSelection={mode:'visual',range:selection&&selection.rangeCount&&visual.contains(selection.anchorNode)?selection.getRangeAt(0).cloneRange():null};}
@@ -446,6 +453,22 @@ export function mountBlogPage({ root, user = null } = {}) {
 
       }
       syncBody();refreshFormatState();
+    }));
+    const listMenu=form.querySelector('[data-list-menu]');
+    listMenu?.querySelectorAll('[data-list-type]').forEach(option=>option.addEventListener('click',()=>{
+      const kind=option.dataset.listType,target=form.querySelector('[data-editor-mode]').value==='html'?source:visual;
+      if(target===visual){
+        const selection=window.getSelection(),range=selection&&selection.rangeCount&&visual.contains(selection.anchorNode)?selection.getRangeAt(0).cloneRange():null;
+        visual.focus();if(range){selection.removeAllRanges();selection.addRange(range);}
+        document.execCommand(kind==='bullet'||kind==='arrow'?'insertUnorderedList':'insertOrderedList',false,null);
+        const active=window.getSelection()?.anchorNode?.parentElement?.closest('ul,ol');
+        if(active){active.classList.remove('sm-blog-list-arrow');active.removeAttribute('type');if(kind==='arrow')active.classList.add('sm-blog-list-arrow');if(kind==='number')active.setAttribute('type','1');if(kind==='alpha')active.setAttribute('type','A');}
+      }else{
+        const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end)||'Teks';
+        const tag=kind==='arrow'?'<ul class="sm-blog-list-arrow"><li>'+selected+'</li></ul>':kind==='bullet'?'<ul><li>'+selected+'</li></ul>':kind==='alpha'?'<ol type="A"><li>'+selected+'</li></ol>':'<ol type="1"><li>'+selected+'</li></ol>';
+        target.setRangeText(tag,start,end,'select');
+      }
+      listMenu.hidden=true;form.querySelector('[data-format="list"]')?.setAttribute('aria-expanded','false');syncBody();refreshFormatState();
     }));
     form.querySelector('[data-inline-image]').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const src=await compressBlogImage(file);if(inlineSelection?.mode==='html'){const start=inlineSelection.start??source.selectionStart,end=inlineSelection.end??source.selectionEnd,tag='<img src="'+src+'" alt="Gambar artikel">';source.focus();source.setRangeText(tag,start,end,'end');}else{visual.focus();const selection=window.getSelection();if(inlineSelection?.range){selection.removeAllRanges();selection.addRange(inlineSelection.range);}if(!inlineSelection?.range){document.execCommand('insertHTML',false,'<img src="'+src+'" alt="Gambar artikel">');}else{const image=document.createElement('img');image.src=src;image.alt='Gambar artikel';inlineSelection.range.deleteContents();inlineSelection.range.insertNode(image);inlineSelection.range.setStartAfter(image);inlineSelection.range.collapse(true);selection.removeAllRanges();selection.addRange(inlineSelection.range);}}inlineSelection=null;syncBody();}catch(error){const status=form.querySelector('[data-editor-status]');if(status)status.textContent=error.message||'Gambar gagal dimasukkan.';}event.target.value='';});
     syncBody();
