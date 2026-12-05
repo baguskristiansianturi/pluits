@@ -50,7 +50,7 @@ export function renderProfileWalletPreview() {
   return `
     <section class="social-profile-wallet" data-profile-wallet aria-labelledby="profile-wallet-title">
       <div class="social-profile-wallet-switch" role="group" aria-label="Pilih saldo">
-        <button type="button" class="is-active" data-coin-card-toggle aria-label="Koin PLUITS · Coin Fluids" aria-expanded="true" aria-controls="wallet-coin-content"><span>${renderIcon('sparkles')}</span><strong>Coin Fluids</strong></button>
+        <button type="button" class="is-active" data-coin-card-toggle aria-label="Koin PLUITS · Koin PLUITS" aria-expanded="true" aria-controls="wallet-coin-content"><span>${renderIcon('sparkles')}</span><strong>Koin PLUITS</strong></button>
         <button type="button" data-wallet-card-toggle aria-label="Dompet PLUITS" aria-expanded="false" aria-controls="wallet-rupiah-content"><span>${renderIcon('wallet')}</span><strong>Dompet</strong></button>
       </div>
       <section class="social-profile-wallet-card" aria-label="Saldo PLUITS">
