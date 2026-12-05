@@ -241,12 +241,12 @@ test('social feed limits caption and comment previews and progressively reveals 
   assert.match(homeStyles, /global-content-refresh/);
 });
 
-test('social content filters use a refined icon-first tab and labeled actions with Blog opening its own route', async () => {
+test('social content filters use a refined icon-first tab and keep Blog inside the combined feed', async () => {
   const home = await readFile(homeJs, 'utf8');
   const styles = await readFile(homeCss, 'utf8');
   assert.match(home, /\{id:'all',icon:'grid',label:'Semua'\},\{id:'reels',icon:'film',label:'Reel'\},\{id:'blog',icon:'book',label:'Blog'\},\{id:'live',icon:'radio',label:'Live'\}/);
-  assert.ok(home.includes("tab.id==='blog'?'<a class=\"global-content-tab-link\""));
-  assert.match(home, /renderIcon\(tab\.id==='all'\?'sparkles':tab\.id==='reels'\?'play':tab\.id==='live'\?'radio':'refresh'\)/);
+  assert.doesNotMatch(home, /tab\.id==='blog'\?'<a class=\"global-content-tab-link\"/);
+  assert.match(home, /renderIcon\(tab\.id==='all'\?'sparkles':tab\.id==='reels'\?'play':tab\.id==='blog'\?'book':'radio'\)/);
   assert.match(home, /tab\.id==='all'\?'':'<span>' \+ tab\.label/);
   assert.match(home, /Perbarui feed/);
   assert.match(styles, /\.global-home-page \.global-content-tabs\s*\{[^}]*position:\s*sticky/s);
