@@ -2920,3 +2920,51 @@
  .social-people-swipe-deck .social-people-card-copy{right:10px;bottom:10px;left:10px}
  .social-people-swipe-deck .social-people-card-copy>strong{font-size:18px}
 }
+
+
+/* DISCOVER-DECK-REFINE-002 — lightweight floating swipe cards and clear identity/actions. */
+.social-people-featured{max-width:420px;margin-inline:auto}
+.social-people-swipe-deck{position:relative;width:100%;max-width:390px;aspect-ratio:0.69;margin:4px auto 0;isolation:isolate;touch-action:pan-y;overflow:visible}
+.social-people-swipe-deck .social-people-card{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;overflow:hidden;border:1px solid rgba(255,255,255,.7);border-radius:22px;background:#dce4e5;box-shadow:0 18px 42px rgba(20,38,54,.2),0 5px 14px rgba(20,38,54,.12);transition:transform .32s cubic-bezier(.2,.75,.25,1),opacity .28s ease;will-change:transform,opacity}
+.social-people-swipe-deck .social-people-card>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 32%;user-select:none;-webkit-user-drag:none}
+.social-people-swipe-deck .social-people-card:nth-child(n+4){visibility:hidden;opacity:0;pointer-events:none}
+.social-people-swipe-deck .social-people-card.is-current{z-index:3;visibility:visible;opacity:1;transform:translate3d(0,0,0) rotate(0)}
+.social-people-swipe-deck .social-people-card.is-next{z-index:2;visibility:visible;opacity:1;transform:translate3d(0,10px,0) rotate(2deg) scale(.965)}
+.social-people-swipe-deck .social-people-card.is-back{z-index:1;visibility:visible;opacity:1;transform:translate3d(0,19px,0) rotate(-2deg) scale(.93)}
+.social-people-swipe-deck .social-people-card.is-dismissed{z-index:4;visibility:visible;pointer-events:none;opacity:0}
+.social-people-swipe-deck .social-people-card.is-liked{transform:translate3d(125%,0,0) rotate(18deg)}
+.social-people-swipe-deck .social-people-card.is-passed{transform:translate3d(-125%,0,0) rotate(-18deg)}
+.social-people-card-shade{position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(5,13,22,.16) 30%,rgba(5,13,22,.86) 100%);pointer-events:none}
+.social-people-online{position:absolute;top:15px;left:15px;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(255,255,255,.6);border-radius:99px;background:rgba(12,24,31,.38);color:#fff;font-size:10px;font-weight:750;letter-spacing:.01em;backdrop-filter:blur(10px)}
+.social-people-online i{width:7px;height:7px;border-radius:50%;background:#55e59a;box-shadow:0 0 0 3px rgba(85,229,154,.2)}
+.social-people-swipe-deck .social-people-card-copy{position:absolute;right:16px;bottom:17px;left:16px;display:grid;gap:5px;color:#fff}
+.social-people-swipe-deck .social-people-card-copy>strong{font-size:clamp(22px,5.8vw,28px);font-weight:850;line-height:1.08;letter-spacing:-.025em}
+.social-people-username{color:rgba(255,255,255,.82);font-size:12px;font-weight:600}
+.social-people-card-location{display:flex;align-items:center;gap:5px;margin-top:2px;color:rgba(255,255,255,.92);font-size:11px;font-weight:650}
+.social-people-card-location .ui-icon{width:14px;height:14px;flex:0 0 14px}
+.social-people-card-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.social-people-card-actions button,.social-people-card-actions a{display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border:1px solid rgba(255,255,255,.56);border-radius:14px;background:rgba(255,255,255,.17);color:#fff;font:inherit;text-decoration:none;backdrop-filter:blur(12px);cursor:pointer}
+.social-people-card-actions button .ui-icon,.social-people-card-actions a .ui-icon{width:19px;height:19px;flex:0 0 19px;stroke-width:2.1}
+.social-people-card-actions b{font-size:10px;font-weight:800;line-height:1}
+.social-people-card-actions button[data-swipe-action="like"]{border-color:rgba(255,255,255,.75);background:rgba(226,61,111,.9)}
+.social-people-card-actions a{background:rgba(255,255,255,.22)}
+.social-people-card-actions button[data-people-action="gift"]{background:rgba(12,24,31,.36)}
+.social-people-swipe-actions{gap:22px;margin:18px auto 4px}
+.social-people-swipe-actions button{width:50px;height:50px;border:1px solid rgba(23,43,69,.1);background:#fff;box-shadow:0 8px 22px rgba(23,43,69,.13);font-size:24px}
+.social-people-swipe-actions button[data-swipe-action="like"]{color:#e34c78}
+.social-people-swipe-actions button .ui-icon{width:22px;height:22px}
+@media(max-width:420px){
+ .social-people-featured{max-width:100%}
+ .social-people-swipe-deck{max-width:370px;aspect-ratio:.69}
+ .social-people-swipe-deck .social-people-card{border-radius:19px}
+ .social-people-online{top:12px;left:12px}
+ .social-people-swipe-deck .social-people-card-copy{right:13px;bottom:14px;left:13px}
+ .social-people-card-actions{gap:7px;margin-top:9px}
+ .social-people-card-actions button,.social-people-card-actions a{min-height:49px;border-radius:12px}
+}
+@media(max-width:350px){
+ .social-people-swipe-deck{aspect-ratio:.66}
+ .social-people-card-actions{gap:5px}
+ .social-people-card-actions button,.social-people-card-actions a{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){.social-people-swipe-deck .social-people-card{transition:none}}
