@@ -1208,3 +1208,45 @@
 .sm-blog-dashboard .sm-blog-card-title-row .sm-blog-card-menu-trigger{display:grid;place-items:center;width:22px;height:25px;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none;color:var(--pl-color-ink);font-size:23px;font-weight:700;line-height:1}
 .sm-blog-dashboard .sm-blog-card-title-row .sm-blog-card-menu-trigger:hover,.sm-blog-dashboard .sm-blog-card-title-row .sm-blog-card-menu-trigger:focus-visible{border:0;background:transparent!important;box-shadow:none;outline-offset:2px}
 @media(max-width:600px){.sm-blog-dashboard .sm-blog-card-title-row h2{font-size:11px}.sm-blog-dashboard .sm-blog-card-category{font-size:8px}.sm-blog-dashboard .sm-blog-card-category::before{flex-basis:9px;width:9px;height:9px}}
+
+
+/* Final Blog card rhythm and compact delete control. */
+.sm-blog-dashboard .sm-blog-card-copy{
+  justify-content:flex-start;
+  min-height:100%;
+}
+.sm-blog-dashboard .sm-blog-card-title-row .sm-blog-card-menu-trigger{
+  width:18px;height:22px;font-size:18px;font-weight:600;
+}
+.sm-blog-dashboard .sm-blog-card-details{
+  align-items:center;
+  margin-top:auto;
+  padding-top:8px;
+}
+.sm-blog-dashboard .sm-blog-card-trash{
+  display:inline-grid;place-items:center;flex:0 0 22px;
+  width:22px;height:22px;margin-left:auto;padding:3px;
+  border:0;border-radius:4px;background:transparent;color:#87938e;
+  cursor:pointer;transition:color .16s ease,background .16s ease;
+}
+.sm-blog-dashboard .sm-blog-card-trash:hover,
+.sm-blog-dashboard .sm-blog-card-trash:focus-visible{
+  color:#b34444;background:#fff1f1;outline:0;
+}
+.sm-blog-dashboard .sm-blog-card-trash svg{display:block;width:15px;height:15px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sm-blog-dashboard .sm-blog-card-trash .sm-trash-lid{
+  transform-origin:12px 6px;transition:transform .18s ease;
+}
+.sm-blog-dashboard .sm-blog-card-trash.is-closing .sm-trash-lid{
+  transform:rotate(-28deg) translateY(-1px);
+}
+.sm-blog-dashboard .sm-blog-card-trash:disabled{opacity:.7;cursor:default}
+@media(max-width:600px){
+  .sm-blog-dashboard .sm-blog-card-title-row .sm-blog-card-menu-trigger{width:16px;height:20px;font-size:17px}
+  .sm-blog-dashboard .sm-blog-card-details{padding-top:7px}
+  .sm-blog-dashboard .sm-blog-card-trash{flex-basis:20px;width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sm-blog-dashboard .sm-blog-card-trash,
+  .sm-blog-dashboard .sm-blog-card-trash .sm-trash-lid{transition:none}
+}
