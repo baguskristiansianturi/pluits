@@ -16,9 +16,10 @@ const BLOG_DRAFTS_KEY = 'pluits:bagus-blog-drafts:v1';
 const BLOG_PROFILE_KEY = 'pluits:bagus-blog-profile:v1';
 const readLocalPosts = () => { try { const value = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
 const readStoredValue = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value ?? fallback; } catch { return fallback; } };
-const readBlogOwner = user => {
+let blogOwnerUser = null;
+const readBlogOwner = () => {
   const settings = readStoredValue('pluits:account-settings:v1', {});
-  const metadata = user?.user_metadata || {};
+  const metadata = blogOwnerUser?.user_metadata || {};
   const displayName = String(settings.displayName || metadata.display_name || metadata.full_name || metadata.name || 'Bagus Kristian Sianturi').trim();
   return {
     name: displayName.toLocaleLowerCase('id-ID') === 'bagus' ? 'Bagus Kristian Sianturi' : displayName,
@@ -26,12 +27,12 @@ const readBlogOwner = user => {
     avatar: String(settings.avatarUrl || settings.avatar || metadata.avatar_url || '')
   };
 };
-const readPublishedBlogPosts = user => {
+const readPublishedBlogPosts = () => {
   const stored = readStoredValue(BLOG_DRAFTS_KEY, []);
   const articles = Array.isArray(stored) ? [...stored] : [];
   if (!articles.some(article => article?.id === BAGUSIN_MIGRATED_ARTICLE.id)) articles.push(BAGUSIN_MIGRATED_ARTICLE);
   const profile = readStoredValue(BLOG_PROFILE_KEY, {});
-  const owner = readBlogOwner(user);
+  const owner = readBlogOwner();
   return articles
     .filter(article => article && article.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt)
     .map(article => ({
@@ -106,6 +107,7 @@ function renderFeedState(message,loading=false) {
   return '<div class="global-feed-state' + (loading?' is-loading':'') + '">' + (loading?'<span class="global-feed-spinner" aria-hidden="true"></span>':'<span class="global-feed-state-icon">' + renderIcon('image') + '</span>') + '<strong>' + message + '</strong>' + (!loading?'<p>Konten publik yang sudah diterbitkan akan muncul di sini.</p>':'') + '</div>';
 }
 export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
+  blogOwnerUser = user;
   const account = '<a class="global-icon-button" href="' + routeHref(user?'profile':'login') + '" aria-label="' + (user?'Akun':'Masuk') + '" title="' + (user?'Akun':'Masuk') + '">' + renderIcon('user') + '</a>';
   const actions = '<div class="global-header-actions"><a class="global-icon-button global-marketplace-entry" href="' + routeHref('marketplace') + '" aria-label="Marketplace" title="Marketplace">' + renderIcon('shoppingBag') + '</a>' + account + '<a class="global-icon-button" href="' + routeHref('discover') + '" aria-label="Cari di Social Media" title="Cari di Social Media">' + renderIcon('search') + '</a></div>';
   const discovery = '<section class="global-section global-people-section" id="people"><div class="global-section-heading"><div><h2>Orang yang mungkin Anda kenal</h2><p>Temukan kenalan baru dari sekitar Anda.</p></div><a href="' + routeHref('discover') + '?mode=people">Jelajahi ' + renderIcon('eye') + '</a></div><div class="global-bleed-wrap"><div class="global-people-rail" aria-label="Rekomendasi orang">' + [['Ayu Pratiwi','Bali','photo-1534528741775-53994a69daeb'],['Raka Mahendra','Jakarta','photo-1500648767791-00dcc994a43e'],['Nadia Putri','Bandung','photo-1531123897727-8f129e1688ce'],['Dimas Saputra','Yogyakarta','photo-1506794778202-cad84cf45f1d'],['Sinta Maharani','Surabaya','photo-1544005313-94ddf0286df2']].map((person,i)=>'<a class="global-person-card" href="' + routeHref('discover') + '?mode=people"><img src="https://images.unsplash.com/' + person[2] + '?auto=format&fit=crop&w=480&q=80" alt="Foto profil ' + person[0] + '" loading="lazy"><span class="global-person-overlay"><strong>' + person[0] + '</strong><small>' + person[1] + '</small></span><span class="global-person-add" aria-hidden="true">+</span></a>').join('') + '</div></div></section>';
@@ -150,7 +152,7 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
 
   const renderLocalFeedPosts = () => [
       ...readLocalPosts().map(post => ({ at:post.createdAt || '', markup:localPostCard(post) })),
-      ...readPublishedBlogPosts(user).map(post => ({ at:post.publishedAt || '', markup:renderPostCard(post) }))
+      ...readPublishedBlogPosts().map(post => ({ at:post.publishedAt || '', markup:renderPostCard(post) }))
     ].sort((a,b)=>String(b.at).localeCompare(String(a.at))).map(item=>item.markup).join('');
   const loadFeed = async () => {
     if (!feedTarget) return;
