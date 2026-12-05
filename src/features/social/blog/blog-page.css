@@ -481,3 +481,69 @@
  .sm-blog-editor-screen-content .sm-blog-composer{gap:13px;padding:12px;border-radius:9px;box-shadow:none}
  .sm-blog-editor-screen-content .sm-blog-editor-heading{align-items:flex-start}
 }
+
+
+/* Mobile-first Blog writing surface: each control is its own clear touch target. */
+.sm-blog-editor-screen-content .sm-blog-composer{
+ display:grid;gap:18px;padding:24px;align-content:start;
+}
+.sm-blog-editor-screen-content .sm-blog-editor-details{display:grid;gap:14px}
+.sm-blog-editor-screen-content .sm-blog-writing-module{min-width:0}
+@media(max-width:600px){
+ .sm-blog-editor-screen-main{width:100%;padding:8px 12px max(28px,env(safe-area-inset-bottom))}
+ .sm-blog-editor-screen-main>.sm-blog-back{margin:0 0 12px}
+ .sm-blog-editor-screen-content .sm-blog-composer{
+  gap:12px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+ }
+ .sm-blog-editor-screen-content .sm-blog-editor-heading{padding:2px 1px 8px;align-items:flex-start}
+ .sm-blog-editor-screen-content .sm-blog-editor-heading h2{font-size:28px;line-height:1.15;margin:7px 0}
+ .sm-blog-editor-screen-content .sm-blog-editor-heading p{font-size:13px;line-height:1.45}
+ .sm-blog-editor-screen-content .sm-blog-field{
+  display:grid;gap:8px;padding:11px 12px;border:1px solid var(--pl-color-border);
+  border-radius:10px;background:var(--pl-color-surface);font-size:14px;line-height:1.35;
+ }
+ .sm-blog-editor-screen-content .sm-blog-field input:not([type=file]),
+ .sm-blog-editor-screen-content .sm-blog-field select,
+ .sm-blog-editor-screen-content .sm-blog-field textarea{
+  width:100%;min-height:42px;padding:7px 1px;border:0;border-radius:0;
+  background:transparent;font-size:16px;line-height:1.45;box-shadow:none;
+ }
+ .sm-blog-editor-screen-content .sm-blog-field input:focus,
+ .sm-blog-editor-screen-content .sm-blog-field select:focus,
+ .sm-blog-editor-screen-content .sm-blog-field textarea:focus{
+  border:0;outline:0;box-shadow:none;
+ }
+ .sm-blog-editor-screen-content .sm-blog-field input::placeholder,
+ .sm-blog-editor-screen-content .sm-blog-field textarea::placeholder{font-size:14px}
+ .sm-blog-editor-screen-content .sm-blog-writing-module{
+  grid-template-columns:minmax(0,1fr);gap:7px;padding:11px 12px;
+  border:1px solid var(--pl-color-border);border-radius:10px;background:var(--pl-color-surface);
+ }
+ .sm-blog-editor-screen-content .sm-blog-writing-module label{font-size:14px;font-weight:750}
+ .sm-blog-editor-screen-content .sm-blog-writing-module select{
+  min-height:42px;padding:7px 1px;border:0;border-radius:0;background:transparent;font-size:16px;
+ }
+ .sm-blog-editor-screen-content .sm-blog-writing-surface{
+  border:1px solid var(--pl-color-border);border-radius:10px;box-shadow:none;
+ }
+ .sm-blog-editor-screen-content .sm-blog-format-toolbar{position:static;gap:4px;padding:7px}
+ .sm-blog-editor-screen-content .sm-blog-format-toolbar button{min-width:36px;height:38px}
+ .sm-blog-editor-screen-content .sm-blog-visual-editor,
+ .sm-blog-editor-screen-content .sm-blog-html-editor{min-height:250px;max-height:none;padding:13px;font-size:16px}
+ .sm-blog-editor-screen-content .sm-blog-editor-meter{padding:9px 11px}
+ .sm-blog-editor-screen-content .sm-blog-editor-details{gap:11px;padding:0}
+ .sm-blog-editor-screen-content .sm-blog-editor-details h3{font-size:18px;padding:5px 1px 0}
+ .sm-blog-editor-screen-content .sm-blog-url-input{gap:5px}
+ .sm-blog-editor-screen-content .sm-blog-url-input>span{font-size:11px}
+ .sm-blog-editor-screen-content .sm-blog-detail-grid{grid-template-columns:1fr;gap:10px}
+ .sm-blog-editor-screen-content .sm-blog-publish-options{
+  gap:13px;padding:13px;border:1px solid var(--pl-color-border);border-radius:10px;background:var(--pl-color-surface);
+ }
+ .sm-blog-editor-screen-content .sm-blog-publish-options legend{font-size:14px}
+ .sm-blog-editor-screen-content .sm-blog-publish-options>label:not(.sm-blog-schedule-field){min-height:34px;font-size:14px}
+ .sm-blog-editor-screen-content .sm-blog-schedule-field{padding:8px 0 0}
+ .sm-blog-editor-screen-content .sm-blog-composer .sm-blog-editor-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .sm-blog-editor-screen-content .sm-blog-composer .sm-blog-editor-actions button{min-height:46px;font-size:13px}
+ .sm-blog-editor-screen-content .sm-blog-composer .sm-blog-editor-actions [data-export-draft]{grid-column:1/-1}
+ .sm-blog-editor-screen-content .sm-blog-editor-status{font-size:12px;line-height:1.5}
+}
