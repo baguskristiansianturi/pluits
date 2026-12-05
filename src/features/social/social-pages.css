@@ -2672,13 +2672,13 @@
 }
 
 
-/* PROFILE-WALLET-CARD-UNIFIED-007 — one consistent card surface for both balance views. */
+/* PROFILE-WALLET-SINGLE-CARD-008 — one permanent card; only its contents switch. */
 .social-profile-wallet,
 .social-profile-wallet *{box-sizing:border-box}
 .social-profile-wallet{
-  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
-  width:100%;max-width:100%;min-width:0;margin:14px 0 20px;padding:0;
-  border:0;border-radius:0;background:transparent;color:var(--pl-color-ink)
+  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;
+  max-width:100%;min-width:0;margin:14px 0 20px;padding:0;border:0;
+  border-radius:0;background:transparent;color:var(--pl-color-ink)
 }
 .social-profile-wallet-switch{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
@@ -2690,7 +2690,7 @@
   gap:7px;padding:8px 10px;border:1px solid transparent;border-radius:8px;
   background:transparent;color:var(--pl-color-muted);font:inherit;font-size:12px;
   font-weight:750;line-height:1.25;white-space:normal;overflow-wrap:anywhere;cursor:pointer;
-  transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease
 }
 .social-profile-wallet-switch button>span{display:grid;flex:0 0 auto;place-items:center}
 .social-profile-wallet-switch button .ui-icon{width:16px;height:16px}
@@ -2701,18 +2701,18 @@
 .social-profile-wallet-switch button:focus-visible{outline:2px solid var(--pl-color-brand);outline-offset:2px}
 .social-profile-wallet-card{
   display:block;width:100%;max-width:100%;min-width:0;margin:0;padding:0;
-  overflow:visible;border:0;border-radius:0;background:transparent
+  overflow:hidden;border:1px solid var(--pl-color-border);border-radius:12px;
+  background:var(--pl-color-surface);box-shadow:0 2px 8px rgba(20,35,50,.035)
 }
 .social-profile-wallet-card-content{
   display:grid;grid-template-columns:minmax(0,1fr);gap:13px;
-  width:100%;min-width:0;margin:0;padding:16px;
-  border:1px solid var(--pl-color-border);border-radius:12px;
-  background:var(--pl-color-surface);box-shadow:0 2px 8px rgba(20,35,50,.035);
-  animation:wallet-panel-enter .24s ease both
+  width:100%;min-width:0;margin:0;padding:16px;border:0;border-radius:0;
+  background:transparent;box-shadow:none;
+  animation:wallet-content-enter .28s cubic-bezier(.2,.7,.2,1) both
 }
 .social-profile-wallet-card-content[hidden]{display:none!important}
-@keyframes wallet-panel-enter{
-  from{opacity:.45;transform:translateY(5px)}
+@keyframes wallet-content-enter{
+  from{opacity:0;transform:translateY(7px)}
   to{opacity:1;transform:translateY(0)}
 }
 .social-profile-wallet-balance{
