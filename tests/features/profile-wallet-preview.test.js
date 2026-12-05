@@ -8,7 +8,7 @@ test('profile Koin module includes an active wallet dashboard', () => {
   assert.match(markup, /Saldo Koin/);
   assert.match(markup, /1 Koin = Rp1\.000/);
   assert.match(markup, /Top Up Koin/);
-  assert.match(markup, /social-profile-wallet-cta-coin/);
+  assert.match(markup, /social-profile-wallet-coin-spin/);
   assert.match(markup, /social-profile-wallet-package-coin/);
   assert.match(markup, /Dompet PLUITS/);
   assert.match(markup, /data-wallet-action="withdraw"/);
