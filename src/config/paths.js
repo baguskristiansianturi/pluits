@@ -8,7 +8,6 @@ export const APP_ROUTES = Object.freeze({
   marketplaceLive: 'marketplace/live',
   social: 'social',
   blog: 'blog',
-  blogEditor: 'blog/editor',
   reels: 'reels',
   circle: 'circle',
   discover: 'discover',
