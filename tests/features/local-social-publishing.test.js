@@ -12,7 +12,9 @@ test('Create Post accepts text-only or photo posts and stores them in the shared
   assert.doesNotMatch(dashboard, /name="postImage" accept="image\/\*" required/);
   assert.match(dashboard, /if \(!caption && !image\)/);
   assert.match(dashboard, /pluits:bagus-feed-posts:v1/);
-  assert.match(socialHome, /const renderLocalFeedPosts = \(\) => readLocalPosts\(\)\.map\(localPostCard\)\.join\(''\) \+ readPublishedBlogPosts\(\)\.map\(renderPostCard\)\.join\(''\)/);
+  assert.match(socialHome, /readLocalPosts\(\)\.map\(post => \(\{ at:post\.createdAt/);
+  assert.match(socialHome, /readPublishedBlogPosts\(\)\.map\(post => \(\{ at:post\.publishedAt/);
+  assert.match(socialHome, /\.sort\(\(a,b\)=>String\(b\.at\)\.localeCompare\(String\(a\.at\)\)\)/);
   assert.match(socialHome, /feedTarget\.innerHTML=renderLocalFeedPosts\(\)\+/);
   assert.match(profile, /pluits:bagus-feed-posts:v1/);
 });
