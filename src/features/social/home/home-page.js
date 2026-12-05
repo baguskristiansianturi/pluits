@@ -11,7 +11,10 @@ import { renderLivePreview } from '../live/live-preview.js';
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
 
 const LOCAL_POSTS_KEY = 'pluits:bagus-feed-posts:v1';
+const BLOG_DRAFTS_KEY = 'pluits:bagus-blog-drafts:v1';
+const BLOG_PROFILE_KEY = 'pluits:bagus-blog-profile:v1';
 const readLocalPosts = () => { try { const value = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
+const readPublishedBlogPosts = () => { try { const articles = JSON.parse(localStorage.getItem(BLOG_DRAFTS_KEY) || '[]'); const profile = JSON.parse(localStorage.getItem(BLOG_PROFILE_KEY) || 'null'); if (!Array.isArray(articles)) return []; return articles.filter(article => article?.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt).sort((a,b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).map(article => ({ id:article.id, isDemo:true, type:'blog', orientation:'horizontal', authorName:profile?.name || 'Bagus Kristian Sianturi', username:profile?.username || 'baguskristian', avatar:profile?.avatar || '', verification:'unverified', membership:'', membershipMark:'', premium:false, time:new Date(article.publishedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA', blogCategory:article.category || 'BLOG', blogTitle:article.title || 'Artikel Blog', blogExcerpt:article.excerpt || '', blogBody:article.body || '', readTime:article.readTime || 'Artikel', mediaUrl:article.coverImage || '', caption:article.excerpt || article.title || '', likes:0, likeLabel:'0', giftCount:0, commentsCount:0, comments:[] })); } catch { return []; } };
 const localPostCard = (post) => {
   const images = [post.image, ...(Array.isArray(post.images) ? post.images : [])].filter(Boolean);
   const createdAt = post.createdAt || new Date().toISOString();
@@ -60,7 +63,7 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
     '<main class="pl-page-main home-main global-home-main"><button type="button" class="global-home-search-entry" data-open-quick-search><span>' + renderIcon('search') + '</span><span><strong>Cari di Social Media</strong></span><b>' + renderIcon('arrow') + '</b></button>' +
         '<div class="global-social-area">' + discovery +
     '<section class="global-section global-stories" id="stories">' + heading('Cerita dari circle Anda','Momen terbaru dari orang-orang di circle Anda.') + renderStoriesRail() + '</section>' +
-    '<nav class="global-content-tabs" data-content-tabs aria-label="Filter konten">' + contentTabs.map((tab,i)=>tab.id==='blog'?'<a class="global-content-tab-link" href="' + routeHref('blog') + '" aria-label="Buka Blog" title="Blog">' + renderIcon('book') + '<span>' + tab.label + '</span></a>':'<button type="button" data-content-tab="' + tab.id + '" class="' + (i===0?'is-active':'') + '" aria-label="' + tab.label + '" aria-pressed="' + (i===0?'true':'false') + '" title="' + tab.label + '">' + renderIcon(tab.id==='all'?'sparkles':tab.id==='reels'?'play':tab.id==='live'?'radio':'refresh') + (tab.id==='all'?'':'<span>' + tab.label + '</span>') + '</button>').join('') + '<button type="button" class="global-content-refresh" data-feed-refresh aria-label="Perbarui feed" title="Perbarui feed">' + renderIcon('refresh') + '<span>Perbarui</span></button></nav>' +
+    '<nav class="global-content-tabs" data-content-tabs aria-label="Filter konten">' + contentTabs.map((tab,i)=>'<button type="button" data-content-tab="' + tab.id + '" class="' + (i===0?'is-active':'') + '" aria-label="' + tab.label + '" aria-pressed="' + (i===0?'true':'false') + '" title="' + tab.label + '">' + renderIcon(tab.id==='all'?'sparkles':tab.id==='reels'?'play':tab.id==='blog'?'book':'radio') + (tab.id==='all'?'':'<span>' + tab.label + '</span>') + '</button>').join('') + '<button type="button" class="global-content-refresh" data-feed-refresh aria-label="Perbarui feed" title="Perbarui feed">' + renderIcon('refresh') + '<span>Perbarui</span></button></nav>' +
     streams + '</div>' +
     '</main>' +
     quickSearchSheet() + '</div>';
@@ -92,7 +95,7 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
   const controller=new AbortController();
   const feedTarget=root.querySelector('[data-live-feed]');
 
-  const renderLocalFeedPosts = () => readLocalPosts().map(localPostCard).join('');
+  const renderLocalFeedPosts = () => readLocalPosts().map(localPostCard).join('') + readPublishedBlogPosts().map(renderPostCard).join('');
   const loadFeed = async () => {
     if (!feedTarget) return;
     const localMarkup = renderLocalFeedPosts();
