@@ -125,19 +125,22 @@ const compressBlogImage = (file) => new Promise((resolve, reject) => {
 
 export function mountBlogPage({ root, user = null } = {}) {
   if (!root) return () => {};
-  const blogProfile = readBlogProfile();
+  let blogProfile = readBlogProfile();
   if (blogProfile && new URLSearchParams(window.location.search).get('preview') === '1') {
-    const published = readDrafts().filter(article => Boolean(article.publishedAt) && !article.privateAt && !article.deletedAt && !article.scheduledAt).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)));
-    return mountBlogTemplate({
-      root,
-      templateId: templateIdFor(blogProfile),
-      blogProfile,
-      published,
-      author: AUTHOR,
-      escapeHtml,
-      formatDate,
-      routeHref
-    });
+    const renderPublicBlog = () => {
+      const currentProfile = readBlogProfile() || blogProfile;
+      const published = readDrafts().filter(article => Boolean(article.publishedAt) && !article.privateAt && !article.deletedAt && !article.scheduledAt).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)));
+      return mountBlogTemplate({ root, templateId: templateIdFor(currentProfile), blogProfile: currentProfile, published, author: AUTHOR, escapeHtml, formatDate, routeHref });
+    };
+    let unmountPublicBlog = renderPublicBlog();
+    const refreshPublicBlog = event => {
+      if (event.key !== null && event.key !== STORAGE_KEY && event.key !== BLOG_PROFILE_KEY) return;
+      unmountPublicBlog?.();
+      blogProfile = readBlogProfile() || blogProfile;
+      unmountPublicBlog = renderPublicBlog();
+    };
+    window.addEventListener('storage', refreshPublicBlog);
+    return () => { window.removeEventListener('storage', refreshPublicBlog); unmountPublicBlog?.(); };
   }
   if (!blogProfile) {
     root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-setup-page">'
