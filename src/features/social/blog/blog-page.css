@@ -676,3 +676,38 @@
  .sm-blog-editor-screen-content .sm-blog-format-toolbar button{min-width:32px;padding:0 6px}
  .sm-blog-editor-screen-content .sm-blog-mode-select-label{max-width:46%}
 }
+
+
+/* Final Blog editor correction: toolbar is only a two-rule sticky strip;
+   the writing area is a separate section and the inline image picker stays invisible. */
+.sm-blog-editor-screen-content .sm-blog-writing-surface{
+ min-width:0;overflow:visible;border:0;border-radius:0;background:transparent;
+}
+.sm-blog-editor-screen-content .sm-blog-format-toolbar{
+ position:sticky;top:8px;z-index:30;
+ display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+ margin:0;padding:9px 0;
+ border-top:1px solid var(--pl-color-border);
+ border-bottom:1px solid var(--pl-color-border);
+ border-left:0;border-right:0;border-radius:0;
+ background:var(--pl-color-surface);
+}
+.sm-blog-editor-screen-content .sm-blog-visual-editor,
+.sm-blog-editor-screen-content .sm-blog-html-editor{
+ display:block;box-sizing:border-box;width:100%;min-height:280px;max-height:none;
+ margin:10px 0 0;padding:14px;overflow:visible;
+ border:1px solid var(--pl-color-border);border-radius:9px;
+ background:var(--pl-color-surface);line-height:1.8;
+}
+.sm-blog-editor-screen-content .sm-blog-visual-editor[hidden],
+.sm-blog-editor-screen-content .sm-blog-html-editor[hidden]{display:none}
+.sm-blog-editor-screen-content .sm-blog-composer input[data-inline-image]{
+ display:none!important;width:0!important;height:0!important;padding:0!important;border:0!important;
+}
+@media(max-width:600px){
+ .sm-blog-editor-screen-content .sm-blog-format-toolbar{top:6px;padding:9px 0;gap:5px}
+ .sm-blog-editor-screen-content .sm-blog-visual-editor,
+ .sm-blog-editor-screen-content .sm-blog-html-editor{
+  min-height:250px;margin-top:10px;padding:13px;overflow:visible;font-size:16px;
+ }
+}
