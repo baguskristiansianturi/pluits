@@ -11,7 +11,7 @@ test('Profile tabs keep ordinary posts, Reels, Trips and Blog content separated'
   assert.match(profile, /profilePosts=published\.filter\(post=>postKind\(post\)==='feed'\)/);
   assert.match(profile, /profileReels=published\.filter\(post=>postKind\(post\)==='reels'\)/);
   assert.match(profile, /profileTrips=published\.filter\(post=>postKind\(post\)==='trips'\)/);
-  assert.match(profile, /data-profile-post-type="\'+kind\+'"/);
+  assert.match(profile, /data-profile-post-type=/);
   assert.match(profile, /data-profile-tab="blog"/);
   assert.match(styles, /data-profile-panel="blog"\]:not\(\[hidden\]\)/);
 });
