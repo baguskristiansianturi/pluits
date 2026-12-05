@@ -1064,3 +1064,17 @@
  .sm-blog-exit-actions button{min-height:45px}
 }
 @media(prefers-reduced-motion:reduce){.sm-blog-action-popover,.sm-blog-exit-overlay,.sm-blog-exit-dialog{animation:none!important}}
+
+
+/* Article visibility is configured inside the editor, not in the card menu. */
+.sm-blog-editor-screen-content .sm-blog-visibility-options{display:grid;gap:10px;margin:14px 0;padding:14px;border:1px solid var(--pl-color-border);border-radius:9px}
+.sm-blog-editor-screen-content .sm-blog-visibility-options legend{padding:0 5px;font-size:14px;font-weight:800}
+.sm-blog-editor-screen-content .sm-blog-visibility-options>label{display:flex;align-items:flex-start;gap:10px;min-height:42px;cursor:pointer}
+.sm-blog-editor-screen-content .sm-blog-visibility-options input[type=checkbox]{flex:0 0 auto;width:17px;height:17px;margin:2px 0 0;accent-color:var(--pl-color-brand)}
+.sm-blog-editor-screen-content .sm-blog-visibility-options label span{display:grid;gap:4px}
+.sm-blog-editor-screen-content .sm-blog-visibility-options label strong{color:var(--pl-color-ink);font-size:13px}
+.sm-blog-editor-screen-content .sm-blog-visibility-options label small{color:var(--pl-color-muted);font-size:12px;line-height:1.5}
+.sm-blog-dashboard .sm-blog-card-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.sm-blog-dashboard .sm-blog-card-menu-trigger{width:38px;height:38px;border-radius:8px;font-size:24px}
+.sm-blog-dashboard .sm-blog-card-menu-popover button{min-height:40px;font-size:12px}
+@media(max-width:600px){.sm-blog-dashboard .sm-blog-card-menu-popover{right:0;min-width:164px}.sm-blog-editor-screen-content .sm-blog-visibility-options{padding:12px}}
