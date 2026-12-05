@@ -229,15 +229,10 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
       return;
     }
     const ledgerToggle = event.target.closest('[data-wallet-ledger-toggle]');
-    if (ledgerToggle && wallet.contains(ledgerToggle)) { const expanded = ledgerToggle.getAttribute('aria-expanded') !== 'true'; ledgerToggle.setAttribute('aria-expanded', String(expanded)); walletLedger.hidden = !expanded; if (expanded) renderWalletHistory(); return; }
+    if (ledgerToggle && wallet.contains(ledgerToggle)) { historyTab = 'wallet'; wallet.querySelectorAll('[data-history-tab]').forEach((b) => { const active = b.dataset.historyTab === historyTab; b.classList.toggle('is-active', active); b.setAttribute('aria-pressed', String(active)); }); historyPage.hidden = false; renderHistory(); return; }
     const walletAction = event.target.closest('[data-wallet-action]');
     if (walletAction && wallet.contains(walletAction)) { const labels = { withdraw: 'Withdraw', transfer: 'Transfer', topup: 'Top Up' }; walletAccountFeedback.textContent = labels[walletAction.dataset.walletAction] + ' Dompet PLUITS akan tersedia setelah layanan transaksi diaktifkan. Ini masih pratinjau front-end; tidak ada saldo yang berubah.'; walletAccountFeedback.hidden = false; return; }
-    const historyToggle = event.target.closest('[data-wallet-history-toggle]');
-    if (historyToggle && wallet.contains(historyToggle)) {
-      const expanded = historyToggle.getAttribute('aria-expanded') !== 'true';
-      historyToggle.setAttribute('aria-expanded', String(expanded));
-      historyPanel.hidden = !expanded;
-    }
+
   };
   const onKeydown = (event) => { if (event.key === 'Escape' && !dialog.hidden) closeDialog(); else if (event.key === 'Escape' && !historyPage.hidden) historyPage.hidden = true; };
   const onInput = (event) => { if (event.target.matches('[data-history-months]')) { renderHistory(); return; } if (!event.target.matches('[data-wallet-custom-amount]')) return; const amount = Number(event.target.value); if (Number.isSafeInteger(amount) && amount >= 1 && amount <= Math.floor(Number.MAX_SAFE_INTEGER / COIN_VALUE_IDR)) { selectedAmount = amount; wallet.querySelectorAll('[data-wallet-package]').forEach((button) => { const active = Number(button.dataset.walletPackage) === selectedAmount; button.classList.toggle('is-selected', active); button.setAttribute('aria-pressed', String(active)); }); updateSelectedTotal(); feedback.hidden = true; } };
