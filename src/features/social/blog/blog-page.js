@@ -45,7 +45,7 @@ const renderSafeArticleBody = (value) => {
     return raw.split(/\n\s*\n/).map(part => '<p>' + escapeHtml(part).replace(/\n/g,'<br>') + '</p>').join('');
   }
   const parsed = new DOMParser().parseFromString(raw, 'text/html');
-  const allowed = new Set(['P','H2','H3','H4','STRONG','B','EM','I','U','BLOCKQUOTE','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','A','IMG','BR']);
+  const allowed = new Set(['P','H2','H3','H4','STRONG','B','EM','I','U','BLOCKQUOTE','UL','OL','LI','DIV','TABLE','THEAD','TBODY','TR','TH','TD','A','IMG','BR']);
   const clean = node => {
     [...node.childNodes].forEach(child => {
       if (child.nodeType === 1) {
@@ -53,7 +53,7 @@ const renderSafeArticleBody = (value) => {
         [...child.attributes].forEach(attr => {
           const name=attr.name.toLowerCase(), val=attr.value.trim();
           const safeUrl=/^(https?:|mailto:|data:image\/(png|jpeg|webp);base64,)/i.test(val);
-          if ((child.tagName==='A' && name==='href' && safeUrl) || (child.tagName==='IMG' && ['src','alt'].includes(name) && (name==='alt'||safeUrl)) || (['TD','TH'].includes(child.tagName)&&['colspan','rowspan'].includes(name))) return;
+          if ((child.tagName==='A' && name==='href' && safeUrl) || (child.tagName==='IMG' && ['src','alt'].includes(name) && (name==='alt'||safeUrl)) || (['TD','TH'].includes(child.tagName)&&['colspan','rowspan'].includes(name)) || (child.tagName==='DIV' && name==='class' && val==='sm-blog-table-scroll')) return;
           child.removeAttribute(attr.name);
         });
         clean(child);
