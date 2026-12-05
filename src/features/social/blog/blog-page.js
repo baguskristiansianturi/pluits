@@ -435,12 +435,37 @@ export function mountBlogPage({ root, user = null } = {}) {
     };
     const showArticlePreview=()=>{
       syncBody();
-      const layer=document.createElement('div');layer.className='sm-blog-preview-layer';layer.innerHTML='<section class="sm-blog-preview-dialog" role="dialog" aria-modal="true" aria-label="Pratinjau artikel"><header><strong>Pratinjau artikel</strong><button type="button" data-preview-close aria-label="Tutup">×</button></header><article><h1 data-preview-title></h1><div class="sm-blog-preview-body" data-preview-body></div></article></section>';
-      layer.querySelector('[data-preview-title]').textContent=form.querySelector('[name="title"]').value||'Artikel tanpa judul';
-      layer.querySelector('[data-preview-body]').innerHTML=renderSafeArticleBody(currentContent());
-      const previewFont=fontField?.value||'Inter';loadBlogEditorFont(previewFont);
-      layer.querySelector('[data-preview-body]').style.fontFamily='"'+previewFont.replace(/"/g,'')+'",sans-serif';
-      document.body.append(layer);layer.addEventListener('click',event=>{if(event.target===layer||event.target.closest('[data-preview-close]'))layer.remove();});
+      const values=new FormData(form);
+      const title=String(values.get('title')||'').trim()||'Artikel tanpa judul';
+      const excerpt=String(values.get('metaDescription')||'').trim();
+      const coverFile=form.querySelector('[name="coverImageFile"]')?.files?.[0];
+      const existingArticle=drafts.find(entry=>entry.id===editingId);
+      const coverImage=coverFile?URL.createObjectURL(coverFile):(existingArticle?.coverImage||null);
+      const previewArticle={
+        id:'blog-editor-live-preview',title,category:String(values.get('category')==='__new__'?values.get('newCategory'):values.get('category')||'').trim(),
+        excerpt,body:currentContent(),coverImage,publishedAt:new Date().toISOString()
+      };
+      const profile=readBlogProfile()||{
+        id:'bagus-blog-preview',name:'Ruang cerita saya',username:'bagus',description:'Cerita, pengalaman, dan hal-hal kecil yang ingin dibagikan.',
+        template:templateIdFor(null),identityDisplay:'logo-name'
+      };
+      const layer=document.createElement('div');
+      layer.className='sm-blog-preview-layer sm-blog-preview-template-layer';
+      layer.innerHTML='<div class="sm-blog-preview-template-toolbar"><strong>Pratinjau</strong><button type="button" data-preview-close aria-label="Tutup pratinjau">×</button></div><div class="sm-blog-preview-template-stage" data-preview-template></div>';
+      const stage=layer.querySelector('[data-preview-template]');
+      const unmount=mountBlogTemplate({
+        root:stage,templateId:templateIdFor(profile),blogProfile:profile,published:[previewArticle],
+        author:AUTHOR,escapeHtml,formatDate,routeHref
+      });
+      document.body.append(layer);
+      stage.querySelector('[data-natural-open="0"]')?.click();
+      layer.addEventListener('click',event=>{
+        if(event.target===layer||event.target.closest('[data-preview-close]')){
+          if(typeof unmount==='function')unmount();
+          if(coverFile&&coverImage)URL.revokeObjectURL(coverImage);
+          layer.remove();
+        }
+      });
     };
     formatButtons.forEach(button=>button.addEventListener('click',()=>{
       const format=button.dataset.format, target=form.querySelector('[data-editor-mode]').value==='html'?source:visual;
