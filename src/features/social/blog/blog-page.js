@@ -350,9 +350,9 @@ export function mountBlogPage({ root, user = null } = {}) {
     const initialVisual = initialIsHtml ? initialBody : initialBody.split(/\n\s*\n/).map(part => '<p>' + escapeHtml(part).replace(/\n/g,'<br>') + '</p>').join('');
     editor.hidden = false;
     editor.innerHTML = '<form class="sm-blog-editor-form sm-blog-composer" data-blog-editor-form>'
-      + '<div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">BLOG STUDIO · RUANG TULIS BAGUS</span><h2>' + (article ? 'Edit artikel' : 'Artikel baru') + '</h2><p>Ruang menulis yang nyaman di semua perangkat.</p></div><button type="button" class="sm-blog-editor-close" data-close-editor aria-label="Tutup editor">×</button></div>'
+      + '<div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">BLOG STUDIO · RUANG TULIS BAGUS</span><h2>' + (article ? 'Edit artikel' : 'Artikel baru') + '</h2><p>Ruang menulis yang nyaman di semua perangkat.</p></div><button type="button" class="sm-blog-editor-close sm-blog-editor-preview" data-editor-header-preview aria-label="Preview artikel">${renderIcon('eye')}<span>Preview</span></button></div>'
       + '<label class="sm-blog-field">Judul<input name="title" maxlength="140" required value="' + escapeHtml(item.title) + '" placeholder="Tulis judul artikel Anda"></label>'
-      + '<section class="sm-blog-writing-surface" aria-label="Editor artikel"><div class="sm-blog-mode-row"><label class="sm-blog-mode-select-label"><span>Mode tulisan</span><select name="editorMode" data-editor-mode aria-label="Mode tulisan"><option value="visual" ' + (item.editorMode !== 'html' ? 'selected' : '') + '>Tulisan biasa</option><option value="html" ' + (item.editorMode === 'html' ? 'selected' : '') + '>HTML</option></select></label><label class="sm-blog-font-select-label"><span>Font</span><div class="sm-blog-font-picker" data-font-picker><select name="fontFamily" data-font-family aria-label="Pilih font" tabindex="-1">' + BLOG_EDITOR_FONTS.map(([label]) => '<option value="' + escapeHtml(label) + '" ' + ((item.fontFamily || 'Inter') === label ? 'selected' : '') + '>' + escapeHtml(label) + '</option>').join('') + '</select><button type="button" class="sm-blog-font-trigger" data-font-trigger aria-haspopup="listbox" aria-expanded="false"><span data-font-current style="font-family:&quot;' + escapeHtml(item.fontFamily || 'Inter') + '&quot;,sans-serif">' + escapeHtml(item.fontFamily || 'Inter') + '</span><span aria-hidden="true">⌄</span></button><div class="sm-blog-font-menu" data-font-menu role="listbox" aria-label="Pilihan font" hidden>' + BLOG_EDITOR_FONTS.map(([label]) => '<button type="button" role="option" data-font-option="' + escapeHtml(label) + '" aria-selected="' + String((item.fontFamily || 'Inter') === label) + '" style="font-family:&quot;' + escapeHtml(label) + '&quot;,sans-serif">' + escapeHtml(label) + '</button>').join('') + '</div></div></label><button type="button" data-format="preview" class="sm-blog-preview-button" aria-label="Pratinjau" title="Pratinjau">' + renderIcon('eye') + '<span>Pratinjau</span></button></div><div class="sm-blog-format-toolbar" role="toolbar" aria-label="Format tulisan">'
+      + '<section class="sm-blog-writing-surface" aria-label="Editor artikel"><div class="sm-blog-mode-row"><label class="sm-blog-mode-select-label"><span>Mode tulisan</span><select name="editorMode" data-editor-mode aria-label="Mode tulisan"><option value="visual" ' + (item.editorMode !== 'html' ? 'selected' : '') + '>Tulisan biasa</option><option value="html" ' + (item.editorMode === 'html' ? 'selected' : '') + '>HTML</option></select></label><label class="sm-blog-font-select-label"><span>Font</span><div class="sm-blog-font-picker" data-font-picker><select name="fontFamily" data-font-family aria-label="Pilih font" tabindex="-1">' + BLOG_EDITOR_FONTS.map(([label]) => '<option value="' + escapeHtml(label) + '" ' + ((item.fontFamily || 'Inter') === label ? 'selected' : '') + '>' + escapeHtml(label) + '</option>').join('') + '</select><button type="button" class="sm-blog-font-trigger" data-font-trigger aria-haspopup="listbox" aria-expanded="false"><span data-font-current style="font-family:&quot;' + escapeHtml(item.fontFamily || 'Inter') + '&quot;,sans-serif">' + escapeHtml(item.fontFamily || 'Inter') + '</span><span aria-hidden="true">⌄</span></button><div class="sm-blog-font-menu" data-font-menu role="listbox" aria-label="Pilihan font" hidden>' + BLOG_EDITOR_FONTS.map(([label]) => '<button type="button" role="option" data-font-option="' + escapeHtml(label) + '" aria-selected="' + String((item.fontFamily || 'Inter') === label) + '" style="font-family:&quot;' + escapeHtml(label) + '&quot;,sans-serif">' + escapeHtml(label) + '</button>').join('') + '</div></div></label><div class="sm-blog-action-menu" data-editor-action-menu><button type="button" class="sm-blog-preview-button sm-blog-action-trigger" data-editor-action-trigger aria-haspopup="menu" aria-expanded="false"><span>Opsi</span><span aria-hidden="true">⌄</span></button><div class="sm-blog-action-popover" data-editor-action-popover role="menu" hidden><button type="button" data-editor-action="save" role="menuitem">Simpan</button><button type="button" data-editor-action="publish" role="menuitem">Publish</button><button type="button" data-editor-action="preview" role="menuitem">${renderIcon('eye')}<span>Preview</span></button></div></div></div><div class="sm-blog-format-toolbar" role="toolbar" aria-label="Format tulisan">'
       + '<button type="button" data-format="bold" aria-label="Tebal" aria-pressed="false"><strong>B</strong></button><button type="button" data-format="italic" aria-label="Miring" aria-pressed="false"><em>I</em></button><button type="button" data-format="underline" aria-label="Garis bawah" aria-pressed="false"><u>U</u></button><button type="button" data-format="strikeThrough" aria-label="Coret" aria-pressed="false"><s>S</s></button><span class="sm-blog-toolbar-divider"></span>'
       + '<button type="button" data-format="blockquote" aria-label="Petikan">❞</button><div class="sm-blog-list-control"><button type="button" data-format="list" aria-label="Jenis daftar" aria-expanded="false" title="Jenis daftar">☷</button><div class="sm-blog-list-menu" data-list-menu hidden><button type="button" data-list-type="bullet">• <span>Titik</span></button><button type="button" data-list-type="arrow">➤ <span>Panah</span></button><button type="button" data-list-type="number">1. <span>Angka</span></button><button type="button" data-list-type="alpha">A. <span>Huruf</span></button></div></div><button type="button" data-format="table" aria-label="Buat tabel">▦</button><button type="button" data-format="image" aria-label="Sisipkan gambar" title="Sisipkan gambar">' + renderIcon('image') + '</button><input type="file" accept="image/*" data-inline-image hidden></div>'
       + '<div class="sm-blog-visual-editor" data-visual-editor contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel" ' + (item.editorMode === 'html' ? 'hidden' : '') + '>' + initialVisual + '</div>'
@@ -371,6 +371,44 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Simpan draf</button><button type="button" class="sm-blog-save-draft" data-publish-article">' + (item.publishedAt ? 'Perbarui publikasi' : 'Terbitkan artikel') + '</button><button type="button" class="sm-blog-export" data-export-draft>Ekspor Markdown</button></div>'
       + '<p class="sm-blog-editor-status" data-editor-status role="status">Draf tersimpan hanya di browser/perangkat ini.</p></form>';
     const form = editor.querySelector('[data-blog-editor-form]');
+    const actionMenu = form.querySelector('[data-editor-action-menu]');
+    const actionTrigger = form.querySelector('[data-editor-action-trigger]');
+    const actionPopover = form.querySelector('[data-editor-action-popover]');
+    actionTrigger?.addEventListener('click', () => {
+      const opening = actionPopover.hidden;
+      actionPopover.hidden = !opening;
+      actionTrigger.setAttribute('aria-expanded', String(opening));
+    });
+    actionMenu?.addEventListener('click', event => {
+      const action = event.target.closest('[data-editor-action]')?.dataset.editorAction;
+      if (!action) return;
+      actionPopover.hidden = true;
+      actionTrigger?.setAttribute('aria-expanded', 'false');
+      if (action === 'save') form.requestSubmit();
+      if (action === 'publish') form.querySelector('[data-publish-article]')?.click();
+      if (action === 'preview') form.querySelector('[data-format="preview"]')?.click();
+    });
+    form.querySelector('[data-editor-header-preview]')?.addEventListener('click', () => form.querySelector('[data-format="preview"]')?.click());
+    const requestEditorExit = () => {
+      if (editor.querySelector('[data-blog-exit-dialog]')) return;
+      const dialog = document.createElement('div');
+      dialog.className = 'sm-blog-exit-overlay';
+      dialog.dataset.blogExitDialog = 'true';
+      dialog.innerHTML = '<section class="sm-blog-exit-dialog" role="dialog" aria-modal="true" aria-labelledby="sm-blog-exit-title"><span class="sm-blog-eyebrow">KELUAR DARI EDITOR</span><h3 id="sm-blog-exit-title">Apa yang ingin Anda lakukan?</h3><p>Simpan tulisan sebagai draf sebelum keluar, atau hapus tulisan ini.</p><div class="sm-blog-exit-actions"><button type="button" data-exit-cancel class="sm-blog-exit-cancel">Kembali menulis</button><button type="button" data-exit-delete class="sm-blog-exit-delete">Hapus</button><button type="button" data-exit-save class="sm-blog-exit-save">Simpan</button></div></section>';
+      editor.append(dialog);
+      dialog.querySelector('[data-exit-cancel]')?.focus();
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog || event.target.closest('[data-exit-cancel]')) { dialog.remove(); return; }
+        if (event.target.closest('[data-exit-save]')) { dialog.remove(); form.requestSubmit(); return; }
+        if (event.target.closest('[data-exit-delete]')) {
+          dialog.remove();
+          const existing = drafts.find(entry => entry.id === editingId);
+          if (existing) { existing.deletedAt = new Date().toISOString(); existing.updatedAt = existing.deletedAt; saveDrafts(); }
+          navigateToBlogDashboard();
+        }
+      });
+    };
+    editor.querySelectorAll('[data-close-editor]').forEach(button => button.addEventListener('click', requestEditorExit));
     const visual = form.querySelector('[data-visual-editor]');
     const source = form.querySelector('[data-html-editor]');
     const bodyField = form.querySelector('[data-blog-body-value]');
@@ -572,7 +610,7 @@ export function mountBlogPage({ root, user = null } = {}) {
   root.addEventListener('click', (event) => {
     const edit = event.target.closest('[data-edit-draft]');
     if (edit) { navigateToBlogEditor(edit.dataset.editDraft); return; }
-    if (event.target.closest('[data-close-editor]')) { navigateToBlogDashboard(); return; }
+    if (event.target.closest('[data-close-editor]')) { return; }
     if (event.target.closest('[data-schedule-article]')) {
       const form=root.querySelector('[data-blog-editor-form]'); if(!form)return;
       const values=new FormData(form), title=String(values.get('title')||'').trim(), body=String(values.get('body')||'').trim(), when=String(values.get('scheduledAt')||'');
