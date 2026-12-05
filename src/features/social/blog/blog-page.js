@@ -49,7 +49,7 @@ const renderSafeArticleBody = (value) => {
   const clean = node => {
     [...node.childNodes].forEach(child => {
       if (child.nodeType === 1) {
-        if (!allowed.has(child.tagName)) { child.replaceWith(...child.childNodes); return; }
+        if (!allowed.has(child.tagName)) { child.replaceWith(document.createTextNode(child.textContent || '')); return; }
         [...child.attributes].forEach(attr => {
           const name=attr.name.toLowerCase(), val=attr.value.trim();
           const safeUrl=/^(https?:|mailto:|data:image\\/(png|jpeg|webp);base64,)/i.test(val);
@@ -327,7 +327,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<div class="sm-blog-editor-meter"><span data-word-count>0 / 1.000 kata</span><span data-word-limit-note>Maksimal 1.000 kata</span></div></section>'
       + '<section class="sm-blog-editor-details"><h3>Detail artikel</h3>'
       + '<label class="sm-blog-field">Meta deskripsi<textarea name="metaDescription" rows="3" maxlength="160" placeholder="Ringkasan untuk hasil pencarian (maksimal 160 karakter)">' + escapeHtml(item.metaDescription || item.excerpt || '') + '</textarea><small>Disarankan singkat dan jelas, maksimal 160 karakter.</small></label>'
-      + '<label class="sm-blog-field">URL artikel<div class="sm-blog-url-input"><span>' + escapeHtml(window.location.origin + routeHref('blog') + '?article=') + '</span><input name="slug" maxlength="100" value="' + escapeHtml(item.slug || String(item.title || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')) + '" placeholder="judul-artikel"></div></label>'
+      + '<label class="sm-blog-field">URL artikel (slug)<div class="sm-blog-url-input"><span>Bagian alamat artikel</span><input name="slug" maxlength="100" value="' + escapeHtml(item.slug || String(item.title || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')) + '" placeholder="judul-artikel"></div></label>'
       + '<div class="sm-blog-detail-grid"><label class="sm-blog-field">Kategori<select name="category"><option value="">Pilih kategori</option>' + categoryOptions.map(value => '<option value="' + escapeHtml(value) + '" ' + (value === item.category ? 'selected' : '') + '>' + escapeHtml(value) + '</option>').join('') + '<option value="__new__">＋ Buat kategori baru</option></select></label><label class="sm-blog-field" data-new-category-wrap hidden>Kategori baru<input name="newCategory" maxlength="40" placeholder="Nama kategori baru"></label></div>'
       + '<label class="sm-blog-field">Lokasi<input name="location" maxlength="100" value="' + escapeHtml(item.location || '') + '" placeholder="Contoh: Ubud, Bali"></label>'
       + '<fieldset class="sm-blog-publish-options"><legend>Waktu publikasi</legend><label><input type="radio" name="publishMode" value="now" ' + (!item.scheduledAt ? 'checked' : '') + '> Otomatis — langsung publikasikan</label><label><input type="radio" name="publishMode" value="schedule" ' + (item.scheduledAt ? 'checked' : '') + '> Atur waktu — jadwalkan publikasi</label><label class="sm-blog-schedule-field" data-schedule-field ' + (!item.scheduledAt ? 'hidden' : '') + '>Tanggal dan waktu<input type="datetime-local" name="scheduledAt" value="' + (item.scheduledAt ? escapeHtml(new Date(item.scheduledAt).toISOString().slice(0,16)) : '') + '"></label></fieldset>'
@@ -345,6 +345,12 @@ export function mountBlogPage({ root, user = null } = {}) {
     const setMode = mode => { if(mode==='html'){source.value=visual.innerHTML;visual.hidden=true;source.hidden=false;} else {visual.innerHTML=source.value;source.hidden=true;visual.hidden=false;} syncBody(); };
     form.querySelector('[data-editor-mode]').addEventListener('change',event=>setMode(event.target.value));
     visual.addEventListener('input',syncBody); source.addEventListener('input',syncBody);
+    let slugEdited=Boolean(item.slug);
+    form.querySelector('[name="slug"]').addEventListener('input',()=>{slugEdited=true;});
+    form.querySelector('[name="title"]').addEventListener('input',event=>{
+      if(slugEdited)return;
+      form.querySelector('[name="slug"]').value=String(event.target.value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100);
+    });
     form.querySelector('[name="category"]').addEventListener('change',event=>{const wrap=form.querySelector('[data-new-category-wrap]');wrap.hidden=event.target.value!=='__new__';if(wrap.hidden)form.querySelector('[name="newCategory"]').value='';});
     form.querySelectorAll('[name="publishMode"]').forEach(input=>input.addEventListener('change',()=>{form.querySelector('[data-schedule-field]').hidden=form.querySelector('[name="publishMode"]:checked').value!=='schedule';}));
     form.querySelectorAll('[data-format]').forEach(button=>button.addEventListener('click',()=>{
