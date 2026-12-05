@@ -57,22 +57,13 @@ export function renderProfileWalletPreview() {
         <div class="social-profile-wallet-card-content" id="wallet-coin-content" data-coin-content>
           <div class="social-profile-wallet-balance">
             <div><span class="social-profile-wallet-eyebrow">Saldo Koin</span><strong data-wallet-balance>0</strong><small>1 Koin = Rp1.000</small></div>
-            <span class="social-profile-wallet-balance-mark" aria-hidden="true">${renderIcon('sparkles')}</span>
+            <span class="social-profile-wallet-balance-mark social-profile-wallet-coin-spin" aria-hidden="true">${renderIcon('coin')}</span>
           </div>
           <div class="social-profile-wallet-actions">
-            <button type="button" class="social-profile-wallet-topup" data-wallet-open>${renderIcon('plus')}<span>Top Up Koin</span><span class="social-profile-wallet-cta-coin" aria-hidden="true">${renderIcon('coin')}</span></button>
-            <button type="button" class="social-profile-wallet-history-toggle" data-wallet-history-toggle aria-expanded="false">${renderIcon('refresh')}<span>Riwayat</span></button>
+            <button type="button" class="social-profile-wallet-topup" data-wallet-open>${renderIcon('plus')}<span>Top Up Koin</span></button>
+            <button type="button" class="social-profile-wallet-history-toggle" data-wallet-history-open>${renderIcon('fileText')}<span>Riwayat</span><span class="social-profile-wallet-pro-tag">PRO</span></button>
           </div>
-          <div class="social-profile-wallet-history" data-wallet-history hidden>
-            <div class="social-profile-wallet-filter-row" aria-label="Filter status transaksi Koin">
-              <button type="button" data-history-status="all" aria-pressed="true">Semua</button><button type="button" data-history-status="success" aria-pressed="false">Berhasil</button><button type="button" data-history-status="failed" aria-pressed="false">Gagal</button><button type="button" data-history-status="processing" aria-pressed="false">Diproses</button>
-            </div>
-            <div class="social-profile-wallet-filter-row" aria-label="Filter jenis transaksi Koin">
-              <button type="button" data-history-kind="all" aria-pressed="true">Semua</button><button type="button" data-history-kind="in" aria-pressed="false">Koin Masuk</button><button type="button" data-history-kind="out" aria-pressed="false">Koin Keluar</button>
-            </div>
-            <p class="social-profile-wallet-history-empty" data-wallet-history-empty>Belum ada aktivitas Koin.</p>
-            <ul data-wallet-history-list></ul>
-          </div>
+
           <p class="social-profile-wallet-disclaimer">Pratinjau front-end. Top Up hanya simulasi; belum ada pembayaran atau saldo produksi.</p>
         </div>
         <div class="social-profile-wallet-card-content" id="wallet-rupiah-content" data-wallet-content hidden>
@@ -92,6 +83,12 @@ export function renderProfileWalletPreview() {
           </div>
         </div>
       </section>
+      <div class="social-profile-wallet-history-page" data-wallet-history-page hidden>
+        <header class="social-profile-wallet-history-page-head"><button type="button" data-history-back aria-label="Kembali">${renderIcon('arrow')}</button><div><span class="social-profile-wallet-dialog-kicker">PLUITS PRO</span><h3>Riwayat Transaksi</h3><p>Catatan uang dan Koin masuk maupun keluar.</p></div></header>
+        <div class="social-profile-wallet-history-tools"><label><span>Periode</span><select data-history-months aria-label="Rentang riwayat"><option value="1">1 bulan</option><option value="3">3 bulan</option><option value="6" selected>6 bulan terakhir</option></select></label><button type="button" data-history-download>${renderIcon('download')}<span>Unduh</span></button><button type="button" data-history-print>${renderIcon('printer')}<span>Print</span></button></div>
+        <div class="social-profile-wallet-history-tabs"><button type="button" data-history-tab="coin" class="is-active" aria-pressed="true">Koin PLUITS</button><button type="button" data-history-tab="wallet" aria-pressed="false">Dompet</button></div>
+        <p class="social-profile-wallet-history-page-note">Maksimal 6 bulan terakhir. Hanya transaksi berhasil yang tercatat.</p><p class="social-profile-wallet-history-empty" data-history-page-empty>Belum ada transaksi.</p><ul class="social-profile-wallet-history-page-list" data-history-page-list></ul>
+      </div>
       <div class="social-profile-wallet-dialog" data-wallet-dialog hidden>
         <section class="social-profile-wallet-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="wallet-dialog-title">
           <header><div><span class="social-profile-wallet-dialog-kicker">PLUITS COINS</span><h3 id="wallet-dialog-title">Top Up Koin</h3><p>Pilih paket Koin untuk mencoba alur pengisian saldo.</p></div><button type="button" data-wallet-close aria-label="Tutup">${renderIcon('plus')}</button></header>
@@ -134,16 +131,16 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
   const dialog = wallet.querySelector('[data-wallet-dialog]');
   const selectedLabel = wallet.querySelector('[data-wallet-selected-label]');
   const feedback = wallet.querySelector('[data-wallet-feedback]');
-  const historyPanel = wallet.querySelector('[data-wallet-history]');
-  const historyList = wallet.querySelector('[data-wallet-history-list]');
-  const historyEmpty = wallet.querySelector('[data-wallet-history-empty]');
+  const historyPage = wallet.querySelector('[data-wallet-history-page]');
+  const historyPageList = wallet.querySelector('[data-history-page-list]');
+  const historyPageEmpty = wallet.querySelector('[data-history-page-empty]');
+  let historyTab = 'coin';
   const walletLedger = wallet.querySelector('[data-wallet-ledger]');
   const walletLedgerList = wallet.querySelector('[data-wallet-ledger-list]');
   const walletLedgerEmpty = wallet.querySelector('[data-wallet-ledger-empty]');
   const walletAccountFeedback = wallet.querySelector('[data-wallet-account-feedback]');
   const coinContent = wallet.querySelector('[data-coin-content]');
   const walletContent = wallet.querySelector('[data-wallet-content]');
-  let coinStatusFilter = 'all', coinKindFilter = 'all';
   let selectedAmount = 50;
   const customAmountInput = wallet.querySelector('[data-wallet-custom-amount]');
   const updateSelectedTotal = () => { selectedLabel.textContent = formatRupiah(selectedAmount * COIN_VALUE_IDR); };
@@ -162,18 +159,23 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     }).join('');
   };
   const renderHistory = () => {
-    const entries = state.getHistory().filter((entry) => (coinStatusFilter === 'all' || entry.status === coinStatusFilter) && (coinKindFilter === 'all' || entry.direction === coinKindFilter));
-    historyEmpty.hidden = entries.length > 0;
-    historyEmpty.textContent = entries.length ? '' : 'Tidak ada transaksi yang sesuai filter.';
-    historyList.innerHTML = entries.map((entry) => {
+    const months = Number(wallet.querySelector('[data-history-months]')?.value || 6);
+    const cutoff = Date.now() - months * 30 * 24 * 60 * 60 * 1000;
+    const entries = (historyTab === 'coin' ? state.getHistory() : state.getWalletHistory()).filter((entry) => entry.status === 'success' && new Date(entry.createdAt).getTime() >= cutoff && (entry.direction === 'in' || entry.direction === 'out'));
+    historyPageEmpty.hidden = entries.length > 0;
+    historyPageList.innerHTML = entries.map((entry) => {
       const icon = ({ top_up: 'plus', top_up_demo: 'plus', received: 'arrow', sent: 'arrow', conversion: 'refresh' })[entry.type] || 'refresh';
-      const status = ({ success: 'Berhasil', failed: 'Gagal', processing: 'Diproses', cancelled: 'Dibatalkan', refunded: 'Dikembalikan', simulasi: 'Simulasi' })[entry.status] || 'Diproses';
-      const amount = entry.unit === 'IDR' ? formatRupiah(entry.amount) : formatNumber(entry.amount) + ' Koin';
+      const amount = historyTab === 'wallet' || entry.unit === 'IDR' ? formatRupiah(entry.amount) : formatNumber(entry.amount) + ' Koin';
       const sign = entry.direction === 'out' ? '−' : '+';
-      const payment = entry.paymentAmount ? formatRupiah(entry.paymentAmount) : '';
-      const detail = [entry.detail, payment, new Date(entry.createdAt).toLocaleString('id-ID'), entry.reference].filter(Boolean).join(' · ');
-      return `<li class="social-profile-wallet-history-item"><span class="social-profile-wallet-history-icon is-${entry.type}">${renderIcon(icon)}</span><span class="social-profile-wallet-history-copy"><strong>${entry.title || 'Top Up Koin'}</strong><small>${detail}</small><em class="is-${entry.status}">${status}</em></span><b class="is-${entry.direction}">${entry.unit === 'IDR' && entry.type === 'top_up' ? '' : sign}${amount}</b></li>`;
+      const detail = [entry.direction === 'in' ? 'Uang Masuk' : 'Uang Keluar', entry.detail, new Date(entry.createdAt).toLocaleString('id-ID'), entry.reference].filter(Boolean).join(' · ');
+      return `<li class="social-profile-wallet-history-item"><span class="social-profile-wallet-history-icon is-${entry.type}">${renderIcon(icon)}</span><span class="social-profile-wallet-history-copy"><strong>${entry.title || 'Transaksi'}</strong><small>${detail}</small></span><b class="is-${entry.direction}">${sign}${amount}</b></li>`;
     }).join('');
+  };
+  const downloadHistory = () => {
+    const rows = Array.from(historyPageList.querySelectorAll('li')).map((li) => Array.from(li.querySelectorAll('strong,small,b')).map((n) => n.textContent));
+    const csv = [['Transaksi','Detail','Jumlah'], ...rows].map((row) => row.map((v) => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'riwayat-pluits-' + historyTab + '.csv'; link.click(); URL.revokeObjectURL(url);
   };
   const setOpenCard = (which) => {
     const coinOpen = which === 'coin';
@@ -183,18 +185,19 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     wallet.querySelector('[data-wallet-card-toggle]').setAttribute('aria-expanded', String(!coinOpen));
     wallet.querySelector('[data-coin-card-toggle]').classList.toggle('is-active', coinOpen);
     wallet.querySelector('[data-wallet-card-toggle]').classList.toggle('is-active', !coinOpen);
-    historyPanel.hidden = true;
+    historyPage.hidden = true;
     walletLedger.hidden = true;
-    wallet.querySelector('[data-wallet-history-toggle]').setAttribute('aria-expanded', 'false');
     wallet.querySelector('[data-wallet-ledger-toggle]').setAttribute('aria-expanded', 'false');
   };
   const onClick = (event) => {
+    if (event.target.closest('[data-history-back]')) { historyPage.hidden = true; return; }
+    if (event.target.closest('[data-wallet-history-open]')) { historyTab = 'coin'; wallet.querySelectorAll('[data-history-tab]').forEach((b) => { b.classList.toggle('is-active', b.dataset.historyTab === historyTab); b.setAttribute('aria-pressed', String(b.dataset.historyTab === historyTab)); }); historyPage.hidden = false; renderHistory(); return; }
+    const historyTabButton = event.target.closest('[data-history-tab]');
+    if (historyTabButton) { historyTab = historyTabButton.dataset.historyTab; wallet.querySelectorAll('[data-history-tab]').forEach((b) => { b.classList.toggle('is-active', b === historyTabButton); b.setAttribute('aria-pressed', String(b === historyTabButton)); }); renderHistory(); return; }
+    if (event.target.matches('[data-history-download], [data-history-download] *')) { downloadHistory(); return; }
+    if (event.target.matches('[data-history-print], [data-history-print] *')) { window.print(); return; }
     if (event.target.closest('[data-coin-card-toggle]')) { setOpenCard('coin'); return; }
     if (event.target.closest('[data-wallet-card-toggle]')) { setOpenCard('wallet'); return; }
-    const coinStatus = event.target.closest('[data-history-status]');
-    if (coinStatus) { coinStatusFilter = coinStatus.dataset.historyStatus; wallet.querySelectorAll('[data-history-status]').forEach((b) => b.setAttribute('aria-pressed', String(b === coinStatus))); renderHistory(); return; }
-    const coinKind = event.target.closest('[data-history-kind]');
-    if (coinKind) { coinKindFilter = coinKind.dataset.historyKind; wallet.querySelectorAll('[data-history-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b === coinKind))); renderHistory(); return; }
     const open = event.target.closest('[data-wallet-open]');
     if (open && wallet.contains(open)) { setOpenCard('coin'); dialog.hidden = false; feedback.hidden = true; wallet.querySelector('[data-wallet-close]')?.focus(); return; }
     if (event.target.closest('[data-wallet-close]') || event.target === dialog) { closeDialog(); return; }
@@ -220,7 +223,7 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
       selectedAmount = typedAmount;
       const entry = state.simulateTopUp(selectedAmount);
       updateBalance();
-      renderHistory();
+      if (!historyPage.hidden) renderHistory();
       feedback.textContent = 'Simulasi berhasil: +' + formatNumber(entry.amount) + ' Koin (' + formatRupiah(entry.priceIdr) + '). Tidak ada pembayaran yang diproses.';
       feedback.hidden = false;
       return;
@@ -236,13 +239,12 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
       historyPanel.hidden = !expanded;
     }
   };
-  const onKeydown = (event) => { if (event.key === 'Escape' && !dialog.hidden) closeDialog(); };
-  const onInput = (event) => { if (!event.target.matches('[data-wallet-custom-amount]')) return; const amount = Number(event.target.value); if (Number.isSafeInteger(amount) && amount >= 1 && amount <= Math.floor(Number.MAX_SAFE_INTEGER / COIN_VALUE_IDR)) { selectedAmount = amount; wallet.querySelectorAll('[data-wallet-package]').forEach((button) => { const active = Number(button.dataset.walletPackage) === selectedAmount; button.classList.toggle('is-selected', active); button.setAttribute('aria-pressed', String(active)); }); updateSelectedTotal(); feedback.hidden = true; } };
+  const onKeydown = (event) => { if (event.key === 'Escape' && !dialog.hidden) closeDialog(); else if (event.key === 'Escape' && !historyPage.hidden) historyPage.hidden = true; };
+  const onInput = (event) => { if (event.target.matches('[data-history-months]')) { renderHistory(); return; } if (!event.target.matches('[data-wallet-custom-amount]')) return; const amount = Number(event.target.value); if (Number.isSafeInteger(amount) && amount >= 1 && amount <= Math.floor(Number.MAX_SAFE_INTEGER / COIN_VALUE_IDR)) { selectedAmount = amount; wallet.querySelectorAll('[data-wallet-package]').forEach((button) => { const active = Number(button.dataset.walletPackage) === selectedAmount; button.classList.toggle('is-selected', active); button.setAttribute('aria-pressed', String(active)); }); updateSelectedTotal(); feedback.hidden = true; } };
   wallet.addEventListener('input', onInput);
   wallet.addEventListener('click', onClick);
   wallet.addEventListener('keydown', onKeydown);
   updateBalance();
-  renderHistory();
   renderWalletHistory();
   setOpenCard('coin');
   return () => { wallet.removeEventListener('input', onInput); wallet.removeEventListener('click', onClick); wallet.removeEventListener('keydown', onKeydown); };
