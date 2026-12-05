@@ -330,8 +330,8 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<label class="sm-blog-field">Judul<input name="title" maxlength="140" required value="' + escapeHtml(item.title) + '" placeholder="Tulis judul artikel Anda"></label>'
       + '<section class="sm-blog-writing-surface" aria-label="Editor artikel"><div class="sm-blog-format-toolbar" role="toolbar" aria-label="Format tulisan">'
       + '<label class="sm-blog-mode-select-label"><span class="sr-only">Mode penulisan</span><select name="editorMode" data-editor-mode aria-label="Mode penulisan"><option value="visual" ' + (item.editorMode !== 'html' ? 'selected' : '') + '>Tulisan biasa</option><option value="html" ' + (item.editorMode === 'html' ? 'selected' : '') + '>HTML</option></select></label><span class="sm-blog-toolbar-divider"></span>'
-      + '<button type="button" data-format="bold" aria-label="Tebal"><strong>B</strong></button><button type="button" data-format="italic" aria-label="Miring"><em>I</em></button><button type="button" data-format="underline" aria-label="Garis bawah"><u>U</u></button><span class="sm-blog-toolbar-divider"></span>'
-      + '<button type="button" data-format="h2" aria-label="Judul bagian">H</button><button type="button" data-format="blockquote" aria-label="Petikan">❞</button><button type="button" data-format="ul" aria-label="Daftar">☷</button><button type="button" data-format="table" aria-label="Tabel">▦</button><button type="button" data-format="link" aria-label="Tautan">↗</button><button type="button" data-format="image" aria-label="Sisipkan gambar" title="Sisipkan gambar">' + renderIcon('image') + '</button>'
+      + '<button type="button" data-format="bold" aria-label="Tebal" aria-pressed="false"><strong>B</strong></button><button type="button" data-format="italic" aria-label="Miring" aria-pressed="false"><em>I</em></button><button type="button" data-format="underline" aria-label="Garis bawah" aria-pressed="false"><u>U</u></button><button type="button" data-format="strikeThrough" aria-label="Coret" aria-pressed="false"><s>S</s></button><span class="sm-blog-toolbar-divider"></span>'
+      + '<button type="button" data-format="h2" aria-label="Judul bagian">H</button><button type="button" data-format="blockquote" aria-label="Petikan">❞</button><button type="button" data-format="ul" aria-label="Daftar">☷</button><button type="button" data-format="table" aria-label="Buat tabel">▦</button><button type="button" data-format="link" aria-label="Tautan">↗</button><button type="button" data-format="image" aria-label="Sisipkan gambar" title="Sisipkan gambar">' + renderIcon('image') + '</button><button type="button" data-format="preview" class="sm-blog-preview-button" aria-label="Pratinjau" title="Pratinjau">' + renderIcon('eye') + '</button>'
       + '<input type="file" accept="image/*" data-inline-image hidden></div>'
       + '<div class="sm-blog-visual-editor" data-visual-editor contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel" ' + (item.editorMode === 'html' ? 'hidden' : '') + '>' + initialVisual + '</div>'
       + '<textarea class="sm-blog-html-editor" data-html-editor aria-label="Kode HTML artikel" spellcheck="false" ' + (item.editorMode !== 'html' ? 'hidden' : '') + '>' + escapeHtml(initialIsHtml ? initialBody : initialVisual) + '</textarea>'
@@ -369,16 +369,57 @@ export function mountBlogPage({ root, user = null } = {}) {
     form.querySelector('[name="category"]').addEventListener('change',event=>{const wrap=form.querySelector('[data-new-category-wrap]');wrap.hidden=event.target.value!=='__new__';if(wrap.hidden)form.querySelector('[name="newCategory"]').value='';});
     form.querySelectorAll('[name="publishMode"]').forEach(input=>input.addEventListener('change',()=>{const scheduled=form.querySelector('[name="publishMode"]:checked').value==='schedule';form.querySelector('[data-schedule-field]').hidden=!scheduled;form.querySelectorAll('.sm-blog-publish-choice label').forEach(label=>label.classList.toggle('is-active',label.querySelector('input')?.checked));const action=form.querySelector('[data-publish-article]');if(action)action.textContent=scheduled?'Jadwalkan artikel':(article?.publishedAt?'Perbarui publikasi':'Terbitkan artikel');}));
     let inlineSelection=null;
-    form.querySelectorAll('[data-format]').forEach(button=>button.addEventListener('click',()=>{
+    const formatButtons=[...form.querySelectorAll('[data-format]')];
+    const refreshFormatState=()=>{
+      if(form.querySelector('[data-editor-mode]').value!=='visual')return;
+      formatButtons.forEach(button=>{
+        const command=button.dataset.format;
+        if(['bold','italic','underline','strikeThrough'].includes(command)){
+          let active=false;try{active=document.queryCommandState(command);}catch{}
+          button.classList.toggle('is-format-active',active);button.setAttribute('aria-pressed',String(active));
+        }
+      });
+    };
+    visual.addEventListener('keyup',refreshFormatState);visual.addEventListener('mouseup',refreshFormatState);visual.addEventListener('input',refreshFormatState);
+    document.addEventListener('selectionchange',()=>{if(visual.contains(document.activeElement)||visual.contains(window.getSelection()?.anchorNode))refreshFormatState();});
+    const insertTable=(target)=>{
+      const rows=Math.max(1,Math.min(12,Number(window.prompt('Jumlah baris tabel (1–12)','3'))||0));
+      if(!rows)return;
+      const cols=Math.max(1,Math.min(8,Number(window.prompt('Jumlah kolom tabel (1–8)','3'))||0));
+      if(!cols)return;
+      const html='<div class="sm-blog-table-scroll"><table><tbody>'+Array.from({length:rows},()=>'<tr>'+Array.from({length:cols},()=>'<td>Isi</td>').join('')+'</tr>').join('')+'</tbody></table></div><p></p>';
+      if(target===visual){visual.focus();document.execCommand('insertHTML',false,html);}
+      else {const start=target.selectionStart,end=target.selectionEnd;target.setRangeText(html,start,end,'end');}
+    };
+    const showArticlePreview=()=>{
+      syncBody();
+      const layer=document.createElement('div');layer.className='sm-blog-preview-layer';layer.innerHTML='<section class="sm-blog-preview-dialog" role="dialog" aria-modal="true" aria-label="Pratinjau artikel"><header><strong>Pratinjau artikel</strong><button type="button" data-preview-close aria-label="Tutup">×</button></header><article><h1 data-preview-title></h1><div class="sm-blog-preview-body" data-preview-body></div></article></section>';
+      layer.querySelector('[data-preview-title]').textContent=form.querySelector('[name="title"]').value||'Artikel tanpa judul';
+      layer.querySelector('[data-preview-body]').innerHTML=renderSafeArticleBody(currentContent());
+      document.body.append(layer);layer.addEventListener('click',event=>{if(event.target===layer||event.target.closest('[data-preview-close]'))layer.remove();});
+    };
+    formatButtons.forEach(button=>button.addEventListener('click',()=>{
       const format=button.dataset.format, target=form.querySelector('[data-editor-mode]').value==='html'?source:visual;
+      if(format==='preview'){showArticlePreview();return;}
       if(format==='image'){
         if(target===visual){const selection=window.getSelection();inlineSelection={mode:'visual',range:selection&&selection.rangeCount&&visual.contains(selection.anchorNode)?selection.getRangeAt(0).cloneRange():null};}
         else inlineSelection={mode:'html',start:source.selectionStart,end:source.selectionEnd};
         form.querySelector('[data-inline-image]').click();return;
       }
-      if(target===visual){visual.focus();if(['bold','italic','underline'].includes(format)){document.execCommand(format,false,null);}else if(format==='h2')document.execCommand('formatBlock',false,'h2');else if(format==='blockquote')document.execCommand('formatBlock',false,'blockquote');else if(format==='ul')document.execCommand('insertUnorderedList',false,null);else if(format==='table')document.execCommand('insertHTML',false,'<table><tbody><tr><td>Isi</td><td>Isi</td></tr><tr><td>Isi</td><td>Isi</td></tr></tbody></table><p></p>');else if(format==='link'){const url=window.prompt('Masukkan alamat tautan');if(url)document.execCommand('createLink',false,url);}else if(format==='image')form.querySelector('[data-inline-image]').click();}
-      else {const tags={bold:['<strong>','</strong>'],italic:['<em>','</em>'],underline:['<u>','</u>'],h2:['<h2>','</h2>'],blockquote:['<blockquote>','</blockquote>'],ul:['<ul><li>','</li></ul>'],table:['<table><tbody><tr><td>','</td><td>Isi</td></tr></tbody></table>']};if(tags[format]){const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end)||'Teks';target.setRangeText(tags[format][0]+selected+tags[format][1],start,end,'select');}else if(format==='link'){const url=window.prompt('Masukkan alamat tautan');if(url){const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end)||'Tautan';target.setRangeText('<a href="'+url.replace(/"/g,'&quot;')+'">'+selected+'</a>',start,end,'select');}}else if(format==='image')form.querySelector('[data-inline-image]').click();}
-      syncBody();
+      if(format==='table'){insertTable(target);syncBody();return;}
+      if(target===visual){
+        visual.focus();
+        if(['bold','italic','underline','strikeThrough'].includes(format))document.execCommand(format,false,null);
+        else if(format==='h2')document.execCommand('formatBlock',false,'h2');
+        else if(format==='blockquote')document.execCommand('formatBlock',false,'blockquote');
+        else if(format==='ul')document.execCommand('insertUnorderedList',false,null);
+        else if(format==='link'){const url=window.prompt('Masukkan alamat tautan');if(url)document.execCommand('createLink',false,url);}
+      } else {
+        const tags={bold:['<strong>','</strong>'],italic:['<em>','</em>'],underline:['<u>','</u>'],strikeThrough:['<s>','</s>'],h2:['<h2>','</h2>'],blockquote:['<blockquote>','</blockquote>'],ul:['<ul><li>','</li></ul>']};
+        if(tags[format]){const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end)||'Teks';target.setRangeText(tags[format][0]+selected+tags[format][1],start,end,'select');}
+        else if(format==='link'){const url=window.prompt('Masukkan alamat tautan');if(url){const start=target.selectionStart,end=target.selectionEnd,selected=target.value.slice(start,end)||'Tautan';target.setRangeText('<a href="'+url.replace(/"/g,'&quot;')+'">'+selected+'</a>',start,end,'select');}}
+      }
+      syncBody();refreshFormatState();
     }));
     form.querySelector('[data-inline-image]').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const src=await compressBlogImage(file);if(inlineSelection?.mode==='html'){const start=inlineSelection.start??source.selectionStart,end=inlineSelection.end??source.selectionEnd,tag='<img src="'+src+'" alt="Gambar artikel">';source.focus();source.setRangeText(tag,start,end,'end');}else{visual.focus();const selection=window.getSelection();if(inlineSelection?.range){selection.removeAllRanges();selection.addRange(inlineSelection.range);}if(!inlineSelection?.range){document.execCommand('insertHTML',false,'<img src="'+src+'" alt="Gambar artikel">');}else{const image=document.createElement('img');image.src=src;image.alt='Gambar artikel';inlineSelection.range.deleteContents();inlineSelection.range.insertNode(image);inlineSelection.range.setStartAfter(image);inlineSelection.range.collapse(true);selection.removeAllRanges();selection.addRange(inlineSelection.range);}}inlineSelection=null;syncBody();}catch(error){const status=form.querySelector('[data-editor-status]');if(status)status.textContent=error.message||'Gambar gagal dimasukkan.';}event.target.value='';});
     syncBody();
