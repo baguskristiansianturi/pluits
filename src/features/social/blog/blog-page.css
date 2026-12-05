@@ -1182,3 +1182,17 @@
 @media(max-width:600px){
   .sm-blog-dashboard .sm-blog-card-category{top:6px;left:6px;max-width:calc(100% - 12px);padding:3px 5px;font-size:8px}
 }
+
+
+/* Blog Studio article menu: clean vertical ellipsis with no button background. */
+.sm-blog-dashboard .sm-blog-card-menu-trigger{
+  width:24px;height:30px;padding:0;border:0;border-radius:0;background:transparent;
+  box-shadow:none;color:var(--pl-color-ink);font-size:24px;font-weight:700;line-height:1;
+}
+.sm-blog-dashboard .sm-blog-card-menu-trigger:hover,
+.sm-blog-dashboard .sm-blog-card-menu-trigger:focus-visible{
+  border:0;background:transparent;box-shadow:none;outline:0;
+}
+@media(max-width:600px){
+  .sm-blog-dashboard .sm-blog-card-menu-trigger{width:22px;height:27px;font-size:22px}
+}
