@@ -108,5 +108,10 @@ export function mountWixNaturalTemplate({ root, blogProfile, published, author, 
       window.scrollTo(0,0);
     }
   });
+  const requestedArticleId = new URLSearchParams(window.location.search).get('article');
+  if (requestedArticleId) {
+    const requestedIndex = stories.findIndex(story => String(story.id || '') === requestedArticleId);
+    if (requestedIndex >= 0) root.querySelector('[data-natural-open="' + requestedIndex + '"]')?.click();
+  }
   return () => root.replaceChildren();
 }
