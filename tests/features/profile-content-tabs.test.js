@@ -16,13 +16,17 @@ test('Profile tabs keep ordinary posts, Reels, Trips and Blog content separated'
   assert.match(styles, /data-profile-panel="blog"\]:not\(\[hidden\]\)/);
 });
 
-test('Every published Blog card links to its article detail and the Blog template opens deep links', async () => {
+test('Every published Blog card links directly to a standalone article while the Blog template keeps its own deep links', async () => {
   const profile = await read('../../src/features/social/social-pages.js');
   const template = await read('../../src/features/social/blog/templates/wix-natural/index.js');
+  const reader = await read('../../src/features/social/blog/blog-page.js');
 
-  assert.match(profile, /<a class="social-profile-post pl-profile-blog-card" href="'\+routeHref\('blog'\)\+'\?preview=1&article='/);
+  assert.match(profile, /<a class="social-profile-post pl-profile-blog-card" href="'\+routeHref\('blog'\)\+'\?article='/);
   assert.match(profile, /!item\.privateAt&&!item\.deletedAt&&!item\.scheduledAt/);
   assert.match(template, /get\('article'\)/);
   assert.match(template, /stories\.findIndex\(story => String\(story\.id \|\| ''\) === requestedArticleId\)/);
   assert.match(template, /data-natural-open="' \+ requestedIndex \+ '"/);
+  assert.match(reader, /routeQuery\.get\('article'\)/);
+  assert.match(reader, /sm-blog-article-content/);
+  assert.match(reader, /Semua artikel Blog/);
 });
