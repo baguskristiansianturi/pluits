@@ -111,6 +111,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
 
 
   +'</section>'
+  +(isOwnProfile?'<section class="social-profile-insights" aria-label="Aktivitas terhadap profil"><div class="social-profile-insights-heading"><span class="social-profile-insights-icon">'+renderIcon('eye')+'</span><div><h2>Aktivitas Profil</h2><p>Lihat bagaimana orang menemukan dan berinteraksi dengan profil Anda.</p></div></div><div class="social-profile-insights-grid"><div><strong>—</strong><span>Kunjungan profil</span></div><div><strong>—</strong><span>Interaksi</span></div><div><strong>—</strong><span>Pengikut baru</span></div></div><p class="social-profile-insights-note">Ringkasan aktivitas akan terisi ketika pencatatan kunjungan dan interaksi profil tersedia.</p></section>':'')
   +(isOwnProfile?renderProfileWalletPreview():'')
   +'<div class="social-profile-tabs" role="tablist" aria-label="Konten profil">'
   +'<button type="button" class="is-active" role="tab" id="profile-tab-feed" aria-label="Semua" title="Semua" aria-controls="profile-panel-feed" aria-selected="true" data-profile-tab="feed">'+renderIcon('grid')+'<span>Semua</span></button>'
