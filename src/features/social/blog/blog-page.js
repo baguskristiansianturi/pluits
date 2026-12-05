@@ -69,7 +69,8 @@ const renderSafeArticleBody = (value) => {
         if (!allowed.has(child.tagName)) { child.replaceWith(document.createTextNode(child.textContent || '')); return; }
         [...child.attributes].forEach(attr => {
           const name=attr.name.toLowerCase(), val=attr.value.trim();
-          const safeUrl=/^(https?:|mailto:|data:image\/(png|jpeg|webp);base64,)/i.test(val);\n          const safeInternalHref=child.tagName==='A' && name==='href' && val.startsWith('/') && !val.startsWith('//');
+          const safeUrl=/^(https?:|mailto:|data:image\/(png|jpeg|webp);base64,)/i.test(val);
+          const safeInternalHref=child.tagName==='A' && name==='href' && val.startsWith('/') && !val.startsWith('//');
           if (safeInternalHref || (child.tagName==='IMG' && ['src','alt'].includes(name) && (name==='alt'||safeUrl)) || (['TD','TH'].includes(child.tagName)&&['colspan','rowspan'].includes(name)) || (child.tagName==='DIV' && name==='class' && val==='sm-blog-table-scroll')) return;
           child.removeAttribute(attr.name);
         });
