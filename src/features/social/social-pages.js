@@ -26,15 +26,72 @@ function shell(title,subtitle,active,content){
 }
 function emptyPanel(title,text){return '<section class="social-empty-panel"><span>'+renderIcon('eye')+'</span><strong>'+title+'</strong><p>'+text+'</p></section>';}
 export function mountCircleHomePage({root}={}){root.innerHTML=shell('Beranda Circle','Ruang personal yang mengikuti Circle, minat, dan konteks lokasi Anda.','social','<section class="social-home-section"><div class="social-section-heading"><h2>Circle Anda</h2><a href="'+routeHref('discover')+'">Temukan akun →</a></div>'+emptyPanel('Belum ada aktivitas Circle','Postingan dan pembaruan dari akun dalam Circle Anda akan muncul di sini.')+'</section><section class="social-home-section"><div class="social-section-heading"><h2>Di sekitar Anda</h2><span>Berbasis lokasi</span></div>'+emptyPanel('Rekomendasi lokasi belum tersedia','Aktifkan izin lokasi jika ingin melihat rekomendasi yang lebih akurat. Anda tetap dapat menggunakan PLUITS tanpa memberikan izin lokasi.')+'</section>');}
-export function mountDiscoverPage({root}={}){
+export function mountDiscoverPage({root}={}) {
  const people=[['Ayu Pratiwi','Bali','Travel & budaya','photo-1534528741775-53994a69daeb'],['Raka Mahendra','Jakarta','Fotografi','photo-1500648767791-00dcc994a43e'],['Nadia Putri','Bandung','Kuliner & lifestyle','photo-1531123897727-8f129e1688ce'],['Dimas Saputra','Yogyakarta','Kreatif','photo-1506794778202-cad84cf45f1d'],['Sinta Maharani','Surabaya','Komunitas','photo-1544005313-94ddf0286df2']];
  const photoCard=(person,index,featured=false)=>'<article class="social-people-card '+(featured?'is-featured':'')+'"><img src="https://images.unsplash.com/'+person[3]+'?auto=format&fit=crop&w=640&q=85" alt="Foto profil contoh '+person[0]+'" loading="lazy"><div class="social-people-card-shade"></div><div class="social-people-card-copy"><strong>'+person[0]+'</strong><span>'+person[1]+' · '+person[2]+'</span><small>Contoh rekomendasi · data profil belum terhubung</small></div><button type="button" class="social-people-card-action" aria-label="Lihat profil contoh '+person[0]+'">+</button></article>';
- const content='<section class="social-home-section social-people-discovery"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+photoCard(people[0],0,true)+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p><div class="social-people-grid">'+people.slice(1).map((person,index)=>photoCard(person,index)).join('')+'</div></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
+ const exploreItems=[
+  ['photo-1500530855697-b586d89ba3ee','Foto','Lanskap dan perjalanan'],
+  ['photo-1517841905240-472988babdf9','Reel','Cerita visual'],
+  ['photo-1470252649378-9c29740c9fa8','Video','Suasana alam'],
+  ['photo-1517248135467-4c7edcad34c4','Foto','Kuliner dan tempat'],
+  ['photo-1519608487953-e999c86e7455','Reel','Inspirasi perjalanan'],
+  ['photo-1518548419970-58e3b4079ab2','Foto','Destinasi pilihan'],
+  ['photo-1498834925009-e23b4c8f9d9a','Video','Cerita keseharian'],
+  ['photo-1529156069898-49953e39b3ac','Foto','Momen bersama'],
+  ['photo-1472851294608-062f824d29cc','Reel','Gaya dan inspirasi'],
+  ['photo-1549317661-bd32c8ce0db2','Video','Aktivitas dan mobilitas'],
+  ['photo-1500534623283-312aade485b7','Foto','Alam terbuka'],
+  ['photo-1518837695005-2083093ee35b','Reel','Laut dan pantai'],
+  ['photo-1490750967868-88aa4486c946','Foto','Warna dan detail'],
+  ['photo-1500534314209-a25ddb2bd429','Video','Jelajah tempat baru'],
+  ['photo-1483985988355-763728e1935b','Foto','Gaya personal'],
+  ['photo-1511988617509-a57c8a288659','Reel','Momen komunitas'],
+  ['photo-1492684223066-81342ee5ff30','Video','Acara dan hiburan'],
+  ['photo-1500534314209-a25ddb2bd429','Foto','Sudut menarik']
+ ];
+ const exploreCard=(item,index)=>'<button type="button" class="social-explore-tile" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=900&q=85" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'" aria-label="Buka '+item[1]+': '+item[2]+'"><img src="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=420&q=80" alt="'+item[2]+'" loading="lazy">'+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';
+ const explore='<section class="social-explore-section" aria-label="Jelajah postingan"><div class="social-explore-grid">'+exploreItems.slice(0,12).map(exploreCard).join('')+'</div><button type="button" class="social-explore-more" data-explore-more aria-expanded="false">Lihat semua <span aria-hidden="true">⌄</span></button><div class="social-explore-grid social-explore-extra" data-explore-extra hidden>'+exploreItems.slice(12).map((item,index)=>exploreCard(item,index+12)).join('')+'</div></section>';
+ const content=explore+'<section class="social-home-section social-people-discovery"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+photoCard(people[0],0,true)+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p><div class="social-people-grid">'+people.slice(1).map((person,index)=>photoCard(person,index)).join('')+'</div></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
  root.innerHTML=shell('Jelajah','Temukan teman baru, cerita, tempat, komunitas, dan layanan di PLUITS.','discover',content);
+ root.querySelector('.social-intro')?.remove();
  const distance=root.querySelector('[data-people-distance]');
  const note=root.querySelector('[data-distance-note]');
  distance?.addEventListener('change',()=>{const label=distance.selectedOptions[0]?.textContent||'';if(note)note.textContent='Cakupan dipilih: '+label+'. Hasil aktual akan mengikuti lokasi dan layanan rekomendasi setelah terhubung.';});
+ root.addEventListener('click',event=>{
+  const more=event.target.closest('[data-explore-more]');
+  if(more&&root.contains(more)){
+   const extra=root.querySelector('[data-explore-extra]');
+   const expanded=more.getAttribute('aria-expanded')==='true';
+   extra.hidden=expanded;
+   more.setAttribute('aria-expanded',String(!expanded));
+   more.innerHTML=expanded?'Lihat semua <span aria-hidden="true">⌄</span>':'Tampilkan lebih sedikit <span aria-hidden="true">⌃</span>';
+   return;
+  }
+  const tile=event.target.closest('[data-explore-open]');
+  if(tile&&root.contains(tile)){
+   let viewer=root.querySelector('[data-explore-viewer]');
+   if(!viewer){
+    viewer=document.createElement('div');
+    viewer.className='social-explore-viewer';
+    viewer.dataset.exploreViewer='';
+    viewer.innerHTML='<div class="social-explore-viewer-backdrop" data-explore-close></div><section class="social-explore-viewer-panel" role="dialog" aria-modal="true" aria-label="Pratinjau postingan"><button type="button" class="social-explore-viewer-close" data-explore-close aria-label="Tutup">×</button><img data-explore-viewer-image alt=""><div class="social-explore-viewer-copy"><span data-explore-viewer-type></span><strong data-explore-viewer-caption></strong></div></section>';
+    root.append(viewer);
+   }
+   viewer.querySelector('[data-explore-viewer-image]').src=tile.dataset.exploreImage;
+   viewer.querySelector('[data-explore-viewer-image]').alt=tile.dataset.exploreCaption||'Konten pilihan';
+   viewer.querySelector('[data-explore-viewer-type]').textContent=tile.dataset.exploreType||'Foto';
+   viewer.querySelector('[data-explore-viewer-caption]').textContent=tile.dataset.exploreCaption||'';
+   viewer.hidden=false;
+   viewer.querySelector('[data-explore-close]:not(.social-explore-viewer-backdrop)')?.focus();
+   return;
+  }
+  if(event.target.closest('[data-explore-close]')){
+   const viewer=root.querySelector('[data-explore-viewer]');
+   if(viewer)viewer.hidden=true;
+  }
+ });
 }
+
 export function mountMessagesPage({root}={}) {
  const content='<section class="social-home-section social-messages-home">'
   +'<nav class="social-message-overview" aria-label="Ringkasan komunikasi">'
