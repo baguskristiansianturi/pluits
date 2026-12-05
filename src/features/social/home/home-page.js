@@ -7,6 +7,7 @@ import './home-page.css';
 import { renderSocialPostCard as renderPostCard, renderDemoFeed, mountSocialPostInteractions } from '../feed/social-post-card.js';
 import { renderStoriesRail } from '../stories/stories-rail.js';
 import { renderLivePreview } from '../live/live-preview.js';
+import { BAGUSIN_MIGRATED_ARTICLE } from '../blog/blog-content.js';
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
 
@@ -14,7 +15,7 @@ const LOCAL_POSTS_KEY = 'pluits:bagus-feed-posts:v1';
 const BLOG_DRAFTS_KEY = 'pluits:bagus-blog-drafts:v1';
 const BLOG_PROFILE_KEY = 'pluits:bagus-blog-profile:v1';
 const readLocalPosts = () => { try { const value = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
-const readPublishedBlogPosts = () => { try { const articles = JSON.parse(localStorage.getItem(BLOG_DRAFTS_KEY) || '[]'); const profile = JSON.parse(localStorage.getItem(BLOG_PROFILE_KEY) || 'null'); if (!Array.isArray(articles)) return []; return articles.filter(article => article?.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt).sort((a,b) => String(b.publishedAt).localeCompare(String(a.publishedAt))).map(article => ({ id:article.id, isDemo:true, type:'blog', orientation:'horizontal', authorName:profile?.name || 'Bagus Kristian Sianturi', username:profile?.username || 'baguskristian', avatar:profile?.avatar || '', verification:'unverified', membership:'', membershipMark:'', premium:false, time:new Date(article.publishedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA', blogCategory:article.category || 'BLOG', blogTitle:article.title || 'Artikel Blog', blogExcerpt:article.excerpt || '', blogBody:article.body || '', readTime:article.readTime || 'Artikel', mediaUrl:article.coverImage || '', caption:article.excerpt || article.title || '', likes:0, likeLabel:'0', giftCount:0, commentsCount:0, comments:[] })); } catch { return []; } };
+const readPublishedBlogPosts = () => { try { const stored = JSON.parse(localStorage.getItem(BLOG_DRAFTS_KEY) || '[]'); const articles = Array.isArray(stored) ? stored : []; if (!articles.some(article => article?.id === BAGUSIN_MIGRATED_ARTICLE.id)) articles.push(BAGUSIN_MIGRATED_ARTICLE); const profile = JSON.parse(localStorage.getItem(BLOG_PROFILE_KEY) || 'null'); return articles.filter(article => article?.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt).map(article => ({ id:article.id, isDemo:true, type:'blog', orientation:'horizontal', authorName:profile?.name || 'Bagus Kristian Sianturi', username:profile?.username || 'baguskristian', avatar:profile?.avatar || '', verification:'unverified', membership:'', membershipMark:'', premium:false, time:new Date(article.publishedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'})+' WITA', blogCategory:article.category || 'BLOG', blogTitle:article.title || 'Artikel Blog', blogExcerpt:article.excerpt || '', blogBody:article.body || '', readTime:article.readTime || 'Artikel', mediaUrl:article.coverImage || '', caption:article.excerpt || article.title || '', likes:0, likeLabel:'0', giftCount:0, commentsCount:0, comments:[], publishedAt:article.publishedAt })); } catch { return []; } };
 const localPostCard = (post) => {
   const images = [post.image, ...(Array.isArray(post.images) ? post.images : [])].filter(Boolean);
   const createdAt = post.createdAt || new Date().toISOString();
@@ -95,7 +96,10 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
   const controller=new AbortController();
   const feedTarget=root.querySelector('[data-live-feed]');
 
-  const renderLocalFeedPosts = () => readLocalPosts().map(localPostCard).join('') + readPublishedBlogPosts().map(renderPostCard).join('');
+  const renderLocalFeedPosts = () => [
+      ...readLocalPosts().map(post => ({ at:post.createdAt || '', markup:localPostCard(post) })),
+      ...readPublishedBlogPosts().map(post => ({ at:post.publishedAt || '', markup:renderPostCard(post) }))
+    ].sort((a,b)=>String(b.at).localeCompare(String(a.at))).map(item=>item.markup).join('');
   const loadFeed = async () => {
     if (!feedTarget) return;
     const localMarkup = renderLocalFeedPosts();
