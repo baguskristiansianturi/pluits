@@ -71,6 +71,17 @@ Verification and membership are separate concepts.
 - Playback is capped at 10 seconds per preview. The control stops at the cap; the original remote sample file may be longer.
 - This cap is a demo playback rule, not a media upload/transcoding specification.
 
+## Approved design lock and upload reuse
+
+The demo cards are the approved visual reference for the corresponding content formats, not disposable sample-only layouts. Their visual composition is the canonical Feed card contract until a newer design is explicitly reviewed and approved.
+
+- New user uploads must resolve to the existing shared Feed card renderer for their content type; upload flows must not create or substitute a new card composition.
+- Photo, video, Reel, Blog/article and other supported formats may use their already-defined format-specific presentation within the shared card system. Format differences must not become unrelated card designs.
+- Demo fixtures provide representative content and states. They do not grant permission to invent additional card chrome, publication badges, alternate headers, new spacing systems, or per-upload layouts.
+- Real content uses the same approved visual composition and binds only its own available account, media, publication, visibility, and engagement data. Demo fixture counts, comments, gifts, and interactions must never leak into real content.
+- A design revision becomes the new canonical version only after explicit approval. All relevant fixtures and upload renderers must then move together to that version; do not mix old and new card generations.
+- A change to this contract requires a scoped design revision, affected-renderer inventory, acceptance tests for every supported content type, and mobile/desktop regression evidence before deployment.
+
 ## Demo-data and persistence boundary
 
 - Four Feed cards use different sample account names, photos/videos, timestamps, and seeded comments/replies.
