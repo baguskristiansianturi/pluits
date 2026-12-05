@@ -28,7 +28,13 @@ test('Blog setup, draft saving, publishing and same-browser profile display are 
   assert.match(blog, /localStorage\.setItem\(BLOG_PROFILE_KEY/);
   assert.match(blog, /data-blog-editor-form/);
   assert.match(blog, /data-publish-article/);
-  assert.match(blog, /publishedAt:now/);
+  assert.match(blog, /publishedAt,feedPostedAt:publishedAt/);
+  assert.match(blog, /data-editor-mode/);
+  assert.match(blog, /data-format="bold"/);
+  assert.match(blog, /metaDescription/);
+  assert.match(blog, /data-word-count/);
+  assert.match(blog, /wordCount>1000/);
+  assert.match(blog, /scheduledAt/);
   assert.match(blog, /localStorage\.setItem\(STORAGE_KEY/);
   assert.match(profile, /pluits:bagus-blog-profile:v1/);
   assert.match(profile, /pluits:bagus-blog-drafts:v1/);
