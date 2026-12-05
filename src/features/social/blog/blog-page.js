@@ -9,6 +9,17 @@ const STORAGE_KEY = 'pluits:bagus-blog-drafts:v1';
 const BLOG_PROFILE_KEY = 'pluits:bagus-blog-profile:v1';
 const readBlogProfile = () => { try { const value = JSON.parse(localStorage.getItem(BLOG_PROFILE_KEY) || 'null'); return value && typeof value === 'object' ? value : null; } catch { return null; } };
 const AUTHOR = 'Bagus Kristian Sianturi';
+const readBlogOwner = user => {
+  let settings = {};
+  try { settings = JSON.parse(localStorage.getItem('pluits:account-settings:v1') || '{}') || {}; } catch {}
+  const metadata = user?.user_metadata || {};
+  const displayName = String(settings.displayName || metadata.display_name || metadata.full_name || metadata.name || AUTHOR).trim();
+  const username = String(settings.username || metadata.username || 'baguskristian').trim().replace(/^@/, '');
+  return {
+    name: displayName.toLocaleLowerCase('id-ID') === 'bagus' ? AUTHOR : displayName,
+    username: username || 'baguskristian'
+  };
+};
 const BLOG_EDITOR_FONTS = [
   ['Inter','Inter'],['Poppins','Poppins'],['Roboto','Roboto'],['Open Sans','Open Sans'],['Lato','Lato'],['Montserrat','Montserrat'],['Nunito','Nunito'],['Nunito Sans','Nunito Sans'],['Raleway','Raleway'],['Work Sans','Work Sans'],
   ['DM Sans','DM Sans'],['Manrope','Manrope'],['Plus Jakarta Sans','Plus Jakarta Sans'],['Outfit','Outfit'],['Rubik','Rubik'],['Urbanist','Urbanist'],['Karla','Karla'],['Mulish','Mulish'],['Figtree','Figtree'],['Source Sans 3','Source Sans 3'],
@@ -208,18 +219,20 @@ export function mountBlogPage({ root, user = null } = {}) {
       root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-article-page"><main class="pl-page-main sm-blog-article-main"><a class="sm-blog-article-back" href="' + routeHref('blog') + '?preview=1">← Kembali ke Blog</a><section class="sm-blog-article-not-found"><h1>Artikel tidak ditemukan</h1><p>Artikel ini mungkin sudah tidak dipublikasikan atau tautannya sudah tidak berlaku.</p><a href="' + routeHref('profile') + '">Kembali ke profil</a></section></main></div>';
       return () => {};
     }
-    const profile = blogProfile || { name: AUTHOR, username: 'baguskristian' };
-    const articleAuthor = escapeHtml(profile.name || AUTHOR);
-    const articleUsername = escapeHtml(profile.username || 'baguskristian');
+    const profile = blogProfile || { name: 'Blog PLUITS' };
+    const owner = readBlogOwner(user);
+    const articleAuthor = escapeHtml(owner.name);
+    const articleUsername = escapeHtml(owner.username);
+    const publicationName = escapeHtml(profile.name || 'Blog PLUITS');
     const paragraphs = renderSafeArticleBody(article.body || article.content || article.excerpt || '');
     const publishedDate = (article.firstPublishedAt || article.publishedAt || article.feedPostedAt) ? formatDate(article.firstPublishedAt || article.publishedAt || article.feedPostedAt) : '';
     const cover = article.coverImage ? '<img class="sm-blog-article-cover" src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title || 'Sampul artikel') + '">' : '';
     root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-article-page">'
-      + renderPageHeader({ brandHref: routeHref('home'), label: 'PLUITS · Artikel', rightContent: '<a class="sm-blog-article-account-link" href="' + routeHref('blog') + '?preview=1">Blog @' + articleUsername + '</a>', className: 'sm-blog-header' })
+      + renderPageHeader({ brandHref: routeHref('home'), label: 'PLUITS · Artikel', rightContent: '<a class="sm-blog-article-account-link" href="' + routeHref('blog') + '?preview=1">Blog · ' + publicationName + '</a>', className: 'sm-blog-header' })
       + '<main class="pl-page-main sm-blog-article-main"><a class="sm-blog-article-back" href="' + routeHref('blog') + '?preview=1">← Semua artikel Blog</a>'
       + '<article class="sm-blog-article"><header class="sm-blog-article-heading"><span class="sm-blog-article-category">' + escapeHtml(article.category || 'BLOG') + '</span><h1>' + escapeHtml(article.title || 'Artikel Blog') + '</h1><p class="sm-blog-article-excerpt">' + escapeHtml(article.excerpt || '') + '</p><div class="sm-blog-article-byline"><span class="sm-blog-article-avatar">' + articleAuthor.slice(0,1) + '</span><span><strong>' + articleAuthor + '</strong><small>@' + articleUsername + (publishedDate ? ' · ' + escapeHtml(publishedDate) : '') + '</small></span></div></header>'
       + cover + '<div class="sm-blog-article-content">' + paragraphs + '</div>'
-      + '<footer class="sm-blog-article-footer"><a href="' + routeHref('blog') + '?preview=1">Kunjungi Blog ' + articleAuthor + ' →</a><a href="' + routeHref('profile') + '?tab=blog">Lihat profil penulis</a></footer></article></main></div>';
+      + '<footer class="sm-blog-article-footer"><a href="' + routeHref('blog') + '?preview=1">Kunjungi ' + publicationName + ' →</a><a href="' + routeHref('profile') + '?tab=blog">Lihat profil penulis</a></footer></article></main></div>';
     const shareButton = root.querySelector('[data-blog-article-share]');
     shareButton?.addEventListener('click', () => {
       const shareData = { title: article.title || 'Artikel PLUITS', text: article.excerpt || '', url: window.location.href };
@@ -232,7 +245,8 @@ export function mountBlogPage({ root, user = null } = {}) {
     const renderPublicBlog = () => {
       const currentProfile = readBlogProfile() || blogProfile;
       const published = readDrafts().filter(article => Boolean(article.publishedAt) && !article.privateAt && !article.deletedAt && !article.scheduledAt).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)));
-      return mountBlogTemplate({ root, templateId: templateIdFor(currentProfile), blogProfile: currentProfile, published, author: AUTHOR, escapeHtml, formatDate, routeHref });
+      const owner = readBlogOwner(user);
+      return mountBlogTemplate({ root, templateId: templateIdFor(currentProfile), blogProfile: currentProfile, published, author: owner.name, authorUsername: owner.username, escapeHtml, formatDate, routeHref });
     };
     let unmountPublicBlog = renderPublicBlog();
     const refreshPublicBlog = event => {
@@ -252,8 +266,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<section class="sm-blog-setup-card"><form data-blog-setup-form class="sm-blog-editor-form">'
       + '<input type="hidden" name="template" value="WIX_PERSONAL_NATURAL">'
       + '<div class="sm-blog-template-selected"><div><strong>Template yang dipilih</strong><span data-selected-template-name>Personal Natural</span></div><button type="button" data-open-template-library>Lihat &amp; pilih template</button></div>'
-      + '<label>Nama pengguna Blog<div class="sm-blog-username-field"><span>@</span><input name="blogUsername" maxlength="30" minlength="3" pattern="[a-zA-Z0-9._]+" required placeholder="namablog"></div><small>Pratinjau website akan tersedia setelah Blog dibuat.</small></label>'
-      + '<label>Nama Blog<input name="blogName" maxlength="70" required placeholder="Contoh: Catatan Bagus"></label>'
+      + '<label>Nama Blog<input name="blogName" maxlength="70" required placeholder="Contoh: Bagus Stories"></label>'
       + '<label>Deskripsi Blog<textarea name="description" rows="3" maxlength="240" placeholder="Ceritakan tema dan hal yang akan dibagikan melalui Blog ini."></textarea></label>'
       + '<p class="sm-blog-editor-status" data-blog-setup-status>Blog ini terhubung ke profil PLUITS Bagus Kristian Sianturi. Pengaturan disimpan di browser ini untuk tahap awal.</p>'
       + '<div class="sm-blog-editor-actions"><button type="submit" class="sm-blog-save-draft">Buat Blog</button></div></form></section></main></div>'
@@ -264,10 +277,9 @@ export function mountBlogPage({ root, user = null } = {}) {
       const form = event.currentTarget;
       const data = new FormData(form);
       const name = String(data.get('blogName') || '').trim();
-      const username = String(data.get('blogUsername') || '').trim().toLowerCase();
-      if (!name || !/^[a-z0-9._]{3,30}$/.test(username)) { form.reportValidity(); return; }
+      if (!name) { form.reportValidity(); return; }
       const now = new Date().toISOString();
-      const profile = { id: makeId(), ownerId: 'pluits-first-user-bagus', name, username, description: String(data.get('description') || '').trim(), template: String(data.get('template') || BLOG_TEMPLATE), createdAt: now, updatedAt: now };
+      const profile = { id: makeId(), ownerId: 'pluits-first-user-bagus', name, description: String(data.get('description') || '').trim(), template: String(data.get('template') || BLOG_TEMPLATE), createdAt: now, updatedAt: now };
       try { localStorage.setItem(BLOG_PROFILE_KEY, JSON.stringify(profile)); }
       catch { const status = root.querySelector('[data-blog-setup-status]'); if (status) status.textContent = 'Penyimpanan browser tidak tersedia. Periksa ruang penyimpanan perangkat lalu coba lagi.'; return; }
       mountBlogPage({ root, user });
@@ -317,7 +329,6 @@ export function mountBlogPage({ root, user = null } = {}) {
       + '<section class="sm-blog-settings-panel sm-blog-settings-panel--page"><form class="sm-blog-editor-form sm-blog-settings-form" data-blog-settings-form>'
       + '<div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">IDENTITAS BLOG</span><h2>Identitas dan tampilan Blog</h2></div></div>'
       + '<label>Nama Blog<input name="blogName" maxlength="70" required value="'+escapeHtml(blogProfile.name||'')+'"></label>'
-      + '<label>Nama pengguna Blog<div class="sm-blog-username-field"><span>@</span><input name="blogUsername" maxlength="30" minlength="3" pattern="[a-zA-Z0-9._]+" required value="'+escapeHtml(blogProfile.username||'')+'"></div><small>Gunakan 3–30 karakter: huruf, angka, titik, atau garis bawah.</small></label>'
       + '<label>Deskripsi Blog<textarea name="description" rows="3" maxlength="240">'+escapeHtml(blogProfile.description||'')+'</textarea></label>'
       + '<fieldset class="sm-blog-settings-fieldset"><legend>Identitas di bagian atas Blog</legend><div class="sm-blog-identity-options">'
       + '<label><input type="radio" name="identityDisplay" value="logo-name" '+((blogProfile.identityDisplay||'logo-name')==='logo-name'?'checked':'')+'> Logo dan nama</label>'
@@ -637,9 +648,8 @@ export function mountBlogPage({ root, user = null } = {}) {
     event.preventDefault();
     const data=new FormData(form);
     const name=String(data.get('blogName')||'').trim();
-    const username=String(data.get('blogUsername')||'').trim().toLowerCase();
-    if(!name||!/^[a-z0-9._]{3,30}$/.test(username)){form.reportValidity();return;}
-    const next={...blogProfile,name,username,description:String(data.get('description')||'').trim(),identityDisplay:String(data.get('identityDisplay')||'logo-name'),template:templateIdFor(blogProfile),updatedAt:new Date().toISOString()}; const logoFile=data.get('blogLogoFile'); const heroFile=data.get('blogHeroFile'); if(logoFile?.size)next.logoImage=await compressBlogImage(logoFile); if(heroFile?.size)next.heroImage=await compressBlogImage(heroFile);
+    if(!name){form.reportValidity();return;}
+    const next={...blogProfile,name,description:String(data.get('description')||'').trim(),identityDisplay:String(data.get('identityDisplay')||'logo-name'),template:templateIdFor(blogProfile),updatedAt:new Date().toISOString()}; const logoFile=data.get('blogLogoFile'); const heroFile=data.get('blogHeroFile'); if(logoFile?.size)next.logoImage=await compressBlogImage(logoFile); if(heroFile?.size)next.heroImage=await compressBlogImage(heroFile);
     try{localStorage.setItem(BLOG_PROFILE_KEY,JSON.stringify(next));Object.assign(blogProfile,next);const status=form.querySelector('[data-blog-settings-status]');if(status)status.textContent='Pengaturan Blog berhasil disimpan di browser ini.';const heading=root.querySelector('.sm-blog-hero h1');if(heading)heading.textContent=name;renderCards();}
     catch{const status=form.querySelector('[data-blog-settings-status]');if(status)status.textContent='Pengaturan tidak dapat disimpan. Periksa ruang penyimpanan browser.';}
   });

@@ -1,11 +1,11 @@
 import './styles.css';
 
-export function mountWixNaturalTemplate({ root, blogProfile, published, author, escapeHtml, formatDate, routeHref, renderArticleBody }) {
+export function mountWixNaturalTemplate({ root, blogProfile, published, author, authorUsername, escapeHtml, formatDate, routeHref, renderArticleBody }) {
   if (!root) return () => {};
   const stories = Array.isArray(published) ? published : [];
   const blogName = escapeHtml(blogProfile?.name || 'Blog pribadi');
   const description = escapeHtml(blogProfile?.description || 'Cerita, pengalaman, dan hal-hal kecil yang ingin dibagikan.');
-  const username = escapeHtml(blogProfile?.username || '');
+  const username = escapeHtml(authorUsername || '');
   const authorName = escapeHtml(author || 'Penulis PLUITS');
   const heroImage = blogProfile?.heroImage || stories[0]?.coverImage || '';
   const heroMarkup = heroImage

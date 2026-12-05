@@ -16,11 +16,22 @@ const BLOG_DRAFTS_KEY = 'pluits:bagus-blog-drafts:v1';
 const BLOG_PROFILE_KEY = 'pluits:bagus-blog-profile:v1';
 const readLocalPosts = () => { try { const value = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
 const readStoredValue = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value ?? fallback; } catch { return fallback; } };
-const readPublishedBlogPosts = () => {
+const readBlogOwner = user => {
+  const settings = readStoredValue('pluits:account-settings:v1', {});
+  const metadata = user?.user_metadata || {};
+  const displayName = String(settings.displayName || metadata.display_name || metadata.full_name || metadata.name || 'Bagus Kristian Sianturi').trim();
+  return {
+    name: displayName.toLocaleLowerCase('id-ID') === 'bagus' ? 'Bagus Kristian Sianturi' : displayName,
+    username: String(settings.username || metadata.username || 'baguskristian').trim().replace(/^@/, '') || 'baguskristian',
+    avatar: String(settings.avatarUrl || settings.avatar || metadata.avatar_url || '')
+  };
+};
+const readPublishedBlogPosts = user => {
   const stored = readStoredValue(BLOG_DRAFTS_KEY, []);
   const articles = Array.isArray(stored) ? [...stored] : [];
   if (!articles.some(article => article?.id === BAGUSIN_MIGRATED_ARTICLE.id)) articles.push(BAGUSIN_MIGRATED_ARTICLE);
   const profile = readStoredValue(BLOG_PROFILE_KEY, {});
+  const owner = readBlogOwner(user);
   return articles
     .filter(article => article && article.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt)
     .map(article => ({
@@ -28,9 +39,12 @@ const readPublishedBlogPosts = () => {
       isDemo:true,
       type:'blog',
       orientation:'horizontal',
-      authorName:profile?.name || 'Bagus Kristian Sianturi',
-      username:profile?.username || 'baguskristian',
-      avatar:profile?.avatar || '',
+      authorName:owner.name,
+      username:owner.username,
+      avatar:owner.avatar,
+      blogName:profile?.name || 'Blog PLUITS',
+      blogLogo:profile?.logoImage || '',
+      blogHref:routeHref('blog')+'?preview=1',
       verification:'unverified',
       membership:'',
       membershipMark:'',
@@ -136,7 +150,7 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
 
   const renderLocalFeedPosts = () => [
       ...readLocalPosts().map(post => ({ at:post.createdAt || '', markup:localPostCard(post) })),
-      ...readPublishedBlogPosts().map(post => ({ at:post.publishedAt || '', markup:renderPostCard(post) }))
+      ...readPublishedBlogPosts(user).map(post => ({ at:post.publishedAt || '', markup:renderPostCard(post) }))
     ].sort((a,b)=>String(b.at).localeCompare(String(a.at))).map(item=>item.markup).join('');
   const loadFeed = async () => {
     if (!feedTarget) return;
