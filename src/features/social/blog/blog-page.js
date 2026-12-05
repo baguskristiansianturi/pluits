@@ -350,7 +350,7 @@ export function mountBlogPage({ root, user = null } = {}) {
         try {
           const selectedFile = form.querySelector('[name="coverImageFile"]')?.files?.[0];
           const coverImage = selectedFile ? await compressBlogImage(selectedFile) : (previous?.coverImage || null);
-          const article = { id: previous?.id || makeId(), title, category:String(values.get('category') || '').trim(), template:templateIdFor(blogProfile), excerpt:String(values.get('excerpt') || '').trim(), body, coverImage, createdAt:previous?.createdAt || now, updatedAt:now, editCount:previous?Number(previous.editCount||0)+1:0, publishedAt:now, privateAt:null, scheduledAt:null, deletedAt:null, authorId:'pluits-first-user-bagus' };
+          const article = { id: previous?.id || makeId(), title, category:String(values.get('category') || '').trim(), template:templateIdFor(blogProfile), excerpt:String(values.get('excerpt') || '').trim(), body, coverImage, createdAt:previous?.createdAt || now, updatedAt:now, editCount:previous?Number(previous.editCount||0)+1:0, publishedAt:now, feedPostedAt:now, privateAt:null, scheduledAt:null, deletedAt:null, authorId:'pluits-first-user-bagus' };
           drafts = previous ? drafts.map((item) => item.id === editingId ? article : item) : [article, ...drafts];
           if (!saveDrafts()) { if (status) status.textContent = 'Penyimpanan browser penuh. Gunakan gambar lebih kecil atau ekspor tulisan.'; return; }
           if (status) status.textContent = 'Artikel berhasil diterbitkan dan masuk ke daftar Tulisan Terbit di browser ini.';
