@@ -1031,3 +1031,36 @@
 @media(max-width:600px){
  .sm-blog-preview-template-toolbar{flex-basis:44px;padding:0 10px}
 }
+
+
+/* Blog editor action menu and explicit exit choice. */
+.sm-blog-editor-screen-content .sm-blog-action-menu{position:relative;display:flex;align-items:center;justify-content:flex-end;min-width:0}
+.sm-blog-editor-screen-content .sm-blog-action-trigger{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:96px;height:38px;padding:0 13px;border:1px solid #cfe4df;border-radius:7px;background:#fff;color:#168f83;font-size:13px;font-weight:700;cursor:pointer}
+.sm-blog-editor-screen-content .sm-blog-action-popover{position:absolute;z-index:120;top:calc(100% + 8px);right:0;display:grid;gap:3px;width:min(190px,calc(100vw - 44px));padding:6px;border:1px solid #e1e9e5;border-radius:10px;background:#fff;box-shadow:0 12px 30px rgba(20,42,36,.15);transform-origin:top right;animation:smBlogMenuIn .16s ease-out}
+.sm-blog-editor-screen-content .sm-blog-action-popover[hidden]{display:none}
+.sm-blog-editor-screen-content .sm-blog-action-popover button{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;padding:0 11px;border:0;border-radius:6px;background:transparent;color:#263641;text-align:left;font-size:13px;font-weight:600;cursor:pointer}
+.sm-blog-editor-screen-content .sm-blog-action-popover button:hover,.sm-blog-editor-screen-content .sm-blog-action-popover button:focus-visible{outline:0;background:#edf7f4;color:#168f83}
+.sm-blog-editor-screen-content .sm-blog-action-popover button .ui-icon{width:16px;height:16px}
+.sm-blog-editor-screen-content .sm-blog-editor-heading .sm-blog-editor-preview{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;width:auto;min-width:0;height:36px;padding:0 10px;border:1px solid #cfe4df;border-radius:7px;background:#fff;color:#168f83;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.sm-blog-editor-screen-content .sm-blog-editor-heading .sm-blog-editor-preview .ui-icon{width:17px;height:17px}
+.sm-blog-exit-overlay{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:18px;background:rgba(18,30,28,.42);backdrop-filter:blur(3px);animation:smBlogFadeIn .16s ease-out}
+.sm-blog-exit-dialog{box-sizing:border-box;width:min(100%,390px);padding:22px;border:1px solid #e5ebe8;border-radius:13px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:smBlogDialogIn .18s ease-out}
+.sm-blog-exit-dialog h3{margin:8px 0;color:#263641;font-size:20px;line-height:1.25}
+.sm-blog-exit-dialog p{margin:0;color:#68767b;font-size:13px;line-height:1.6}
+.sm-blog-exit-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.sm-blog-exit-actions button{min-height:43px;padding:0 10px;border:1px solid #dfe7e3;border-radius:7px;background:#fff;color:#34434a;font-size:12px;font-weight:700;cursor:pointer}
+.sm-blog-exit-actions .sm-blog-exit-cancel{grid-column:1/-1;background:#f7f9f8}
+.sm-blog-exit-actions .sm-blog-exit-delete{border-color:#f0d7d7;color:#b34444}
+.sm-blog-exit-actions .sm-blog-exit-save{border-color:#168f83;background:#168f83;color:#fff}
+@keyframes smBlogMenuIn{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes smBlogFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes smBlogDialogIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){
+ .sm-blog-editor-screen-content .sm-blog-mode-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+ .sm-blog-editor-screen-content .sm-blog-action-trigger{min-width:68px;height:36px;padding:0 8px;gap:5px;font-size:11px}
+ .sm-blog-editor-screen-content .sm-blog-action-popover{right:0;width:min(178px,calc(100vw - 34px))}
+ .sm-blog-editor-screen-content .sm-blog-editor-heading .sm-blog-editor-preview{height:34px;padding:0 8px;font-size:11px}
+ .sm-blog-exit-dialog{padding:18px;border-radius:11px}
+ .sm-blog-exit-actions button{min-height:45px}
+}
+@media(prefers-reduced-motion:reduce){.sm-blog-action-popover,.sm-blog-exit-overlay,.sm-blog-exit-dialog{animation:none!important}}
