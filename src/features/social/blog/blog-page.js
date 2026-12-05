@@ -9,6 +9,23 @@ const STORAGE_KEY = 'pluits:bagus-blog-drafts:v1';
 const BLOG_PROFILE_KEY = 'pluits:bagus-blog-profile:v1';
 const readBlogProfile = () => { try { const value = JSON.parse(localStorage.getItem(BLOG_PROFILE_KEY) || 'null'); return value && typeof value === 'object' ? value : null; } catch { return null; } };
 const AUTHOR = 'Bagus Kristian Sianturi';
+const BLOG_EDITOR_FONTS = [
+  ['Inter','Inter'],['Poppins','Poppins'],['Roboto','Roboto'],['Open Sans','Open Sans'],['Lato','Lato'],['Montserrat','Montserrat'],['Nunito','Nunito'],['Nunito Sans','Nunito Sans'],['Raleway','Raleway'],['Work Sans','Work Sans'],
+  ['DM Sans','DM Sans'],['Manrope','Manrope'],['Plus Jakarta Sans','Plus Jakarta Sans'],['Outfit','Outfit'],['Rubik','Rubik'],['Urbanist','Urbanist'],['Karla','Karla'],['Mulish','Mulish'],['Figtree','Figtree'],['Source Sans 3','Source Sans 3'],
+  ['Playfair Display','Playfair Display'],['Lora','Lora'],['Merriweather','Merriweather'],['Libre Baskerville','Libre Baskerville'],['Cormorant Garamond','Cormorant Garamond'],['EB Garamond','EB Garamond'],['Bodoni Moda','Bodoni Moda'],['DM Serif Display','DM Serif Display'],['Prata','Prata'],['Gloock','Gloock'],
+  ['Georgia','Georgia'],['Times New Roman','Times New Roman'],['Crimson Pro','Crimson Pro'],['Spectral','Spectral'],['Bitter','Bitter'],['Alegreya','Alegreya'],['Fraunces','Fraunces'],['Literata','Literata'],['Newsreader','Newsreader'],['PT Serif','PT Serif'],
+  ['Oswald','Oswald'],['Bebas Neue','Bebas Neue'],['Anton','Anton'],['Barlow Condensed','Barlow Condensed'],['Archivo Black','Archivo Black'],['Space Grotesk','Space Grotesk'],['Space Mono','Space Mono'],['JetBrains Mono','JetBrains Mono'],['Fira Code','Fira Code'],['IBM Plex Mono','IBM Plex Mono']
+];
+const BLOG_EDITOR_FONT_MAP = new Map(BLOG_EDITOR_FONTS.map(([label,family])=>[label,family]));
+const loadBlogEditorFont = family => {
+  if (!BLOG_EDITOR_FONT_MAP.has(family)) return;
+  const id = 'sm-blog-font-' + family.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  if (document.getElementById(id)) return;
+  const link = document.createElement('link'); link.id=id; link.rel='stylesheet';
+  link.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(family).replace(/%20/g,'+')+':wght@400;500;600;700&display=swap';
+  document.head.append(link);
+};
+
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const BAGUSIN_MIGRATION_KEY = 'pluits:bagusin-article-migration:v1';
 const BAGUSIN_MIGRATED_ARTICLE = {
@@ -328,10 +345,9 @@ export function mountBlogPage({ root, user = null } = {}) {
     editor.innerHTML = '<form class="sm-blog-editor-form sm-blog-composer" data-blog-editor-form>'
       + '<div class="sm-blog-editor-heading"><div><span class="sm-blog-eyebrow">BLOG STUDIO · RUANG TULIS BAGUS</span><h2>' + (article ? 'Edit artikel' : 'Artikel baru') + '</h2><p>Ruang menulis yang nyaman di semua perangkat.</p></div><button type="button" class="sm-blog-editor-close" data-close-editor aria-label="Tutup editor">×</button></div>'
       + '<label class="sm-blog-field">Judul<input name="title" maxlength="140" required value="' + escapeHtml(item.title) + '" placeholder="Tulis judul artikel Anda"></label>'
-      + '<section class="sm-blog-writing-surface" aria-label="Editor artikel"><div class="sm-blog-mode-row"><label class="sm-blog-mode-select-label"><span>Mode penulisan</span><select name="editorMode" data-editor-mode aria-label="Mode penulisan"><option value="visual" ' + (item.editorMode !== 'html' ? 'selected' : '') + '>Tulisan biasa</option><option value="html" ' + (item.editorMode === 'html' ? 'selected' : '') + '>HTML</option></select></label></div><div class="sm-blog-format-toolbar" role="toolbar" aria-label="Format tulisan">'
+      + '<section class="sm-blog-writing-surface" aria-label="Editor artikel"><div class="sm-blog-mode-row"><label class="sm-blog-mode-select-label"><span>Mode tulisan</span><select name="editorMode" data-editor-mode aria-label="Mode tulisan"><option value="visual" ' + (item.editorMode !== 'html' ? 'selected' : '') + '>Tulisan biasa</option><option value="html" ' + (item.editorMode === 'html' ? 'selected' : '') + '>HTML</option></select></label><label class="sm-blog-font-select-label"><span>Font</span><select name="fontFamily" data-font-family aria-label="Pilih font">' + BLOG_EDITOR_FONTS.map(([label]) => '<option value="' + escapeHtml(label) + '" ' + ((item.fontFamily || 'Inter') === label ? 'selected' : '') + '>' + escapeHtml(label) + '</option>').join('') + '</select></label><button type="button" data-format="preview" class="sm-blog-preview-button" aria-label="Pratinjau" title="Pratinjau">' + renderIcon('eye') + '<span>Pratinjau</span></button></div><div class="sm-blog-format-toolbar" role="toolbar" aria-label="Format tulisan">'
       + '<button type="button" data-format="bold" aria-label="Tebal" aria-pressed="false"><strong>B</strong></button><button type="button" data-format="italic" aria-label="Miring" aria-pressed="false"><em>I</em></button><button type="button" data-format="underline" aria-label="Garis bawah" aria-pressed="false"><u>U</u></button><button type="button" data-format="strikeThrough" aria-label="Coret" aria-pressed="false"><s>S</s></button><span class="sm-blog-toolbar-divider"></span>'
-      + '<button type="button" data-format="blockquote" aria-label="Petikan">❞</button><button type="button" data-format="ul" aria-label="Daftar">☷</button><button type="button" data-format="table" aria-label="Buat tabel">▦</button><button type="button" data-format="link" aria-label="Tautan">↗</button><button type="button" data-format="image" aria-label="Sisipkan gambar" title="Sisipkan gambar">' + renderIcon('image') + '</button><button type="button" data-format="preview" class="sm-blog-preview-button" aria-label="Pratinjau" title="Pratinjau">' + renderIcon('eye') + '<span>Pratinjau</span></button>'
-      + '<input type="file" accept="image/*" data-inline-image hidden></div>'
+      + '<button type="button" data-format="blockquote" aria-label="Petikan">❞</button><button type="button" data-format="ul" aria-label="Daftar">☷</button><button type="button" data-format="table" aria-label="Buat tabel">▦</button><button type="button" data-format="link" aria-label="Tautan">↗</button><button type="button" data-format="image" aria-label="Sisipkan gambar" title="Sisipkan gambar">' + renderIcon('image') + '</button><input type="file" accept="image/*" data-inline-image hidden></div>'
       + '<div class="sm-blog-visual-editor" data-visual-editor contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi artikel" ' + (item.editorMode === 'html' ? 'hidden' : '') + '>' + initialVisual + '</div>'
       + '<textarea class="sm-blog-html-editor" data-html-editor aria-label="Kode HTML artikel" spellcheck="false" ' + (item.editorMode !== 'html' ? 'hidden' : '') + '>' + escapeHtml(initialIsHtml ? initialBody : initialVisual) + '</textarea>'
       + '<textarea name="body" data-blog-body-value hidden required>' + escapeHtml(initialBody || initialVisual) + '</textarea>'
@@ -357,6 +373,14 @@ export function mountBlogPage({ root, user = null } = {}) {
     const setMode = mode => { if(mode==='html'){source.value=visual.innerHTML;visual.hidden=true;source.hidden=false;} else {visual.innerHTML=source.value;source.hidden=true;visual.hidden=false;} syncBody(); };
     const modeField=form.querySelector('[data-editor-mode]');
     modeField.addEventListener('change',()=>setMode(modeField.value));
+    const fontField=form.querySelector('[data-font-family]');
+    const applyEditorFont=()=>{
+      const family=fontField?.value||'Inter';loadBlogEditorFont(family);
+      visual.style.fontFamily='"'+family.replace(/"/g,'')+'",sans-serif';
+      source.style.fontFamily='"'+family.replace(/"/g,'')+'",sans-serif';
+    };
+    if(fontField){fontField.value=BLOG_EDITOR_FONT_MAP.has(item.fontFamily)?item.fontFamily:'Inter';fontField.addEventListener('change',applyEditorFont);}
+    applyEditorFont();
     form.querySelector('[data-cover-trigger]')?.addEventListener('click',()=>form.querySelector('[name="coverImageFile"]')?.click());
     visual.addEventListener('input',syncBody); source.addEventListener('input',syncBody);
     let slugEdited=Boolean(item.slug);
@@ -395,6 +419,8 @@ export function mountBlogPage({ root, user = null } = {}) {
       const layer=document.createElement('div');layer.className='sm-blog-preview-layer';layer.innerHTML='<section class="sm-blog-preview-dialog" role="dialog" aria-modal="true" aria-label="Pratinjau artikel"><header><strong>Pratinjau artikel</strong><button type="button" data-preview-close aria-label="Tutup">×</button></header><article><h1 data-preview-title></h1><div class="sm-blog-preview-body" data-preview-body></div></article></section>';
       layer.querySelector('[data-preview-title]').textContent=form.querySelector('[name="title"]').value||'Artikel tanpa judul';
       layer.querySelector('[data-preview-body]').innerHTML=renderSafeArticleBody(currentContent());
+      const previewFont=fontField?.value||'Inter';loadBlogEditorFont(previewFont);
+      layer.querySelector('[data-preview-body]').style.fontFamily='"'+previewFont.replace(/"/g,'')+'",sans-serif';
       document.body.append(layer);layer.addEventListener('click',event=>{if(event.target===layer||event.target.closest('[data-preview-close]'))layer.remove();});
     };
     formatButtons.forEach(button=>button.addEventListener('click',()=>{
@@ -542,7 +568,7 @@ export function mountBlogPage({ root, user = null } = {}) {
         const wordCount=(body.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim().match(/\S+/g)||[]).length;
         if(wordCount>1000){if(status)status.textContent='Artikel melebihi batas 1.000 kata.';return;}
         const category=String(values.get('category')==='__new__'?values.get('newCategory'):values.get('category')||'').trim();
-        const article = { id: previous?.id || makeId(), title, category, metaDescription:String(values.get('metaDescription')||'').trim(), slug:String(values.get('slug')||'').trim(), location:String(values.get('location')||'').trim(), editorMode:String(values.get('editorMode')||'visual'), template: templateIdFor(blogProfile), excerpt: String(values.get('metaDescription') || '').trim(), body, coverImage, createdAt: previous?.createdAt || now, updatedAt: now, editCount:previous?Number(previous.editCount||0)+1:0, publishedAt:null, privateAt:null, scheduledAt:null, deletedAt:null, authorId:'pluits-first-user-bagus' };
+        const article = { id: previous?.id || makeId(), title, category, metaDescription:String(values.get('metaDescription')||'').trim(), slug:String(values.get('slug')||'').trim(), location:String(values.get('location')||'').trim(), editorMode:String(values.get('editorMode')||'visual'), fontFamily:BLOG_EDITOR_FONT_MAP.has(String(values.get('fontFamily')||''))?String(values.get('fontFamily')):'Inter', template: templateIdFor(blogProfile), excerpt: String(values.get('metaDescription') || '').trim(), body, coverImage, createdAt: previous?.createdAt || now, updatedAt: now, editCount:previous?Number(previous.editCount||0)+1:0, publishedAt:null, privateAt:null, scheduledAt:null, deletedAt:null, authorId:'pluits-first-user-bagus' };
         drafts = previous ? drafts.map((item) => item.id === editingId ? article : item) : [article, ...drafts];
         if (!saveDrafts()) { if (status) status.textContent = 'Penyimpanan browser penuh. Gunakan gambar lebih kecil atau ekspor tulisan.'; return; }
         if (status) status.textContent = 'Draf tersimpan di browser ini pada ' + formatDate(now) + '. Perangkat lain belum dapat melihatnya.';
