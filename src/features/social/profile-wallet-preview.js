@@ -86,13 +86,7 @@ export function renderProfileWalletPreview() {
             </div>
             <button type="button" class="social-profile-wallet-history-toggle" data-wallet-ledger-toggle aria-expanded="false">${renderIcon('fileText')}<span>Riwayat Dompet</span>${renderIcon('chevronDown')}</button>
             <div class="social-profile-wallet-history" data-wallet-ledger hidden>
-              <div class="social-profile-wallet-filter-row" aria-label="Filter status transaksi Dompet">
-                <button type="button" data-wallet-status="all" aria-pressed="true">Semua</button><button type="button" data-wallet-status="success" aria-pressed="false">Berhasil</button><button type="button" data-wallet-status="failed" aria-pressed="false">Gagal</button><button type="button" data-wallet-status="processing" aria-pressed="false">Diproses</button>
-              </div>
-              <div class="social-profile-wallet-filter-row" aria-label="Filter jenis transaksi Dompet">
-                <button type="button" data-wallet-kind="all" aria-pressed="true">Semua</button><button type="button" data-wallet-kind="in" aria-pressed="false">Uang Masuk</button><button type="button" data-wallet-kind="out" aria-pressed="false">Uang Keluar</button><button type="button" data-wallet-kind="transfer" aria-pressed="false">Transfer</button>
-              </div>
-              <p class="social-profile-wallet-history-empty" data-wallet-ledger-empty>Belum ada aktivitas Dompet.</p><ul data-wallet-ledger-list></ul>
+              <p class="social-profile-wallet-history-empty" data-wallet-ledger-empty>Belum ada uang masuk atau keluar.</p><ul data-wallet-ledger-list></ul>
             </div>
             <p class="social-profile-wallet-account-note">Tampilan dompet sudah disiapkan. Withdraw, transfer, top up, dan pembayaran belum memproses uang sungguhan.</p><p class="social-profile-wallet-account-feedback" data-wallet-account-feedback role="status" aria-live="polite" hidden></p>
           </div>
@@ -149,22 +143,22 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
   const walletAccountFeedback = wallet.querySelector('[data-wallet-account-feedback]');
   const coinContent = wallet.querySelector('[data-coin-content]');
   const walletContent = wallet.querySelector('[data-wallet-content]');
-  let coinStatusFilter = 'all', coinKindFilter = 'all', walletStatusFilter = 'all', walletKindFilter = 'all';
+  let coinStatusFilter = 'all', coinKindFilter = 'all';
   let selectedAmount = 50;
   const customAmountInput = wallet.querySelector('[data-wallet-custom-amount]');
   const updateSelectedTotal = () => { selectedLabel.textContent = formatRupiah(selectedAmount * COIN_VALUE_IDR); };
   const updateBalance = () => { if (balanceNode) balanceNode.textContent = formatNumber(state.getBalance()); };
   const closeDialog = () => { dialog.hidden = true; wallet.querySelector('[data-wallet-open]')?.focus(); };
   const renderWalletHistory = () => {
-    const entries = state.getWalletHistory().filter((entry) => (walletStatusFilter === 'all' || entry.status === walletStatusFilter) && (walletKindFilter === 'all' || (walletKindFilter === 'transfer' ? entry.type === 'transfer' : entry.direction === walletKindFilter)));
+    const entries = state.getWalletHistory().filter((entry) => entry.status === 'success' && (entry.direction === 'in' || entry.direction === 'out'));
     walletLedgerEmpty.hidden = entries.length > 0;
-    walletLedgerEmpty.textContent = entries.length ? '' : 'Tidak ada transaksi yang sesuai filter.';
+    walletLedgerEmpty.textContent = 'Belum ada uang masuk atau keluar.';
     walletLedgerList.innerHTML = entries.map((entry) => {
-      const icon = ({ withdrawal: 'arrow', transfer: 'arrow', top_up: 'plus', payment: 'fileText', conversion: 'refresh' })[entry.type] || 'wallet';
-      const status = ({ success: 'Berhasil', failed: 'Gagal', processing: 'Diproses', cancelled: 'Dibatalkan', refunded: 'Dikembalikan' })[entry.status] || 'Diproses';
+      const icon = entry.direction === 'in' ? 'plus' : 'arrow';
+      const direction = entry.direction === 'in' ? 'Uang Masuk' : 'Uang Keluar';
+      const detail = [direction, entry.detail, new Date(entry.createdAt).toLocaleString('id-ID')].filter(Boolean).join(' · ');
       const sign = entry.direction === 'out' ? '−' : '+';
-      const detail = [entry.detail, new Date(entry.createdAt).toLocaleString('id-ID'), entry.reference].filter(Boolean).join(' · ');
-      return `<li class="social-profile-wallet-history-item"><span class="social-profile-wallet-history-icon is-${entry.type}">${renderIcon(icon)}</span><span class="social-profile-wallet-history-copy"><strong>${entry.title}</strong><small>${detail}</small><em class="is-${entry.status}">${status}</em></span><b class="is-${entry.direction}">${sign}${formatRupiah(entry.amount)}</b></li>`;
+      return `<li class="social-profile-wallet-history-item"><span class="social-profile-wallet-history-icon is-${entry.type}">${renderIcon(icon)}</span><span class="social-profile-wallet-history-copy"><strong>${entry.title || 'Transaksi Dompet'}</strong><small>${detail}</small></span><b class="is-${entry.direction}">${sign}${formatRupiah(entry.amount)}</b></li>`;
     }).join('');
   };
   const renderHistory = () => {
@@ -201,10 +195,6 @@ export function mountProfileWalletPreview({ root, initialBalance = DEFAULT_DEMO_
     if (coinStatus) { coinStatusFilter = coinStatus.dataset.historyStatus; wallet.querySelectorAll('[data-history-status]').forEach((b) => b.setAttribute('aria-pressed', String(b === coinStatus))); renderHistory(); return; }
     const coinKind = event.target.closest('[data-history-kind]');
     if (coinKind) { coinKindFilter = coinKind.dataset.historyKind; wallet.querySelectorAll('[data-history-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b === coinKind))); renderHistory(); return; }
-    const walletStatus = event.target.closest('[data-wallet-status]');
-    if (walletStatus) { walletStatusFilter = walletStatus.dataset.walletStatus; wallet.querySelectorAll('[data-wallet-status]').forEach((b) => b.setAttribute('aria-pressed', String(b === walletStatus))); renderWalletHistory(); return; }
-    const walletKind = event.target.closest('[data-wallet-kind]');
-    if (walletKind) { walletKindFilter = walletKind.dataset.walletKind; wallet.querySelectorAll('[data-wallet-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b === walletKind))); renderWalletHistory(); return; }
     const open = event.target.closest('[data-wallet-open]');
     if (open && wallet.contains(open)) { setOpenCard('coin'); dialog.hidden = false; feedback.hidden = true; wallet.querySelector('[data-wallet-close]')?.focus(); return; }
     if (event.target.closest('[data-wallet-close]') || event.target === dialog) { closeDialog(); return; }
