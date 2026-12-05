@@ -110,3 +110,14 @@ test('Blog public preview uses the isolated Wix Personal Blog Natural template',
   assert.match(blog, /const BLOG_CATEGORIES = \['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'\]/);
   assert.match(profile, /data-profile-panel="blog"/);
 });
+
+
+test('Blog articles retain the approved shared Blog card composition and account byline', async () => {
+  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
+  const card = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
+  assert.match(home, /authorName:owner\.name/);
+  assert.match(home, /username:owner\.username/);
+  assert.match(home, /return renderPostCard\(\{/);
+  assert.match(card, /const blog=post\.type==='blog'/);
+  assert.doesNotMatch(card, /pl-post-blog-publication/);
+});
