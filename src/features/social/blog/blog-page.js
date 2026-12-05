@@ -39,6 +39,31 @@ const readDrafts = () => {
 };
 const formatDate = (value) => new Intl.DateTimeFormat('id-ID', { dateStyle:'long', timeStyle:'short', timeZone:'Asia/Makassar' }).format(new Date(value)) + ' WITA';
 const makeId = () => 'blog-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
+const renderSafeArticleBody = (value) => {
+  const raw = String(value || '');
+  if (!/<\\/?(p|h[1-6]|strong|b|em|i|u|blockquote|ul|ol|li|table|thead|tbody|tr|th|td|a|img|br)\\b/i.test(raw)) {
+    return raw.split(/\\n\\s*\\n/).map(part => '<p>' + escapeHtml(part).replace(/\\n/g,'<br>') + '</p>').join('');
+  }
+  const parsed = new DOMParser().parseFromString(raw, 'text/html');
+  const allowed = new Set(['P','H2','H3','H4','STRONG','B','EM','I','U','BLOCKQUOTE','UL','OL','LI','TABLE','THEAD','TBODY','TR','TH','TD','A','IMG','BR']);
+  const clean = node => {
+    [...node.childNodes].forEach(child => {
+      if (child.nodeType === 1) {
+        if (!allowed.has(child.tagName)) { child.replaceWith(...child.childNodes); return; }
+        [...child.attributes].forEach(attr => {
+          const name=attr.name.toLowerCase(), val=attr.value.trim();
+          const safeUrl=/^(https?:|mailto:|data:image\\/(png|jpeg|webp);base64,)/i.test(val);
+          if ((child.tagName==='A' && name==='href' && safeUrl) || (child.tagName==='IMG' && ['src','alt'].includes(name) && (name==='alt'||safeUrl)) || (['TD','TH'].includes(child.tagName)&&['colspan','rowspan'].includes(name))) return;
+          child.removeAttribute(attr.name);
+        });
+        clean(child);
+      } else if (child.nodeType !== 3) child.remove();
+    });
+  };
+  clean(parsed.body);
+  return parsed.body.innerHTML;
+};
+
 // Legacy vocabulary retained for compatibility; the UI only shows categories entered on user articles.
 const BLOG_CATEGORIES = ['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'];
 const BLOG_TEMPLATE = 'WIX_PERSONAL_NATURAL';
@@ -137,15 +162,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     const profile = blogProfile || { name: AUTHOR, username: 'baguskristian' };
     const articleAuthor = escapeHtml(profile.name || AUTHOR);
     const articleUsername = escapeHtml(profile.username || 'baguskristian');
-    const paragraphs = String(article.body || article.content || article.excerpt || '')
-      .split(/\n\s*\n/)
-      .map(part => part.trim())
-      .filter(Boolean)
-      .map(part => {
-        const safePart = escapeHtml(part).replace(/\n/g, '<br>');
-        const isHeading = part.length <= 82 && !/[.!?…:]$/.test(part) && !/[\n]/.test(part);
-        return isHeading ? '<h2>' + safePart + '</h2>' : '<p>' + safePart + '</p>';
-      }).join('');
+    const paragraphs = renderSafeArticleBody(article.body || article.content || article.excerpt || '');
     const publishedDate = article.publishedAt ? formatDate(article.publishedAt) : '';
     const cover = article.coverImage ? '<img class="sm-blog-article-cover" src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title || 'Sampul artikel') + '">' : '';
     root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-article-page">'
