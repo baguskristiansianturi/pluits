@@ -2875,3 +2875,8 @@
 .social-people-swipe-actions span{min-width:0;color:var(--pl-color-muted);font-size:10px;text-align:center}
 @media(max-width:767px){.social-people-swipe-deck{max-width:none;aspect-ratio:4/4.8}.social-people-swipe-actions button{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.social-people-swipe-deck .social-people-card{transition:none}}
+
+.social-people-swipe-deck .social-people-card{z-index:0;transform:scale(.95) translateY(16px)}
+.social-people-swipe-deck .social-people-card:nth-child(2){z-index:1;transform:scale(.975) translateY(8px)}
+.social-people-swipe-deck .social-people-card.is-current{z-index:3;transform:none}
+.social-people-swipe-deck .social-people-card.is-dismissed{z-index:4}
