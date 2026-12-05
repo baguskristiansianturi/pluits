@@ -555,16 +555,15 @@
  .sm-blog-editor-screen-content .sm-blog-format-toolbar{
   position:sticky;top:6px;z-index:20;
   display:flex;flex-wrap:wrap;align-items:center;gap:5px;
-  margin:0;padding:7px 0;border:0;border-radius:0;
-  border-bottom:1px solid #e7e9e6;background:var(--pl-color-surface);
+  margin:0;padding:7px 0;border:0;border-radius:0;background:var(--pl-color-surface);
  }
  .sm-blog-editor-screen-content .sm-blog-format-toolbar button{
   display:inline-flex;align-items:center;justify-content:center;
-  min-width:35px;height:36px;padding:0 8px;border:0;border-radius:0;
-  background:transparent;color:var(--pl-color-ink);
+  min-width:35px;height:36px;padding:0 8px;border:1px solid #e1e4df;border-radius:7px;
+  background:var(--pl-color-surface);color:var(--pl-color-ink);
  }
- .sm-blog-editor-screen-content .sm-blog-format-toolbar button[data-format="bold"]{border:1px solid #d9ddd8;border-radius:6px}
- .sm-blog-editor-screen-content .sm-blog-format-toolbar button[data-format="italic"]{border:1px solid #d9ddd8;border-radius:999px}
+ .sm-blog-editor-screen-content .sm-blog-format-toolbar button[data-format="bold"]{border-radius:6px}
+ .sm-blog-editor-screen-content .sm-blog-format-toolbar button[data-format="italic"]{border-radius:999px}
  .sm-blog-editor-screen-content .sm-blog-format-toolbar button:active,
  .sm-blog-editor-screen-content .sm-blog-format-toolbar button:focus-visible{
   outline:1px solid #d5d9d4;background:#f0f2ef;
