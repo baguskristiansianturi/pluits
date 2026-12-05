@@ -50,21 +50,51 @@ function openBlogTemplateLibrary(root, { onChoose, selected = BLOG_TEMPLATE } = 
   const overlay = document.createElement('div');
   overlay.className = 'sm-blog-template-overlay';
   overlay.dataset.blogTemplateLibrary = 'true';
-  overlay.innerHTML = '<section class="sm-blog-template-dialog" role="dialog" aria-modal="true" aria-label="Pustaka template Blog"><header><div><span class="sm-blog-eyebrow">PUSTAKA DESAIN</span><h2>Pilih tampilan Blog</h2><p>Lihat contoh blog lengkap sebelum menggunakan desainnya.</p></div><button type="button" data-template-close aria-label="Tutup">×</button></header><div class="sm-blog-template-option"><div><strong>Personal Natural</strong><span>Hero foto lebar · cerita bergambar · halaman artikel</span></div><button type="button" data-template-preview>Pratinjau</button></div><div class="sm-blog-template-preview" data-template-preview-stage hidden><div class="sm-blog-template-preview-toolbar"><span>Pratinjau template · 6 artikel contoh</span><button type="button" data-template-back>← Kembali</button></div><div data-template-preview-content></div><div class="sm-blog-template-use"><p>Gunakan desain ini untuk Blog Anda. Konten contoh hanya untuk pratinjau.</p><button type="button" data-template-use>Gunakan template ini</button></div></div></section>';
+  overlay.innerHTML = '<section class="sm-blog-template-dialog" role="dialog" aria-modal="true" aria-label="Pustaka template Blog">'
+    + '<header><div><span class="sm-blog-eyebrow">PUSTAKA TEMPLATE</span><h2>Pilih tampilan Blog</h2><p>Kenali tampilan blog sebelum menggunakannya.</p></div><button type="button" data-template-close aria-label="Tutup">×</button></header>'
+    + '<div class="sm-blog-template-option"><div><strong>Personal Natural</strong><span>Tampilan blog personal yang hangat dan editorial</span></div><button type="button" data-template-preview>Preview</button></div>'
+    + '<div class="sm-blog-template-preview" data-template-preview-stage hidden>'
+    + '<div class="sm-blog-template-preview-toolbar"><span>Preview</span><button type="button" data-template-back>‹ Semua template</button></div>'
+    + '<div class="sm-blog-phone-wrap"><div class="sm-blog-phone" aria-label="Preview blog dalam iPhone">'
+    + '<div class="sm-blog-phone-status"><span>9:41</span><span class="sm-blog-phone-status-icons"><i></i><i></i><b></b></span></div>'
+    + '<div class="sm-blog-phone-screen" data-phone-scroll><div class="sm-blog-phone-content" data-template-preview-content></div></div>'
+    + '<div class="sm-blog-phone-home"><span></span></div></div></div>'
+    + '<div class="sm-blog-template-use"><button type="button" data-template-use>Gunakan template ini</button></div></div></section>';
   root.append(overlay);
-  const stage=overlay.querySelector('[data-template-preview-stage]');
-  overlay.addEventListener('click',event=>{
-    if(event.target===overlay||event.target.closest('[data-template-close]')){overlay.remove();return;}
-    if(event.target.closest('[data-template-preview]')){
-      overlay.querySelector('.sm-blog-template-option').hidden=true;stage.hidden=false;
-      mountBlogTemplate({root:stage.querySelector('[data-template-preview-content]'),templateId:'WIX_PERSONAL_NATURAL',blogProfile:{id:'template-preview',name:'Cerita di Sela Hari',username:'ceritadisela',description:'Kumpulan cerita kecil, perjalanan, keluarga, dan hal-hal yang ingin dikenang.',template:'WIX_PERSONAL_NATURAL',identityDisplay:'logo-name'},published:BLOG_TEMPLATE_SAMPLES,author:'Nama Penulis',escapeHtml,formatDate,routeHref});
+  const stage = overlay.querySelector('[data-template-preview-stage]');
+  const previewContent = stage.querySelector('[data-template-preview-content]');
+  let unmountPreview = null;
+  const close = () => { if (typeof unmountPreview === 'function') unmountPreview(); overlay.remove(); };
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay || event.target.closest('[data-template-close]')) { close(); return; }
+    if (event.target.closest('[data-template-preview]')) {
+      overlay.querySelector('.sm-blog-template-option').hidden = true;
+      stage.hidden = false;
+      unmountPreview = mountBlogTemplate({
+        root: previewContent,
+        templateId: 'WIX_PERSONAL_NATURAL',
+        blogProfile: { id:'template-preview', name:'Cerita di Sela Hari', username:'ceritadisela', description:'Kumpulan cerita kecil, perjalanan, keluarga, dan hal-hal yang ingin dikenang.', template:'WIX_PERSONAL_NATURAL', identityDisplay:'logo-name' },
+        published: BLOG_TEMPLATE_SAMPLES,
+        author: 'Nama Penulis',
+        escapeHtml,
+        formatDate,
+        routeHref
+      });
       return;
     }
-    if(event.target.closest('[data-template-back]')){stage.hidden=true;overlay.querySelector('.sm-blog-template-option').hidden=false;return;}
-    if(event.target.closest('[data-template-use]')){onChoose?.('WIX_PERSONAL_NATURAL');overlay.remove();}
+    if (event.target.closest('[data-template-back]')) {
+      if (typeof unmountPreview === 'function') unmountPreview();
+      unmountPreview = null;
+      stage.hidden = true;
+      overlay.querySelector('.sm-blog-template-option').hidden = false;
+      return;
+    }
+    if (event.target.closest('[data-template-use]')) {
+      onChoose?.('WIX_PERSONAL_NATURAL');
+      close();
+    }
   });
 }
-
 
 const compressBlogImage = (file) => new Promise((resolve, reject) => {
   if (!file || !file.type?.startsWith('image/')) { reject(new Error('Pilih file gambar yang valid.')); return; }
