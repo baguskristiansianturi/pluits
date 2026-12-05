@@ -443,7 +443,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       const coverImage=coverFile?URL.createObjectURL(coverFile):(existingArticle?.coverImage||null);
       const previewArticle={
         id:'blog-editor-live-preview',title,category:String(values.get('category')==='__new__'?values.get('newCategory'):values.get('category')||'').trim(),
-        excerpt,body:currentContent(),coverImage,publishedAt:new Date().toISOString()
+        excerpt,body:currentContent(),coverImage,fontFamily:fontField?.value||'Inter',publishedAt:new Date().toISOString()
       };
       const profile=readBlogProfile()||{
         id:'bagus-blog-preview',name:'Ruang cerita saya',username:'bagus',description:'Cerita, pengalaman, dan hal-hal kecil yang ingin dibagikan.',
@@ -455,7 +455,7 @@ export function mountBlogPage({ root, user = null } = {}) {
       const stage=layer.querySelector('[data-preview-template]');
       const unmount=mountBlogTemplate({
         root:stage,templateId:templateIdFor(profile),blogProfile:profile,published:[previewArticle],
-        author:AUTHOR,escapeHtml,formatDate,routeHref
+        author:AUTHOR,escapeHtml,formatDate,routeHref,renderArticleBody:renderSafeArticleBody
       });
       document.body.append(layer);
       stage.querySelector('[data-natural-open="0"]')?.click();
