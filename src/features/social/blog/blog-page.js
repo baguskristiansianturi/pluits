@@ -305,6 +305,9 @@ export function mountBlogPage({ root, user = null } = {}) {
   const renderEditor = (article = null) => {
     editingId = article?.id || null;
     const item = article || { title:'', category:'', excerpt:'', body:'', metaDescription:'', slug:'', location:'', editorMode:'visual' };
+    root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content sm-blog-page sm-blog-editor-screen">'
+      + renderPageHeader({ brandHref: routeHref('social'), label: 'PLUITS · Artikel baru', rightContent: '', className: 'sm-blog-header' })
+      + '<main class="pl-page-main sm-blog-main sm-blog-editor-screen-main"><button type="button" class="sm-blog-back" data-close-editor>' + renderIcon('arrow') + '<span>Kembali ke dashboard Blog</span></button><div class="sm-blog-editor-screen-content" data-sm-blog-editor></div></main></div>';
     const editor = root.querySelector('[data-sm-blog-editor]');
     if (!editor) return;
     const categories = [...new Set(drafts.map(entry => String(entry.category || '').trim()).filter(Boolean))];
@@ -361,7 +364,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     }));
     form.querySelector('[data-inline-image]').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const src=await compressBlogImage(file);if(form.querySelector('[data-editor-mode]').value==='html'){const at=source.selectionStart;source.setRangeText('<img src="'+src+'" alt="Gambar artikel">',at,source.selectionEnd,'end');}else{visual.focus();document.execCommand('insertHTML',false,'<img src="'+src+'" alt="Gambar artikel">');}syncBody();}catch(error){const status=form.querySelector('[data-editor-status]');if(status)status.textContent=error.message||'Gambar gagal dimasukkan.';}event.target.value='';});
     syncBody();
-    editor.scrollIntoView({ behavior:'smooth', block:'start' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     editor.querySelector('[name="title"]')?.focus();
   };
 
@@ -423,14 +426,14 @@ export function mountBlogPage({ root, user = null } = {}) {
   root.addEventListener('click', (event) => {
     const edit = event.target.closest('[data-edit-draft]');
     if (edit) { renderEditor(drafts.find((item) => item.id === edit.dataset.editDraft)); return; }
-    if (event.target.closest('[data-close-editor]')) { const editor = root.querySelector('[data-sm-blog-editor]'); if (editor) editor.hidden = true; }
+    if (event.target.closest('[data-close-editor]')) { mountBlogPage({root,user}); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     if (event.target.closest('[data-schedule-article]')) {
       const form=root.querySelector('[data-blog-editor-form]'); if(!form)return;
       const values=new FormData(form), title=String(values.get('title')||'').trim(), body=String(values.get('body')||'').trim(), when=String(values.get('scheduledAt')||'');
       const scheduledAt=when ? new Date(when).toISOString() : '';
       const dateInput=form.querySelector('[name="scheduledAt"]');dateInput?.setCustomValidity('');if(!title||!body||!when||!Number.isFinite(new Date(when).getTime())||new Date(when)<=new Date()){dateInput?.setCustomValidity('Pilih waktu terbit di masa mendatang.');form.reportValidity();return;}
       const previous=drafts.find(item=>item.id===editingId), now=new Date().toISOString(), status=root.querySelector('[data-editor-status]');
-      const scheduleArticle=async()=>{try{const file=form.querySelector('[name="coverImageFile"]')?.files?.[0];const coverImage=file?await compressBlogImage(file):(previous?.coverImage||null);const article={id:previous?.id||makeId(),title,category:String(values.get('category')||'').trim(),template:templateIdFor(blogProfile),excerpt:String(values.get('excerpt')||'').trim(),body,coverImage,createdAt:previous?.createdAt||now,updatedAt:now,editCount:previous?Number(previous.editCount||0)+1:0,publishedAt:null,privateAt:null,scheduledAt,deletedAt:null,authorId:'pluits-first-user-bagus'};drafts=previous?drafts.map(item=>item.id===editingId?article:item):[article,...drafts];if(!saveDrafts()){if(status)status.textContent='Penyimpanan browser penuh.';return;}activeTab='scheduled';const titleNode=root.querySelector('[data-blog-list-title]');if(titleNode)titleNode.textContent='Artikel terjadwal';renderCards();if(status)status.textContent='Jadwal artikel tersimpan di browser ini.';}catch(error){if(status)status.textContent=error.message||'Jadwal gagal disimpan.';}};scheduleArticle();return;
+      const scheduleArticle=async()=>{try{const file=form.querySelector('[name="coverImageFile"]')?.files?.[0];const coverImage=file?await compressBlogImage(file):(previous?.coverImage||null);const article={id:previous?.id||makeId(),title,category:String(values.get('category')||'').trim(),template:templateIdFor(blogProfile),excerpt:String(values.get('excerpt')||'').trim(),body,coverImage,createdAt:previous?.createdAt||now,updatedAt:now,editCount:previous?Number(previous.editCount||0)+1:0,publishedAt:null,privateAt:null,scheduledAt,deletedAt:null,authorId:'pluits-first-user-bagus'};drafts=previous?drafts.map(item=>item.id===editingId?article:item):[article,...drafts];if(!saveDrafts()){if(status)status.textContent='Penyimpanan browser penuh.';return;}activeTab='scheduled';const titleNode=root.querySelector('[data-blog-list-title]');if(titleNode)titleNode.textContent='Artikel terjadwal';renderCards();if(status)status.textContent='Jadwal artikel tersimpan di browser ini.';mountBlogPage({root,user});}catch(error){if(status)status.textContent=error.message||'Jadwal gagal disimpan.';}};scheduleArticle();return;
     }
     if (event.target.closest('[data-publish-article]')) {
       const form=root.querySelector('[data-blog-editor-form]'); if(!form)return;
@@ -447,7 +450,7 @@ export function mountBlogPage({ root, user = null } = {}) {
         const article={id:previous?.id||makeId(),title,category,metaDescription:String(values.get('metaDescription')||'').trim(),slug:String(values.get('slug')||'').trim(),location:String(values.get('location')||'').trim(),editorMode:String(values.get('editorMode')||'visual'),template:templateIdFor(blogProfile),excerpt:String(values.get('metaDescription')||'').trim(),body,coverImage,createdAt:previous?.createdAt||now,updatedAt:now,editCount:previous?Number(previous.editCount||0)+1:0,publishedAt,feedPostedAt:publishedAt,privateAt:null,scheduledAt,deletedAt:null,authorId:'pluits-first-user-bagus'};
         drafts=previous?drafts.map(item=>item.id===editingId?article:item):[article,...drafts];if(!saveDrafts()){if(status)status.textContent='Penyimpanan browser penuh. Gunakan gambar lebih kecil atau ekspor tulisan.';return;}
         if(scheduledAt){activeTab='scheduled';if(status)status.textContent='Artikel berhasil dijadwalkan. Artikel akan masuk publikasi pada waktu yang dipilih.';}else{activeTab='published';if(status)status.textContent='Artikel berhasil diterbitkan.';}
-        renderCards();
+        mountBlogPage({root,user});
       }catch(error){if(status)status.textContent=error.message||'Artikel gagal disimpan.';}};
       publishArticle();return;
     }
@@ -484,7 +487,7 @@ export function mountBlogPage({ root, user = null } = {}) {
         drafts = previous ? drafts.map((item) => item.id === editingId ? article : item) : [article, ...drafts];
         if (!saveDrafts()) { if (status) status.textContent = 'Penyimpanan browser penuh. Gunakan gambar lebih kecil atau ekspor tulisan.'; return; }
         if (status) status.textContent = 'Draf tersimpan di browser ini pada ' + formatDate(now) + '. Perangkat lain belum dapat melihatnya.';
-        renderCards();
+        mountBlogPage({root,user});
       } catch (error) { if (status) status.textContent = error.message || 'Gambar gagal diunggah.'; }
     };
     saveArticle();
