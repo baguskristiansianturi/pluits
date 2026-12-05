@@ -34,6 +34,20 @@ const loadBlogFontCatalog = () => {
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const BAGUSIN_MIGRATION_KEY = 'pluits:bagusin-article-migration:v1';
+const BAGUSIN_PERMANENT_DELETE_KEY = 'pluits:bagusin-article-permanent-deletes:v1';
+const readPermanentBlogDeletes = () => {
+  try {
+    const value = JSON.parse(localStorage.getItem(BAGUSIN_PERMANENT_DELETE_KEY) || '[]');
+    return Array.isArray(value) ? value.filter(id => typeof id === 'string') : [];
+  } catch { return []; }
+};
+const markPermanentBlogDelete = (id) => {
+  try {
+    const deleted = new Set(readPermanentBlogDeletes());
+    deleted.add(String(id));
+    localStorage.setItem(BAGUSIN_PERMANENT_DELETE_KEY, JSON.stringify([...deleted]));
+  } catch {}
+};
 const BAGUSIN_MIGRATED_ARTICLE = {
   "id": "bagusin-pantai-kuta-bali-2026-10-07",
   "title": "Pantai Kuta Bali, Tempat Terbaik untuk Melamun di Keramaian",
@@ -49,15 +63,18 @@ const readDrafts = () => {
   try {
     const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     const articles = Array.isArray(value) ? value : [];
-    if (localStorage.getItem(BAGUSIN_MIGRATION_KEY) === '1') return articles;
-    const migrated = articles.some(article => article.id === BAGUSIN_MIGRATED_ARTICLE.id)
-      ? articles
-      : [...articles, BAGUSIN_MIGRATED_ARTICLE];
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
-    localStorage.setItem(BAGUSIN_MIGRATION_KEY, '1');
-    return migrated;
+    const alreadyMigrated = localStorage.getItem(BAGUSIN_MIGRATION_KEY) === '1';
+    const permanentlyDeleted = readPermanentBlogDeletes().includes(BAGUSIN_MIGRATED_ARTICLE.id);
+    if (!articles.some(article => article.id === BAGUSIN_MIGRATED_ARTICLE.id) && !permanentlyDeleted) {
+      const restored = [...articles, BAGUSIN_MIGRATED_ARTICLE];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+      localStorage.setItem(BAGUSIN_MIGRATION_KEY, '1');
+      return restored;
+    }
+    if (!alreadyMigrated) localStorage.setItem(BAGUSIN_MIGRATION_KEY, '1');
+    return articles;
   } catch {
-    return [BAGUSIN_MIGRATED_ARTICLE];
+    return readPermanentBlogDeletes().includes(BAGUSIN_MIGRATED_ARTICLE.id) ? [] : [BAGUSIN_MIGRATED_ARTICLE];
   }
 };
 const formatDate = (value) => {
@@ -262,11 +279,15 @@ export function mountBlogPage({ root, user = null } = {}) {
   const purgeExpiredBlogTrash = () => {
     const now = Date.now();
     const before = drafts.length;
+    const expiredIds = [];
     drafts = drafts.filter(article => {
       if (!article.deletedAt) return true;
       const deletedAt = new Date(article.deletedAt).getTime();
-      return !Number.isFinite(deletedAt) || now - deletedAt < BLOG_TRASH_RETENTION_MS;
+      const keep = !Number.isFinite(deletedAt) || now - deletedAt < BLOG_TRASH_RETENTION_MS;
+      if (!keep) expiredIds.push(article.id);
+      return keep;
     });
+    expiredIds.forEach(markPermanentBlogDelete);
     if (drafts.length !== before) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts)); } catch {} }
   };
   purgeExpiredBlogTrash();
@@ -605,7 +626,7 @@ export function mountBlogPage({ root, user = null } = {}) {
     const makePublic = event.target.closest('[data-make-public]'); if(makePublic){const item=drafts.find(a=>a.id===makePublic.dataset.makePublic);if(item){delete item.privateAt;item.publishedAt=item.publishedAt||new Date().toISOString();item.updatedAt=new Date().toISOString();saveDrafts();activeTab='published';renderCards();}return;}
     const trash = event.target.closest('[data-trash-article]'); if(trash){ if(trash.classList.contains('is-closing'))return; trash.classList.add('is-closing');trash.disabled=true;const id=trash.dataset.trashArticle;window.setTimeout(()=>{const item=drafts.find(a=>a.id===id);if(item){item.deletedAt=new Date().toISOString();item.updatedAt=item.deletedAt;saveDrafts();renderCards();}},190);return; }
     const restore = event.target.closest('[data-restore-article]'); if(restore){ const item=drafts.find(a=>a.id===restore.dataset.restoreArticle); if(item){delete item.deletedAt;delete item.publishedAt;delete item.privateAt;delete item.scheduledAt;item.updatedAt=new Date().toISOString();saveDrafts();activeTab='draft';renderCards();}return; }
-    const forever = event.target.closest('[data-delete-forever]'); if(forever){ const id=forever.dataset.deleteForever; const item=drafts.find(a=>a.id===id); if(!item)return; const overlay=document.createElement('div');overlay.className='sm-blog-delete-confirm';overlay.innerHTML='<div class="sm-blog-delete-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="sm-blog-delete-confirm-title"><h2 id="sm-blog-delete-confirm-title">Hapus permanen?</h2><p>Artikel ini akan dihapus selamanya dan tidak dapat dipulihkan.</p><div class="sm-blog-delete-confirm-actions"><button type="button" data-cancel-permanent-delete>Batal</button><button type="button" class="is-danger" data-confirm-permanent-delete>Hapus permanen</button></div></div>';root.appendChild(overlay);overlay.querySelector('[data-cancel-permanent-delete]')?.focus();overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('[data-cancel-permanent-delete]')){overlay.remove();return;}if(e.target.closest('[data-confirm-permanent-delete]')){const button=e.target.closest('[data-confirm-permanent-delete]');button.disabled=true;button.textContent='Menghapus…';const trashIcon=Array.from(root.querySelectorAll('[data-delete-forever]')).find(node=>node.dataset.deleteForever===id);trashIcon?.classList.add('is-closing');window.setTimeout(()=>{drafts=drafts.filter(a=>a.id!==id);saveDrafts();overlay.remove();renderCards();},190);}});return; }
+    const forever = event.target.closest('[data-delete-forever]'); if(forever){ const id=forever.dataset.deleteForever; const item=drafts.find(a=>a.id===id); if(!item)return; const overlay=document.createElement('div');overlay.className='sm-blog-delete-confirm';overlay.innerHTML='<div class="sm-blog-delete-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="sm-blog-delete-confirm-title"><h2 id="sm-blog-delete-confirm-title">Hapus permanen?</h2><p>Artikel ini akan dihapus selamanya dan tidak dapat dipulihkan.</p><div class="sm-blog-delete-confirm-actions"><button type="button" data-cancel-permanent-delete>Batal</button><button type="button" class="is-danger" data-confirm-permanent-delete>Hapus permanen</button></div></div>';root.appendChild(overlay);overlay.querySelector('[data-cancel-permanent-delete]')?.focus();overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('[data-cancel-permanent-delete]')){overlay.remove();return;}if(e.target.closest('[data-confirm-permanent-delete]')){const button=e.target.closest('[data-confirm-permanent-delete]');button.disabled=true;button.textContent='Menghapus…';const trashIcon=Array.from(root.querySelectorAll('[data-delete-forever]')).find(node=>node.dataset.deleteForever===id);trashIcon?.classList.add('is-closing');window.setTimeout(()=>{markPermanentBlogDelete(id);drafts=drafts.filter(a=>a.id!==id);saveDrafts();overlay.remove();renderCards();},190);}});return; }
     const publishNow = event.target.closest('[data-publish-now]'); if(publishNow){ const item=drafts.find(a=>a.id===publishNow.dataset.publishNow); if(item){item.publishedAt=new Date().toISOString();delete item.scheduledAt;delete item.privateAt;item.updatedAt=item.publishedAt;saveDrafts();activeTab='published';renderCards();}return; }
     if (event.target.closest('[data-open-template-library]')) { openBlogTemplateLibrary(root,{selected:templateIdFor(blogProfile),onChoose:id=>{const next={...blogProfile,template:id,updatedAt:new Date().toISOString()};try{localStorage.setItem(BLOG_PROFILE_KEY,JSON.stringify(next));Object.assign(blogProfile,next);const status=root.querySelector('[data-blog-settings-status]');if(status)status.textContent='Template Personal Natural berhasil diterapkan.';}catch{}}}); return; }
   });
