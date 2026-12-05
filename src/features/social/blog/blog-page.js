@@ -60,7 +60,13 @@ const readDrafts = () => {
     return [BAGUSIN_MIGRATED_ARTICLE];
   }
 };
-const formatDate = (value) => new Intl.DateTimeFormat('id-ID', { dateStyle:'long', timeStyle:'short', timeZone:'Asia/Makassar' }).format(new Date(value)) + ' WITA';
+const formatDate = (value) => {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Makassar', day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:true }).formatToParts(date);
+  const get = (type) => parts.find((part) => part.type === type)?.value || '';
+  return get('day') + '/' + get('month') + '/' + get('year') + ' . ' + get('hour') + '.' + get('minute') + ' ' + get('dayPeriod').toLowerCase();
+};
 const makeId = () => 'blog-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
 const renderSafeArticleBody = (value) => {
   const raw = String(value || '');
@@ -335,10 +341,10 @@ export function mountBlogPage({ root, user = null } = {}) {
               : '<button type="button" data-publish-now="' + escapeHtml(article.id) + '">Terbitkan sekarang</button>')
           + '<button type="button" data-edit-draft="' + escapeHtml(article.id) + '">Edit</button><button type="button" data-trash-article="' + escapeHtml(article.id) + '" class="is-danger">Hapus</button>';
       const image = article.coverImage
-        ? '<div class="sm-blog-card-art sm-blog-card-art--uploaded"><img src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title || 'Sampul artikel') + '"></div>'
-        : '<div class="sm-blog-card-art sm-blog-card-art--journal"><span>' + escapeHtml(article.category || 'Blog') + '</span></div>';
+        ? '<div class="sm-blog-card-art sm-blog-card-art--uploaded"><img src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title || 'Sampul artikel') + '"><span class="sm-blog-card-category">' + escapeHtml(article.category || 'Artikel') + '</span></div>'
+        : '<div class="sm-blog-card-art sm-blog-card-art--journal"><span class="sm-blog-card-category">' + escapeHtml(article.category || 'Artikel') + '</span></div>';
       return '<article class="sm-blog-card sm-blog-card--' + status + ' sm-blog-card--template-' + templateIdFor(blogProfile).toLowerCase() + '">' + image
-        + '<div class="sm-blog-card-copy"><div class="sm-blog-card-topline"><div class="sm-blog-card-meta"><span>' + escapeHtml(article.category || 'Artikel') + '</span><span>' + labels[status] + '</span></div>'
+        + '<div class="sm-blog-card-copy"><div class="sm-blog-card-topline"><div class="sm-blog-card-meta"><span>' + labels[status] + '</span></div>'
         + '<div class="sm-blog-card-menu"><button type="button" class="sm-blog-card-menu-trigger" data-article-menu aria-label="Opsi artikel" aria-expanded="false">⋯</button><div class="sm-blog-card-menu-popover" data-article-menu-popover hidden>' + menuActions + '</div></div></div>'
         + '<h2>' + escapeHtml(article.title || 'Tulisan tanpa judul') + '</h2><p>' + escapeHtml(article.excerpt || 'Belum ada ringkasan.') + '</p>'
         + '<div class="sm-blog-card-details"><span>' + escapeHtml(dateMeta) + '</span>' + (status === 'deleted' ? '<span>' + trashDaysLeft + ' hari tersisa untuk memulihkan</span>' : status === 'scheduled' ? '<span>Waktu terbit yang dijadwalkan</span>' : '') + '</div></div></article>';
