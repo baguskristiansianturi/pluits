@@ -38,6 +38,8 @@ test('Home Blog tab filters the combined public feed and published articles join
   const socialHome = await read('../../src/features/social/home/home-page.js');
   assert.match(socialHome, /BLOG_DRAFTS_KEY = 'pluits:bagus-blog-drafts:v1'/);
   assert.match(socialHome, /readPublishedBlogPosts/);
+  assert.match(socialHome, /BAGUSIN_MIGRATED_ARTICLE/);
+  assert.match(socialHome, /\.sort\(\(a,b\)=>String\(b\.at\)\.localeCompare\(String\(a\.at\)\)\)/);
   assert.match(socialHome, /data-content-tab=\"' \+ tab\.id/);
   assert.doesNotMatch(socialHome, /tab\.id==='blog'\?<a class=\"global-content-tab-link\"/);
   assert.match(socialHome, /article\?\.publishedAt && !article\.privateAt && !article\.deletedAt && !article\.scheduledAt/);
