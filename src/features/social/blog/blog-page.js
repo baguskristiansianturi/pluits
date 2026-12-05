@@ -386,9 +386,9 @@ export function mountBlogPage({ root, user = null } = {}) {
       actionTrigger?.setAttribute('aria-expanded', 'false');
       if (action === 'save') form.requestSubmit();
       if (action === 'publish') form.querySelector('[data-publish-article]')?.click();
-      if (action === 'preview') form.querySelector('[data-format="preview"]')?.click();
+      if (action === 'preview') showArticlePreview();
     });
-    form.querySelector('[data-editor-header-preview]')?.addEventListener('click', () => form.querySelector('[data-format="preview"]')?.click());
+    form.querySelector('[data-editor-header-preview]')?.addEventListener('click', () => showArticlePreview());
     const requestEditorExit = () => {
       if (editor.querySelector('[data-blog-exit-dialog]')) return;
       const dialog = document.createElement('div');
