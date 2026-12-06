@@ -50,8 +50,8 @@ export function mountDiscoverPage({root}={}) {
   ['photo-1492684223066-81342ee5ff30','Video','Acara dan hiburan'],
   ['photo-1500534314209-a25ddb2bd429','Foto','Sudut menarik']
  ];
- const exploreCard=(item,index)=>{const layout=index%12===0?'social-explore-tile--tall':[1,4,8,11].includes(index%12)?'social-explore-tile--wide':'';const featured=layout?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';return '<button type="button" class="social-explore-tile '+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1200&q=85" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'" aria-label="Buka '+item[1]+': '+item[2]+'"><img src="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=700&q=82" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">'+featured+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';};
- const explore='<section class="social-explore-section" aria-label="Jelajah postingan"><div class="social-explore-grid">'+exploreItems.slice(0,12).map(exploreCard).join('')+'</div><button type="button" class="social-explore-more" data-explore-more aria-expanded="false">Lihat semua <span aria-hidden="true">⌄</span></button><div class="social-explore-grid social-explore-extra" data-explore-extra hidden>'+exploreItems.slice(12).map((item,index)=>exploreCard(item,index+12)).join('')+'</div></section>';
+ const exploreCard=(item,index)=>{const featured=index%4===0;const layout=featured?'social-explore-tile--feature':'';const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';return '<button type="button" class="social-explore-tile '+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'" aria-label="Buka '+item[1]+': '+item[2]+'"><img src="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=800&q=84" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">'+caption+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';};
+ const explore='<section class="social-explore-section" aria-label="Jelajah postingan"><div class="social-explore-grid">'+exploreItems.slice(0,12).map(exploreCard).join('')+'</div><button type="button" class="social-explore-more" data-explore-more aria-expanded="false">Lihat semua <span aria-hidden="true">›</span></button></section>';
  const content=explore+'<section class="social-home-section social-people-discovery"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+peopleDeck+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
  root.innerHTML=shell('Jelajah','Temukan teman baru, cerita, tempat, komunitas, dan layanan di PLUITS.','discover',content);
  root.querySelector('.social-intro')?.remove();
@@ -87,11 +87,21 @@ export function mountDiscoverPage({root}={}) {
  root.addEventListener('click',event=>{
   const more=event.target.closest('[data-explore-more]');
   if(more&&root.contains(more)){
-   const extra=root.querySelector('[data-explore-extra]');
-   const expanded=more.getAttribute('aria-expanded')==='true';
-   extra.hidden=expanded;
-   more.setAttribute('aria-expanded',String(!expanded));
-   more.innerHTML=expanded?'Lihat semua <span aria-hidden="true">⌄</span>':'Tampilkan lebih sedikit <span aria-hidden="true">⌃</span>';
+   let gallery=root.querySelector('[data-explore-all-viewer]');
+   if(!gallery){
+    gallery=document.createElement('div');
+    gallery.className='social-explore-all-viewer';
+    gallery.dataset.exploreAllViewer='';
+    gallery.innerHTML='<div class="social-explore-all-backdrop" data-explore-all-close></div><section class="social-explore-all-panel" role="dialog" aria-modal="true" aria-label="Semua konten Jelajah"><header class="social-explore-all-head"><div><strong>Semua Jelajah</strong><span>'+exploreItems.length+' konten pilihan</span></div><button type="button" data-explore-all-close aria-label="Tutup">×</button></header><div class="social-explore-grid social-explore-all-grid">'+exploreItems.map(exploreCard).join('')+'</div></section>';
+    root.append(gallery);
+   }
+   gallery.hidden=false;
+   gallery.querySelector('[data-explore-all-close]:not(.social-explore-all-backdrop)')?.focus();
+   return;
+  }
+  if(event.target.closest('[data-explore-all-close]')){
+   const gallery=root.querySelector('[data-explore-all-viewer]');
+   if(gallery)gallery.hidden=true;
    return;
   }
   const tile=event.target.closest('[data-explore-open]');
