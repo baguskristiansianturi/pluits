@@ -3050,7 +3050,7 @@
 @media(max-width:767px){.social-explore-grid{grid-auto-rows:clamp(104px,29vw,142px);gap:3px}.social-explore-section{margin-bottom:26px}}
 
 
-/* DISCOVER-TINDER-CARDS-001 — image-first profile cards; tap anywhere to open the profile. */
+/* DISCOVER-TINDER-CARDS-001 — full-image profile cards. */
 .social-people-tinder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:980px;margin:0 auto}
 .social-people-card--tinder{position:relative;display:block;min-width:0;aspect-ratio:5/6;overflow:hidden;border:1px solid var(--pl-color-border);border-radius:16px;background:#dce4e5;box-shadow:0 8px 24px rgba(20,38,54,.09)}
 .social-people-profile-link{position:absolute;inset:0;display:block;overflow:hidden;width:100%;height:100%;color:#fff;text-decoration:none;background:#dce4e5}
