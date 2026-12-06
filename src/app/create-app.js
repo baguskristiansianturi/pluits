@@ -61,7 +61,7 @@ export function createApp({ root, authService }) {
       return;
     }
     if (requested === 'publicProfile') {
-      const pathParts = window.location.pathname.replace(/\\/+$/, '').split('/');
+      const pathParts = window.location.pathname.replace(/\/+$/, '').split('/');
       const username = decodeURIComponent(pathParts[pathParts.length - 1] || '');
       const query = new URLSearchParams(window.location.search);
       const publicProfile = {
