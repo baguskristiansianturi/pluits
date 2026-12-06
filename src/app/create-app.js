@@ -60,6 +60,19 @@ export function createApp({ root, authService }) {
       cleanupPage = mountWithNavigation('profile', () => mountProfilePage({ root, user: session?.user || null, accessToken: session?.access_token || null, isOwnProfile: true }));
       return;
     }
+    if (requested === 'publicProfile') {
+      const pathParts = window.location.pathname.replace(/\\/+$/, '').split('/');
+      const username = decodeURIComponent(pathParts[pathParts.length - 1] || '');
+      const query = new URLSearchParams(window.location.search);
+      const publicProfile = {
+        username,
+        name: query.get('name') || username,
+        location: query.get('location') || '',
+        avatar: query.get('avatar') || ''
+      };
+      cleanupPage = mountWithNavigation('profile', () => mountProfilePage({ root, publicProfile, isOwnProfile: false }));
+      return;
+    }
 
     const route = resolveAuthenticatedRoute(requested, Boolean(session));
     if (route !== requested) {
