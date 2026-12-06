@@ -290,7 +290,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   });
  };
  const postKind=(post)=>{
-  const kinds=[post?.content_type,post?.post_type,post?.type,post?.media_type,post?.mediaType,post?.format]
+  const kinds=[post?.content_type,post?.content_kind,post?.post_type,post?.type,post?.media_type,post?.mediaType,post?.format]
    .filter(Boolean).map(value=>String(value).toLowerCase().replace(/[ _-]+/g,''));
   if(post?.is_blog===true||kinds.some(kind=>['blog','article','blogpost'].includes(kind)))return 'blog';
   if(post?.is_trip===true||kinds.some(kind=>['trip','trips','travel','travelpost'].includes(kind)))return 'trips';
@@ -346,6 +346,17 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
  };
  const loadOwnFeed=async()=>{
   if(!feedPanel)return;
+  if(publicProfile&&API_BASE_URL){
+   try{
+    const response=await fetch(API_BASE_URL+'/v1/social/feed?limit=50',{headers:{Accept:'application/json'},mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});
+    if(response.ok){
+     const payload=await response.json();
+     const posts=Array.isArray(payload.posts)?payload.posts:[];
+     renderProfileFeed(posts.filter(post=>String(post.username||'').toLowerCase()===String(publicProfile.username).toLowerCase()));
+     return;
+    }
+   }catch(error){if(error.name==='AbortError')return;}
+  }
   if(!API_BASE_URL||!accessToken){
    if(publicProfile){feedPanel.innerHTML=showFeedState('Belum ada postingan publik','Foto dan video yang dibagikan secara publik akan tampil di sini.');return;}
    let localPosts=[];
