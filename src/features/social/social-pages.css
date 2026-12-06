@@ -2825,15 +2825,19 @@
 @media(prefers-reduced-motion:reduce){.social-profile-wallet-coin-spin .ui-icon{animation:none}}
 
 
-/* EXPLORE-GRID-001 — visual-first discovery, isolated from existing people/category sections. */
-.social-explore-section{display:grid;gap:10px;box-sizing:border-box;width:100vw;max-width:none;margin:0 calc(50% - 50vw) 26px}
-.social-explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-.social-explore-tile{position:relative;display:block;min-width:0;aspect-ratio:1/1;overflow:hidden;padding:0;border:0;border-radius:0;background:#e8ecee;cursor:pointer}
-.social-explore-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .22s ease}
+/* EXPLORE-GRID-002 — PLUITS asymmetric discovery mosaic, scoped to Jelajah. */
+.social-explore-section{display:grid;gap:10px;box-sizing:border-box;width:100vw;max-width:none;margin:0 calc(50% - 50vw) 30px}
+.social-explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(92px,25vw,190px);grid-auto-flow:dense;gap:5px}
+.social-explore-tile{position:relative;display:block;min-width:0;min-height:0;grid-column:span 1;grid-row:span 1;overflow:hidden;padding:0;border:0;border-radius:6px;background:#e8ecee;cursor:pointer;isolation:isolate}
+.social-explore-tile--tall{grid-row:span 2}
+.social-explore-tile--wide{grid-column:span 2}
+.social-explore-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+.social-explore-tile::after{position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent,rgba(8,18,28,.58));content:"";pointer-events:none}
 .social-explore-tile:active img{transform:scale(.97)}
-.social-explore-media-mark{position:absolute;top:8px;right:8px;display:grid;width:22px;height:22px;place-items:center;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
-.social-explore-media-mark .ui-icon{width:18px;height:18px;stroke-width:2.5}
-.social-explore-more{justify-self:center;display:flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:0;background:transparent;color:var(--pl-color-ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.social-explore-tile-caption{position:absolute;z-index:1;right:10px;bottom:9px;left:10px;overflow:hidden;color:#fff;font-size:clamp(9px,1.5vw,12px);font-weight:750;line-height:1.25;text-align:left;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.45);white-space:nowrap}
+.social-explore-media-mark{position:absolute;z-index:2;top:8px;right:8px;display:grid;width:24px;height:24px;place-items:center;border-radius:50%;background:rgba(10,20,30,.25);color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.social-explore-media-mark .ui-icon{width:17px;height:17px;stroke-width:2.5}
+.social-explore-more{justify-self:center;display:flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid var(--pl-color-border);border-radius:var(--pl-radius-pill);background:var(--pl-color-surface);color:var(--pl-color-ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .social-explore-more span{font-size:17px;line-height:1}
 .social-explore-extra{margin-top:2px}
 .social-explore-viewer[hidden]{display:none!important}
@@ -2845,16 +2849,14 @@
 .social-explore-viewer-copy{display:grid;gap:4px;padding:13px 15px}
 .social-explore-viewer-copy span{color:rgba(255,255,255,.7);font-size:10px}
 .social-explore-viewer-copy strong{font-size:14px;font-weight:600}
-@media(min-width:768px){
- .social-explore-grid{gap:5px}
- .social-explore-section{margin-bottom:34px}
-}
+@media(min-width:768px){.social-explore-section{margin-bottom:36px}.social-explore-grid{grid-auto-rows:clamp(150px,17vw,230px);gap:7px}.social-explore-tile{border-radius:8px}}
 @media(max-width:767px){
- .social-explore-section{width:100vw;max-width:none;margin-top:-8px;margin-bottom:24px;gap:8px}
- .social-explore-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
- .social-explore-tile{aspect-ratio:1/1}
- .social-explore-media-mark{top:6px;right:6px;width:20px;height:20px}
- .social-explore-more{min-height:32px;font-size:11px}
+ .social-explore-section{width:100vw;max-width:none;margin-top:-8px;margin-bottom:26px;gap:8px}
+ .social-explore-grid{grid-auto-rows:clamp(88px,27vw,142px);gap:3px}
+ .social-explore-tile{border-radius:4px}
+ .social-explore-tile-caption{right:7px;bottom:7px;left:7px;font-size:10px}
+ .social-explore-media-mark{top:6px;right:6px;width:21px;height:21px}
+ .social-explore-more{min-height:34px;font-size:11px}
  .social-explore-viewer{padding:10px}
  .social-explore-viewer-panel{width:100%;max-height:88dvh;border-radius:8px}
  .social-explore-viewer-panel>img{max-height:76vh;max-height:76dvh}
