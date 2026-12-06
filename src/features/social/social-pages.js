@@ -76,7 +76,15 @@ export function mountDiscoverPage({root}={}) {
  const distance=root.querySelector('[data-people-distance]');
  const note=root.querySelector('[data-distance-note]');
  distance?.addEventListener('change',()=>{const label=distance.selectedOptions[0]?.textContent||'';if(note)note.textContent='Cakupan dipilih: '+label+'. Hasil aktual akan mengikuti lokasi dan layanan rekomendasi setelah terhubung.';});
-"><header class="social-explore-all-head"><div><strong>Semua Jelajah</strong><span>'+exploreItems.length+' konten pilihan</span></div><button type="button" data-explore-all-close aria-label="Tutup">×</button></header><div class="social-explore-grid social-explore-all-grid">'+exploreItems.map(exploreCard).join('')+'</div></section>';
+ root.addEventListener('click',event=>{
+  const more=event.target.closest('[data-explore-more]');
+  if(more&&root.contains(more)){
+   let gallery=root.querySelector('[data-explore-all-viewer]');
+   if(!gallery){
+    gallery=document.createElement('div');
+    gallery.className='social-explore-all-viewer';
+    gallery.dataset.exploreAllViewer='';
+    gallery.innerHTML='<div class="social-explore-all-backdrop" data-explore-all-close></div><section class="social-explore-all-panel" role="dialog" aria-modal="true" aria-label="Semua konten Jelajah"><header class="social-explore-all-head"><div><strong>Semua Jelajah</strong><span>'+exploreItems.length+' konten pilihan</span></div><button type="button" data-explore-all-close aria-label="Tutup">×</button></header><div class="social-explore-grid social-explore-all-grid">'+exploreItems.map(exploreCard).join('')+'</div></section>';
     root.append(gallery);
    }
    gallery.hidden=false;
