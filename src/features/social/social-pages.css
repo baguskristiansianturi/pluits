@@ -3093,3 +3093,10 @@
  .social-people-profile-link .social-people-username{font-size:8px}
  .social-people-profile-link .social-people-card-location{font-size:8px}
 }
+
+/* DISCOVER-PRESENCE-DOT-001 — clear, minimal online/offline status dots. */
+.social-people-profile-link .social-people-status{position:absolute;top:12px;left:12px;z-index:2;display:grid;width:15px;height:15px;place-items:center;border:0;border-radius:50%;background:rgba(8,18,27,.46);box-shadow:0 1px 5px rgba(0,0,0,.28);backdrop-filter:blur(5px)}
+.social-people-profile-link .social-people-status i{display:block;width:8px;height:8px;border:1.5px solid rgba(255,255,255,.96);border-radius:50%;background:#9aa4ad;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
+.social-people-profile-link .social-people-status--online i{background:#55e59a;box-shadow:0 0 5px 2px rgba(85,229,154,.72),0 0 0 1px rgba(0,0,0,.28)}
+.social-people-profile-link .social-people-status--offline i{background:#aab2bb;box-shadow:0 0 0 1px rgba(0,0,0,.32)}
+@media(max-width:767px){.social-people-profile-link .social-people-status{top:9px;left:9px;width:14px;height:14px}.social-people-profile-link .social-people-status i{width:7px;height:7px}}
