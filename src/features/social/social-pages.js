@@ -28,8 +28,9 @@ function emptyPanel(title,text){return '<section class="social-empty-panel"><spa
 export function mountCircleHomePage({root}={}){root.innerHTML=shell('Beranda Circle','Ruang personal yang mengikuti Circle, minat, dan konteks lokasi Anda.','social','<section class="social-home-section"><div class="social-section-heading"><h2>Circle Anda</h2><a href="'+routeHref('discover')+'">Temukan akun →</a></div>'+emptyPanel('Belum ada aktivitas Circle','Postingan dan pembaruan dari akun dalam Circle Anda akan muncul di sini.')+'</section><section class="social-home-section"><div class="social-section-heading"><h2>Di sekitar Anda</h2><span>Berbasis lokasi</span></div>'+emptyPanel('Rekomendasi lokasi belum tersedia','Aktifkan izin lokasi jika ingin melihat rekomendasi yang lebih akurat. Anda tetap dapat menggunakan PLUITS tanpa memberikan izin lokasi.')+'</section>');}
 export function mountDiscoverPage({root}={}) {
  const people=[["Ayu Pratiwi","Denpasar, Bali","Travel & budaya","photo-1534528741775-53994a69daeb","1,2 km"],["Raka Mahendra","Jakarta","Fotografi","photo-1500648767791-00dcc994a43e","3,5 km"],["Nadia Putri","Bandung","Kuliner & lifestyle","photo-1531123897727-8f129e1688ce","2,8 km"],["Dimas Saputra","Yogyakarta","Kreatif & desain","photo-1506794778202-cad84cf45f1d","4,1 km"],["Sinta Maharani","Surabaya","Komunitas & musik","photo-1544005313-94ddf0286df2","5,6 km"],["Kevin Wijaya","Badung, Bali","Teknologi","photo-1507003211169-0a1dd7228f2d","2,4 km"],["Maya Lestari","Gianyar, Bali","Seni & budaya","photo-1524504388940-b1c1722653e1","8,2 km"],["Arif Pratama","Denpasar, Bali","Olahraga","photo-1506794778202-cad84cf45f1d","900 m"],["Clara Anindya","Jakarta","Fashion","photo-1524250502761-1ac6f2e30d43","12 km"],["Fajar Ramadhan","Tabanan, Bali","Alam & hiking","photo-1500648767791-00dcc994a43e","18 km"],["Nina Kartika","Malang","Buku & film","photo-1534528741775-53994a69daeb","21 km"],["Bima Aditya","Semarang","Bisnis lokal","photo-1507003211169-0a1dd7228f2d","35 km"],["Laras Wulandari","Ubud, Bali","Fotografi","photo-1531123897727-8f129e1688ce","14 km"],["Rizky Ananda","Makassar","Musik","photo-1506794778202-cad84cf45f1d","42 km"],["Dewi Anggraini","Canggu, Bali","Yoga & wellness","photo-1544005313-94ddf0286df2","6,3 km"],["Andi Kurniawan","Bogor","Kuliner","photo-1500648767791-00dcc994a43e","55 km"],["Putri Amelia","Medan","Desain & kreatif","photo-1524504388940-b1c1722653e1","68 km"],["Yoga Prasetyo","Kuta, Bali","Pantai & surfing","photo-1507003211169-0a1dd7228f2d","3,1 km"],["Sarah Monica","Yogyakarta","Travel","photo-1534528741775-53994a69daeb","75 km"],["Rendi Saputro","Bekasi","Otomotif","photo-1506794778202-cad84cf45f1d","81 km"],["Vina Oktavia","Jimbaran, Bali","Kuliner & kopi","photo-1531123897727-8f129e1688ce","7,4 km"],["Gilang Permana","Solo","Komunitas","photo-1500648767791-00dcc994a43e","96 km"],["Tasya Rahma","Lombok","Seni & perjalanan","photo-1524250502761-1ac6f2e30d43","112 km"],["Rafi Hidayat","Surakarta","Teknologi","photo-1507003211169-0a1dd7228f2d","128 km"],["Citra Puspita","Nusa Penida, Bali","Alam & laut","photo-1544005313-94ddf0286df2","32 km"]];
- const photoCard=(person,index)=>{const username=person[0].toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'');const imageUrl='https://images.unsplash.com/'+person[3]+'?auto=format&fit=crop&w=640&q=76';return '<article class="social-people-card is-featured" data-swipe-card="'+index+'"><img '+(index<3?'src="'+imageUrl+'"':'data-src="'+imageUrl+'"')+' alt="Foto profil '+person[0]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async"><div class="social-people-card-shade"></div><div class="social-people-online"><i></i> Online</div><div class="social-people-card-copy"><strong>'+person[0]+'</strong><span class="social-people-username">@'+username+'</span><div class="social-people-card-location"><span>'+renderIcon('map-pin')+'</span> '+person[4]+' dari Anda</div><div class="social-people-card-actions"><button type="button" data-swipe-action="like" aria-label="Like '+person[0]+'"><span>'+renderIcon('heart')+'</span><b>Like</b></button><a href="'+routeHref('messages')+'" aria-label="Chat dengan '+person[0]+'"><span>'+renderIcon('message')+'</span><b>Chat</b></a><button type="button" data-people-action="gift" aria-label="Give sesuatu kepada '+person[0]+'"><span>'+renderIcon('gift')+'</span><b>Give</b></button></div></div></article>';};
- const peopleDeck='<div class="social-people-swipe-deck" data-people-deck>'+people.map((person,index)=>photoCard(person,index)).join('')+'</div><div class="social-people-swipe-actions" aria-label="Aksi kenalan"><button type="button" data-swipe-action="pass" aria-label="Lewati profil">×</button><span data-swipe-feedback aria-live="polite">25 profil · Geser ke kiri atau kanan</span><button type="button" data-swipe-action="like" aria-label="Like profil">'+renderIcon('heart')+'</button></div>';
+ const profileHref=(person,username)=>routeHref('profile')+encodeURIComponent(username)+'/?name='+encodeURIComponent(person[0])+'&location='+encodeURIComponent(person[1])+'&avatar='+encodeURIComponent(person[3]);
+ const photoCard=(person,index)=>{const username=person[0].toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\\.|\\.$/g,'');const imageUrl='https://images.unsplash.com/'+person[3]+'?auto=format&fit=crop&w=640&q=76';return '<article class="social-people-card social-people-card--tinder" data-people-card="'+index+'"><a class="social-people-profile-link" href="'+profileHref(person,username)+'" aria-label="Lihat profil '+person[0]+'"><img src="'+imageUrl+'" alt="Foto profil '+person[0]+'" loading="'+(index<4?'eager':'lazy')+'" decoding="async"><span class="social-people-card-shade"></span><span class="social-people-online"><i></i> Online</span><span class="social-people-card-copy"><strong>'+person[0]+'</strong><span class="social-people-username">@'+username+'</span><span class="social-people-card-location"><span>'+renderIcon('map-pin')+'</span> '+person[4]+' dari Anda</span></span></a><div class="social-people-card-actions"><button type="button" data-people-action="like" aria-label="Sukai '+person[0]+'"><span>'+renderIcon('heart')+'</span><b>Suka</b></button><a href="'+routeHref('messages')+'" aria-label="Chat dengan '+person[0]+'"><span>'+renderIcon('message')+'</span><b>Chat</b></a><button type="button" data-people-action="gift" aria-label="Beri hadiah kepada '+person[0]+'"><span>'+renderIcon('gift')+'</span><b>Give</b></button></div></article>';};
+ const peopleDeck='<div class="social-people-tinder-grid" data-people-grid>'+people.map(photoCard).join('')+'</div><p class="social-people-action-feedback" data-people-feedback aria-live="polite"></p>';
  const exploreItems=[
   ['photo-1500530855697-b586d89ba3ee','Foto','Lanskap dan perjalanan'],
   ['photo-1517841905240-472988babdf9','Reel','Cerita visual'],
@@ -73,35 +74,18 @@ export function mountDiscoverPage({root}={}) {
  const distance=root.querySelector('[data-people-distance]');
  const note=root.querySelector('[data-distance-note]');
  distance?.addEventListener('change',()=>{const label=distance.selectedOptions[0]?.textContent||'';if(note)note.textContent='Cakupan dipilih: '+label+'. Hasil aktual akan mengikuti lokasi dan layanan rekomendasi setelah terhubung.';});
- const deck=root.querySelector('[data-people-deck]');
- const swipeFeedback=root.querySelector('[data-swipe-feedback]');
- deck?.querySelector('[data-swipe-card]')?.classList.add('is-current');
- deck?.querySelector('[data-swipe-card]:nth-child(2)')?.classList.add('is-next');
- deck?.querySelector('[data-swipe-card]:nth-child(3)')?.classList.add('is-back');
- const loadDeckImages=()=>{deck?.querySelectorAll('[data-swipe-card]:not(.is-dismissed)').forEach((card,index)=>{if(index<3){const img=card.querySelector('img[data-src]');if(img){img.src=img.dataset.src;img.removeAttribute('data-src');}}});};
- let swipeStart=null,swipeFrame=0,swipeDelta={x:0,y:0};
- const finishSwipe=(direction)=>{
-  const card=deck?.querySelector('[data-swipe-card]:not(.is-dismissed)');
-  if(!card)return;
-  card.classList.remove('is-current');
-  card.classList.add('is-dismissed',direction==='like'?'is-liked':'is-passed');
-  card.setAttribute('aria-hidden','true');
-  const next=deck.querySelector('[data-swipe-card]:not(.is-dismissed)');
-  deck.querySelectorAll('.is-next,.is-back').forEach(item=>item.classList.remove('is-next','is-back'));
-  next?.classList.add('is-current');
-  next?.nextElementSibling?.classList.add('is-next');
-  next?.nextElementSibling?.nextElementSibling?.classList.add('is-back');
-  loadDeckImages();
-  if(swipeFeedback)swipeFeedback.textContent=direction==='like'?'Disukai':'Dilewati';
-  if(!next&&swipeFeedback)swipeFeedback.textContent='Semua profil sudah dilihat';
- };
- deck?.addEventListener('pointerdown',event=>{if(event.target.closest('button,a'))return;const card=event.target.closest('[data-swipe-card].is-current');if(!card)return;swipeStart={x:event.clientX,y:event.clientY,card};card.classList.add('is-dragging');deck.setPointerCapture?.(event.pointerId);});
- deck?.addEventListener('pointermove',event=>{if(!swipeStart)return;swipeDelta.x=event.clientX-swipeStart.x;swipeDelta.y=event.clientY-swipeStart.y;if(!swipeFrame)swipeFrame=requestAnimationFrame(()=>{swipeFrame=0;if(!swipeStart)return;swipeStart.card.style.transform='translate3d('+swipeDelta.x+'px,'+(swipeDelta.y*.12)+'px,0) rotate('+(swipeDelta.x*.035)+'deg)';});});
- const endSwipeDrag=event=>{if(!swipeStart)return;const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;if(swipeFrame)cancelAnimationFrame(swipeFrame);swipeFrame=0;const card=swipeStart.card;card.style.transform='';card.classList.remove('is-dragging');swipeStart=null;if(Math.abs(dx)>72&&Math.abs(dx)>Math.abs(dy)*1.2)finishSwipe(dx>0?'like':'pass');};
- deck?.addEventListener('pointerup',endSwipeDrag);
- deck?.addEventListener('pointercancel',()=>{if(!swipeStart)return;if(swipeFrame)cancelAnimationFrame(swipeFrame);swipeFrame=0;swipeStart.card.style.transform='';swipeStart.card.classList.remove('is-dragging');swipeStart=null;});
- root.querySelectorAll('[data-swipe-action]').forEach(button=>button.addEventListener('click',()=>finishSwipe(button.dataset.swipeAction)));
- root.querySelectorAll('[data-people-action="gift"]').forEach(button=>button.addEventListener('click',()=>{if(swipeFeedback)swipeFeedback.textContent='Hadiah untuk profil ini akan tersedia saat fitur hadiah terhubung.';}));
+ const peopleFeedback=root.querySelector('[data-people-feedback]');
+ root.querySelectorAll('[data-people-action="like"]').forEach(button=>button.addEventListener('click',()=>{
+  const card=button.closest('[data-people-card]');
+  const liked=button.classList.toggle('is-liked');
+  button.querySelector('b').textContent=liked?'Disukai':'Suka';
+  button.setAttribute('aria-pressed',String(liked));
+  card?.classList.toggle('is-liked',liked);
+  if(peopleFeedback)peopleFeedback.textContent=liked?'Profil ditambahkan ke daftar yang Anda sukai.':'Like dibatalkan.';
+ }));
+ root.querySelectorAll('[data-people-action="gift"]').forEach(button=>button.addEventListener('click',()=>{
+  if(peopleFeedback)peopleFeedback.textContent='Hadiah untuk profil ini akan tersedia saat fitur hadiah terhubung.';
+ }));
  root.addEventListener('click',event=>{
   const more=event.target.closest('[data-explore-more]');
   if(more&&root.contains(more)){
