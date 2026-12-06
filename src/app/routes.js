@@ -17,6 +17,7 @@ export function resolveRoute(pathname = window.location.pathname, search = windo
 
   if (!path) return 'home';
   if (path === 'blog/editor') return 'blogEditor';
+  if (/^profile\/[^/]+$/.test(path)) return 'publicProfile';
   if (/^marketplace\/category\/[^/]+$/.test(path)) return 'marketplaceCategory';
   if (/^marketplace\/product\/[^/]+$/.test(path)) return 'marketplaceProductDetail';
   if (/^marketplace\/store\/[^/]+$/.test(path)) return 'marketplaceStore';
