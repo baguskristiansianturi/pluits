@@ -3080,3 +3080,16 @@
 .social-profile-shell.is-public-profile .social-profile-cover-menu,
 .social-profile-shell.is-public-profile .social-profile-story-plus{display:none!important}
 .social-profile-shell.is-public-profile .social-profile-avatar-story-link{pointer-events:none}
+
+/* DISCOVER-TINDER-CARDS-002 — compact online label and aligned identity/distance row. */
+.social-people-profile-link .social-people-online{gap:5px;padding:0;border:0;border-radius:0;background:transparent;font-size:8px;font-weight:600;letter-spacing:0;backdrop-filter:none}
+.social-people-profile-link .social-people-online i{width:5px;height:5px;box-shadow:none}
+.social-people-profile-link .social-people-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.social-people-profile-link .social-people-username{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+.social-people-profile-link .social-people-card-location{flex:0 0 auto;margin:0;font-size:9px;font-weight:600;white-space:nowrap;color:rgba(255,255,255,.9)}
+@media(max-width:767px){
+ .social-people-profile-link .social-people-online{top:8px;left:8px;padding:0;font-size:7px}
+ .social-people-profile-link .social-people-card-meta{gap:5px}
+ .social-people-profile-link .social-people-username{font-size:8px}
+ .social-people-profile-link .social-people-card-location{font-size:8px}
+}
