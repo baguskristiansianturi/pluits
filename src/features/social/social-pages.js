@@ -224,7 +224,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   +businessPanels()
   +'</section>';
  root.innerHTML='<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content social-shell social-profile-shell'+(publicProfile?' is-public-profile':'')+'">'+renderPageHeader({brandHref:routeHref('home'),label:'PLUITS — Profil',rightContent:'<div class="social-header-tools"><span>'+(profileSetupMode?'Profil Saya':'Profil')+'</span><a href="'+routeHref('settings')+'">Pengaturan</a></div>',className:'social-header'})+'<main class="pl-page-main social-main">'+profileContent+'</main>'+bottomNav('profile')+'</div>';
- const unmountCoverControls=mountProfileCoverControls({root,profileKey:user?.id||username});
+ const unmountCoverControls=isOwnProfile?mountProfileCoverControls({root,profileKey:user?.id||username}):()=>{};
  const unmountWalletPreview=isOwnProfile?mountProfileWalletPreview({root}):()=>{};
  const controller=new AbortController();
  const refreshProfileBlog=event=>{if(event.key!==null&&event.key!=='pluits:bagus-blog-drafts:v1')return;const panel=root.querySelector('[data-profile-panel="blog"]');if(panel)panel.innerHTML=renderLocalBlogPanel();};
