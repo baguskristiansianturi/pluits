@@ -160,19 +160,19 @@ export function mountMessagesPage({root}={}) {
   });
  });
 }
-export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=Boolean(user?.id)}={}) {
+export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=Boolean(user?.id),publicProfile=null}={}) {
  const safe=value=>String(value??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const localBlogProfile=(()=>{try{const value=JSON.parse(localStorage.getItem('pluits:bagus-blog-profile:v1')||'null');return value&&typeof value==='object'?value:null;}catch{return null;}})();
  const renderLocalBlogPanel=()=>{try{const items=JSON.parse(localStorage.getItem('pluits:bagus-blog-drafts:v1')||'[]');const articles=Array.isArray(items)?items.filter(item=>item&&item.publishedAt&&!item.privateAt&&!item.deletedAt&&!item.scheduledAt).sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt))):[];return articles.map(article=>'<a class="social-profile-post pl-profile-blog-card" href="'+routeHref('blog')+'?article='+encodeURIComponent(String(article.id||''))+'&slug='+encodeURIComponent(String(article.slug||''))+'" aria-label="Buka artikel '+safe(article.title)+'">'+(article.coverImage?'<img class="pl-profile-blog-cover" src="'+safe(article.coverImage)+'" alt="'+safe(article.title)+'" loading="lazy">':'')+'<div class="social-profile-post-meta"><time>'+safe(new Date(article.publishedAt).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}))+'</time></div><h3>'+safe(article.title)+'</h3><p>'+safe(article.excerpt||article.body||'')+'</p><span class="pl-profile-blog-read">Baca artikel ↗</span></a>').join('')||emptyPanel('Belum ada artikel','Artikel yang sudah dipublikasikan akan tampil di sini.');}catch{return emptyPanel('Belum ada artikel','Artikel yang sudah dipublikasikan akan tampil di sini.');}};
  const metadata=user?.user_metadata||{};
  let localAccountSettings={};
  try{localAccountSettings=JSON.parse(localStorage.getItem('pluits:account-settings:v1')||'{}')||{};}catch{}
- const profileSetupMode=!user;
- const guestPreview=false;
- const savedDisplayName=localAccountSettings.displayName||metadata.display_name||metadata.full_name||metadata.name||'';
+ const profileSetupMode=!user&&!publicProfile;
+ const guestPreview=Boolean(publicProfile);
+ const savedDisplayName=publicProfile?.name||localAccountSettings.displayName||metadata.display_name||metadata.full_name||metadata.name||'';
  const name=safe(savedDisplayName.trim().toLocaleLowerCase('id-ID')==='bagus'?'Bagus Kristian Sianturi':(savedDisplayName||(profileSetupMode?'Bagus Kristian Sianturi':'Pengguna PLUITS')));
- const username=safe(localAccountSettings.username||metadata.username||(profileSetupMode?'baguskristian':'nama_pengguna'));
- const location=safe(metadata.location||metadata.city||'Bali, Indonesia');
+ const username=safe(publicProfile?.username||localAccountSettings.username||metadata.username||(profileSetupMode?'baguskristian':'nama_pengguna'));
+ const location=safe(publicProfile?.location||metadata.location||metadata.city||'Bali, Indonesia');
  const followers=Number(metadata.followers_count||0);
  const following=Number(metadata.following_count||0);
 
@@ -215,10 +215,10 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
   +'<button type="button" role="tab" id="profile-tab-blog" aria-controls="profile-panel-blog" aria-selected="false" data-profile-tab="blog">'+renderIcon('fileText')+'<span>Blog</span></button>'
   +businessTabs()
   +'</div>'
-  +'<section class="social-profile-tab-panel is-active" role="tabpanel" id="profile-panel-feed" aria-labelledby="profile-tab-feed" data-profile-panel="feed">'+(guestPreview?emptyPanel('Belum ada postingan','Postingan publik profil akan tampil di sini setelah konten tersedia.'):emptyPanel('Memuat postingan Anda','Profil sedang mengambil Feed dari server PLUITS.',true))+'</section>'
+  +'<section class="social-profile-tab-panel is-active" role="tabpanel" id="profile-panel-feed" aria-labelledby="profile-tab-feed" data-profile-panel="feed">'+(guestPreview?emptyPanel('Belum ada postingan publik','Foto dan video yang dibagikan secara publik akan tampil di sini.'):emptyPanel('Memuat postingan Anda','Profil sedang mengambil Feed dari server PLUITS.',true))+'</section>'
   +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-reels" aria-labelledby="profile-tab-reels" data-profile-panel="reels" hidden>'+emptyPanel('Belum ada Reel','Reel yang Anda publikasikan akan tampil di sini.')+'</section>'
   +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-trips" aria-labelledby="profile-tab-trips" data-profile-panel="trips" hidden>'+emptyPanel('Belum ada Trip','Postingan perjalanan yang Anda publikasikan akan tampil di sini.')+'</section>'
-  +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-blog" aria-labelledby="profile-tab-blog" data-profile-panel="blog" hidden>'+renderLocalBlogPanel()+'</section>'
+  +'<section class="social-profile-tab-panel" role="tabpanel" id="profile-panel-blog" aria-labelledby="profile-tab-blog" data-profile-panel="blog" hidden>'+(guestPreview?emptyPanel('Belum ada artikel publik','Artikel blog yang dibagikan pemilik profil akan tampil di sini.'):renderLocalBlogPanel())+'</section>'
   +businessPanels()
   +'</section>';
  root.innerHTML='<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content social-shell social-profile-shell">'+renderPageHeader({brandHref:routeHref('home'),label:'PLUITS — Profil',rightContent:'<div class="social-header-tools"><span>'+(profileSetupMode?'Profil Saya':'Profil')+'</span><a href="'+routeHref('settings')+'">Pengaturan</a></div>',className:'social-header'})+'<main class="pl-page-main social-main">'+profileContent+'</main>'+bottomNav('profile')+'</div>';
@@ -345,6 +345,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
  const loadOwnFeed=async()=>{
   if(!feedPanel)return;
   if(!API_BASE_URL||!accessToken){
+   if(publicProfile){feedPanel.innerHTML=showFeedState('Belum ada postingan publik','Foto dan video yang dibagikan secara publik akan tampil di sini.');return;}
    let localPosts=[];
    try{const value=JSON.parse(localStorage.getItem('pluits:bagus-feed-posts:v1')||'[]');localPosts=Array.isArray(value)?value:[];}catch{}
    renderProfileFeed(localPosts);
