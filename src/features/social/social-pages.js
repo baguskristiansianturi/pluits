@@ -103,15 +103,19 @@ export function mountDiscoverPage({root}={}) {
     viewer=document.createElement('div');
     viewer.className='social-explore-viewer';
     viewer.dataset.exploreViewer='';
-    viewer.innerHTML='<div class="social-explore-viewer-backdrop" data-explore-close></div><section class="social-explore-viewer-panel" role="dialog" aria-modal="true" aria-label="Pratinjau postingan"><button type="button" class="social-explore-viewer-close" data-explore-close aria-label="Tutup">×</button><img data-explore-viewer-image alt=""><div class="social-explore-viewer-copy"><span data-explore-viewer-type></span><strong data-explore-viewer-caption></strong></div></section>';
+    viewer.hidden=true;
+    viewer.innerHTML='<section class="social-explore-viewer-panel" role="dialog" aria-modal="true" aria-label="Konten Jelajah"><header class="social-explore-feed-header"><button type="button" data-explore-close aria-label="Kembali ke grid">‹</button><strong>Jelajah</strong><span></span></header><div class="social-explore-feed-scroll" data-explore-feed-scroll></div></section>';
     root.append(viewer);
    }
-   viewer.querySelector('[data-explore-viewer-image]').src=tile.dataset.exploreImage;
-   viewer.querySelector('[data-explore-viewer-image]').alt=tile.dataset.exploreCaption||'Konten pilihan';
-   viewer.querySelector('[data-explore-viewer-type]').textContent=tile.dataset.exploreType||'Foto';
-   viewer.querySelector('[data-explore-viewer-caption]').textContent=tile.dataset.exploreCaption||'';
+   const feed=viewer.querySelector('[data-explore-feed-scroll]');
+   if(!feed.dataset.ready){
+    feed.innerHTML=exploreItems.map((item,index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'"><img src="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1200&q=88" alt="'+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async"><div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
+    feed.dataset.ready='true';
+   }
    viewer.hidden=false;
-   viewer.querySelector('[data-explore-close]:not(.social-explore-viewer-backdrop)')?.focus();
+   const selected=feed.querySelector('[data-explore-feed-item="'+tile.dataset.exploreOpen+'"]');
+   feed.scrollTop=selected?selected.offsetTop:0;
+   viewer.querySelector('[data-explore-close]')?.focus();
    return;
   }
   if(event.target.closest('[data-explore-close]')){
