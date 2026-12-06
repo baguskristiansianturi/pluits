@@ -67,8 +67,12 @@ export function mountDiscoverPage({root}={}) {
   ['photo-1524504388940-b1c1722653e1','Foto','Potret komunitas'],
   ['photo-1500534623283-312aade485b7','Video','Ruang terbuka'] 
  ];
- const exploreCard=(item,index)=>{const featured=index%6===0;const side=(Math.floor(index/6)%2===0?'left':'right');const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'" aria-label="Buka '+item[1]+': '+item[2]+'"><img src="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=800&q=84" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">'+caption+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';};
+ const previewVideoUrl='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+ const exploreMedia=(item,index,context='grid')=>{const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?800:1200)+'&q='+(context==='grid'?84:88);if(item[1]==='Foto')return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">';return '<video class="social-explore-autoplay-video" muted autoplay loop playsinline webkit-playsinline preload="none" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"><source src="'+previewVideoUrl+'" type="video/mp4"></video>';};
+ const exploreCard=(item,index)=>{const featured=index%6===0;const side=(Math.floor(index/6)%2===0?'left':'right');const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'" aria-label="Buka '+item[1]+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';};
  const explore='<section class="social-explore-section" aria-label="Jelajah postingan"><div class="social-explore-grid">'+exploreItems.slice(0,33).map(exploreCard).join('')+'</div></section>';
+ const observeExploreVideos=(scope)=>{const videos=[...(scope?.querySelectorAll('.social-explore-autoplay-video')||[])];if(!videos.length)return;if(!('IntersectionObserver' in window)){videos.forEach(video=>{video.muted=true;video.play().catch(()=>{});});return;}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=0.35){if(video.readyState===0)video.load();video.muted=true;video.play().catch(()=>{});}else video.pause();}),{threshold:[0,0.35,0.6]});videos.forEach(video=>observer.observe(video));return observer;};
+ observeExploreVideos(root);
  const content=explore+'<section class="social-home-section social-people-discovery" id="people"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+peopleDeck+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
  root.innerHTML=shell('Jelajah','Temukan teman baru, cerita, tempat, komunitas, dan layanan di PLUITS.','discover',content);
  root.querySelector('.social-intro')?.remove();
@@ -109,10 +113,12 @@ export function mountDiscoverPage({root}={}) {
    }
    const feed=viewer.querySelector('[data-explore-feed-scroll]');
    if(!feed.dataset.ready){
-    feed.innerHTML=exploreItems.map((item,index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'"><img src="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1200&q=88" alt="'+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async"><div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
+    feed.innerHTML=exploreItems.map((item,index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'">'+exploreMedia(item,index,'feed')+'<div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
     feed.dataset.ready='true';
    }
    viewer.hidden=false;
+   root.querySelectorAll('.social-explore-grid .social-explore-autoplay-video').forEach(video=>video.pause());
+   if(!feed.dataset.videoObserved){observeExploreVideos(feed);feed.dataset.videoObserved='true';}
    const selected=feed.querySelector('[data-explore-feed-item="'+tile.dataset.exploreOpen+'"]');
    feed.scrollTop=selected?selected.offsetTop:0;
    viewer.querySelector('[data-explore-close]')?.focus();
@@ -121,6 +127,7 @@ export function mountDiscoverPage({root}={}) {
   if(event.target.closest('[data-explore-close]')){
    const viewer=root.querySelector('[data-explore-viewer]');
    if(viewer)viewer.hidden=true;
+   root.querySelectorAll('.social-explore-grid .social-explore-autoplay-video').forEach(video=>{const rect=video.getBoundingClientRect();if(rect.bottom>0&&rect.top<window.innerHeight)video.play().catch(()=>{});});
   }
  });
 }
