@@ -3050,10 +3050,10 @@
 @media(max-width:767px){.social-explore-grid{grid-auto-rows:clamp(104px,29vw,142px);gap:3px}.social-explore-section{margin-bottom:26px}}
 
 
-/* DISCOVER-TINDER-CARDS-001 — profile discovery is a two-column, tap-to-open card layout; no swipe gestures. */
+/* DISCOVER-TINDER-CARDS-001 — image-first profile cards; tap anywhere to open the profile. */
 .social-people-tinder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:980px;margin:0 auto}
-.social-people-card--tinder{position:relative;display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--pl-color-border);border-radius:16px;background:var(--pl-color-surface);box-shadow:0 8px 24px rgba(20,38,54,.09)}
-.social-people-profile-link{position:relative;display:block;overflow:hidden;aspect-ratio:5/6;color:#fff;text-decoration:none;background:#dce4e5}
+.social-people-card--tinder{position:relative;display:block;min-width:0;aspect-ratio:5/6;overflow:hidden;border:1px solid var(--pl-color-border);border-radius:16px;background:#dce4e5;box-shadow:0 8px 24px rgba(20,38,54,.09)}
+.social-people-profile-link{position:absolute;inset:0;display:block;overflow:hidden;width:100%;height:100%;color:#fff;text-decoration:none;background:#dce4e5}
 .social-people-profile-link>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .social-people-profile-link .social-people-card-shade{position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent,rgba(5,13,22,.82))}
 .social-people-profile-link .social-people-online{top:10px;left:10px;padding:5px 8px;font-size:9px}
@@ -3062,27 +3062,17 @@
 .social-people-profile-link .social-people-username{font-size:10px;color:rgba(255,255,255,.84)}
 .social-people-profile-link .social-people-card-location{display:flex;align-items:center;gap:4px;font-size:9px;color:rgba(255,255,255,.92)}
 .social-people-profile-link .social-people-card-location .ui-icon{width:11px;height:11px}
-.social-people-card--tinder .social-people-card-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0;padding:7px}
-.social-people-card--tinder .social-people-card-actions button,.social-people-card--tinder .social-people-card-actions a{display:flex;min-width:0;min-height:37px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border:1px solid var(--pl-color-border);border-radius:9px;background:var(--pl-color-canvas);color:var(--pl-color-ink);font:inherit;font-size:9px;font-weight:750;text-decoration:none;cursor:pointer}
-.social-people-card--tinder .social-people-card-actions .ui-icon{width:15px;height:15px}
-.social-people-card--tinder .social-people-card-actions button[data-people-action="like"].is-liked{border-color:#e34c78;background:#fff0f4;color:#d72f67}
-.social-people-action-feedback{min-height:16px;margin:8px 0 0;color:var(--pl-color-muted);font-size:10px;text-align:center}
-.social-profile-avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.social-people-profile-link:focus-visible{outline:3px solid var(--pl-color-brand);outline-offset:-3px}
 @media(max-width:767px){
  .social-people-tinder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .social-people-card--tinder{border-radius:13px}
- .social-people-profile-link{aspect-ratio:5/6}
  .social-people-profile-link .social-people-online{top:8px;left:8px;padding:4px 7px;font-size:8px}
  .social-people-profile-link .social-people-card-copy{right:8px;bottom:9px;left:8px;gap:3px}
  .social-people-profile-link .social-people-card-copy>strong{font-size:clamp(12px,3.7vw,16px)}
  .social-people-profile-link .social-people-username{font-size:9px}
  .social-people-profile-link .social-people-card-location{font-size:8px}
- .social-people-card--tinder .social-people-card-actions{gap:4px;padding:6px}
- .social-people-card--tinder .social-people-card-actions button,.social-people-card--tinder .social-people-card-actions a{min-height:34px;font-size:8px}
- .social-people-card--tinder .social-people-card-actions .ui-icon{width:14px;height:14px}
 }
 @media(prefers-reduced-motion:reduce){.social-people-card--tinder{transition:none}}
-
 
 .social-profile-shell.is-public-profile .social-header-tools>a,
 .social-profile-shell.is-public-profile .social-profile-gear,
