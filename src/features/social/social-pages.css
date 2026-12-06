@@ -3082,3 +3082,11 @@
  .social-people-card--tinder .social-people-card-actions .ui-icon{width:14px;height:14px}
 }
 @media(prefers-reduced-motion:reduce){.social-people-card--tinder{transition:none}}
+
+
+.social-profile-shell.is-public-profile .social-header-tools>a,
+.social-profile-shell.is-public-profile .social-profile-gear,
+.social-profile-shell.is-public-profile .social-profile-cover-menu-trigger,
+.social-profile-shell.is-public-profile .social-profile-cover-menu,
+.social-profile-shell.is-public-profile .social-profile-story-plus{display:none!important}
+.social-profile-shell.is-public-profile .social-profile-avatar-story-link{pointer-events:none}
