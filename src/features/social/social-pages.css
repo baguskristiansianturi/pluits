@@ -3107,39 +3107,28 @@
 
 
 
-/* DISCOVER-PLAYING-CARDS-001 — premium red/black ranking cards; grid geometry stays unchanged. */
-.social-explore-grid .social-explore-tile[data-card-rank]::before{
- content:attr(data-card-label) " " attr(data-card-suit);
- position:absolute;z-index:4;top:8px;left:8px;display:flex;width:34px;height:42px;
- align-items:flex-start;justify-content:flex-start;box-sizing:border-box;padding:4px 5px;
- border:1px solid rgba(20,24,29,.18);border-radius:5px;background:linear-gradient(145deg,#fff 0%,#f5f4f0 100%);
- color:#17191d;font-size:13px;font-weight:900;line-height:1;letter-spacing:-.04em;
- box-shadow:0 2px 7px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.9);
- pointer-events:none;
-}
-.social-explore-grid .social-explore-tile[data-card-color="red"]::before{color:#c51f35}
-.social-explore-grid .social-explore-tile[data-card-color="black"]::before{color:#17191d}
-.social-explore-grid .social-explore-tile[data-card-rank="1"]::before{
- border:1.5px solid #c5a24d;background:linear-gradient(145deg,#fffdf5,#f5ecd2);
- color:#9a7427;box-shadow:0 2px 8px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.9);
-}
-.social-explore-grid .social-explore-tile[data-card-rank="11"]::before,
-.social-explore-grid .social-explore-tile[data-card-rank="12"]::before,
-.social-explore-grid .social-explore-tile[data-card-rank="13"]::before,
-.social-explore-grid .social-explore-tile[data-card-rank="14"]::before,
-.social-explore-grid .social-explore-tile[data-card-rank="15"]::before{
- top:6px;left:6px;width:20px;height:25px;padding:3px 3px;border-radius:3px;font-size:8px;
- box-shadow:0 1px 4px rgba(0,0,0,.24),inset 0 0 0 1px rgba(255,255,255,.9);
-}
-@media(max-width:360px){
- .social-explore-grid .social-explore-tile[data-card-rank]::before{top:6px;left:6px;width:30px;height:37px;font-size:12px}
- .social-explore-grid .social-explore-tile[data-card-rank="11"]::before,
- .social-explore-grid .social-explore-tile[data-card-rank="12"]::before,
- .social-explore-grid .social-explore-tile[data-card-rank="13"]::before,
- .social-explore-grid .social-explore-tile[data-card-rank="14"]::before,
- .social-explore-grid .social-explore-tile[data-card-rank="15"]::before{width:18px;height:23px;font-size:7px}
-}
-
+/* DISCOVER-PLAYING-CARDS-002 — realistic miniature playing-card faces with corner indices and suit pips. */
+.social-explore-playing-card{position:absolute;z-index:4;top:7px;left:7px;display:block;width:35px;height:49px;box-sizing:border-box;overflow:hidden;border:1px solid rgba(27,27,27,.26);border-radius:4px;background:linear-gradient(135deg,#fff 0%,#fff 65%,#f2f0eb 100%);color:#17191d;box-shadow:0 2px 7px rgba(0,0,0,.34),inset 0 0 0 1px rgba(255,255,255,.92);pointer-events:none}
+.social-explore-playing-card-corner,.social-explore-playing-card-opposite{position:absolute;display:flex;flex-direction:column;align-items:center;gap:0;font-family:Georgia,'Times New Roman',serif;font-weight:900;line-height:.88}
+.social-explore-playing-card-corner{top:3px;left:4px}
+.social-explore-playing-card-corner b,.social-explore-playing-card-opposite b{font-size:12px;font-weight:900}
+.social-explore-playing-card-corner i,.social-explore-playing-card-opposite i{font-size:9px;font-style:normal}
+.social-explore-playing-card-center{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,'Times New Roman',serif;font-size:23px;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.social-explore-playing-card-opposite{right:4px;bottom:3px;transform:rotate(180deg)}
+.social-explore-tile[data-card-color="red"] .social-explore-playing-card{color:#c51f35}
+.social-explore-tile[data-card-color="black"] .social-explore-playing-card{color:#17191d}
+.social-explore-tile[data-card-rank="1"] .social-explore-playing-card{border:1.5px solid #b99a51;background:linear-gradient(145deg,#fffef9,#f8f0d9);box-shadow:0 2px 8px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.95)}
+.social-explore-tile[data-card-rank="1"] .social-explore-playing-card-center{font-size:26px}
+.social-explore-tile[data-card-rank="11"] .social-explore-playing-card,.social-explore-tile[data-card-rank="12"] .social-explore-playing-card,.social-explore-tile[data-card-rank="13"] .social-explore-playing-card,.social-explore-tile[data-card-rank="14"] .social-explore-playing-card,.social-explore-tile[data-card-rank="15"] .social-explore-playing-card{top:6px;left:6px;width:21px;height:29px;border-radius:3px}
+.social-explore-tile[data-card-rank="11"] .social-explore-playing-card-corner,.social-explore-tile[data-card-rank="12"] .social-explore-playing-card-corner,.social-explore-tile[data-card-rank="13"] .social-explore-playing-card-corner,.social-explore-tile[data-card-rank="14"] .social-explore-playing-card-corner,.social-explore-tile[data-card-rank="15"] .social-explore-playing-card-corner{top:2px;left:2px}
+.social-explore-tile[data-card-rank="11"] .social-explore-playing-card-corner b,.social-explore-tile[data-card-rank="12"] .social-explore-playing-card-corner b,.social-explore-tile[data-card-rank="13"] .social-explore-playing-card-corner b,.social-explore-tile[data-card-rank="14"] .social-explore-playing-card-corner b,.social-explore-tile[data-card-rank="15"] .social-explore-playing-card-corner b{font-size:7px}
+.social-explore-tile[data-card-rank="11"] .social-explore-playing-card-corner i,.social-explore-tile[data-card-rank="12"] .social-explore-playing-card-corner i,.social-explore-tile[data-card-rank="13"] .social-explore-playing-card-corner i,.social-explore-tile[data-card-rank="14"] .social-explore-playing-card-corner i,.social-explore-tile[data-card-rank="15"] .social-explore-playing-card-corner i{font-size:6px}
+.social-explore-tile[data-card-rank="11"] .social-explore-playing-card-center,.social-explore-tile[data-card-rank="12"] .social-explore-playing-card-center,.social-explore-tile[data-card-rank="13"] .social-explore-playing-card-center,.social-explore-tile[data-card-rank="14"] .social-explore-playing-card-center,.social-explore-tile[data-card-rank="15"] .social-explore-playing-card-center{font-size:13px}
+.social-explore-tile[data-card-rank="11"] .social-explore-playing-card-opposite,.social-explore-tile[data-card-rank="12"] .social-explore-playing-card-opposite,.social-explore-tile[data-card-rank="13"] .social-explore-playing-card-opposite,.social-explore-tile[data-card-rank="14"] .social-explore-playing-card-opposite,.social-explore-tile[data-card-rank="15"] .social-explore-playing-card-opposite{right:2px;bottom:2px}
+.social-explore-tile[data-card-rank="11"] .social-explore-playing-card-opposite b,.social-explore-tile[data-card-rank="12"] .social-explore-playing-card-opposite b,.social-explore-tile[data-card-rank="13"] .social-explore-playing-card-opposite b,.social-explore-tile[data-card-rank="14"] .social-explore-playing-card-opposite b,.social-explore-tile[data-card-rank="15"] .social-explore-playing-card-opposite b{font-size:7px}
+@media(max-width:360px){.social-explore-playing-card{top:6px;left:6px;width:32px;height:45px}.social-explore-playing-card-corner b,.social-explore-playing-card-opposite b{font-size:11px}.social-explore-playing-card-center{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.social-explore-playing-card{transition:none}}
+ 
 /* PROFILE-GRADE-001 — lifetime A/B/C record, separate from the current Explore rank. */
 .social-profile-achievements{margin:16px 0 0;padding:13px;border:1px solid var(--pl-color-border);border-radius:14px;background:var(--pl-color-surface)}
 .social-profile-achievements-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
