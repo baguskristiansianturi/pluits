@@ -14,7 +14,7 @@ test('Jelajah keeps one zigzag grid with ten large ranked cards and five small c
   assert.match(page, /smallItems\.slice\(rankIndex\*5,\(rankIndex\+1\)\*5\)/);
   assert.match(page, /const featured=index%6===0/);
   assert.match(page, /Math\.floor\(index\/6\)%2===0\?'left':'right'/);
-  assert.match(page, /class="social-explore-grid"\>'+exploreCards/);
+  assert.match(page, /class="social-explore-grid">'\+exploreCards/);
   assert.doesNotMatch(page, /social-explore-top-ten-grid|social-top-ten-heading/);
   assert.match(styles, /nth-child\(12n \+ 1\)\{grid-column:1 \/ span 2;grid-row:span 2\}/);
   assert.match(styles, /nth-child\(12n \+ 7\)\{grid-column:2 \/ span 2;grid-row:span 2\}/);
