@@ -3129,29 +3129,14 @@
 .social-explore-media-mark{pointer-events:none}
 
 
-/* TOP-TEN-001 — ten prominent ranked discovery tiles. */
-.social-top-ten-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px;padding:0 2px}
-.social-top-ten-heading>div{display:grid;gap:2px}
-.social-top-ten-heading>div>span{font-size:9px;font-weight:850;letter-spacing:.14em;color:var(--pl-color-muted)}
-.social-top-ten-heading h2{margin:0;font-size:24px;font-weight:900;letter-spacing:-.04em;color:var(--pl-color-ink)}
-.social-top-ten-heading>p{margin:0 0 3px;color:var(--pl-color-muted);font-size:11px;text-align:right}
-.social-explore-top-ten-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:7px}
-.social-explore-top-ten-grid>.social-explore-tile{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/5;min-height:0;border-radius:5px}
-.social-explore-top-ten-grid>.social-explore-tile::before{content:attr(data-top-ten-rank);position:absolute;z-index:3;top:8px;left:8px;display:grid;min-width:32px;height:36px;place-items:center;padding:0 5px;border:1px solid rgba(255,255,255,.8);border-radius:4px;background:rgba(8,17,23,.58);color:#fff;font-size:25px;font-weight:950;line-height:1;letter-spacing:-.06em;text-shadow:0 1px 3px rgba(0,0,0,.3);box-shadow:0 2px 8px rgba(0,0,0,.16);backdrop-filter:blur(7px);pointer-events:none}
-@media(min-width:768px){.social-explore-top-ten-grid{grid-auto-rows:auto;gap:10px}.social-explore-top-ten-grid>.social-explore-tile{aspect-ratio:4/5}}
-@media(max-width:360px){.social-top-ten-heading h2{font-size:22px}.social-top-ten-heading>p{font-size:10px}.social-explore-top-ten-grid{gap:5px}.social-explore-top-ten-grid>.social-explore-tile::before{top:6px;left:6px;min-width:29px;height:33px;font-size:23px}}
-
-
-/* TOP-TEN-002 — ten ranked feature cards followed by fifty compact discovery cards. */
-.social-explore-top-ten-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:7px}
-.social-explore-top-ten-grid>.social-explore-tile{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/5;min-height:0;border-radius:5px}
-.social-explore-small-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 2px 9px}
-.social-explore-small-heading h3{margin:0;font-size:15px;font-weight:800;color:var(--pl-color-ink)}
-.social-explore-small-heading span{color:var(--pl-color-muted);font-size:10px;font-weight:650}
-.social-explore-small-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;grid-auto-flow:row;gap:4px}
-.social-explore-small-grid>.social-explore-tile{grid-column:auto!important;grid-row:auto!important;aspect-ratio:1/1;min-width:0;min-height:0;border-radius:4px}
-.social-explore-small-grid .social-explore-tile-caption{display:none}
-.social-explore-small-grid .social-explore-media-mark{top:7px;right:7px}
-.social-explore-top-ten-grid>.social-explore-tile::before{content:attr(data-top-ten-rank);position:absolute;z-index:3;top:8px;left:8px;display:grid;min-width:32px;height:36px;place-items:center;padding:0 5px;border:1px solid rgba(255,255,255,.8);border-radius:4px;background:rgba(8,17,23,.58);color:#fff;font-size:25px;font-weight:950;line-height:1;letter-spacing:-.06em;text-shadow:0 1px 3px rgba(0,0,0,.3);box-shadow:0 2px 8px rgba(0,0,0,.16);backdrop-filter:blur(7px);pointer-events:none}
-@media(min-width:768px){.social-explore-top-ten-grid{gap:10px}.social-explore-small-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}}
-@media(max-width:360px){.social-explore-top-ten-grid{gap:5px}.social-explore-top-ten-grid>.social-explore-tile::before{top:6px;left:6px;min-width:29px;height:33px;font-size:23px}.social-explore-small-grid{gap:3px}}
+/* TOP-TEN-LAYOUT-RESTORE — preserve the original single masonry grid:
+   one large feature card, then compact cards; repeat for ten ranked features. */
+.social-explore-section{gap:0;margin-bottom:30px}
+.social-explore-discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(104px,29vw,142px);grid-auto-flow:row;gap:3px}
+.social-explore-discovery-grid>.social-explore-tile{grid-column:auto;grid-row:auto;min-width:0;min-height:0;aspect-ratio:auto;border-radius:4px}
+.social-explore-discovery-grid>.social-explore-tile--feature{grid-column:span 2;grid-row:span 2}
+.social-explore-discovery-grid .social-explore-tile-caption{display:block}
+.social-explore-discovery-grid>.social-explore-tile[data-top-ten-rank]::before{content:attr(data-top-ten-rank);position:absolute;z-index:3;top:8px;left:8px;display:grid;min-width:32px;height:36px;place-items:center;padding:0 5px;border:1px solid rgba(255,255,255,.8);border-radius:4px;background:rgba(8,17,23,.58);color:#fff;font-size:25px;font-weight:950;line-height:1;letter-spacing:-.06em;text-shadow:0 1px 3px rgba(0,0,0,.3);box-shadow:0 2px 8px rgba(0,0,0,.16);backdrop-filter:blur(7px);pointer-events:none}
+@media(min-width:768px){.social-explore-discovery-grid{grid-auto-rows:clamp(150px,17vw,230px);gap:7px}}
+@media(max-width:767px){.social-explore-discovery-grid{grid-auto-rows:clamp(104px,29vw,142px);gap:3px}.social-explore-section{margin-bottom:26px}}
+@media(max-width:360px){.social-explore-discovery-grid{gap:3px}.social-explore-discovery-grid>.social-explore-tile[data-top-ten-rank]::before{top:6px;left:6px;min-width:29px;height:33px;font-size:23px}}
