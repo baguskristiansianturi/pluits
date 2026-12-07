@@ -2,7 +2,7 @@ import { routeHref } from '../../config/paths.js';
 import '../../design-system/page-shell.css';
 import { renderPageHeader } from '../../design-system/page-shell.js';
 import { renderIcon } from '../../design-system/icons.js';
-import { renderSocialPostCard, mountSocialPostInteractions } from './feed/social-post-card.js';
+import { renderSocialPostCard, mountSocialPostInteractions, demoFeedPosts } from './feed/social-post-card.js';
 import { API_BASE_URL } from '../../config/runtime.js';
 import './social-pages.css';
 import { renderProfileCoverMenu, renderProfileCoverMenuTrigger, mountProfileCoverControls } from './profile-cover-controls.js';
@@ -33,62 +33,45 @@ export function mountDiscoverPage({root}={}) {
  const profileHref=(person,username)=>routeHref('profile')+encodeURIComponent(username)+'/?name='+encodeURIComponent(person[0])+'&location='+encodeURIComponent(person[1])+'&avatar='+encodeURIComponent(person[3]);
  const photoCard=(person,index)=>{const username=person[0].toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,'');const imageUrl='https://images.unsplash.com/'+person[3]+'?auto=format&fit=crop&w=800&q=82';const isOnline=[true,false,true,false,true,false,false,true,false,true,false,false,true,false,false,true,false,false,true,false,true,false,false,true,false][index]===true;const presence=isOnline?'online':'offline';return '<article class="social-people-card social-people-card--tinder" data-people-card="'+index+'"><a class="social-people-profile-link" href="'+profileHref(person,username)+'" aria-label="Lihat profil '+person[0]+'"><img src="'+imageUrl+'" alt="Foto profil '+person[0]+'" loading="'+(index<4?'eager':'lazy')+'" decoding="async"><span class="social-people-card-shade"></span><span class="social-people-status social-people-status--'+presence+'" role="img" aria-label="'+(isOnline?'Sedang online':'Sedang offline')+'" title="'+(isOnline?'Online':'Offline')+'"><i></i></span><span class="social-people-card-copy"><strong>'+person[0]+'</strong><span class="social-people-card-meta"><span class="social-people-username">@'+username+'</span><span class="social-people-card-location">'+person[4]+' dari Anda</span></span></span></a></article>';};
  const peopleDeck='<div class="social-people-tinder-grid" data-people-grid>'+people.map(photoCard).join('')+'</div>';
- const exploreItems=[
-  ['photo-1500530855697-b586d89ba3ee','Foto','Lanskap dan perjalanan'],
-  ['photo-1517841905240-472988babdf9','Reel','Cerita visual'],
-  ['photo-1470252649378-9c29740c9fa8','Video','Suasana alam'],
-  ['photo-1517248135467-4c7edcad34c4','Foto','Kuliner dan tempat'],
-  ['photo-1519608487953-e999c86e7455','Reel','Inspirasi perjalanan'],
-  ['photo-1518548419970-58e3b4079ab2','Foto','Destinasi pilihan'],
-  ['photo-1498834925009-e23b4c8f9d9a','Video','Cerita keseharian'],
-  ['photo-1529156069898-49953e39b3ac','Foto','Momen bersama'],
-  ['photo-1472851294608-062f824d29cc','Reel','Gaya dan inspirasi'],
-  ['photo-1549317661-bd32c8ce0db2','Video','Aktivitas dan mobilitas'],
-  ['photo-1500534623283-312aade485b7','Foto','Alam terbuka'],
-  ['photo-1518837695005-2083093ee35b','Reel','Laut dan pantai'],
-  ['photo-1490750967868-88aa4486c946','Foto','Warna dan detail'],
-  ['photo-1500534314209-a25ddb2bd429','Video','Jelajah tempat baru'],
-  ['photo-1483985988355-763728e1935b','Foto','Gaya personal'],
-  ['photo-1511988617509-a57c8a288659','Reel','Momen komunitas'],
-  ['photo-1492684223066-81342ee5ff30','Video','Acara dan hiburan'],
-  ['photo-1500534314209-a25ddb2bd429','Foto','Sudut menarik'],
-  ['photo-1517841905240-472988babdf9','Foto','Potret dan cerita'],
-  ['photo-1470252649378-9c29740c9fa8','Reel','Cahaya pagi'],
-  ['photo-1517248135467-4c7edcad34c4','Video','Ruang dan suasana'],
-  ['photo-1519608487953-e999c86e7455','Foto','Perjalanan berikutnya'],
-  ['photo-1518548419970-58e3b4079ab2','Reel','Alam Indonesia'],
-  ['photo-1498834925009-e23b4c8f9d9a','Foto','Hidangan pilihan'],
-  ['photo-1529156069898-49953e39b3ac','Video','Cerita pertemanan'],
-  ['photo-1472851294608-062f824d29cc','Foto','Inspirasi gaya'],
-  ['photo-1549317661-bd32c8ce0db2','Reel','Jalan-jalan kota'],
-  ['photo-1500648767791-00dcc994a43e','Foto','Wajah dan kisah baru'],
-  ['photo-1511497584788-876760111969','Video','Hutan dan alam'],
-  ['photo-1501785888041-af3ef285b470','Reel','Pemandangan perjalanan'],
-  ['photo-1493246507139-91e8fad9978e','Foto','Pegunungan dan alam'],
-  ['photo-1524504388940-b1c1722653e1','Foto','Potret komunitas'],
-  ['photo-1500534623283-312aade485b7','Video','Ruang terbuka'] 
- ];
- // Keep the discovery set at 60 entries: ten ranked feature cards plus fifty compact cards.
- const exploreSourceItems=exploreItems.slice();
- while(exploreItems.length<60){
-  const source=exploreSourceItems[(exploreItems.length-exploreSourceItems.length)%exploreSourceItems.length];
-  exploreItems.push(source);
- }
- const exploreMedia=(item,index,context='grid')=>{
-  const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?560:960)+'&q='+(context==='grid'?76:82);
-  const alt=item[1]==='Foto'?item[2]:'Sampul '+item[1].toLowerCase()+': '+item[2];
-  return '<img src="'+poster+'" alt="'+alt+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
+ const readExploreLocalPosts=()=>{
+  try{
+   const stored=JSON.parse(localStorage.getItem('pluits:bagus-feed-posts:v1')||'[]');
+   if(!Array.isArray(stored))return [];
+   const settings=JSON.parse(localStorage.getItem('pluits:account-settings:v1')||'{}');
+   return stored.map((post,index)=>{
+    const media=[post.image,...(Array.isArray(post.images)?post.images:[])].filter(Boolean);
+    if(!media.length)return null;
+    return {
+     id:post.id||'local-upload-'+index,isDemo:true,type:'photo',
+     orientation:post.aspectRatio==='landscape'?'horizontal':'vertical',
+     authorName:settings.displayName||'Bagus Kristian Sianturi',
+     username:String(settings.username||'baguskristian').replace(/^@/,''),
+     avatar:settings.avatarUrl||settings.avatar||'',caption:post.caption||'',
+     mediaUrl:media[0],mediaUrls:media.slice(1),likes:0,likeLabel:'0',
+     giftCount:0,commentsCount:0,comments:[],createdAt:post.createdAt||''
+    };
+   }).filter(Boolean);
+  }catch{return [];}
  };
+ const exploreItems=[
+  ...readExploreLocalPosts(),
+  ...demoFeedPosts.map(post=>({...post,isDemo:true}))
+ ].filter(post=>post&&(post.mediaUrl||post.poster||post.mediaUrls?.length));
+ const exploreEscape=(value)=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+ const exploreKind=(post)=>post.type==='video'?(post.orientation==='vertical'&&Number(post.durationSeconds||0)>0&&Number(post.durationSeconds||0)<=60?'Reel':'Video'):post.type==='blog'?'Blog':'Foto';
+ const exploreCaption=(post)=>post.caption||post.blogTitle||post.authorName||'Unggahan PLUITS';
+ const exploreCover=(post)=>post.type==='video'?(post.poster||post.mediaUrl):(post.mediaUrl||post.mediaUrls?.[0]||'');
  const exploreMediaMark='<span class="social-explore-media-mark" aria-hidden="true">'+renderIcon('play')+'</span>';
- const exploreCard=(item,index,rank=null)=>{
+ const exploreCard=(post,index,rank=null)=>{
   const featured=index%6===0;
   const side=(Math.floor(index/6)%2===0?'left':'right');
   const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
   const rankAttribute=rank?' data-top-ten-rank="'+rank+'"':'';
-  const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';
-  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+item[1]+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(item[1]==='Foto'?'':exploreMediaMark)+'</button>';
+  const caption=featured?'<span class="social-explore-tile-caption">'+exploreEscape(exploreCaption(post))+'</span>':'';
+  const kind=exploreKind(post),cover=exploreCover(post);
+  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-type="'+kind+'" data-explore-caption="'+exploreEscape(exploreCaption(post))+'"'+rankAttribute+' aria-label="Buka '+kind+': '+exploreEscape(exploreCaption(post))+'"><img src="'+exploreEscape(cover)+'" alt="'+exploreEscape(exploreCaption(post))+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">'+caption+(kind==='Foto'||kind==='Blog'?'':exploreMediaMark)+'</button>';
  };
- const popularityScore=(item)=>Number(item.views||item.videoViews||0)+Number(item.likes||0)*10+Number(item.comments||0)*15;
+ const popularityScore=(post)=>Number(post.views||post.videoViews||0)+Number(post.likes||0)*10+Number(post.commentsCount||post.comments_count||post.comments?.length||0)*15;
  const rankedCandidates=exploreItems.map((item,index)=>({item,index,score:popularityScore(item)}));
  const topTenEntries=rankedCandidates.slice().sort((a,b)=>b.score-a.score).slice(0,10);
  const topTenIndexes=new Set(topTenEntries.map(entry=>entry.index));
@@ -99,7 +82,7 @@ export function mountDiscoverPage({root}={}) {
   rankedExploreItems.push({item,rank:rankIndex+1});
   smallItems.slice(rankIndex*5,(rankIndex+1)*5).forEach(small=>rankedExploreItems.push({item:small,rank:null}));
  });
- const renderExploreGroups=(entries)=> {
+ const renderExploreGroups=(entries)=>{
   const groups=[];
   for(let start=0;start<entries.length;start+=6){
    const side=(Math.floor(start/6)%2===0?'left':'right');
@@ -146,12 +129,13 @@ const discoverController=new AbortController();
     viewer.className='social-explore-viewer';
     viewer.dataset.exploreViewer='';
     viewer.hidden=true;
-    viewer.innerHTML='<section class="social-explore-viewer-panel" role="dialog" aria-modal="true" aria-label="Konten Jelajah"><header class="social-explore-feed-header"><button type="button" data-explore-close aria-label="Kembali ke grid">‹</button><strong>Jelajah</strong><span></span></header><div class="social-explore-feed-scroll" data-explore-feed-scroll></div></section>';
+    viewer.innerHTML='<section class="social-explore-viewer-panel" role="dialog" aria-modal="true" aria-label="Unggahan pengguna"><header class="social-explore-feed-header"><button type="button" data-explore-close aria-label="Kembali ke grid">‹</button><strong>Jelajah</strong><span></span></header><div class="social-explore-feed-scroll" data-explore-feed-scroll></div></section>';
     root.append(viewer);
    }
    const feed=viewer.querySelector('[data-explore-feed-scroll]');
    if(!feed.dataset.ready){
-    feed.innerHTML=rankedExploreItems.map(({item},index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'">'+exploreMedia(item,index,'feed')+(item[1]!=='Foto'?exploreMediaMark:'')+'<div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
+    feed.innerHTML=rankedExploreItems.map(({item},index)=>'<div class="social-explore-feed-post" data-explore-feed-item="'+index+'">'+renderSocialPostCard({...item,isDemo:true})+'</div>').join('');
+    viewer.__pluitsPostCleanup=mountSocialPostInteractions(feed);
     feed.dataset.ready='true';
    }
    viewer.hidden=false;
@@ -162,13 +146,16 @@ const discoverController=new AbortController();
   }
   if(event.target.closest('[data-explore-close]')){
    const viewer=root.querySelector('[data-explore-viewer]');
+   viewer?.__pluitsPostCleanup?.();
    viewer?.remove();
   }
  };
  root.addEventListener('click',handleExploreClick,{signal:discoverController.signal});
  const cleanup=()=>{
   discoverController.abort();
-  root.querySelector('[data-explore-viewer]')?.remove();
+  const activeViewer=root.querySelector('[data-explore-viewer]');
+  activeViewer?.__pluitsPostCleanup?.();
+  activeViewer?.remove();
   root.querySelector('[data-explore-all-viewer]')?.remove();
   if(root.__pluitsDiscoverCleanup===cleanup)delete root.__pluitsDiscoverCleanup;
  };

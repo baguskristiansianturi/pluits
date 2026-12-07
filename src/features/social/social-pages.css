@@ -2838,12 +2838,9 @@
 .social-explore-viewer[hidden],.social-explore-all-viewer[hidden]{display:none!important}
 .social-explore-viewer{position:fixed;z-index:150;inset:0;display:grid;place-items:center;padding:18px}
 .social-explore-viewer-backdrop{position:absolute;inset:0;background:rgba(5,10,16,.88)}
-.social-explore-viewer-panel{position:relative;z-index:1;display:grid;grid-template-rows:minmax(0,1fr) auto;width:min(100%,560px);max-height:min(88vh,820px);max-height:min(88dvh,820px);overflow:hidden;border-radius:12px;background:#101820;color:#fff}
-.social-explore-viewer-panel>img{display:block;width:100%;height:100%;min-height:0;max-height:74vh;max-height:74dvh;object-fit:contain;background:#080d12}
-.social-explore-viewer-close{position:absolute;z-index:2;top:10px;right:10px;display:grid;width:36px;height:36px;place-items:center;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:25px;line-height:1;cursor:pointer}
-.social-explore-viewer-copy{display:grid;gap:4px;padding:13px 15px}
-.social-explore-viewer-copy span{color:rgba(255,255,255,.7);font-size:10px}
-.social-explore-viewer-copy strong{font-size:14px;font-weight:600}
+.social-explore-viewer-panel{position:relative;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr);width:min(100%,560px);max-height:min(88vh,820px);max-height:min(88dvh,820px);overflow:hidden;border-radius:12px;background:#fff;color:var(--pl-color-ink)}
+.social-explore-feed-post{width:min(100%,680px);margin:0 auto 18px;background:#fff}
+.social-explore-feed-post .global-post-card{margin:0;border-radius:0}
 .social-explore-all-viewer{position:fixed;z-index:145;inset:0;display:grid;place-items:center;padding:0}
 .social-explore-all-backdrop{position:absolute;inset:0;background:rgba(8,18,28,.72)}
 .social-explore-all-panel{position:relative;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr);width:min(100%,760px);height:min(100dvh,900px);overflow:hidden;background:var(--pl-color-surface)}
@@ -2859,7 +2856,6 @@
  .social-explore-grid{grid-auto-rows:clamp(104px,29vw,142px);gap:3px}
  .social-explore-tile{border-radius:4px}
  .social-explore-tile-caption{right:7px;bottom:7px;left:7px;font-size:10px}
- .social-explore-media-mark{top:6px;right:6px;width:21px;height:21px}
  .social-explore-more{min-height:36px;font-size:11px}
  .social-explore-all-panel{width:100%;height:100dvh}
  .social-explore-all-grid{grid-auto-rows:clamp(104px,29vw,142px);gap:3px;padding:5px}
