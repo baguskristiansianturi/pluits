@@ -28,13 +28,13 @@ test('Jelajah preserves Foto, Video, Reel and one-at-a-time autoplay', async () 
   assert.match(items, /,'Foto',/);
   assert.match(items, /,'Video',/);
   assert.match(items, /,'Reel',/);
-  assert.match(page, /data-video-src=/);
+  assert.match(page, /data-video-src=/);\n  assert.match(page, /startVideo=\(poster,ratio\)/);\n  assert.match(page, /poster\.dataset\.autoplayBlocked==='true'/);
   assert.match(page, /new IntersectionObserver/);
   assert.match(page, /entry\.intersectionRatio>=0\.35/);
   assert.match(page, /const next=\[\.\.\.visible\.entries\(\)\]/);
   assert.match(page, /next\.src=next\.dataset\.videoSrc/);
   assert.match(page, /const result=video\.play\(\)/);
-  assert.match(page, /const stopAll=\(\)=>videos\.forEach\(stop\)/);
+  assert.match(page, /const restorePoster=\(video,blocked=false,watch=true\)/);
   assert.match(page, /video\.removeAttribute\('src'\)/);
   assert.match(page, /video\.muted=true;video\.defaultMuted=true;video\.volume=0/);
   assert.match(page, /video\.removeAttribute\('controls'\)/);
