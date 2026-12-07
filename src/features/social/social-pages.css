@@ -3086,10 +3086,12 @@
 .social-explore-grid .social-explore-tile[data-top-ten-rank="8"]{--rank-ball:#17191d}
 .social-explore-grid .social-explore-tile[data-top-ten-rank="9"]{--rank-ball:repeating-linear-gradient(0deg,#f6d12e 0 24%,#fff 24% 76%,#f6d12e 76% 100%)}
 .social-explore-grid .social-explore-tile[data-top-ten-rank="10"]{--rank-ball:repeating-linear-gradient(0deg,#1765c5 0 24%,#fff 24% 76%,#1765c5 76% 100%)}
-.social-explore-grid.is-scrolled .social-explore-tile[data-top-ten-rank]::before{top:10px;left:10px;width:25px;height:25px;opacity:.94;box-shadow:inset -3px -4px 5px rgba(0,0,0,.3),inset 1px 2px 3px rgba(255,255,255,.52),0 2px 5px rgba(0,0,0,.24);animation-duration:12s}
-.social-explore-grid.is-scrolled .social-explore-tile[data-top-ten-rank]::after{top:10px;left:10px;width:44%;max-width:11px;opacity:.96;font-size:8px;animation-duration:12s}
+.social-explore-grid.is-scrolled .social-explore-tile[data-top-ten-rank]::before{top:10px;left:10px;width:25px;height:25px;opacity:.94;box-shadow:inset -3px -4px 5px rgba(0,0,0,.3),inset 1px 2px 3px rgba(255,255,255,.52),0 2px 5px rgba(0,0,0,.24);animation-name:pluits-billiard-roll-corner;animation-duration:12s}
+.social-explore-grid.is-scrolled .social-explore-tile[data-top-ten-rank]::after{top:10px;left:10px;width:44%;max-width:11px;opacity:.96;font-size:8px;animation-name:pluits-billiard-number-corner;animation-duration:12s}
 @keyframes pluits-billiard-roll{from{transform:translate(-50%,-50%) rotate(0deg) rotateY(0deg)}to{transform:translate(-50%,-50%) rotate(360deg) rotateY(360deg)}}
 @keyframes pluits-billiard-number{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@keyframes pluits-billiard-roll-corner{from{transform:translate(0,0) rotate(0deg) rotateY(0deg)}to{transform:translate(0,0) rotate(360deg) rotateY(360deg)}}
+@keyframes pluits-billiard-number-corner{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(0,0) rotate(-360deg)}}
 @media(max-width:360px){.social-explore-grid.is-scrolled .social-explore-tile[data-top-ten-rank]::before{top:8px;left:8px;width:23px;height:23px}.social-explore-grid.is-scrolled .social-explore-tile[data-top-ten-rank]::after{top:8px;left:8px}}
 @media(prefers-reduced-motion:reduce){.social-explore-grid .social-explore-tile[data-top-ten-rank]::before,.social-explore-grid .social-explore-tile[data-top-ten-rank]::after{animation:none;transition:none}}
 
