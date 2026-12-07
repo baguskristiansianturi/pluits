@@ -139,7 +139,7 @@ export function mountDiscoverPage({root}={}) {
     sync();
    },{threshold:[0,0.5,0.75],rootMargin:'0px'});
    videos.forEach(video=>observer.observe(video));
-  }
+  }else{videos.forEach(video=>visible.set(video,1));sync();}
   return {
    suspend(){suspended=true;playToken++;stop(activeVideo);},
    resume(){if(destroyed)return;suspended=false;sync();},
