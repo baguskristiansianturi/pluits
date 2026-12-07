@@ -37,3 +37,18 @@ test('Jelajah keeps Foto, Video and Reel covers without fake autoplay media', as
   assert.doesNotMatch(page, /observeExploreVideos|social-explore-autoplay-video|video\.play\(\)/);
   assert.doesNotMatch(page, /gridVideoManager|feedVideoManager|galleryVideoManager/);
 });
+
+test('Jelajah uses one small, unboxed shared play mark for Video and Reel', async () => {
+  const [page, styles] = await Promise.all([
+    read('../../src/features/social/social-pages.js'),
+    read('../../src/features/social/social-pages.css')
+  ]);
+  assert.match(page, /const exploreMediaMark='<span class="social-explore-media-mark" aria-hidden="true">'+renderIcon\('play'\)/);
+  assert.match(page, /item\[1\]==='Foto'\?'':exploreMediaMark/);
+  assert.match(page, /item\[1\]!=='Foto'\?exploreMediaMark/);
+  assert.doesNotMatch(page, /renderIcon\('film'\)/);
+  assert.match(styles, /\.social-explore-media-mark\{[^}]*background:transparent/);
+  assert.match(styles, /\.social-explore-media-mark \.ui-icon\{[^}]*width:12px;height:12px/);
+  assert.match(styles, /filter:drop-shadow\(0 1px 1\.5px/);
+  assert.doesNotMatch(styles, /\.social-explore-media-mark\{[^}]*border-radius:50%/);
+});

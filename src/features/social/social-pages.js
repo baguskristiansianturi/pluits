@@ -79,13 +79,14 @@ export function mountDiscoverPage({root}={}) {
   const alt=item[1]==='Foto'?item[2]:'Sampul '+item[1].toLowerCase()+': '+item[2];
   return '<img src="'+poster+'" alt="'+alt+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
  };
+ const exploreMediaMark='<span class="social-explore-media-mark" aria-hidden="true">'+renderIcon('play')+'</span>';
  const exploreCard=(item,index,rank=null)=>{
   const featured=index%6===0;
   const side=(Math.floor(index/6)%2===0?'left':'right');
   const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
   const rankAttribute=rank?' data-top-ten-rank="'+rank+'"':'';
   const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';
-  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+item[1]+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';
+  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+item[1]+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(item[1]==='Foto'?'':exploreMediaMark)+'</button>';
  };
  const popularityScore=(item)=>Number(item.views||item.videoViews||0)+Number(item.likes||0)*10+Number(item.comments||0)*15;
  const rankedCandidates=exploreItems.map((item,index)=>({item,index,score:popularityScore(item)}));
@@ -150,7 +151,7 @@ const discoverController=new AbortController();
    }
    const feed=viewer.querySelector('[data-explore-feed-scroll]');
    if(!feed.dataset.ready){
-    feed.innerHTML=rankedExploreItems.map(({item},index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'">'+exploreMedia(item,index,'feed')+(item[1]!=='Foto'?'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>':'')+'<div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
+    feed.innerHTML=rankedExploreItems.map(({item},index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'">'+exploreMedia(item,index,'feed')+(item[1]!=='Foto'?exploreMediaMark:'')+'<div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
     feed.dataset.ready='true';
    }
    viewer.hidden=false;

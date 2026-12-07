@@ -2831,8 +2831,8 @@
 .social-explore-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
 .social-explore-tile:active img{transform:scale(.98)}
 .social-explore-tile-caption{position:absolute;z-index:1;right:10px;bottom:10px;left:10px;overflow:hidden;color:#fff;font-size:clamp(10px,1.5vw,13px);font-weight:750;line-height:1.25;text-align:left;text-overflow:ellipsis;white-space:nowrap}
-.social-explore-media-mark{position:absolute;z-index:2;top:8px;right:8px;display:grid;width:25px;height:25px;place-items:center;border-radius:50%;background:rgba(10,20,30,.42);color:#fff;}
-.social-explore-media-mark .ui-icon{width:17px;height:17px;stroke-width:2.5}
+.social-explore-media-mark{position:absolute;z-index:2;top:6px;right:6px;display:block;width:auto;height:auto;padding:0;border:0;border-radius:0;background:transparent;color:#fff;line-height:0;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.48))}
+.social-explore-media-mark .ui-icon{display:block;width:12px;height:12px;stroke-width:2.2}
 .social-explore-more{justify-self:center;display:flex;align-items:center;justify-content:center;gap:7px;min-width:150px;min-height:38px;padding:0 16px;border:1px solid var(--pl-color-border);border-radius:var(--pl-radius-pill);background:var(--pl-color-surface);color:var(--pl-color-ink);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
 .social-explore-more span{font-size:20px;line-height:1}
 .social-explore-viewer[hidden],.social-explore-all-viewer[hidden]{display:none!important}
