@@ -72,8 +72,7 @@ export function mountDiscoverPage({root}={}) {
  const exploreSourceItems=exploreItems.slice();
  while(exploreItems.length<60){
   const source=exploreSourceItems[(exploreItems.length-exploreSourceItems.length)%exploreSourceItems.length];
-  const cycle=Math.floor(exploreItems.length/exploreSourceItems.length)+1;
-  exploreItems.push([source[0],source[1],source[2]+' · '+cycle]);
+  exploreItems.push(source);
  }
  const previewVideoUrl='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
  const exploreMedia=(item,index,context='grid')=>{
@@ -110,9 +109,11 @@ export function mountDiscoverPage({root}={}) {
    const candidates=orderedVisible();
    if(!candidates.length)return;
    starting=true;
-   const previousIndex=candidates.indexOf(lastPlayed);
-   for(let step=1;step<=candidates.length;step++){
-    const video=candidates[(previousIndex+step+candidates.length)%candidates.length];
+   const previousIndex=videos.indexOf(lastPlayed);
+   let firstIndex=candidates.findIndex(video=>videos.indexOf(video)>previousIndex);
+   if(firstIndex<0)firstIndex=0;
+   for(let step=0;step<candidates.length;step++){
+    const video=candidates[(firstIndex+step)%candidates.length];
     if(!visible.has(video)||suspended||destroyed)continue;
     video.muted=true;video.playsInline=true;
     try{
