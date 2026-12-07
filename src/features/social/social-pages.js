@@ -100,8 +100,11 @@ export function mountDiscoverPage({root}={}) {
   const featured=index%6===0;
   const side=(Math.floor(index/6)%2===0?'left':'right');
   const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
-  const ballNumber=rank||poolBall;
-  const rankAttribute=ballNumber?' data-pool-ball="'+ballNumber+'"'+(rank?' data-top-ten-rank="'+rank+'"':''):'';
+  const cardRank=rank||poolBall;
+  const cardLabel=cardRank===1?'A':String(cardRank||'');
+  const cardSuit=cardRank%2===0?'♠':'♥';
+  const cardColor=cardRank%2===0?'black':'red';
+  const rankAttribute=cardRank?' data-card-rank="'+cardRank+'" data-card-label="'+cardLabel+'" data-card-suit="'+cardSuit+'" data-card-color="'+cardColor+'"'+(rank?' data-top-ten-rank="'+rank+'"':''):'';
   const caption=featured?'<span class="social-explore-tile-caption">'+exploreEscape(exploreCaption(post))+'</span>':'';
   const kind=exploreKind(post),cover=exploreCover(post);
    const media=kind==='Video'||kind==='Reel'
@@ -261,6 +264,12 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
  const location=safe(publicProfile?.location||metadata.location||metadata.city||'Bali, Indonesia');
  const followers=Number(metadata.followers_count||0);
  const following=Number(metadata.following_count||0);
+ const gradeSource=publicProfile||metadata;
+ const gradeValue=(...values)=>{const value=values.find(item=>item!==undefined&&item!==null&&item!=='');return Math.max(0,Math.floor(Number(value)||0));};
+ const gradeA=gradeValue(gradeSource.grade_a_count,gradeSource.gradeACount,gradeSource.achievement_a_count,gradeSource.achievements?.A);
+ const gradeB=gradeValue(gradeSource.grade_b_count,gradeSource.gradeBCount,gradeSource.achievement_b_count,gradeSource.achievements?.B);
+ const gradeC=gradeValue(gradeSource.grade_c_count,gradeSource.gradeCCount,gradeSource.achievement_c_count,gradeSource.achievements?.C);
+ const profileLevel=safe(gradeSource.profile_level||gradeSource.pluits_level||gradeSource.level||'—');
 
  let ownedStores=[];
  let professionalServices=[];
@@ -293,6 +302,7 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
 
 
   +'</section>'
+  +'<section class="social-profile-achievements" aria-label="Level dan pencapaian"><div class="social-profile-achievements-heading"><div><span>LEVEL PROFIL</span><strong>'+(profileLevel==='—'?'Belum ditetapkan':'Level '+profileLevel)+'</strong></div><span class="social-profile-achievements-mark">PLUITS</span></div><div class="social-profile-grade-list"><div class="social-profile-grade social-profile-grade--a"><strong>A</strong><span>'+gradeA.toLocaleString('id-ID')+'</span><small>Kali mendapat A</small></div><div class="social-profile-grade social-profile-grade--b"><strong>B</strong><span>'+gradeB.toLocaleString('id-ID')+'</span><small>Kali mendapat B</small></div><div class="social-profile-grade social-profile-grade--c"><strong>C</strong><span>'+gradeC.toLocaleString('id-ID')+'</span><small>Kali mendapat C</small></div></div></section>'
   +(isOwnProfile?renderProfileWalletPreview():'')
   +'<div class="social-profile-tabs" role="tablist" aria-label="Konten profil">'
   +'<button type="button" class="is-active" role="tab" id="profile-tab-feed" aria-label="Semua" title="Semua" aria-controls="profile-panel-feed" aria-selected="true" data-profile-tab="feed">'+renderIcon('grid')+'<span>Semua</span></button>'
