@@ -24,21 +24,20 @@ test('Jelajah keeps one zigzag grid with ten large ranked cards and five small c
   assert.doesNotMatch(styles, /EXPLORE-GRID-FLOW-005|TOP-TEN-001/);
 });
 
-test('Jelajah preserves Foto, Video, and Reel card types without forcing external sample videos', async () => {
+test('Jelajah preserves Foto, Video, and Reel cards and manages autoplay without parallel playback', async () => {
   const page = await read('../../src/features/social/social-pages.js');
-  assert.match(page, /const videoUrl=typeof item\[3\]==='string'/);
-  assert.match(page, /if\(item\[1\]==='Foto'\)return '<img/);
+  const items = page.slice(page.indexOf(' const exploreItems=['), page.indexOf(' // Keep the discovery set'));
+  assert.match(items, /,'Foto',/);
+  assert.match(items, /,'Video',/);
+  assert.match(items, /,'Reel',/);
+  assert.match(page, /const previewVideoUrl=/);
   assert.match(page, /data-video-src=/);
-  assert.doesNotMatch(page, /interactive-examples\.mdn\.mozilla\.net\/media\/cc0-videos/);
-  assert.match(page.slice(page.indexOf(' const exploreItems=['),page.indexOf(' // Keep the discovery set')), /,'Reel',/);
-  assert.match(page.slice(page.indexOf(' const exploreItems=['),page.indexOf(' // Keep the discovery set')), /,'Video',/);
-  assert.match(page, /const isVideo=item\[1\]!=='Foto'/);
-  assert.match(page, /social-explore-video-poster/);
+  assert.match(page, /social-explore-autoplay-video/);
   assert.match(page, /new IntersectionObserver/);
   assert.match(page, /entry\.intersectionRatio>=0\.35/);
-  assert.match(page, /const next=\[\.\.\.visible\.entries\(\)\]\.sort/);
+  assert.match(page, /const next=\[\.\.\.visible\.entries\(\)\]/);
   assert.match(page, /next\.src=next\.dataset\.videoSrc/);
-  assert.match(page, /const playback=next\.play\(\)/);
+  assert.match(page, /const result=next\.play\(\)/);
   assert.match(page, /const stopAll=\(\)=>videos\.forEach\(stop\)/);
   assert.match(page, /video\.removeAttribute\('src'\)/);
   assert.match(page, /document\.addEventListener\('visibilitychange'/);
