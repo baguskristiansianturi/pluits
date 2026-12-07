@@ -74,11 +74,11 @@ export function mountDiscoverPage({root}={}) {
   const source=exploreSourceItems[(exploreItems.length-exploreSourceItems.length)%exploreSourceItems.length];
   exploreItems.push(source);
  }
- const previewVideoUrl='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
  const exploreMedia=(item,index,context='grid')=>{
   const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?800:1200)+'&q='+(context==='grid'?84:88);
-  if(item[1]==='Foto')return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">';
-  return '<video class="social-explore-autoplay-video" autoplay loop muted playsinline webkit-playsinline preload="none" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"><source src="'+previewVideoUrl+'" type="video/mp4"></video>';
+  const videoUrl=typeof item[3]==='string'&&/^https?:\\/\\//i.test(item[3])?item[3]:'';
+  if(item[1]==='Foto'||!videoUrl)return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">';
+  return '<video class="social-explore-autoplay-video" autoplay loop muted playsinline webkit-playsinline preload="none" data-video-src="'+videoUrl+'" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"></video>';
  };
  const exploreCard=(item,index,rank=null)=>{
   const featured=index%6===0;
@@ -86,7 +86,9 @@ export function mountDiscoverPage({root}={}) {
   const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
   const rankAttribute=rank?' data-top-ten-rank="'+rank+'"':'';
   const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';
-  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+item[1]+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';
+  const hasVideo=typeof item[3]==='string'&&/^https?:\\/\\//i.test(item[3]);
+  const mediaType=hasVideo?item[1]:'Foto';
+  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+mediaType+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+mediaType+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(hasVideo?'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>':'')+'</button>';
  };
  const popularityScore=(item)=>Number(item.views||item.videoViews||0)+Number(item.likes||0)*10+Number(item.comments||0)*15;
  const rankedCandidates=exploreItems.map((item,index)=>({item,index,score:popularityScore(item)}));
@@ -102,42 +104,52 @@ export function mountDiscoverPage({root}={}) {
  const exploreCards=rankedExploreItems.map(({item,rank},index)=>exploreCard(item,index,rank)).join('');
  const explore='<section class="social-explore-section" aria-label="Jelajahi konten populer"><div class="social-explore-grid">'+exploreCards+'</div></section>';
  const observeExploreVideos=(scope)=>{
-  const videos=[...(scope?.querySelectorAll('.social-explore-autoplay-video')||[])];
-  const visible=new Set();
-  const playing=new Set();
-  let suspended=false,destroyed=false,observer=null;
-  const stop=video=>{if(!video)return;video.pause();try{video.currentTime=0;}catch{}playing.delete(video);};
-  const play=async video=>{
-   if(!video||suspended||destroyed||!visible.has(video)||playing.has(video))return;
-   video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.autoplay=true;
-   try{
-    if(video.readyState===0)video.load();
-    await video.play();
-    if(suspended||destroyed||!visible.has(video))stop(video);
-    else playing.add(video);
-   }catch{video.pause();}
+  const videos=[...(scope?.querySelectorAll('.social-explore-autoplay-video[data-video-src]')||[])];
+  const visible=new Map();
+  let activeVideo=null,suspended=false,destroyed=false,observer=null,playToken=0;
+  const stop=video=>{
+   if(!video)return;
+   video.pause();
+   video.removeAttribute('src');
+   video.load();
+   if(activeVideo===video)activeVideo=null;
   };
-  videos.forEach(video=>{
-   video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.autoplay=true;
-  });
   const sync=()=>{
-   if(suspended||destroyed)return;
-   videos.forEach(video=>{if(visible.has(video))void play(video);else if(playing.has(video))stop(video);});
+   if(suspended||destroyed||document.hidden){stop(activeVideo);return;}
+   const next=[...visible.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
+   if(activeVideo&&activeVideo!==next)stop(activeVideo);
+   if(!next||activeVideo===next)return;
+   const token=++playToken;
+   activeVideo=next;
+   next.muted=true;next.defaultMuted=true;next.playsInline=true;next.loop=true;next.autoplay=true;
+   next.src=next.dataset.videoSrc;
+   next.load();
+   next.play().then(()=>{
+    if(destroyed||suspended||document.hidden||activeVideo!==next||token!==playToken)stop(next);
+   }).catch(()=>{if(activeVideo===next)stop(next);});
   };
+  const onVisibility=()=>{if(document.hidden)stop(activeVideo);else sync();};
+  document.addEventListener('visibilitychange',onVisibility);
   if('IntersectionObserver' in window){
    observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
-     if(entry.isIntersecting&&entry.intersectionRatio>=0.25)visible.add(entry.target);
-     else{visible.delete(entry.target);stop(entry.target);}
+     if(entry.isIntersecting&&entry.intersectionRatio>=0.5)visible.set(entry.target,entry.intersectionRatio);
+     else{visible.delete(entry.target);if(activeVideo===entry.target)stop(entry.target);}
     });
     sync();
-   },{threshold:[0,0.25],rootMargin:'80px 0px'});
+   },{threshold:[0,0.5,0.75],rootMargin:'0px'});
    videos.forEach(video=>observer.observe(video));
-  }else{videos.forEach(video=>visible.add(video));sync();}
+  }
   return {
-   suspend(){suspended=true;videos.forEach(stop);},
+   suspend(){suspended=true;playToken++;stop(activeVideo);},
    resume(){if(destroyed)return;suspended=false;sync();},
-   destroy(){if(destroyed)return;destroyed=true;suspended=true;observer?.disconnect();videos.forEach(video=>{stop(video);video.removeAttribute('src');video.querySelectorAll('source').forEach(source=>source.removeAttribute('src'));video.load();});visible.clear();}
+   destroy(){
+    if(destroyed)return;
+    destroyed=true;suspended=true;playToken++;observer?.disconnect();
+    document.removeEventListener('visibilitychange',onVisibility);
+    videos.forEach(video=>stop(video));
+    visible.clear();
+   }
   };
  };
  const content=explore+'<section class="social-home-section social-people-discovery" id="people"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+peopleDeck+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
