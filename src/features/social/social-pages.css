@@ -3105,3 +3105,54 @@
 @media(min-width:768px){.social-explore-group{grid-template-rows:repeat(2,clamp(150px,17vw,230px)) clamp(168px,19vw,258px);gap:7px}.social-explore-grid{gap:7px}}
 @media(max-width:767px){.social-explore-group{grid-template-rows:repeat(2,clamp(104px,29vw,142px)) clamp(116px,32vw,156px);gap:3px}.social-explore-grid{gap:3px}}
 
+
+
+/* DISCOVER-PLAYING-CARDS-001 — premium red/black ranking cards; grid geometry stays unchanged. */
+.social-explore-grid .social-explore-tile[data-card-rank]::before{
+ content:attr(data-card-label) " " attr(data-card-suit);
+ position:absolute;z-index:4;top:8px;left:8px;display:flex;width:34px;height:42px;
+ align-items:flex-start;justify-content:flex-start;box-sizing:border-box;padding:4px 5px;
+ border:1px solid rgba(20,24,29,.18);border-radius:5px;background:linear-gradient(145deg,#fff 0%,#f5f4f0 100%);
+ color:#17191d;font-size:13px;font-weight:900;line-height:1;letter-spacing:-.04em;
+ box-shadow:0 2px 7px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.9);
+ pointer-events:none;
+}
+.social-explore-grid .social-explore-tile[data-card-color="red"]::before{color:#c51f35}
+.social-explore-grid .social-explore-tile[data-card-color="black"]::before{color:#17191d}
+.social-explore-grid .social-explore-tile[data-card-rank="1"]::before{
+ border:1.5px solid #c5a24d;background:linear-gradient(145deg,#fffdf5,#f5ecd2);
+ color:#9a7427;box-shadow:0 2px 8px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.9);
+}
+.social-explore-grid .social-explore-tile[data-card-rank="11"]::before,
+.social-explore-grid .social-explore-tile[data-card-rank="12"]::before,
+.social-explore-grid .social-explore-tile[data-card-rank="13"]::before,
+.social-explore-grid .social-explore-tile[data-card-rank="14"]::before,
+.social-explore-grid .social-explore-tile[data-card-rank="15"]::before{
+ top:6px;left:6px;width:20px;height:25px;padding:3px 3px;border-radius:3px;font-size:8px;
+ box-shadow:0 1px 4px rgba(0,0,0,.24),inset 0 0 0 1px rgba(255,255,255,.9);
+}
+@media(max-width:360px){
+ .social-explore-grid .social-explore-tile[data-card-rank]::before{top:6px;left:6px;width:30px;height:37px;font-size:12px}
+ .social-explore-grid .social-explore-tile[data-card-rank="11"]::before,
+ .social-explore-grid .social-explore-tile[data-card-rank="12"]::before,
+ .social-explore-grid .social-explore-tile[data-card-rank="13"]::before,
+ .social-explore-grid .social-explore-tile[data-card-rank="14"]::before,
+ .social-explore-grid .social-explore-tile[data-card-rank="15"]::before{width:18px;height:23px;font-size:7px}
+}
+
+/* PROFILE-GRADE-001 — lifetime A/B/C record, separate from the current Explore rank. */
+.social-profile-achievements{margin:16px 0 0;padding:13px;border:1px solid var(--pl-color-border);border-radius:14px;background:var(--pl-color-surface)}
+.social-profile-achievements-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.social-profile-achievements-heading>div{display:grid;gap:3px}
+.social-profile-achievements-heading>div>span{color:var(--pl-color-muted);font-size:9px;font-weight:800;letter-spacing:.13em}
+.social-profile-achievements-heading>div>strong{color:var(--pl-color-ink);font-size:14px;font-weight:850}
+.social-profile-achievements-mark{color:var(--pl-color-muted);font-size:9px;font-weight:850;letter-spacing:.12em}
+.social-profile-grade-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.social-profile-grade{display:grid;justify-items:center;gap:3px;padding:9px 4px;border:1px solid var(--pl-color-border);border-radius:10px;background:var(--pl-color-canvas);text-align:center}
+.social-profile-grade>strong{display:grid;width:27px;height:27px;place-items:center;border:1px solid currentColor;border-radius:7px;font-size:14px;font-weight:900}
+.social-profile-grade>span{color:var(--pl-color-ink);font-size:16px;font-weight:850;font-variant-numeric:tabular-nums}
+.social-profile-grade>small{color:var(--pl-color-muted);font-size:8px;line-height:1.25}
+.social-profile-grade--a>strong{color:#a17b2d;background:#fbf4df}
+.social-profile-grade--b>strong{color:#c51f35;background:#fff0f1}
+.social-profile-grade--c>strong{color:#252a31;background:#eceef0}
+@media(max-width:360px){.social-profile-achievements{padding:10px}.social-profile-grade-list{gap:5px}.social-profile-grade{padding:8px 2px}.social-profile-grade>small{font-size:7px}}
