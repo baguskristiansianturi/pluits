@@ -3078,3 +3078,6 @@
 .social-explore-feed-post>.social-explore-autoplay-video{display:block;width:100%;height:auto;max-height:78dvh;aspect-ratio:4/5;object-fit:cover;background:#111}
 .social-explore-autoplay-video::-webkit-media-controls{display:none!important}
 .social-explore-media-mark{pointer-events:none}
+
+/* DISCOVER-GRID-EDGE-RULE-001 — keep the full-width grid framed by the same white separators. */
+.social-explore-grid{box-sizing:border-box;border-inline:1px solid #fff}
