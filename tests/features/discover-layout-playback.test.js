@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
-test('Jelajah builds deterministic six-card zigzag groups', async () => {
+test('Jelajah builds deterministic six-card zigzag groups and preserves Top Ten ranks', async () => {
   const [page, styles] = await Promise.all([
     read('../../src/features/social/social-pages.js'),
     read('../../src/features/social/social-pages.css')
@@ -14,38 +14,26 @@ test('Jelajah builds deterministic six-card zigzag groups', async () => {
   assert.match(page, /social-explore-group--'\+side/);
   assert.match(page, /renderExploreGroups\(rankedExploreItems\)/);
   assert.match(styles, /\.social-explore-group--left>\.social-explore-tile:nth-child\(1\)\{grid-column:1 \/ span 2;grid-row:1 \/ span 2\}/);
+  assert.match(styles, /\.social-explore-group--right>\.social-explore-tile:nth-child\(1\)\{grid-column:2 \/ span 2;grid-row:1 \/ span 2\}/);
+  assert.match(styles, /\.social-explore-grid \.social-explore-tile\[data-top-ten-rank\]::before/);
   assert.doesNotMatch(styles, /\.social-explore-grid>\.social-explore-tile:nth-child/);
   assert.doesNotMatch(styles, /\.social-explore-tile::after/);
-  assert.match(styles, /social-explore-poster-fallback/);
-  assert.match(styles, /\.social-explore-group--right>\.social-explore-tile:nth-child\(1\)\{grid-column:2 \/ span 2;grid-row:1 \/ span 2\}/);
   for (const n of [2,3,4,5,6]) {
     assert.match(styles, new RegExp('social-explore-group--left>\\.social-explore-tile:nth-child\\(' + n + '\\)'));
     assert.match(styles, new RegExp('social-explore-group--right>\\.social-explore-tile:nth-child\\(' + n + '\\)'));
   }
-  assert.match(styles, /\.social-explore-grid \.social-explore-tile\[data-top-ten-rank\]::before/);
 });
 
-test('Jelajah preserves Foto, Video, Reel and one-at-a-time autoplay', async () => {
+test('Jelajah keeps Foto, Video and Reel covers without fake autoplay media', async () => {
   const page = await read('../../src/features/social/social-pages.js');
   const items = page.slice(page.indexOf(' const exploreItems=['), page.indexOf(' // Keep the discovery set'));
   assert.match(items, /,'Foto',/);
   assert.match(items, /,'Video',/);
   assert.match(items, /,'Reel',/);
-  assert.match(page, /data-video-src=/);
-  assert.match(page, /startVideo=\(poster,ratio\)/);
-  assert.match(page, /poster\.dataset\.autoplayBlocked==='true'/);
-  assert.match(page, /new IntersectionObserver/);
-  assert.match(page, /entry\.intersectionRatio>=0\.35/);
-  assert.match(page, /const next=\[\.\.\.visible\.entries\(\)\]/);
-  assert.match(page, /video\.src=video\.dataset\.videoSrc/);
-  assert.match(page, /const result=video\.play\(\)/);
-  assert.match(page, /const restorePoster=\(video,blocked=false,watch=true\)/);
-  assert.match(page, /video\.removeAttribute\('src'\)/);
-  assert.match(page, /video\.muted=true;video\.defaultMuted=true;video\.volume=0/);
-  assert.match(page, /video\.controls=false/);
-  assert.match(page, /video\.addEventListener\('canplay',onCanPlay\)/);
-  assert.match(page, /if\(activeVideo===video&&token===playToken\)fallbackToPoster\(video\)/);
-  assert.match(page, /video\.replaceWith\(image\)/);
-  assert.match(page, /video\.addEventListener\('error',onVideoError\)/);
-  assert.doesNotMatch(page, /catch\(\)=>\{if\(activeVideo===next&&token===playToken\)stop\(next\);\}/);
+  assert.match(page, /const exploreMedia=\(item,index,context='grid'\)/);
+  assert.match(page, /Sampul '\+item\[1\]\.toLowerCase\(\)/);
+  assert.doesNotMatch(page, /interactive-examples\.mdn\.mozilla\.net/);
+  assert.doesNotMatch(page, /data-video-src/);
+  assert.doesNotMatch(page, /observeExploreVideos|social-explore-autoplay-video|video\.play\(\)/);
+  assert.doesNotMatch(page, /gridVideoManager|feedVideoManager|galleryVideoManager/);
 });

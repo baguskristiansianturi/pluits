@@ -3054,10 +3054,7 @@
 }
 
 
-/* DISCOVER-AUTOPLAY-PREVIEW-002 — keep browser playback controls out of the tile surface. */
-.social-explore-tile>.social-explore-autoplay-video,.social-explore-tile>.social-explore-poster-fallback{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#111}
-.social-explore-feed-post>.social-explore-autoplay-video,.social-explore-feed-post>.social-explore-poster-fallback{display:block;width:100%;height:auto;max-height:78dvh;aspect-ratio:4/5;object-fit:cover;background:#111}
-.social-explore-autoplay-video::-webkit-media-controls{display:none!important}
+/* DISCOVER-MEDIA-POSTER-001 — media tiles remain lightweight until real content URLs exist. */
 .social-explore-media-mark{pointer-events:none}
 
 /* DISCOVER-GRID-EDGE-RULE-001 — keep the full-width grid framed by the same white separators. */

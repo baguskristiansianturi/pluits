@@ -74,11 +74,10 @@ export function mountDiscoverPage({root}={}) {
   const source=exploreSourceItems[(exploreItems.length-exploreSourceItems.length)%exploreSourceItems.length];
   exploreItems.push(source);
  }
- const previewVideoUrl='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
  const exploreMedia=(item,index,context='grid')=>{
   const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?560:960)+'&q='+(context==='grid'?76:82);
-  if(item[1]==='Foto')return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
-  return '<img class="social-explore-poster-fallback" src="'+poster+'" alt="Pratinjau video: '+item[2]+'" loading="lazy" decoding="async" data-video-src="'+previewVideoUrl+'" data-video-label="Pratinjau video: '+item[2]+'">';
+  const alt=item[1]==='Foto'?item[2]:'Sampul '+item[1].toLowerCase()+': '+item[2];
+  return '<img src="'+poster+'" alt="'+alt+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
  };
  const exploreCard=(item,index,rank=null)=>{
   const featured=index%6===0;
@@ -110,127 +109,9 @@ export function mountDiscoverPage({root}={}) {
  };
  const exploreCards=renderExploreGroups(rankedExploreItems);
  const explore='<section class="social-explore-section" aria-label="Jelajahi konten populer"><div class="social-explore-grid">'+exploreCards+'</div></section>';
- const observeExploreVideos=(scope)=>{
-   const posters=[...(scope?.querySelectorAll('.social-explore-poster-fallback[data-video-src]')||[])];
-   if(!posters.length)return {suspend(){},resume(){},destroy(){}};
-   const visible=new Map();
-   let activeVideo=null,suspended=false,destroyed=false,observer=null,playToken=0;
-   const makePoster=(video,blocked=false)=>{
-    const image=document.createElement('img');
-    image.className='social-explore-poster-fallback';
-    image.src=video.poster;
-    image.alt=video.getAttribute('aria-label')||'Pratinjau konten';
-    image.loading='lazy';image.decoding='async';
-    image.dataset.videoSrc=video.dataset.videoSrc;
-    image.dataset.videoLabel=image.alt;
-    if(blocked)image.dataset.autoplayBlocked='true';
-    return image;
-   };
-   const restorePoster=(video,blocked=false,watch=true)=>{
-    if(!video)return null;
-    observer?.unobserve(video);
-    visible.delete(video);
-    video.pause();
-    if(video.hasAttribute('src')){video.removeAttribute('src');video.load();}
-    const image=makePoster(video,blocked);
-    video.replaceWith(image);
-    if(activeVideo===video)activeVideo=null;
-    if(watch)observer?.observe(image);
-    return image;
-   };
-   const fallbackToPoster=(video)=>restorePoster(video,true,true);
-   const requestPlayback=(video,token)=>{
-    if(!video||activeVideo!==video||suspended||destroyed||document.hidden)return;
-    const result=video.play();
-    if(result&&typeof result.catch==='function')result.catch(()=>{
-     if(activeVideo===video&&token===playToken)fallbackToPoster(video);
-    });
-   };
-   const onCanPlay=event=>{
-    const video=event.currentTarget;
-    if(video===activeVideo)requestPlayback(video,playToken);
-   };
-   const onVideoError=event=>{
-    const video=event.currentTarget;
-    if(video===activeVideo)fallbackToPoster(video);
-   };
-   const startVideo=(poster,ratio)=>{
-    if(poster.dataset.autoplayBlocked==='true')return;
-    observer?.unobserve(poster);
-    visible.delete(poster);
-    const video=document.createElement('video');
-    video.className='social-explore-autoplay-video';
-    video.muted=true;video.defaultMuted=true;video.volume=0;
-    video.setAttribute('muted','');
-    video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.autoplay=true;video.loop=true;video.controls=false;video.preload='auto';
-    video.poster=poster.currentSrc||poster.src;
-    video.dataset.videoSrc=poster.dataset.videoSrc;
-    video.setAttribute('aria-label',poster.dataset.videoLabel||poster.alt||'Pratinjau video');
-    video.addEventListener('canplay',onCanPlay);
-    video.addEventListener('loadeddata',onCanPlay);
-    video.addEventListener('error',onVideoError);
-    poster.replaceWith(video);
-    observer?.observe(video);
-    visible.set(video,ratio);
-    activeVideo=video;
-    const token=++playToken;
-    video.src=video.dataset.videoSrc;
-    video.load();
-    requestPlayback(video,token);
-   };
-   const sync=()=>{
-    if(suspended||destroyed||document.hidden){
-     if(activeVideo)restorePoster(activeVideo,false,true);
-     return;
-    }
-    const next=[...visible.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
-    if(activeVideo&&activeVideo!==next)restorePoster(activeVideo,false,true);
-    if(!next)return;
-    if(next===activeVideo){if(next.paused&&next.readyState>=2)requestPlayback(next,playToken);return;}
-    if(next.tagName==='IMG'){startVideo(next,visible.get(next)||0);return;}
-    activeVideo=next;
-   };
-   const onVisibility=()=>{if(document.hidden){if(activeVideo)restorePoster(activeVideo,false,true);}else sync();};
-   const onPageHide=()=>{suspended=true;playToken++;if(activeVideo)restorePoster(activeVideo,false,true);};
-   document.addEventListener('visibilitychange',onVisibility);
-   window.addEventListener('pagehide',onPageHide);
-   if('IntersectionObserver' in window){
-    observer=new IntersectionObserver(entries=>{
-     entries.forEach(entry=>{
-      if(entry.isIntersecting&&entry.intersectionRatio>=0.35)visible.set(entry.target,entry.intersectionRatio);
-      else visible.delete(entry.target);
-     });
-     sync();
-    },{threshold:[0,0.35,0.6],rootMargin:'0px'});
-    posters.forEach(poster=>observer.observe(poster));
-   }else{posters.forEach(poster=>visible.set(poster,1));sync();}
-   return {
-    suspend(){suspended=true;playToken++;if(activeVideo)restorePoster(activeVideo,false,true);},
-    resume(){if(destroyed)return;suspended=false;sync();},
-    destroy(){
-     if(destroyed)return;
-     destroyed=true;suspended=true;playToken++;
-     observer?.disconnect();
-     document.removeEventListener('visibilitychange',onVisibility);
-     window.removeEventListener('pagehide',onPageHide);
-     if(activeVideo){
-      const video=activeVideo;
-      video.removeEventListener('canplay',onCanPlay);
-      video.removeEventListener('loadeddata',onCanPlay);
-      video.removeEventListener('error',onVideoError);
-      restorePoster(video,false,false);
-     }
-     visible.clear();
-    }
-   };
-  };
-  const content=explore+'<section class="social-home-section social-people-discovery" id="people"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+peopleDeck+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
+ const content=explore+'<section class="social-home-section social-people-discovery" id="people"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+peopleDeck+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
  root.innerHTML=shell('Jelajah','Temukan teman baru, cerita, tempat, komunitas, dan layanan di PLUITS.','discover',content);
- let gridVideoManager=observeExploreVideos(root);
- let feedVideoManager=null;
- let galleryVideoManager=null;
- const discoverController=new AbortController();
+const discoverController=new AbortController();
  root.querySelector('.social-intro')?.remove();
  if(peopleMode)requestAnimationFrame(()=>root.querySelector('#people')?.scrollIntoView({block:'start',behavior:'smooth'}));
  const distance=root.querySelector('[data-people-distance]');
@@ -248,17 +129,12 @@ export function mountDiscoverPage({root}={}) {
     root.append(gallery);
    }
    gallery.hidden=false;
-   gridVideoManager?.suspend();
-   galleryVideoManager?.destroy();
-   galleryVideoManager=observeExploreVideos(gallery);
    gallery.querySelector('[data-explore-all-close]:not(.social-explore-all-backdrop)')?.focus();
    return;
   }
   if(event.target.closest('[data-explore-all-close]')){
    const gallery=root.querySelector('[data-explore-all-viewer]');
-   galleryVideoManager?.destroy();galleryVideoManager=null;
    gallery?.remove();
-   gridVideoManager?.resume();
    return;
   }
   const tile=event.target.closest('[data-explore-open]');
@@ -278,9 +154,6 @@ export function mountDiscoverPage({root}={}) {
     feed.dataset.ready='true';
    }
    viewer.hidden=false;
-   gridVideoManager?.suspend();
-   feedVideoManager?.destroy();
-   feedVideoManager=observeExploreVideos(feed);
    const selected=feed.querySelector('[data-explore-feed-item="'+tile.dataset.exploreOpen+'"]');
    feed.scrollTop=selected?selected.offsetTop:0;
    viewer.querySelector('[data-explore-close]')?.focus();
@@ -288,17 +161,12 @@ export function mountDiscoverPage({root}={}) {
   }
   if(event.target.closest('[data-explore-close]')){
    const viewer=root.querySelector('[data-explore-viewer]');
-   feedVideoManager?.destroy();feedVideoManager=null;
    viewer?.remove();
-   gridVideoManager?.resume();
   }
  };
  root.addEventListener('click',handleExploreClick,{signal:discoverController.signal});
  const cleanup=()=>{
   discoverController.abort();
-  gridVideoManager?.destroy();gridVideoManager=null;
-  feedVideoManager?.destroy();feedVideoManager=null;
-  galleryVideoManager?.destroy();galleryVideoManager=null;
   root.querySelector('[data-explore-viewer]')?.remove();
   root.querySelector('[data-explore-all-viewer]')?.remove();
   if(root.__pluitsDiscoverCleanup===cleanup)delete root.__pluitsDiscoverCleanup;
