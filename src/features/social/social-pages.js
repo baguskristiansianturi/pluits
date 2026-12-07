@@ -66,7 +66,7 @@ export function mountDiscoverPage({root}={}) {
   }catch{return [];}
  };
  const userExploreItems=readExploreLocalPosts();
- const prototypeExploreItems=demoFeedPosts.map(post=>({...post,isDemo:true,isPrototype:true}));
+ const prototypeExploreItems=demoFeedPosts.map(post=>({...post,isDemo:true})).map(post=>({...post,isPrototype:true}));
  const exploreItems=[
   ...userExploreItems,
   ...prototypeExploreItems
