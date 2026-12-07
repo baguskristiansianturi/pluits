@@ -99,7 +99,16 @@ export function mountDiscoverPage({root}={}) {
   rankedExploreItems.push({item,rank:rankIndex+1});
   smallItems.slice(rankIndex*5,(rankIndex+1)*5).forEach(small=>rankedExploreItems.push({item:small,rank:null}));
  });
- const exploreCards=rankedExploreItems.map(({item,rank},index)=>exploreCard(item,index,rank)).join('');
+ const renderExploreGroups=(entries)=> {
+  const groups=[];
+  for(let start=0;start<entries.length;start+=6){
+   const side=(Math.floor(start/6)%2===0?'left':'right');
+   const cards=entries.slice(start,start+6).map(({item,rank},offset)=>exploreCard(item,start+offset,rank)).join('');
+   groups.push('<div class="social-explore-group social-explore-group--'+side+'">'+cards+'</div>');
+  }
+  return groups.join('');
+ };
+ const exploreCards=renderExploreGroups(rankedExploreItems);
  const explore='<section class="social-explore-section" aria-label="Jelajahi konten populer"><div class="social-explore-grid">'+exploreCards+'</div></section>';
  const observeExploreVideos=(scope)=>{
   const videos=[...(scope?.querySelectorAll('.social-explore-autoplay-video[data-video-src]')||[])];
@@ -162,7 +171,7 @@ export function mountDiscoverPage({root}={}) {
     gallery=document.createElement('div');
     gallery.className='social-explore-all-viewer';
     gallery.dataset.exploreAllViewer='';
-    gallery.innerHTML='<div class="social-explore-all-backdrop" data-explore-all-close></div><section class="social-explore-all-panel" role="dialog" aria-modal="true" aria-label="Semua konten Jelajah"><header class="social-explore-all-head"><div><strong>Semua Jelajah</strong><span>'+exploreItems.length+' konten pilihan</span></div><button type="button" data-explore-all-close aria-label="Tutup">×</button></header><div class="social-explore-grid social-explore-all-grid">'+rankedExploreItems.map(({item},index)=>exploreCard(item,index,index%6===0?Math.floor(index/6)+1:null)).join('')+'</div></section>';
+    gallery.innerHTML='<div class="social-explore-all-backdrop" data-explore-all-close></div><section class="social-explore-all-panel" role="dialog" aria-modal="true" aria-label="Semua konten Jelajah"><header class="social-explore-all-head"><div><strong>Semua Jelajah</strong><span>'+exploreItems.length+' konten pilihan</span></div><button type="button" data-explore-all-close aria-label="Tutup">×</button></header><div class="social-explore-grid social-explore-all-grid">'+renderExploreGroups(rankedExploreItems.map(({item,rank})=>({item,rank})))+'</div></section>';
     root.append(gallery);
    }
    gallery.hidden=false;
