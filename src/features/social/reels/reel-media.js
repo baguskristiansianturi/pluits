@@ -28,21 +28,37 @@ function validatePortraitVideo(video) {
   }
   return isPortrait;
 }
-// All feed videos autoplay silently while visible. Only one visible video plays at a time.
+// Every visible feed/Jelajah video autoplays silently and loops. Videos resume
+// automatically whenever they re-enter view; no manual continue action is needed.
 export function mountReelPlayback(root) {
   if (!root || typeof window === 'undefined') return () => {};
-  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const observed = new Set();
+  const visible = new Set();
+  const startVideo = (video) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    const playback = video.play();
+    if (playback && typeof playback.catch === 'function') playback.catch(() => {
+      if (visible.has(video) && !video.error) {
+        const retry = () => { if (visible.has(video)) video.play().catch(() => {}); };
+        video.addEventListener('canplay', retry, { once: true });
+      }
+    });
+  };
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const video = entry.target;
-      if (reducedMotion || !entry.isIntersecting || entry.intersectionRatio < 0.35) { video.pause(); return; }
-      observed.forEach((other) => { if (other !== video) other.pause(); });
-      video.muted = true;
-      const playback = video.play();
-      if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.2) {
+        visible.delete(video);
+        video.pause();
+        return;
+      }
+      visible.add(video);
+      startVideo(video);
     });
-  }, { threshold: [0, 0.35, 0.65, 0.9] }) : null;
+  }, { threshold: [0, 0.2, 0.35, 0.65, 0.9] }) : null;
   const observeVideos = (scope) => scope.querySelectorAll?.('video[data-video-autoplay]').forEach((video) => {
     if (observed.has(video)) return;
     observed.add(video);
@@ -50,9 +66,9 @@ export function mountReelPlayback(root) {
       video.addEventListener('loadedmetadata', () => validatePortraitVideo(video), { once: true });
       if (video.readyState >= 1) validatePortraitVideo(video);
     }
-    video.addEventListener('error', () => video.pause(), { once: true });
-    observer?.observe(video);
-    if (!observer && !reducedMotion) { video.muted = true; video.play().catch(() => {}); }
+    video.addEventListener('error', () => { visible.delete(video); }, { once: true });
+    if (observer) observer.observe(video);
+    else { visible.add(video); startVideo(video); }
   });
   observeVideos(root);
   const mutations = typeof MutationObserver === 'undefined' ? null : new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => {
@@ -60,5 +76,5 @@ export function mountReelPlayback(root) {
     if (node.matches?.('video[data-video-autoplay]')) observeVideos({ querySelectorAll: () => [node] }); else observeVideos(node);
   })));
   mutations?.observe(root, { childList: true, subtree: true });
-  return () => { mutations?.disconnect(); observer?.disconnect(); observed.forEach((video) => video.pause()); observed.clear(); };
+  return () => { mutations?.disconnect(); observer?.disconnect(); observed.forEach((video) => video.pause()); observed.clear(); visible.clear(); };
 }
