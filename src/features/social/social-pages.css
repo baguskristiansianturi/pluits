@@ -3074,6 +3074,7 @@
 .social-explore-group--right>.social-explore-tile:nth-child(5){grid-column:2;grid-row:3}
 .social-explore-group--right>.social-explore-tile:nth-child(6){grid-column:3;grid-row:3}
 /* Numbered pool balls: always docked at the tile edge, with number and sphere as one element. */
+.social-explore-grid .social-explore-tile[data-top-ten-rank]::before,
 .social-explore-grid .social-explore-tile[data-pool-ball]::before{content:attr(data-pool-ball);position:absolute;z-index:4;top:8px;left:8px;display:grid;width:clamp(30px,8vw,38px);aspect-ratio:1;place-items:center;box-sizing:border-box;border:1px solid rgba(255,255,255,.9);border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 22%,#f1f1f1 23% 27%,transparent 28%),radial-gradient(ellipse at 30% 18%,rgba(255,255,255,.9),transparent 30%),radial-gradient(ellipse at 70% 82%,rgba(0,0,0,.38),transparent 48%),var(--pool-ball-color,#17191d);color:#17191b;font-size:clamp(10px,2.5vw,13px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.3);box-shadow:inset -4px -5px 7px rgba(0,0,0,.3),inset 2px 3px 5px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.3);transform:translateZ(0);transform-origin:center;animation:pluits-pool-ball-spin 14s linear infinite;pointer-events:none}
 .social-explore-grid .social-explore-tile[data-pool-ball="1"]{--pool-ball-color:#f4c928}
 .social-explore-grid .social-explore-tile[data-pool-ball="2"]{--pool-ball-color:#1559a8}
