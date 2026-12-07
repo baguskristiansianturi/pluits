@@ -77,9 +77,10 @@ export function mountDiscoverPage({root}={}) {
  const exploreCover=(post)=>post.type==='video'?(post.poster||post.mediaUrl):(post.mediaUrl||post.mediaUrls?.[0]||'');
  const exploreMediaMark='<span class="social-explore-media-mark" aria-hidden="true">'+renderIcon('play')+'</span>';
  const exploreCard=(post,index,rank=null)=>{
-  const featured=index%6===0;
+  const slot=index%6;
+  const featured=slot===0;
   const side=(Math.floor(index/6)%2===0?'left':'right');
-  const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
+  const layout=(featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'')+' social-explore-tile--slot-'+(slot+1);
   const rankAttribute=rank?' data-top-ten-rank="'+rank+'"':'';
   const caption=featured?'<span class="social-explore-tile-caption">'+exploreEscape(exploreCaption(post))+'</span>':'';
   const kind=exploreKind(post),cover=exploreCover(post);
