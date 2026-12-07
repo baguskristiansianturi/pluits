@@ -57,6 +57,8 @@ export function mountDiscoverPage({root}={}) {
      poster:post.poster||post.thumbnail||'',
      mediaUrls:media.slice(1),likes:Number(post.likes||post.likeCount||0),
      likeLabel:String(post.likeLabel||post.likes||post.likeCount||0),
+     views:Number(post.views||post.viewCount||post.videoViews||0),
+     shares:Number(post.shares||post.shareCount||0),
      giftCount:Number(post.giftCount||post.gifts||0),
      commentsCount:Number(post.commentsCount||post.comments_count||post.comments?.length||0),
      comments:Array.isArray(post.comments)?post.comments:[],
@@ -66,11 +68,28 @@ export function mountDiscoverPage({root}={}) {
   }catch{return [];}
  };
  const userExploreItems=readExploreLocalPosts();
- const prototypeExploreItems=demoFeedPosts.map(post=>({...post,isDemo:true})).map(post=>({...post,isPrototype:true}));
- const exploreItems=[
-  ...userExploreItems,
-  ...prototypeExploreItems
- ].filter(post=>post&&(post.mediaUrl||post.poster||post.mediaUrls?.length));
+ const prototypeBase=demoFeedPosts.map(post=>({...post,isDemo:true,isPrototype:true}));
+ // Keep a complete 60-card competition on the prototype: ten large ranking slots,
+ // each surrounded by five smaller contenders. Real posts replace prototypes one-for-one.
+ const prototypeTarget=Math.max(0,60-userExploreItems.length);
+ const prototypeExploreItems=Array.from({length:prototypeTarget},(_,index)=>{
+  const base=prototypeBase[index%prototypeBase.length];
+  const cycle=Math.floor(index/prototypeBase.length);
+  const factor=0.58+((index*7)%17)/20;
+  return {
+   ...base,
+   id:base.id+'-candidate-'+index,
+   isDemo:true,
+   isPrototype:true,
+   likes:Math.max(1,Math.round(Number(base.likes||0)*factor)),
+   views:Math.max(0,Math.round((Number(base.views||base.videoViews||0)||((Number(base.likes||0)*18)+index*137))*factor)),
+   shares:Math.max(0,Math.round((Number(base.shares||base.shareCount||0)||Math.round(Number(base.likes||0)*0.12))*factor)),
+   commentsCount:Math.max(0,Math.round(Number(base.commentsCount||base.comments?.length||0)*factor)),
+   caption:cycle?base.caption+' · Cerita komunitas '+(cycle+1):base.caption
+  };
+ });
+ const exploreItems=[...userExploreItems,...prototypeExploreItems]
+  .filter(post=>post&&(post.mediaUrl||post.poster||post.mediaUrls?.length));
  const exploreEscape=(value)=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  const exploreKind=(post)=>post.type==='video'?(post.orientation==='vertical'&&Number(post.durationSeconds||0)>0&&Number(post.durationSeconds||0)<=60?'Reel':'Video'):post.type==='blog'?'Blog':'Foto';
  const exploreCaption=(post)=>post.caption||post.blogTitle||post.authorName||'Unggahan PLUITS';
@@ -85,15 +104,18 @@ export function mountDiscoverPage({root}={}) {
   const kind=exploreKind(post),cover=exploreCover(post);
   return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-type="'+kind+'" data-explore-caption="'+exploreEscape(exploreCaption(post))+'"'+rankAttribute+' aria-label="Buka '+kind+': '+exploreEscape(exploreCaption(post))+'"><img src="'+exploreEscape(cover)+'" alt="'+exploreEscape(exploreCaption(post))+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">'+caption+(kind==='Foto'||kind==='Blog'?'':exploreMediaMark)+'</button>';
  };
- const popularityScore=(post)=>Number(post.views||post.videoViews||0)+Number(post.likes||0)*10+Number(post.commentsCount||post.comments_count||post.comments?.length||0)*15;
- const rankedCandidates=exploreItems.map((item,index)=>({item,index,score:popularityScore(item)}));
- const userCandidates=rankedCandidates.filter(entry=>!entry.item.isPrototype).sort((a,b)=>b.score-a.score);
- const prototypeCandidates=rankedCandidates.filter(entry=>entry.item.isPrototype).sort((a,b)=>b.score-a.score);
- // Fill the ten large-card positions with real user posts first; prototypes only fill the remaining slots.
- const topTenEntries=[...userCandidates,...prototypeCandidates].slice(0,10);
+ const popularityScore=(post)=>Number(post.views||post.videoViews||0)
+  +Number(post.likes||post.likeCount||0)*10
+  +Number(post.shares||post.shareCount||0)*20
+  +Number(post.commentsCount||post.comments_count||post.comments?.length||0)*15;
+ // Every post competes in the same ranking. No permanent privilege for a prototype
+ // or for the first account: engagement determines which ten cards grow large.
+ const rankedCandidates=exploreItems.map((item,index)=>({item,index,score:popularityScore(item)}))
+  .sort((a,b)=>b.score-a.score);
+ const topTenEntries=rankedCandidates.slice(0,10);
  const topTenIndexes=new Set(topTenEntries.map(entry=>entry.index));
  const topTenItems=topTenEntries.map(entry=>entry.item);
- const smallItems=rankedCandidates.filter(entry=>!topTenIndexes.has(entry.index)).sort((a,b)=>b.score-a.score).map(entry=>entry.item);
+ const smallItems=rankedCandidates.filter(entry=>!topTenIndexes.has(entry.index)).map(entry=>entry.item);
  const rankedExploreItems=[];
  topTenItems.forEach((item,rankIndex)=>{
   rankedExploreItems.push({item,rank:rankIndex+1});
