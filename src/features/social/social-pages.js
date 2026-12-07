@@ -123,8 +123,8 @@ export function mountDiscoverPage({root}={}) {
  const smallItems=rankedCandidates.filter(entry=>!topTenIndexes.has(entry.index)).map(entry=>entry.item);
  const rankedExploreItems=[];
  topTenItems.forEach((item,rankIndex)=>{
-  rankedExploreItems.push({item,rank:rankIndex+1});
-  smallItems.slice(rankIndex*5,(rankIndex+1)*5).forEach(small=>rankedExploreItems.push({item:small,rank:null}));
+  rankedExploreItems.push({item,rank:rankIndex+1,poolBall:null});
+  smallItems.slice(rankIndex*5,(rankIndex+1)*5).forEach((small,smallIndex)=>rankedExploreItems.push({item:small,rank:null,poolBall:11+((rankIndex*5+smallIndex)%5)}));
  });
  const renderExploreGroups=(entries)=>{
   const groups=[];
