@@ -50,7 +50,7 @@ export function mountReelPlayback(root) {
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       const video = entry.target;
-      if (!entry.isIntersecting || entry.intersectionRatio < 0.2) {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.35) {
         visible.delete(video);
         video.pause();
         return;
@@ -58,7 +58,7 @@ export function mountReelPlayback(root) {
       visible.add(video);
       startVideo(video);
     });
-  }, { threshold: [0, 0.2, 0.35, 0.65, 0.9] }) : null;
+  }, { threshold: [0, 0.35, 0.65, 0.9] }) : null;
   const observeVideos = (scope) => scope.querySelectorAll?.('video[data-video-autoplay]').forEach((video) => {
     if (observed.has(video)) return;
     observed.add(video);
