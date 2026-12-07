@@ -31,6 +31,7 @@ test('Jelajah only mounts real video sources and plays one visible video at a ti
   assert.match(page, /data-video-src="\'+videoUrl\+'"/);
   assert.doesNotMatch(page, /interactive-examples\.mdn\.mozilla\.net\/media\/cc0-videos/);
   assert.match(page, /new IntersectionObserver/);
+  assert.match(page, /else\{videos\.forEach\(video=>visible\.set\(video,1\)\);sync\(\);\}/);
   assert.match(page, /entry\.intersectionRatio>=0\.5/);
   assert.match(page, /const next=\[\.\.\.visible\.entries\(\)\]\.sort/);
   assert.match(page, /next\.src=next\.dataset\.videoSrc/);
