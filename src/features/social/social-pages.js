@@ -76,7 +76,7 @@ export function mountDiscoverPage({root}={}) {
  }
  const exploreMedia=(item,index,context='grid')=>{
   const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?800:1200)+'&q='+(context==='grid'?84:88);
-  const videoUrl=typeof item[3]==='string'&&/^https?:\\/\\//i.test(item[3])?item[3]:'';
+  const videoUrl=typeof item[3]==='string'&&(item[3].startsWith('https://')||item[3].startsWith('http://'))?item[3]:'';
   if(item[1]==='Foto'||!videoUrl)return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">';
   return '<video class="social-explore-autoplay-video" autoplay loop muted playsinline webkit-playsinline preload="none" data-video-src="'+videoUrl+'" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"></video>';
  };
@@ -86,7 +86,7 @@ export function mountDiscoverPage({root}={}) {
   const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
   const rankAttribute=rank?' data-top-ten-rank="'+rank+'"':'';
   const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';
-  const hasVideo=typeof item[3]==='string'&&/^https?:\\/\\//i.test(item[3]);
+  const hasVideo=typeof item[3]==='string'&&(item[3].startsWith('https://')||item[3].startsWith('http://'));
   const mediaType=hasVideo?item[1]:'Foto';
   return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+mediaType+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+mediaType+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(hasVideo?'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>':'')+'</button>';
  };
