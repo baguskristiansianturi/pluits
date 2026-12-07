@@ -36,4 +36,9 @@ test('Jelajah preserves Foto, Video, Reel and one-at-a-time autoplay', async () 
   assert.match(page, /const result=next\.play\(\)/);
   assert.match(page, /const stopAll=\(\)=>videos\.forEach\(stop\)/);
   assert.match(page, /video\.removeAttribute\('src'\)/);
+  assert.match(page, /video\.muted=true;video\.defaultMuted=true;video\.volume=0/);
+  assert.match(page, /video\.removeAttribute\('controls'\)/);
+  assert.match(page, /video\.addEventListener\('canplay',onCanPlay\)/);
+  assert.match(page, /if\(activeVideo===video&&token===playToken\)video\.pause\(\)/);
+  assert.doesNotMatch(page, /catch\(\)=>\{if\(activeVideo===next&&token===playToken\)stop\(next\);\}/);
 });
