@@ -89,8 +89,11 @@ export function mountDiscoverPage({root}={}) {
   return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+item[1]+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';
  };
  const popularityScore=(item)=>Number(item.views||item.videoViews||0)+Number(item.likes||0)*10+Number(item.comments||0)*15;
- const topTenItems=exploreItems.slice().sort((a,b)=>popularityScore(b)-popularityScore(a)).slice(0,10);
- const smallItems=exploreItems.filter(item=>!topTenItems.includes(item));
+ const rankedCandidates=exploreItems.map((item,index)=>({item,index,score:popularityScore(item)}));
+ const topTenEntries=rankedCandidates.slice().sort((a,b)=>b.score-a.score).slice(0,10);
+ const topTenIndexes=new Set(topTenEntries.map(entry=>entry.index));
+ const topTenItems=topTenEntries.map(entry=>entry.item);
+ const smallItems=rankedCandidates.filter(entry=>!topTenIndexes.has(entry.index)).map(entry=>entry.item);
  const rankedExploreItems=[];
  topTenItems.forEach((item,rankIndex)=>{
   rankedExploreItems.push({item,rank:rankIndex+1});
