@@ -2831,7 +2831,7 @@
 .social-explore-tile{position:relative;display:block;min-width:0;min-height:0;grid-column:span 1;grid-row:span 1;overflow:hidden;padding:0;border:0;border-radius:5px;background:#e8ecee;cursor:pointer;isolation:isolate}
 .social-explore-tile--feature{grid-column:span 2;grid-row:span 2}
 .social-explore-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
-.social-explore-tile::after{content:none}
+.social-explore-tile::after{position:absolute;inset:38% 0 0;background:linear-gradient(180deg,transparent,rgba(8,18,28,.62));content:"";pointer-events:none}
 .social-explore-tile:active img{transform:scale(.98)}
 .social-explore-tile-caption{position:absolute;z-index:1;right:10px;bottom:10px;left:10px;overflow:hidden;color:#fff;font-size:clamp(10px,1.5vw,13px);font-weight:750;line-height:1.25;text-align:left;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.45);white-space:nowrap}
 .social-explore-media-mark{position:absolute;z-index:2;top:8px;right:8px;display:grid;width:25px;height:25px;place-items:center;border-radius:50%;background:rgba(10,20,30,.42);color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
