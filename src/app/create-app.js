@@ -96,7 +96,7 @@ export function createApp({ root, authService }) {
     if (route === 'circle') { navigate('social'); return; }
     if (route === 'messages') { cleanupPage = mountFluidsMessagingPage({ root, user: session?.user || null }); return; }
     if (route === 'settings') { mountWithNavigation('', () => mountSettingsPage({ root, user: session?.user || null, onSignOut: () => authService.signOut() })); return; }
-    if (route === 'discover') { mountWithNavigation('discover', () => mountDiscoverPage({ root, user: session?.user || null })); return; }
+    if (route === 'discover') { cleanupPage = mountWithNavigation('discover', () => mountDiscoverPage({ root, user: session?.user || null })); return; }
     if (route === 'dashboard') { mountWithNavigation('', () => mountDashboardPage({ root, user: session?.user || null, onSignOut: () => authService.signOut() })); return; }
     if (route === 'terms' || route === 'privacy') { mountWithNavigation('', () => mountPolicyPage({ root, type: route })); return; }
 
