@@ -23,17 +23,18 @@ test('Jelajah keeps one zigzag grid with ten large ranked cards and five small c
   assert.doesNotMatch(styles, /EXPLORE-GRID-FLOW-005|TOP-TEN-001/);
 });
 
-test('Jelajah video previews rotate one at a time and release observers and media on close', async () => {
+test('Jelajah video and Reel cards autoplay silently in a loop whenever visible', async () => {
   const [page, app] = await Promise.all([
     read('../../src/features/social/social-pages.js'),
     read('../../src/app/create-app.js')
   ]);
-  assert.match(page, /preload="none"/);
-  assert.doesNotMatch(page, /social-explore-autoplay-video[^>]*autoplay/);
+  assert.match(page, /<video class="social-explore-autoplay-video" autoplay loop muted playsinline/);
+  assert.match(page, /video\.muted=true;video\.defaultMuted=true;video\.playsInline=true;video\.loop=true;video\.autoplay=true/);
   assert.match(page, /new IntersectionObserver/);
-  assert.match(page, /const onEnded=event=>/);
+  assert.match(page, /entry\.intersectionRatio>=0\.25/);
   assert.match(page, /await video\.play\(\)/);
-  assert.match(page, /if\(starting\|\|active\|\|suspended\|\|destroyed\)return/);
+  assert.match(page, /suspend\(\)\{suspended=true;videos\.forEach\(stop\);\}/);
+  assert.match(page, /resume\(\)\{if\(destroyed\)return;suspended=false;sync\(\);\}/);
   assert.match(page, /observer\?\.disconnect\(\)/);
   assert.match(page, /removeAttribute\('src'\)/);
   assert.match(page, /feedVideoManager\?\.destroy\(\)/);
