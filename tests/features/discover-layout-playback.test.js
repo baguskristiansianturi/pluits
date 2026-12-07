@@ -30,7 +30,10 @@ test('Jelajah preserves Foto, Video, and Reel card types without forcing externa
   assert.match(page, /if\(item\[1\]==='Foto'\)return '<img/);
   assert.match(page, /data-video-src=/);
   assert.doesNotMatch(page, /interactive-examples\.mdn\.mozilla\.net\/media\/cc0-videos/);
-  assert.match(page.slice(page.indexOf(' const exploreItems=['),page.indexOf(' // Keep the discovery set')), /,'Reel',/);\n  assert.match(page.slice(page.indexOf(' const exploreItems=['),page.indexOf(' // Keep the discovery set')), /,'Video',/);\n  assert.match(page, /const isVideo=item\\[1\\]!=='Foto'/);\n  assert.match(page, /social-explore-video-poster/);
+  assert.match(page.slice(page.indexOf(' const exploreItems=['),page.indexOf(' // Keep the discovery set')), /,'Reel',/);
+  assert.match(page.slice(page.indexOf(' const exploreItems=['),page.indexOf(' // Keep the discovery set')), /,'Video',/);
+  assert.match(page, /const isVideo=item\\[1\\]!=='Foto'/);
+  assert.match(page, /social-explore-video-poster/);
   assert.match(page, /new IntersectionObserver/);
   assert.match(page, /entry\.intersectionRatio>=0\.35/);
   assert.match(page, /const next=\[\.\.\.visible\.entries\(\)\]\.sort/);
