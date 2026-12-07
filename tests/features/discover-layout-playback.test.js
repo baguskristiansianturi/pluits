@@ -41,7 +41,7 @@ test('Top Ten preserves six-card zigzag composition without decorative rank badg
 
 test('Top Ten items remain sourced from saved user posts and the existing Feed fixtures', async () => {
   const page = await read('../../src/features/social/discover/top-ten/top-ten-grid.js');
-  assert.match(page,/demoFeedPosts\\.map\\(post\\s*=>\\s*\\(\\{\\.\\.\\.post,isDemo:true\\}\\)\\)/);
+  assert.match(page,/demoFeedPosts\.map\(post\s*=>\s*\(\{\.\.\.post,isDemo:true\}\)\)/);
   assert.match(page,/readExploreLocalPosts/);
   assert.match(page,/pluits:bagus-feed-posts:v1/);
   assert.doesNotMatch(page,/const exploreItems=\[\s*\[/);
