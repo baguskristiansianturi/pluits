@@ -115,6 +115,18 @@ export function mountDiscoverPage({root}={}) {
   if(!videos.length)return {suspend(){},resume(){},destroy(){}};
   const visible=new Map();
   let activeVideo=null,suspended=false,destroyed=false,observer=null,playToken=0;
+  const requestPlayback=(video,token)=>{
+   if(!video||activeVideo!==video||suspended||destroyed||document.hidden)return;
+   video.muted=true;video.defaultMuted=true;video.volume=0;
+   video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
+   video.autoplay=true;video.loop=true;video.controls=false;video.removeAttribute('controls');
+   const result=video.play();
+   if(result&&typeof result.catch==='function')result.catch(()=>{
+    // Keep the source and poster in place. A transient mobile autoplay rejection
+    // must not unload the video or replace the visual tile with a playback prompt.
+    if(activeVideo===video&&token===playToken)video.pause();
+   });
+  };
   const stop=(video)=>{
    if(!video)return;
    video.pause();
@@ -122,18 +134,27 @@ export function mountDiscoverPage({root}={}) {
    if(activeVideo===video)activeVideo=null;
   };
   const stopAll=()=>videos.forEach(stop);
+  const onCanPlay=(event)=>{
+   const video=event.currentTarget;
+   if(video===activeVideo)requestPlayback(video,playToken);
+  };
+  videos.forEach(video=>{
+   video.muted=true;video.defaultMuted=true;video.setAttribute('muted','');
+   video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
+   video.autoplay=true;video.loop=true;video.controls=false;video.removeAttribute('controls');
+   video.addEventListener('canplay',onCanPlay);
+   video.addEventListener('loadeddata',onCanPlay);
+  });
   const sync=()=>{
    if(suspended||destroyed||document.hidden){stopAll();return;}
    const next=[...visible.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
    if(activeVideo&&activeVideo!==next)stop(activeVideo);
-   if(!next||activeVideo===next)return;
+   if(!next)return;
+   if(activeVideo===next){if(next.paused&&next.readyState>=2)requestPlayback(next,playToken);return;}
    const token=++playToken;activeVideo=next;
-   next.muted=true;next.defaultMuted=true;next.setAttribute('muted','');
-   next.playsInline=true;next.setAttribute('playsinline','');next.setAttribute('webkit-playsinline','');
-   next.loop=true;next.autoplay=true;next.controls=false;next.preload='none';
-   next.src=next.dataset.videoSrc;next.load();
-   const result=next.play();
-   if(result&&typeof result.catch==='function')result.catch(()=>{if(activeVideo===next&&token===playToken)stop(next);});
+   next.preload='auto';
+   if(next.getAttribute('src')!==next.dataset.videoSrc){next.src=next.dataset.videoSrc;next.load();}
+   requestPlayback(next,token);
   };
   const onVisibility=()=>{if(document.hidden)stopAll();else sync();};
   const onPageHide=()=>{suspended=true;playToken++;stopAll();};
@@ -149,7 +170,7 @@ export function mountDiscoverPage({root}={}) {
   return {
    suspend(){suspended=true;playToken++;stopAll();},
    resume(){if(destroyed)return;suspended=false;sync();},
-   destroy(){if(destroyed)return;destroyed=true;suspended=true;playToken++;observer?.disconnect();document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',onPageHide);stopAll();visible.clear();}
+   destroy(){if(destroyed)return;destroyed=true;suspended=true;playToken++;observer?.disconnect();document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',onPageHide);videos.forEach(video=>{video.removeEventListener('canplay',onCanPlay);video.removeEventListener('loadeddata',onCanPlay);});stopAll();visible.clear();}
   };
  };
  const content=explore+'<section class="social-home-section social-people-discovery" id="people"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+peopleDeck+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
