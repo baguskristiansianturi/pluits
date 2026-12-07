@@ -39,23 +39,37 @@ export function mountDiscoverPage({root}={}) {
    if(!Array.isArray(stored))return [];
    const settings=JSON.parse(localStorage.getItem('pluits:account-settings:v1')||'{}');
    return stored.map((post,index)=>{
-    const media=[post.image,...(Array.isArray(post.images)?post.images:[])].filter(Boolean);
-    if(!media.length)return null;
+    const media=[post.mediaUrl,post.videoUrl,post.video,post.image,post.coverImage,...(Array.isArray(post.media)?post.media:[]),...(Array.isArray(post.images)?post.images:[])].filter(value=>typeof value==='string'&&value.trim());
+    const type=String(post.type||post.contentType||post.kind||'').toLowerCase();
+    const isVideo=type==='video'||type==='reel'||Boolean(post.videoUrl||post.video);
+    const isBlog=type==='blog'||type==='article';
+    const cover=post.poster||post.thumbnail||media[0]||'';
+    if(!cover)return null;
     return {
-     id:post.id||'local-upload-'+index,isDemo:true,type:'photo',
-     orientation:post.aspectRatio==='landscape'?'horizontal':'vertical',
-     authorName:settings.displayName||'Bagus Kristian Sianturi',
-     username:String(settings.username||'baguskristian').replace(/^@/,''),
-     avatar:settings.avatarUrl||settings.avatar||'',caption:post.caption||'',
-     mediaUrl:media[0],mediaUrls:media.slice(1),likes:0,likeLabel:'0',
-     giftCount:0,commentsCount:0,comments:[],createdAt:post.createdAt||''
+     ...post,id:post.id||'local-upload-'+index,isDemo:true,isPrototype:false,
+     type:isBlog?'blog':isVideo?'video':'photo',
+     orientation:post.orientation||(post.aspectRatio==='landscape'?'horizontal':'vertical'),
+     durationSeconds:Number(post.durationSeconds||post.duration||0),
+     authorName:post.authorName||settings.displayName||'Bagus Kristian Sianturi',
+     username:String(post.username||settings.username||'baguskristian').replace(/^@/,''),
+     avatar:post.avatar||settings.avatarUrl||settings.avatar||'',caption:post.caption||'',
+     mediaUrl:post.mediaUrl||post.videoUrl||post.video||post.image||media[0],
+     poster:post.poster||post.thumbnail||'',
+     mediaUrls:media.slice(1),likes:Number(post.likes||post.likeCount||0),
+     likeLabel:String(post.likeLabel||post.likes||post.likeCount||0),
+     giftCount:Number(post.giftCount||post.gifts||0),
+     commentsCount:Number(post.commentsCount||post.comments_count||post.comments?.length||0),
+     comments:Array.isArray(post.comments)?post.comments:[],
+     createdAt:post.createdAt||post.created_at||''
     };
    }).filter(Boolean);
   }catch{return [];}
  };
+ const userExploreItems=readExploreLocalPosts();
+ const prototypeExploreItems=demoFeedPosts.map(post=>({...post,isDemo:true,isPrototype:true}));
  const exploreItems=[
-  ...readExploreLocalPosts(),
-  ...demoFeedPosts.map(post=>({...post,isDemo:true}))
+  ...userExploreItems,
+  ...prototypeExploreItems
  ].filter(post=>post&&(post.mediaUrl||post.poster||post.mediaUrls?.length));
  const exploreEscape=(value)=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  const exploreKind=(post)=>post.type==='video'?(post.orientation==='vertical'&&Number(post.durationSeconds||0)>0&&Number(post.durationSeconds||0)<=60?'Reel':'Video'):post.type==='blog'?'Blog':'Foto';
@@ -73,10 +87,13 @@ export function mountDiscoverPage({root}={}) {
  };
  const popularityScore=(post)=>Number(post.views||post.videoViews||0)+Number(post.likes||0)*10+Number(post.commentsCount||post.comments_count||post.comments?.length||0)*15;
  const rankedCandidates=exploreItems.map((item,index)=>({item,index,score:popularityScore(item)}));
- const topTenEntries=rankedCandidates.slice().sort((a,b)=>b.score-a.score).slice(0,10);
+ const userCandidates=rankedCandidates.filter(entry=>!entry.item.isPrototype).sort((a,b)=>b.score-a.score);
+ const prototypeCandidates=rankedCandidates.filter(entry=>entry.item.isPrototype).sort((a,b)=>b.score-a.score);
+ // Fill the ten large-card positions with real user posts first; prototypes only fill the remaining slots.
+ const topTenEntries=[...userCandidates,...prototypeCandidates].slice(0,10);
  const topTenIndexes=new Set(topTenEntries.map(entry=>entry.index));
  const topTenItems=topTenEntries.map(entry=>entry.item);
- const smallItems=rankedCandidates.filter(entry=>!topTenIndexes.has(entry.index)).map(entry=>entry.item);
+ const smallItems=rankedCandidates.filter(entry=>!topTenIndexes.has(entry.index)).sort((a,b)=>b.score-a.score).map(entry=>entry.item);
  const rankedExploreItems=[];
  topTenItems.forEach((item,rankIndex)=>{
   rankedExploreItems.push({item,rank:rankIndex+1});
