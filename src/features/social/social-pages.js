@@ -35,38 +35,38 @@ export function mountDiscoverPage({root}={}) {
  const peopleDeck='<div class="social-people-tinder-grid" data-people-grid>'+people.map(photoCard).join('')+'</div>';
  const exploreItems=[
   ['photo-1500530855697-b586d89ba3ee','Foto','Lanskap dan perjalanan'],
-  ['photo-1517841905240-472988babdf9','Reel','Cerita visual'],
-  ['photo-1470252649378-9c29740c9fa8','Video','Suasana alam'],
+  ['photo-1517841905240-472988babdf9','Foto','Cerita visual'],
+  ['photo-1470252649378-9c29740c9fa8','Foto','Suasana alam'],
   ['photo-1517248135467-4c7edcad34c4','Foto','Kuliner dan tempat'],
-  ['photo-1519608487953-e999c86e7455','Reel','Inspirasi perjalanan'],
+  ['photo-1519608487953-e999c86e7455','Foto','Inspirasi perjalanan'],
   ['photo-1518548419970-58e3b4079ab2','Foto','Destinasi pilihan'],
-  ['photo-1498834925009-e23b4c8f9d9a','Video','Cerita keseharian'],
+  ['photo-1498834925009-e23b4c8f9d9a','Foto','Cerita keseharian'],
   ['photo-1529156069898-49953e39b3ac','Foto','Momen bersama'],
-  ['photo-1472851294608-062f824d29cc','Reel','Gaya dan inspirasi'],
-  ['photo-1549317661-bd32c8ce0db2','Video','Aktivitas dan mobilitas'],
+  ['photo-1472851294608-062f824d29cc','Foto','Gaya dan inspirasi'],
+  ['photo-1549317661-bd32c8ce0db2','Foto','Aktivitas dan mobilitas'],
   ['photo-1500534623283-312aade485b7','Foto','Alam terbuka'],
-  ['photo-1518837695005-2083093ee35b','Reel','Laut dan pantai'],
+  ['photo-1518837695005-2083093ee35b','Foto','Laut dan pantai'],
   ['photo-1490750967868-88aa4486c946','Foto','Warna dan detail'],
-  ['photo-1500534314209-a25ddb2bd429','Video','Jelajah tempat baru'],
+  ['photo-1500534314209-a25ddb2bd429','Foto','Jelajah tempat baru'],
   ['photo-1483985988355-763728e1935b','Foto','Gaya personal'],
-  ['photo-1511988617509-a57c8a288659','Reel','Momen komunitas'],
-  ['photo-1492684223066-81342ee5ff30','Video','Acara dan hiburan'],
+  ['photo-1511988617509-a57c8a288659','Foto','Momen komunitas'],
+  ['photo-1492684223066-81342ee5ff30','Foto','Acara dan hiburan'],
   ['photo-1500534314209-a25ddb2bd429','Foto','Sudut menarik'],
   ['photo-1517841905240-472988babdf9','Foto','Potret dan cerita'],
-  ['photo-1470252649378-9c29740c9fa8','Reel','Cahaya pagi'],
-  ['photo-1517248135467-4c7edcad34c4','Video','Ruang dan suasana'],
+  ['photo-1470252649378-9c29740c9fa8','Foto','Cahaya pagi'],
+  ['photo-1517248135467-4c7edcad34c4','Foto','Ruang dan suasana'],
   ['photo-1519608487953-e999c86e7455','Foto','Perjalanan berikutnya'],
-  ['photo-1518548419970-58e3b4079ab2','Reel','Alam Indonesia'],
+  ['photo-1518548419970-58e3b4079ab2','Foto','Alam Indonesia'],
   ['photo-1498834925009-e23b4c8f9d9a','Foto','Hidangan pilihan'],
-  ['photo-1529156069898-49953e39b3ac','Video','Cerita pertemanan'],
+  ['photo-1529156069898-49953e39b3ac','Foto','Cerita pertemanan'],
   ['photo-1472851294608-062f824d29cc','Foto','Inspirasi gaya'],
-  ['photo-1549317661-bd32c8ce0db2','Reel','Jalan-jalan kota'],
+  ['photo-1549317661-bd32c8ce0db2','Foto','Jalan-jalan kota'],
   ['photo-1500648767791-00dcc994a43e','Foto','Wajah dan kisah baru'],
-  ['photo-1511497584788-876760111969','Video','Hutan dan alam'],
-  ['photo-1501785888041-af3ef285b470','Reel','Pemandangan perjalanan'],
+  ['photo-1511497584788-876760111969','Foto','Hutan dan alam'],
+  ['photo-1501785888041-af3ef285b470','Foto','Pemandangan perjalanan'],
   ['photo-1493246507139-91e8fad9978e','Foto','Pegunungan dan alam'],
   ['photo-1524504388940-b1c1722653e1','Foto','Potret komunitas'],
-  ['photo-1500534623283-312aade485b7','Video','Ruang terbuka'] 
+  ['photo-1500534623283-312aade485b7','Foto','Ruang terbuka'] 
  ];
  // Keep the discovery set at 60 entries: ten ranked feature cards plus fifty compact cards.
  const exploreSourceItems=exploreItems.slice();
@@ -75,9 +75,9 @@ export function mountDiscoverPage({root}={}) {
   exploreItems.push(source);
  }
  const exploreMedia=(item,index,context='grid')=>{
-  const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?800:1200)+'&q='+(context==='grid'?84:88);
+  const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?560:960)+'&q='+(context==='grid'?76:82);
   const videoUrl=typeof item[3]==='string'&&(item[3].startsWith('https://')||item[3].startsWith('http://'))?item[3]:'';
-  if(item[1]==='Foto'||!videoUrl)return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">';
+  if(item[1]==='Foto'||!videoUrl)return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
   return '<video class="social-explore-autoplay-video" autoplay loop muted playsinline webkit-playsinline preload="none" data-video-src="'+videoUrl+'" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"></video>';
  };
  const exploreCard=(item,index,rank=null)=>{
@@ -105,49 +105,66 @@ export function mountDiscoverPage({root}={}) {
  const explore='<section class="social-explore-section" aria-label="Jelajahi konten populer"><div class="social-explore-grid">'+exploreCards+'</div></section>';
  const observeExploreVideos=(scope)=>{
   const videos=[...(scope?.querySelectorAll('.social-explore-autoplay-video[data-video-src]')||[])];
+  if(!videos.length)return {suspend(){},resume(){},destroy(){}};
   const visible=new Map();
   let activeVideo=null,suspended=false,destroyed=false,observer=null,playToken=0;
-  const stop=video=>{
+  const stop=(video)=>{
    if(!video)return;
    video.pause();
-   video.removeAttribute('src');
-   video.load();
+   if(video.hasAttribute('src')){
+    video.removeAttribute('src');
+    video.load();
+   }
    if(activeVideo===video)activeVideo=null;
   };
+  const stopAll=()=>videos.forEach(stop);
   const sync=()=>{
-   if(suspended||destroyed||document.hidden){stop(activeVideo);return;}
+   if(suspended||destroyed||document.hidden){stopAll();return;}
    const next=[...visible.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
    if(activeVideo&&activeVideo!==next)stop(activeVideo);
    if(!next||activeVideo===next)return;
    const token=++playToken;
    activeVideo=next;
-   next.muted=true;next.defaultMuted=true;next.playsInline=true;next.loop=true;next.autoplay=true;
+   next.muted=true;
+   next.defaultMuted=true;
+   next.setAttribute('muted','');
+   next.playsInline=true;
+   next.setAttribute('playsinline','');
+   next.setAttribute('webkit-playsinline','');
+   next.loop=true;
+   next.autoplay=true;
+   next.controls=false;
+   next.preload='none';
    next.src=next.dataset.videoSrc;
    next.load();
-   next.play().then(()=>{
-    if(destroyed||suspended||document.hidden||activeVideo!==next||token!==playToken)stop(next);
-   }).catch(()=>{if(activeVideo===next)stop(next);});
+   const playback=next.play();
+   if(playback&&typeof playback.catch==='function'){
+    playback.catch(()=>{if(activeVideo===next&&token===playToken)stop(next);});
+   }
   };
-  const onVisibility=()=>{if(document.hidden)stop(activeVideo);else sync();};
+  const onVisibility=()=>{if(document.hidden)stopAll();else sync();};
+  const onPageHide=()=>{suspended=true;playToken++;stopAll();};
   document.addEventListener('visibilitychange',onVisibility);
+  window.addEventListener('pagehide',onPageHide);
   if('IntersectionObserver' in window){
    observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
-     if(entry.isIntersecting&&entry.intersectionRatio>=0.5)visible.set(entry.target,entry.intersectionRatio);
-     else{visible.delete(entry.target);if(activeVideo===entry.target)stop(entry.target);}
+     if(entry.isIntersecting&&entry.intersectionRatio>=0.35)visible.set(entry.target,entry.intersectionRatio);
+     else visible.delete(entry.target);
     });
     sync();
-   },{threshold:[0,0.5,0.75],rootMargin:'0px'});
+   },{threshold:[0,0.35,0.6],rootMargin:'0px 0px 80px 0px'});
    videos.forEach(video=>observer.observe(video));
-  }else{videos.forEach(video=>visible.set(video,1));sync();}
+  }
   return {
-   suspend(){suspended=true;playToken++;stop(activeVideo);},
+   suspend(){suspended=true;playToken++;stopAll();},
    resume(){if(destroyed)return;suspended=false;sync();},
    destroy(){
     if(destroyed)return;
     destroyed=true;suspended=true;playToken++;observer?.disconnect();
     document.removeEventListener('visibilitychange',onVisibility);
-    videos.forEach(video=>stop(video));
+    window.removeEventListener('pagehide',onPageHide);
+    stopAll();
     visible.clear();
    }
   };
