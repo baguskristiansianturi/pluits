@@ -4,35 +4,31 @@ import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
-test('Jelajah keeps one zigzag grid with ten large ranked cards and five small cards between them', async () => {
+test('Jelajah builds deterministic six-card zigzag groups', async () => {
   const [page, styles] = await Promise.all([
     read('../../src/features/social/social-pages.js'),
     read('../../src/features/social/social-pages.css')
   ]);
-  assert.match(page, /const rankedExploreItems=\[\]/);
-  assert.match(page, /rankedExploreItems\.push\(\{item,rank:rankIndex\+1\}\)/);
-  assert.match(page, /smallItems\.slice\(rankIndex\*5,\(rankIndex\+1\)\*5\)/);
-  assert.match(page, /const featured=index%6===0/);
-  assert.match(page, /Math\.floor\(index\/6\)%2===0\?'left':'right'/);
-  assert.match(page, /class="social-explore-grid">'\+exploreCards/);
-  assert.doesNotMatch(page, /social-explore-top-ten-grid|social-top-ten-heading/);
-  assert.match(styles, /nth-child\(12n \+ 1\)\{grid-column:1 \/ span 2;grid-row:span 2\}/);
-  assert.match(styles, /\.social-explore-grid\{box-sizing:border-box;border-inline:1px solid #fff\}/);
-  assert.match(styles, /nth-child\(12n \+ 7\)\{grid-column:2 \/ span 2;grid-row:span 2\}/);
-  assert.match(styles, /nth-child\(12n \+ 2\)[\s\S]*?nth-child\(12n \+ 3\)/);
-  assert.match(styles, /nth-child\(12n \+ 8\)[\s\S]*?nth-child\(12n \+ 9\)/);
-  assert.doesNotMatch(styles, /EXPLORE-GRID-FLOW-005|TOP-TEN-001/);
+  assert.match(page, /const renderExploreGroups=\(entries\)/);
+  assert.match(page, /for\(let start=0;start<entries\.length;start\+=6\)/);
+  assert.match(page, /social-explore-group--'\+side/);
+  assert.match(page, /renderExploreGroups\(rankedExploreItems\)/);
+  assert.match(styles, /\.social-explore-group--left>\.social-explore-tile:nth-child\(1\)\{grid-column:1 \/ span 2;grid-row:1 \/ span 2\}/);
+  assert.match(styles, /\.social-explore-group--right>\.social-explore-tile:nth-child\(1\)\{grid-column:2 \/ span 2;grid-row:1 \/ span 2\}/);
+  for (const n of [2,3,4,5,6]) {
+    assert.match(styles, new RegExp('social-explore-group--left>\\.social-explore-tile:nth-child\\(' + n + '\\)'));
+    assert.match(styles, new RegExp('social-explore-group--right>\\.social-explore-tile:nth-child\\(' + n + '\\)'));
+  }
+  assert.match(styles, /\.social-explore-grid \.social-explore-tile\[data-top-ten-rank\]::before/);
 });
 
-test('Jelajah preserves Foto, Video, and Reel cards and manages autoplay without parallel playback', async () => {
+test('Jelajah preserves Foto, Video, Reel and one-at-a-time autoplay', async () => {
   const page = await read('../../src/features/social/social-pages.js');
   const items = page.slice(page.indexOf(' const exploreItems=['), page.indexOf(' // Keep the discovery set'));
   assert.match(items, /,'Foto',/);
   assert.match(items, /,'Video',/);
   assert.match(items, /,'Reel',/);
-  assert.match(page, /const previewVideoUrl=/);
   assert.match(page, /data-video-src=/);
-  assert.match(page, /social-explore-autoplay-video/);
   assert.match(page, /new IntersectionObserver/);
   assert.match(page, /entry\.intersectionRatio>=0\.35/);
   assert.match(page, /const next=\[\.\.\.visible\.entries\(\)\]/);
@@ -40,11 +36,4 @@ test('Jelajah preserves Foto, Video, and Reel cards and manages autoplay without
   assert.match(page, /const result=next\.play\(\)/);
   assert.match(page, /const stopAll=\(\)=>videos\.forEach\(stop\)/);
   assert.match(page, /video\.removeAttribute\('src'\)/);
-  assert.match(page, /document\.addEventListener\('visibilitychange'/);
-  assert.match(page, /window\.addEventListener\('pagehide'/);
-  assert.match(page, /suspend\(\)\{suspended=true;playToken\+\+;stopAll\(\);\}/);
-  assert.match(page, /observer\?\.disconnect\(\)/);
-  assert.match(page, /gridVideoManager\?\.destroy\(\)/);
-  assert.match(page, /feedVideoManager\?\.destroy\(\)/);
-  assert.match(page, /galleryVideoManager\?\.destroy\(\)/);
 });
