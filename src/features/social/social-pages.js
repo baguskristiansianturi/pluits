@@ -120,11 +120,19 @@ export function mountDiscoverPage({root}={}) {
  const topTenEntries=rankedCandidates.slice(0,10);
  const topTenIndexes=new Set(topTenEntries.map(entry=>entry.index));
  const topTenItems=topTenEntries.map(entry=>entry.item);
- const smallItems=rankedCandidates.filter(entry=>!topTenIndexes.has(entry.index)).map(entry=>entry.item);
+ const smallEntries=rankedCandidates.filter(entry=>!topTenIndexes.has(entry.index));
+ // Only the five strongest posts outside the Top Ten receive contender balls.
+ // Map by the original post index so each ball number appears exactly once.
+ const contenderEntries=smallEntries.slice(0,5);
+ const contenderBallByIndex=new Map(contenderEntries.map((entry,index)=>[entry.index,11+index]));
  const rankedExploreItems=[];
- topTenItems.forEach((item,rankIndex)=>{
-  rankedExploreItems.push({item,rank:rankIndex+1,poolBall:null});
-  smallItems.slice(rankIndex*5,(rankIndex+1)*5).forEach((small,smallIndex)=>rankedExploreItems.push({item:small,rank:null,poolBall:11+((rankIndex*5+smallIndex)%5)}));
+ topTenEntries.forEach((topEntry,rankIndex)=>{
+  rankedExploreItems.push({item:topEntry.item,rank:rankIndex+1,poolBall:null});
+  smallEntries.slice(rankIndex*5,(rankIndex+1)*5).forEach(entry=>rankedExploreItems.push({
+   item:entry.item,
+   rank:null,
+   poolBall:contenderBallByIndex.get(entry.index)||null
+  }));
  });
  const renderExploreGroups=(entries)=>{
   const groups=[];
@@ -154,7 +162,7 @@ const discoverController=new AbortController();
     gallery=document.createElement('div');
     gallery.className='social-explore-all-viewer';
     gallery.dataset.exploreAllViewer='';
-    gallery.innerHTML='<div class="social-explore-all-backdrop" data-explore-all-close></div><section class="social-explore-all-panel" role="dialog" aria-modal="true" aria-label="Semua konten Jelajah"><header class="social-explore-all-head"><div><strong>Semua Jelajah</strong><span>'+exploreItems.length+' konten pilihan</span></div><button type="button" data-explore-all-close aria-label="Tutup">×</button></header><div class="social-explore-grid social-explore-all-grid">'+renderExploreGroups(rankedExploreItems.map(({item,rank})=>({item,rank})))+'</div></section>';
+    gallery.innerHTML='<div class="social-explore-all-backdrop" data-explore-all-close></div><section class="social-explore-all-panel" role="dialog" aria-modal="true" aria-label="Semua konten Jelajah"><header class="social-explore-all-head"><div><strong>Semua Jelajah</strong><span>'+exploreItems.length+' konten pilihan</span></div><button type="button" data-explore-all-close aria-label="Tutup">×</button></header><div class="social-explore-grid social-explore-all-grid">'+renderExploreGroups(rankedExploreItems)+'</div></section>';
     root.append(gallery);
    }
    gallery.hidden=false;
