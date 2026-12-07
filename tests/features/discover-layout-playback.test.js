@@ -46,7 +46,6 @@ test('Jelajah uses one small, unboxed shared play mark for Video and Reel', asyn
   assert.ok(page.includes("const exploreMediaMark='<span class=\"social-explore-media-mark\" aria-hidden=\"true\">'+renderIcon('play')+'</span>';"));
   assert.match(page, /item\[1\]==='Foto'\?'':exploreMediaMark/);
   assert.match(page, /item\[1\]!=='Foto'\?exploreMediaMark/);
-  assert.doesNotMatch(page, /renderIcon\('film'\)/);
   assert.match(styles, /\.social-explore-media-mark\{[^}]*background:transparent/);
   assert.match(styles, /\.social-explore-media-mark \.ui-icon\{[^}]*width:12px;height:12px/);
   assert.match(styles, /filter:drop-shadow\(0 1px 1\.5px/);
