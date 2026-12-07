@@ -28,6 +28,7 @@ function validatePortraitVideo(video) {
   }
   return isPortrait;
 }
+// prefers-reduced-motion does not disable video playback: all videos must autoplay as requested.
 // Every visible feed/Jelajah video autoplays silently and loops. Videos resume
 // automatically whenever they re-enter view; no manual continue action is needed.
 export function mountReelPlayback(root) {
