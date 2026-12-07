@@ -35,38 +35,38 @@ export function mountDiscoverPage({root}={}) {
  const peopleDeck='<div class="social-people-tinder-grid" data-people-grid>'+people.map(photoCard).join('')+'</div>';
  const exploreItems=[
   ['photo-1500530855697-b586d89ba3ee','Foto','Lanskap dan perjalanan'],
-  ['photo-1517841905240-472988babdf9','Foto','Cerita visual'],
-  ['photo-1470252649378-9c29740c9fa8','Foto','Suasana alam'],
+  ['photo-1517841905240-472988babdf9','Reel','Cerita visual'],
+  ['photo-1470252649378-9c29740c9fa8','Video','Suasana alam'],
   ['photo-1517248135467-4c7edcad34c4','Foto','Kuliner dan tempat'],
-  ['photo-1519608487953-e999c86e7455','Foto','Inspirasi perjalanan'],
+  ['photo-1519608487953-e999c86e7455','Reel','Inspirasi perjalanan'],
   ['photo-1518548419970-58e3b4079ab2','Foto','Destinasi pilihan'],
-  ['photo-1498834925009-e23b4c8f9d9a','Foto','Cerita keseharian'],
+  ['photo-1498834925009-e23b4c8f9d9a','Video','Cerita keseharian'],
   ['photo-1529156069898-49953e39b3ac','Foto','Momen bersama'],
-  ['photo-1472851294608-062f824d29cc','Foto','Gaya dan inspirasi'],
-  ['photo-1549317661-bd32c8ce0db2','Foto','Aktivitas dan mobilitas'],
+  ['photo-1472851294608-062f824d29cc','Reel','Gaya dan inspirasi'],
+  ['photo-1549317661-bd32c8ce0db2','Video','Aktivitas dan mobilitas'],
   ['photo-1500534623283-312aade485b7','Foto','Alam terbuka'],
-  ['photo-1518837695005-2083093ee35b','Foto','Laut dan pantai'],
+  ['photo-1518837695005-2083093ee35b','Reel','Laut dan pantai'],
   ['photo-1490750967868-88aa4486c946','Foto','Warna dan detail'],
-  ['photo-1500534314209-a25ddb2bd429','Foto','Jelajah tempat baru'],
+  ['photo-1500534314209-a25ddb2bd429','Video','Jelajah tempat baru'],
   ['photo-1483985988355-763728e1935b','Foto','Gaya personal'],
-  ['photo-1511988617509-a57c8a288659','Foto','Momen komunitas'],
-  ['photo-1492684223066-81342ee5ff30','Foto','Acara dan hiburan'],
+  ['photo-1511988617509-a57c8a288659','Reel','Momen komunitas'],
+  ['photo-1492684223066-81342ee5ff30','Video','Acara dan hiburan'],
   ['photo-1500534314209-a25ddb2bd429','Foto','Sudut menarik'],
   ['photo-1517841905240-472988babdf9','Foto','Potret dan cerita'],
-  ['photo-1470252649378-9c29740c9fa8','Foto','Cahaya pagi'],
-  ['photo-1517248135467-4c7edcad34c4','Foto','Ruang dan suasana'],
+  ['photo-1470252649378-9c29740c9fa8','Reel','Cahaya pagi'],
+  ['photo-1517248135467-4c7edcad34c4','Video','Ruang dan suasana'],
   ['photo-1519608487953-e999c86e7455','Foto','Perjalanan berikutnya'],
-  ['photo-1518548419970-58e3b4079ab2','Foto','Alam Indonesia'],
+  ['photo-1518548419970-58e3b4079ab2','Reel','Alam Indonesia'],
   ['photo-1498834925009-e23b4c8f9d9a','Foto','Hidangan pilihan'],
-  ['photo-1529156069898-49953e39b3ac','Foto','Cerita pertemanan'],
+  ['photo-1529156069898-49953e39b3ac','Video','Cerita pertemanan'],
   ['photo-1472851294608-062f824d29cc','Foto','Inspirasi gaya'],
-  ['photo-1549317661-bd32c8ce0db2','Foto','Jalan-jalan kota'],
+  ['photo-1549317661-bd32c8ce0db2','Reel','Jalan-jalan kota'],
   ['photo-1500648767791-00dcc994a43e','Foto','Wajah dan kisah baru'],
-  ['photo-1511497584788-876760111969','Foto','Hutan dan alam'],
-  ['photo-1501785888041-af3ef285b470','Foto','Pemandangan perjalanan'],
+  ['photo-1511497584788-876760111969','Video','Hutan dan alam'],
+  ['photo-1501785888041-af3ef285b470','Reel','Pemandangan perjalanan'],
   ['photo-1493246507139-91e8fad9978e','Foto','Pegunungan dan alam'],
   ['photo-1524504388940-b1c1722653e1','Foto','Potret komunitas'],
-  ['photo-1500534623283-312aade485b7','Foto','Ruang terbuka'] 
+  ['photo-1500534623283-312aade485b7','Video','Ruang terbuka'] 
  ];
  // Keep the discovery set at 60 entries: ten ranked feature cards plus fifty compact cards.
  const exploreSourceItems=exploreItems.slice();
@@ -76,8 +76,9 @@ export function mountDiscoverPage({root}={}) {
  }
  const exploreMedia=(item,index,context='grid')=>{
   const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?560:960)+'&q='+(context==='grid'?76:82);
-  const videoUrl=typeof item[3]==='string'&&(item[3].startsWith('https://')||item[3].startsWith('http://'))?item[3]:'';
-  if(item[1]==='Foto'||!videoUrl)return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
+  const videoUrl=typeof item[3]==='string'&&/^https?:\\/\\//i.test(item[3])?item[3]:'';
+  if(item[1]==='Foto')return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
+  if(!videoUrl)return '<img class="social-explore-video-poster" src="'+poster+'" alt="Pratinjau '+item[1]+': '+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
   return '<video class="social-explore-autoplay-video" autoplay loop muted playsinline webkit-playsinline preload="none" data-video-src="'+videoUrl+'" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"></video>';
  };
  const exploreCard=(item,index,rank=null)=>{
@@ -86,9 +87,9 @@ export function mountDiscoverPage({root}={}) {
   const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
   const rankAttribute=rank?' data-top-ten-rank="'+rank+'"':'';
   const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';
-  const hasVideo=typeof item[3]==='string'&&(item[3].startsWith('https://')||item[3].startsWith('http://'));
-  const mediaType=hasVideo?item[1]:'Foto';
-  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+mediaType+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+mediaType+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(hasVideo?'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>':'')+'</button>';
+  const isVideo=item[1]!=='Foto';
+  const mediaType=item[1];
+  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+mediaType+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+mediaType+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(isVideo?'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>':'')+'</button>';
  };
  const popularityScore=(item)=>Number(item.views||item.videoViews||0)+Number(item.likes||0)*10+Number(item.comments||0)*15;
  const rankedCandidates=exploreItems.map((item,index)=>({item,index,score:popularityScore(item)}));
@@ -218,7 +219,7 @@ export function mountDiscoverPage({root}={}) {
    }
    const feed=viewer.querySelector('[data-explore-feed-scroll]');
    if(!feed.dataset.ready){
-    feed.innerHTML=rankedExploreItems.map(({item},index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'">'+exploreMedia(item,index,'feed')+'<div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
+    feed.innerHTML=rankedExploreItems.map(({item},index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'">'+exploreMedia(item,index,'feed')+(item[1]!=='Foto'?'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>':'')+'<div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
     feed.dataset.ready='true';
    }
    viewer.hidden=false;
