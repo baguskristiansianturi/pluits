@@ -24,23 +24,25 @@ test('Jelajah keeps one zigzag grid with ten large ranked cards and five small c
   assert.doesNotMatch(styles, /EXPLORE-GRID-FLOW-005|TOP-TEN-001/);
 });
 
-test('Jelajah only mounts real video sources and plays one visible video at a time', async () => {
+test('Jelajah static discovery cards do not trigger browser video or mobile-data playback prompts', async () => {
   const page = await read('../../src/features/social/social-pages.js');
   assert.match(page, /const videoUrl=typeof item\[3\]==='string'/);
   assert.match(page, /if\(item\[1\]==='Foto'\|\|!videoUrl\)return '<img/);
   assert.match(page, /data-video-src=/);
   assert.doesNotMatch(page, /interactive-examples\.mdn\.mozilla\.net\/media\/cc0-videos/);
+  assert.doesNotMatch(page.slice(page.indexOf(' const exploreItems=['),page.indexOf(' // Keep the discovery set')), /,'(?:Reel|Video)',/);
   assert.match(page, /new IntersectionObserver/);
-  assert.match(page, /else\{videos\.forEach\(video=>visible\.set\(video,1\)\);sync\(\);\}/);
-  assert.match(page, /entry\.intersectionRatio>=0\.5/);
-  assert.match(page, /const next=\[\.\.\.visible\.entries\(\)\]\.sort/);
-  assert.match(page, /next\.src=next\.dataset\.videoSrc/);
-  assert.match(page, /next\.play\(\)\.then/);
-  assert.match(page, /video\.removeAttribute\('src'\)/);
-  assert.match(page, /document\.addEventListener\('visibilitychange'/);
-  assert.match(page, /suspend\(\)\{suspended=true;playToken\+\+;stop\(activeVideo\);\}/);
-  assert.match(page, /observer\?\.disconnect\(\)/);
-  assert.match(page, /gridVideoManager\?\.destroy\(\)/);
-  assert.match(page, /feedVideoManager\?\.destroy\(\)/);
-  assert.match(page, /galleryVideoManager\?\.destroy\(\)/);
+  assert.match(page, /entry\\.intersectionRatio>=0\\.35/);
+  assert.match(page, /const next=\\[\\.\\.\\.visible\\.entries\\(\\)\\]\\.sort/);
+  assert.match(page, /next\\.src=next\\.dataset\\.videoSrc/);
+  assert.match(page, /const playback=next\\.play\\(\\)/);
+  assert.match(page, /const stopAll=\\(\\)=>videos\\.forEach\\(stop\\)/);
+  assert.match(page, /video\\.removeAttribute\\('src'\\)/);
+  assert.match(page, /document\\.addEventListener\\('visibilitychange'/);
+  assert.match(page, /window\\.addEventListener\\('pagehide'/);
+  assert.match(page, /suspend\\(\\)\\{suspended=true;playToken\\+\\+;stopAll\\(\\);\\}/);
+  assert.match(page, /observer\\?\\.disconnect\\(\\)/);
+  assert.match(page, /gridVideoManager\\?\\.destroy\\(\\)/);
+  assert.match(page, /feedVideoManager\\?\\.destroy\\(\\)/);
+  assert.match(page, /galleryVideoManager\\?\\.destroy\\(\\)/);
 });
