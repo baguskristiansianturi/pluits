@@ -2,6 +2,7 @@
 
 | Tanggal | Sesi | Topik | Status | Hasil sortir |
 |---|---|---|---|---|
+| 2026-12-07 | PLUITS Social — Top 10 Popularity and Fair Ranking Algorithm | Indikator viewer/like/komentar/bagikan, keadilan jangkauan, periode penilaian, anti-manipulasi, dan peringkat Top 10 | RAW | PLUITS-SHARING-INBOX/SESSIONS/2026-12-07-social-top-10-popularity-and-fair-ranking-algorithm.md; bobot, periode, agregasi konten, dan aturan final masih perlu dibahas |
 | 2026-11-29 | PLUITS Profile — Gift & Credit Top-up Preview | Saldo Gift/Kredit di profil, alur top-up simulasi, dan kebutuhan backend | UNDER-REVIEW | Digital Wallet Product Design: WALLET-GIFT-PROFILE-PREVIEW-001.md; Application Modularization: WALLET-GIFT-BACKEND-FOUNDATION-001.md; frontend preview pada profil Social Media |
 | 2026-11-27 | PLUITS Social — Local Radio Live Network and Interactive Broadcasts | Kemitraan radio lokal, siaran live lintas wilayah, salam/atensi pendengar, dan sesi video interaktif | UNDER-REVIEW | PLUITS-SHARING-INBOX/SESSIONS/2026-11-27-social-local-radio-live-network-and-interactive-broadcasts.md; kemitraan, hak siar, teknis streaming, moderasi, dan biaya perlu dikaji |
 | 2026-11-27 | PLUITS Social — External Streaming Partnership and Membership Entitlements | Integrasi mitra streaming, identitas PLUITS, entitlement per tier, perangkat/resolusi, dan opsi membangun layanan sendiri | UNDER-REVIEW | PLUITS-SHARING-INBOX/SESSIONS/2026-11-27-external-streaming-partnership-and-membership-entitlements.md; riset mitra, teknis, biaya, dan model komersial diperlukan |
