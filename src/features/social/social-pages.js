@@ -76,7 +76,7 @@ export function mountDiscoverPage({root}={}) {
  }
  const exploreMedia=(item,index,context='grid')=>{
   const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?560:960)+'&q='+(context==='grid'?76:82);
-  const videoUrl=typeof item[3]==='string'&&/^https?:\\/\\//i.test(item[3])?item[3]:'';
+  const videoUrl=typeof item[3]==='string'&&(item[3].startsWith('https://')||item[3].startsWith('http://'))?item[3]:'';
   if(item[1]==='Foto')return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
   if(!videoUrl)return '<img class="social-explore-video-poster" src="'+poster+'" alt="Pratinjau '+item[1]+': '+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
   return '<video class="social-explore-autoplay-video" autoplay loop muted playsinline webkit-playsinline preload="none" data-video-src="'+videoUrl+'" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"></video>';
