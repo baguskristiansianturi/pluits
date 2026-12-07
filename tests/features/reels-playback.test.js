@@ -27,7 +27,7 @@ test('Reels autoplay only after portrait metadata validation and while visible',
   assert.match(source, /video\.videoHeight > video\.videoWidth/);
 });
 
-test('short Reels loop silently while long and non-portrait videos require user playback', async () => {
+test('all feed videos autoplay silently while visible; non-portrait videos stay out of Reels', async () => {
   const source = await read('../../src/features/social/reels/reel-media.js');
   assert.match(source, /data-reel-candidate data-reel-autoplay/);
   assert.match(source, /muted autoplay loop playsinline preload="metadata"/);
