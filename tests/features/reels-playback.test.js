@@ -31,7 +31,8 @@ test('short Reels loop silently while long and non-portrait videos require user 
   const source = await read('../../src/features/social/reels/reel-media.js');
   assert.match(source, /data-reel-candidate data-reel-autoplay/);
   assert.match(source, /muted autoplay loop playsinline preload="metadata"/);
-  assert.match(source, /controls playsinline preload="none"/);
+  assert.match(source, /data-social-video data-video-autoplay/);
+  assert.match(source, /preload="metadata"/);
   assert.match(source, /video\.controls = true/);
   assert.doesNotMatch(source, /data-video-limit|data-demo-video|currentTime\s*>?=/);
 });
