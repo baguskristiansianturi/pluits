@@ -2981,15 +2981,21 @@
 @media(prefers-reduced-motion:reduce){.social-people-swipe-deck .social-people-card{transition:none}}
 
 
-/* EXPLORE-GRID-004 — one large tile with five small tiles, alternating sides. */
+/* EXPLORE-GRID-005 — deterministic six-card sequence; five small tiles follow each ranked feature. */
 .social-explore-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(104px,29vw,142px);grid-auto-flow:row;gap:3px}
-.social-explore-tile--feature{grid-column:auto;grid-row:auto}
+.social-explore-grid>.social-explore-tile{grid-row:auto}
 .social-explore-grid>.social-explore-tile:nth-child(12n + 1){grid-column:1 / span 2;grid-row:span 2}
 .social-explore-grid>.social-explore-tile:nth-child(12n + 2),
 .social-explore-grid>.social-explore-tile:nth-child(12n + 3){grid-column:3}
+.social-explore-grid>.social-explore-tile:nth-child(12n + 4){grid-column:1}
+.social-explore-grid>.social-explore-tile:nth-child(12n + 5){grid-column:2}
+.social-explore-grid>.social-explore-tile:nth-child(12n + 6){grid-column:3}
 .social-explore-grid>.social-explore-tile:nth-child(12n + 7){grid-column:2 / span 2;grid-row:span 2}
 .social-explore-grid>.social-explore-tile:nth-child(12n + 8),
 .social-explore-grid>.social-explore-tile:nth-child(12n + 9){grid-column:1}
+.social-explore-grid>.social-explore-tile:nth-child(12n + 10){grid-column:1}
+.social-explore-grid>.social-explore-tile:nth-child(12n + 11){grid-column:2}
+.social-explore-grid>.social-explore-tile:nth-child(12n + 12){grid-column:3}
 .social-explore-section{gap:0;margin-bottom:30px}
 .social-explore-grid>.social-explore-tile[data-top-ten-rank]::before{content:attr(data-top-ten-rank);position:absolute;z-index:3;top:8px;left:8px;display:grid;min-width:30px;height:34px;place-items:center;padding:0 5px;border:1px solid rgba(255,255,255,.8);border-radius:4px;background:rgba(8,17,23,.58);color:#fff;font-size:24px;font-weight:900;line-height:1;pointer-events:none}
 @media(min-width:768px){.social-explore-grid{grid-auto-rows:clamp(150px,17vw,230px);gap:7px}}
