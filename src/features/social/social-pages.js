@@ -104,7 +104,7 @@ export function mountDiscoverPage({root}={}) {
   const caption=featured?'<span class="social-explore-tile-caption">'+exploreEscape(exploreCaption(post))+'</span>':'';
   const kind=exploreKind(post),cover=exploreCover(post);
    const media=kind==='Video'||kind==='Reel'
-    ?'<video class="social-explore-tile-video" data-video-autoplay muted autoplay loop playsinline preload="metadata" src="'+exploreEscape(post.mediaUrl)+'" poster="'+exploreEscape(post.poster||cover)+'" aria-hidden="true"></video>'
+    ?'<video class="social-explore-tile-video" data-video-autoplay muted loop playsinline preload="none" src="'+exploreEscape(post.mediaUrl)+'" poster="'+exploreEscape(post.poster||cover)+'" aria-hidden="true"></video>'
     :'<img src="'+exploreEscape(cover)+'" alt="'+exploreEscape(exploreCaption(post))+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
    return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-type="'+kind+'" data-explore-caption="'+exploreEscape(exploreCaption(post))+'"'+rankAttribute+' aria-label="Buka '+kind+': '+exploreEscape(exploreCaption(post))+'">'+media+caption+(kind==='Foto'||kind==='Blog'?'':exploreMediaMark)+'</button>';
  };
