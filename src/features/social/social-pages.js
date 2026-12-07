@@ -139,6 +139,19 @@ export function mountDiscoverPage({root}={}) {
  const content=explore+'<section class="social-home-section social-people-discovery" id="people"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+peopleDeck+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
  root.innerHTML=shell('Jelajah','Temukan teman baru, cerita, tempat, komunitas, dan layanan di PLUITS.','discover',content);
  const cleanupExploreVideos=mountExploreAutoplay(root);
+ const exploreRankGrids=[...root.querySelectorAll('.social-explore-grid')];
+ let rankScrollFrame=0;
+ const updateExploreRankPosition=()=>{
+  rankScrollFrame=0;
+  const scrolled=(window.scrollY||document.documentElement.scrollTop||0)>24;
+  exploreRankGrids.forEach(grid=>grid.classList.toggle('is-scrolled',scrolled));
+ };
+ const scheduleExploreRankPosition=()=>{
+  if(rankScrollFrame)return;
+  rankScrollFrame=window.requestAnimationFrame(updateExploreRankPosition);
+ };
+ window.addEventListener('scroll',scheduleExploreRankPosition,{passive:true});
+ updateExploreRankPosition();
 const discoverController=new AbortController();
  root.querySelector('.social-intro')?.remove();
  if(peopleMode)requestAnimationFrame(()=>root.querySelector('#people')?.scrollIntoView({block:'start',behavior:'smooth'}));
@@ -198,6 +211,8 @@ const discoverController=new AbortController();
  const cleanup=()=>{
   discoverController.abort();
    cleanupExploreVideos();
+  window.removeEventListener('scroll',scheduleExploreRankPosition);
+  if(rankScrollFrame)window.cancelAnimationFrame(rankScrollFrame);
   const activeViewer=root.querySelector('[data-explore-viewer]');
   activeViewer?.__pluitsPostCleanup?.();
   activeViewer?.remove();
