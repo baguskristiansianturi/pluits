@@ -9,7 +9,8 @@ Social Media is an independently owned product domain inside PLUITS. Its pages, 
 - `stories/`: Stories rail renderer and its own stylesheet; story lifecycle remains preview-only.
 - `live/`: Live preview renderer and its own stylesheet; broadcast/session lifecycle is not active.
 - `reels/`: short-video classification and media renderer/CSS consumed by Feed; authoring/transcoding/publishing lifecycle is not active.
-- `social-pages.js` / `social-pages.css`: current Discover, Messages, Profile and Settings surfaces. Their further page-level decomposition and CSS isolation remain tracked work.
+- `discover/`: isolated Jelajah page composition with independently owned Top 10, Kenalan Baru, and category sections; each section owns its scoped CSS and lifecycle.
+- `social-pages.js` / `social-pages.css`: remaining Messages, Profile and Settings surfaces. Their further page-level decomposition and CSS isolation remain tracked work.
 
 ## Platform contracts
 Only approved shared primitives may be imported from `src/design-system/`: brand/page shell, icon registry, tokens, accessibility primitives and documented layout contracts. Do not import sibling feature CSS or private runtime modules. Keep feature selectors inside each page/module root; no sibling DOM, state, storage or lifecycle access.

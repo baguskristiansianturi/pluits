@@ -1,6 +1,6 @@
 # Aturan 17 — Peta Runtime dan Tahap Migrasi Isolasi
 
-Status: **AUDIT AWAL SELESAI — IMPLEMENTASI ISOLASI BELUM DIMULAI**.
+Status: **ISOLASI PARSIAL DIIMPLEMENTASIKAN — HALAMAN JELAJAH DAN SECTION-NYA TERPISAH; ISOLASI SOCIAL MEDIA LAINNYA BELUM SELESAI**.
 
 Dokumen ini merekam jalur efek CSS yang teridentifikasi pada repository saat audit. Peta ini adalah baseline awal, bukan jaminan bahwa tidak ada dependency lain; setiap tahap implementasi wajib mengulang pencarian dan pengujian terhadap HEAD terbaru.
 
@@ -118,3 +118,19 @@ Ada pula `../../../06-PLATFORM-UI-FOUNDATION/07-LAYOUT-PATTERNS/LAY-GLOBAL-SOCIA
 
 ## 5. Keputusan audit saat ini
 **Belum aman melakukan isolasi CSS runtime dalam satu perubahan.** Audit menemukan ketergantungan nyata pada global entrypoint, shared shell, global tokens/reset, dan mobile layout contract. Langkah aman saat ini adalah mengunci aturan dan dependency map ini, lalu menyiapkan consumer luar sebelum migrasi selector Social Media. Tidak ada CSS atau website yang diubah dalam audit ini.
+
+
+## 6. Implementasi parsial — Jelajah (7 Desember 2026)
+
+Halaman Jelajah telah dipisahkan secara bertahap tanpa mengubah shared shell atau sibling pages:
+
+- Page composition: `src/features/social/discover/discover-page.js`.
+- Top 10 grid: `src/features/social/discover/top-ten/`.
+- Kenalan Baru: `src/features/social/discover/people/`.
+- Jelajahi lainnya: `src/features/social/discover/categories/`.
+- Setiap section memiliki root CSS sendiri; selector privat tidak lagi berada di `social-pages.css`.
+- Shell, header, bottom navigation, page-shell, tokens, global reset, dan mobile layout contract tetap menjadi consumer/shared owner yang sudah ada; tidak diubah dalam isolasi ini.
+- `social-pages.js` mempertahankan adapter mount agar kontrak route `create-app.js` tidak berubah.
+- Sisa CSS dekorasi bola biliar dan import stylesheet ukurannya dihapus karena tidak lagi menjadi bagian desain yang disetujui.
+
+Batas klaim: ini hanya isolasi page/section Jelajah, bukan bukti bahwa seluruh Social Media sudah terisolasi. Hasil automated CI/build perlu diverifikasi setelah commit; browser screenshot comparison dan UAT perangkat tetap perlu dilakukan.

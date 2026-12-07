@@ -195,3 +195,12 @@ This is an implemented ownership slice, not completion of all isolation. Remaini
 
 ### Batas penutupan
 Audit kepemilikan dan isolasi CSS pada implementasi yang tersedia dapat ditutup. Ini bukan pernyataan bahwa seluruh fitur Social Media sudah siap produksi: Blog masih memakai data preview; editor/publish/persistence/detail/komentar belum aktif; Stories/Live/Reels masih preview/media presentation; Discover, Messages, Profile dan Settings masih satu file runtime Social-owned. Pekerjaan lifecycle dan backend tetap menjadi pengembangan produk berikutnya, bukan blocker untuk audit batas CSS saat ini.
+
+
+## 7. Runtime delta — Discover section isolation (7 December 2026)
+
+The current runtime now has an isolated Discover page composition and three independently owned sections: Top Ten grid, Kenalan Baru, and Jelajahi lainnya categories. Their styles are scoped beneath section-specific roots and have been removed from the combined `social-pages.css`.
+
+The existing shell/navigation renderer, platform tokens, global CSS, page-shell CSS, and shared mobile layout contract were deliberately left unchanged. The existing Feed post-card renderer remains the integration contract for opening a post from the Top Ten grid. The current preview scoring was moved without being promoted to the final popularity algorithm.
+
+This is a bounded partial migration. Messages, Profile, Settings, Social Home, and other Social Media surfaces still require their own dependency audits and staged isolation. Automated CI/build, browser visual regression, and mobile UAT must be checked independently before declaring this slice accepted.

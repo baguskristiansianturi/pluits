@@ -10,7 +10,7 @@ Blueprint teknis khusus Social Media: module boundaries, frontend routes/pages/c
 - CSS imported by JavaScript still participates in the document-wide cascade; file/folder placement is not isolation.
 - Before narrowing or moving a shared selector, trace all consumers and prepare non-Social Media consumers first.
 - The current dependency audit and staged migration requirements are recorded in [Rule 17](../../01-ECOSYSTEM-MODELS/01-SOCIAL-MEDIA/00-ATURAN-PENGALAMAN/17-PETA-RUNTIME-DAN-TAHAP-MIGRASI-ISOLASI.md) and [Rule 16](../../01-ECOSYSTEM-MODELS/01-SOCIAL-MEDIA/00-ATURAN-PENGALAMAN/16-ISOLASI-CSS-DAN-ALUR-DEPENDENSI.md).
-- Runtime isolation is not yet implemented; do not claim the current stylesheets are fully isolated.
+- Jelajah now has a page boundary and independently owned Top 10, Kenalan Baru, and category section modules with root-scoped CSS. This is a partial implementation only; the remaining Social pages and full-domain isolation are still incomplete.
 
 ## Account settings runtime contract
 
@@ -52,3 +52,14 @@ The existing first-slice text-only Feed API and its explicit out-of-scope list r
 
 ## Aturan pengalaman dan batas runtime
 Aturan lintas permukaan Social Media dirangkum pada [Aturan Pengalaman Social Media](../../01-ECOSYSTEM-MODELS/01-SOCIAL-MEDIA/00-ATURAN-PENGALAMAN/README.md). Gunakan dokumen itu bersama kontrak teknis di halaman ini. Jangan menyamakan prototype dengan backend produksi, dan jangan mengubah runtime sebagai bagian dari pembaruan dokumentasi.
+
+
+## Discover page implementation boundary
+
+- Route composition remains registered through the existing `social-pages.js` adapter and `create-app.js`; the established shell and navigation contracts are unchanged.
+- Runtime page owner: `src/features/social/discover/discover-page.js`.
+- Section owners: `top-ten/top-ten-grid.js`, `people/new-people-section.js`, and `categories/discover-categories-section.js`, each with a private stylesheet and explicit root namespace.
+- Top Ten reuses the existing Feed card renderer/interaction controller and keeps its existing prototype score/order unchanged. It does not implement the proposed final popularity algorithm.
+- The obsolete global pool-ball stylesheet and unused Discover autoplay file location were removed after checking their runtime references. The autoplay controller now belongs to the Top Ten section.
+- No shared token, page-shell, global reset, mobile layout contract, Marketplace, Venue, Auth, Dashboard, or other sibling module implementation was changed.
+- Full Social Media CSS/runtime isolation remains incomplete. Browser visual comparison and founder mobile UAT remain release gates.
