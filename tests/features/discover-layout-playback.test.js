@@ -13,7 +13,7 @@ test('Jelajah builds deterministic six-card zigzag groups', async () => {
   assert.match(page, /for\(let start=0;start<entries\.length;start\+=6\)/);
   assert.match(page, /social-explore-group--'\+side/);
   assert.match(page, /renderExploreGroups\(rankedExploreItems\)/);
-  assert.match(styles, /\.social-explore-group--left>\.social-explore-tile:nth-child\(1\)\{grid-column:1 \/ span 2;grid-row:1 \/ span 2\}/);
+  assert.match(styles, /\.social-explore-group--left>\.social-explore-tile:nth-child\(1\)\{grid-column:1 \/ span 2;grid-row:1 \/ span 2\}/);\n  assert.doesNotMatch(styles, /\.social-explore-grid>\.social-explore-tile:nth-child/);\n  assert.doesNotMatch(styles, /\.social-explore-tile::after/);\n  assert.match(styles, /social-explore-poster-fallback/);
   assert.match(styles, /\.social-explore-group--right>\.social-explore-tile:nth-child\(1\)\{grid-column:2 \/ span 2;grid-row:1 \/ span 2\}/);
   for (const n of [2,3,4,5,6]) {
     assert.match(styles, new RegExp('social-explore-group--left>\\.social-explore-tile:nth-child\\(' + n + '\\)'));
@@ -39,6 +39,6 @@ test('Jelajah preserves Foto, Video, Reel and one-at-a-time autoplay', async () 
   assert.match(page, /video\.muted=true;video\.defaultMuted=true;video\.volume=0/);
   assert.match(page, /video\.removeAttribute\('controls'\)/);
   assert.match(page, /video\.addEventListener\('canplay',onCanPlay\)/);
-  assert.match(page, /if\(activeVideo===video&&token===playToken\)video\.pause\(\)/);
+  assert.match(page, /if\(activeVideo===video&&token===playToken\)fallbackToPoster\(video\)/);\n  assert.match(page, /video\.replaceWith\(image\)/);\n  assert.match(page, /video\.addEventListener\('error',onVideoError\)/);
   assert.doesNotMatch(page, /catch\(\)=>\{if\(activeVideo===next&&token===playToken\)stop\(next\);\}/);
 });
