@@ -27,6 +27,7 @@ function shell(title,subtitle,active,content){
 function emptyPanel(title,text){return '<section class="social-empty-panel"><span>'+renderIcon('eye')+'</span><strong>'+title+'</strong><p>'+text+'</p></section>';}
 export function mountCircleHomePage({root}={}){root.innerHTML=shell('Beranda Circle','Ruang personal yang mengikuti Circle, minat, dan konteks lokasi Anda.','social','<section class="social-home-section"><div class="social-section-heading"><h2>Circle Anda</h2><a href="'+routeHref('discover')+'">Temukan akun →</a></div>'+emptyPanel('Belum ada aktivitas Circle','Postingan dan pembaruan dari akun dalam Circle Anda akan muncul di sini.')+'</section><section class="social-home-section"><div class="social-section-heading"><h2>Di sekitar Anda</h2><span>Berbasis lokasi</span></div>'+emptyPanel('Rekomendasi lokasi belum tersedia','Aktifkan izin lokasi jika ingin melihat rekomendasi yang lebih akurat. Anda tetap dapat menggunakan PLUITS tanpa memberikan izin lokasi.')+'</section>');}
 export function mountDiscoverPage({root}={}) {
+ root.__pluitsDiscoverCleanup?.();
  const peopleMode=new URLSearchParams(window.location.search).get('mode')==='people';
  const people=[["Ayu Pratiwi","Denpasar, Bali","Travel & budaya","photo-1534528741775-53994a69daeb","1,2 km"],["Raka Mahendra","Jakarta","Fotografi","photo-1500648767791-00dcc994a43e","3,5 km"],["Nadia Putri","Bandung","Kuliner & lifestyle","photo-1531123897727-8f129e1688ce","2,8 km"],["Dimas Saputra","Yogyakarta","Kreatif & desain","photo-1506794778202-cad84cf45f1d","4,1 km"],["Sinta Maharani","Surabaya","Komunitas & musik","photo-1544005313-94ddf0286df2","5,6 km"],["Kevin Wijaya","Badung, Bali","Teknologi","photo-1507003211169-0a1dd7228f2d","2,4 km"],["Maya Lestari","Gianyar, Bali","Seni & budaya","photo-1524504388940-b1c1722653e1","8,2 km"],["Arif Pratama","Denpasar, Bali","Olahraga","photo-1506794778202-cad84cf45f1d","900 m"],["Clara Anindya","Jakarta","Fashion","photo-1524250502761-1ac6f2e30d43","12 km"],["Fajar Ramadhan","Tabanan, Bali","Alam & hiking","photo-1500648767791-00dcc994a43e","18 km"],["Nina Kartika","Malang","Buku & film","photo-1534528741775-53994a69daeb","21 km"],["Bima Aditya","Semarang","Bisnis lokal","photo-1507003211169-0a1dd7228f2d","35 km"],["Laras Wulandari","Ubud, Bali","Fotografi","photo-1531123897727-8f129e1688ce","14 km"],["Rizky Ananda","Makassar","Musik","photo-1506794778202-cad84cf45f1d","42 km"],["Dewi Anggraini","Canggu, Bali","Yoga & wellness","photo-1544005313-94ddf0286df2","6,3 km"],["Andi Kurniawan","Bogor","Kuliner","photo-1500648767791-00dcc994a43e","55 km"],["Putri Amelia","Medan","Desain & kreatif","photo-1524504388940-b1c1722653e1","68 km"],["Yoga Prasetyo","Kuta, Bali","Pantai & surfing","photo-1507003211169-0a1dd7228f2d","3,1 km"],["Sarah Monica","Yogyakarta","Travel","photo-1534528741775-53994a69daeb","75 km"],["Rendi Saputro","Bekasi","Otomotif","photo-1506794778202-cad84cf45f1d","81 km"],["Vina Oktavia","Jimbaran, Bali","Kuliner & kopi","photo-1531123897727-8f129e1688ce","7,4 km"],["Gilang Permana","Solo","Komunitas","photo-1500648767791-00dcc994a43e","96 km"],["Tasya Rahma","Lombok","Seni & perjalanan","photo-1524250502761-1ac6f2e30d43","112 km"],["Rafi Hidayat","Surakarta","Teknologi","photo-1507003211169-0a1dd7228f2d","128 km"],["Citra Puspita","Nusa Penida, Bali","Alam & laut","photo-1544005313-94ddf0286df2","32 km"]];
  const profileHref=(person,username)=>routeHref('profile')+encodeURIComponent(username)+'/?name='+encodeURIComponent(person[0])+'&location='+encodeURIComponent(person[1])+'&avatar='+encodeURIComponent(person[3]);
@@ -75,28 +76,85 @@ export function mountDiscoverPage({root}={}) {
   exploreItems.push([source[0],source[1],source[2]+' · '+cycle]);
  }
  const previewVideoUrl='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
- const exploreMedia=(item,index,context='grid')=>{const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?800:1200)+'&q='+(context==='grid'?84:88);if(item[1]==='Foto')return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">';return '<video class="social-explore-autoplay-video" muted playsinline webkit-playsinline preload="metadata" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"><source src="'+previewVideoUrl+'" type="video/mp4"></video>';};
- const exploreCard=(item,index)=>{const featured=index%6===0;const side=(Math.floor(index/6)%2===0?'left':'right');const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'" aria-label="Buka '+item[1]+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';};
+ const exploreMedia=(item,index,context='grid')=>{
+  const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?800:1200)+'&q='+(context==='grid'?84:88);
+  if(item[1]==='Foto')return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<6?'eager':'lazy')+'" decoding="async">';
+  return '<video class="social-explore-autoplay-video" muted playsinline webkit-playsinline preload="none" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"><source src="'+previewVideoUrl+'" type="video/mp4"></video>';
+ };
+ const exploreCard=(item,index,rank=null)=>{
+  const featured=index%6===0;
+  const side=(Math.floor(index/6)%2===0?'left':'right');
+  const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
+  const rankAttribute=rank?' data-top-ten-rank="'+rank+'"':'';
+  const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';
+  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+item[1]+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';
+ };
  const popularityScore=(item)=>Number(item.views||item.videoViews||0)+Number(item.likes||0)*10+Number(item.comments||0)*15;
  const topTenItems=exploreItems.slice().sort((a,b)=>popularityScore(b)-popularityScore(a)).slice(0,10);
  const smallItems=exploreItems.filter(item=>!topTenItems.includes(item));
- const rankedExploreItems=[...topTenItems,...smallItems];
- const exploreCards=rankedExploreItems.map((item,index)=>{
-  const rank=index%6===0?Math.floor(index/6)+1:null;
-  const card=exploreCard(item,exploreItems.indexOf(item));
-  return rank?card.replace(' aria-label="Buka ',' data-top-ten-rank="'+rank+'" aria-label="Buka '):card;
- }).join('');
- const explore='<section class="social-explore-section" aria-label="Jelajahi konten populer"><div class="social-explore-grid social-explore-discovery-grid">'+exploreCards+'</div></section>';
- const observeExploreVideos=(scope)=>{const videos=[...(scope?.querySelectorAll('.social-explore-autoplay-video')||[])];if(!videos.length)return;let visible=[];let active=null;let cursor=-1;const playNext=()=>{if(active){active.pause();active.currentTime=0;}if(!visible.length){active=null;return;}cursor=(cursor+1)%visible.length;active=visible[cursor];active.muted=true;if(active.readyState===0)active.load();active.play().catch(()=>{active=null;});};videos.forEach(video=>{video.muted=true;video.addEventListener('ended',()=>{if(video===active)playNext();});});if(!('IntersectionObserver' in window)){visible=videos;playNext();return null;}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{const video=entry.target;const index=visible.indexOf(video);if(entry.isIntersecting&&entry.intersectionRatio>=0.35){if(index<0)visible.push(video);}else{if(index>=0)visible.splice(index,1);if(active===video){active=null;playNext();}}});if(!active&&visible.length)playNext();},{threshold:[0,0.35,0.6]});videos.forEach(video=>observer.observe(video));return observer;};
+ const rankedExploreItems=[];
+ topTenItems.forEach((item,rankIndex)=>{
+  rankedExploreItems.push({item,rank:rankIndex+1});
+  smallItems.slice(rankIndex*5,(rankIndex+1)*5).forEach(small=>rankedExploreItems.push({item:small,rank:null}));
+ });
+ const exploreCards=rankedExploreItems.map(({item,rank},index)=>exploreCard(item,index,rank)).join('');
+ const explore='<section class="social-explore-section" aria-label="Jelajahi konten populer"><div class="social-explore-grid">'+exploreCards+'</div></section>';
+ const observeExploreVideos=(scope)=>{
+  const videos=[...(scope?.querySelectorAll('.social-explore-autoplay-video')||[])];
+  const visible=new Set();
+  let active=null,lastPlayed=null,starting=false,suspended=false,destroyed=false,observer=null;
+  const stop=video=>{if(!video)return;video.pause();try{video.currentTime=0;}catch{}};
+  const orderedVisible=()=>videos.filter(video=>visible.has(video));
+  const startNext=async()=>{
+   if(starting||active||suspended||destroyed)return;
+   const candidates=orderedVisible();
+   if(!candidates.length)return;
+   starting=true;
+   const previousIndex=candidates.indexOf(lastPlayed);
+   for(let step=1;step<=candidates.length;step++){
+    const video=candidates[(previousIndex+step+candidates.length)%candidates.length];
+    if(!visible.has(video)||suspended||destroyed)continue;
+    video.muted=true;video.playsInline=true;
+    try{
+     if(video.readyState===0)video.load();
+     await video.play();
+     if(suspended||destroyed||!visible.has(video)){stop(video);continue;}
+     active=video;lastPlayed=video;break;
+    }catch{stop(video);}
+   }
+   starting=false;
+  };
+  const onEnded=event=>{if(event.currentTarget!==active)return;active=null;void startNext();};
+  videos.forEach(video=>video.addEventListener('ended',onEnded));
+  if('IntersectionObserver' in window){
+   observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+     const video=entry.target;
+     if(entry.isIntersecting&&entry.intersectionRatio>=0.35)visible.add(video);
+     else{visible.delete(video);if(active===video){stop(video);active=null;}}
+    });
+    if(!active)void startNext();
+   },{threshold:[0,0.35],rootMargin:'40px 0px'});
+   videos.forEach(video=>observer.observe(video));
+  }else{videos.forEach(video=>visible.add(video));void startNext();}
+  return {
+   suspend(){suspended=true;stop(active);active=null;videos.forEach(video=>video.pause());},
+   resume(){if(destroyed)return;suspended=false;void startNext();},
+   destroy(){if(destroyed)return;destroyed=true;suspended=true;observer?.disconnect();stop(active);active=null;videos.forEach(video=>{video.removeEventListener('ended',onEnded);video.pause();video.removeAttribute('src');video.querySelectorAll('source').forEach(source=>source.removeAttribute('src'));video.load();});visible.clear();}
+  };
+ };
  const content=explore+'<section class="social-home-section social-people-discovery" id="people"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+peopleDeck+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
  root.innerHTML=shell('Jelajah','Temukan teman baru, cerita, tempat, komunitas, dan layanan di PLUITS.','discover',content);
- observeExploreVideos(root);
+ let gridVideoManager=observeExploreVideos(root);
+ let feedVideoManager=null;
+ let galleryVideoManager=null;
+ const discoverController=new AbortController();
  root.querySelector('.social-intro')?.remove();
  if(peopleMode)requestAnimationFrame(()=>root.querySelector('#people')?.scrollIntoView({block:'start',behavior:'smooth'}));
  const distance=root.querySelector('[data-people-distance]');
  const note=root.querySelector('[data-distance-note]');
- distance?.addEventListener('change',()=>{const label=distance.selectedOptions[0]?.textContent||'';if(note)note.textContent='Cakupan dipilih: '+label+'. Hasil aktual akan mengikuti lokasi dan layanan rekomendasi setelah terhubung.';});
- root.addEventListener('click',event=>{
+ distance?.addEventListener('change',()=>{const label=distance.selectedOptions[0]?.textContent||'';if(note)note.textContent='Cakupan dipilih: '+label+'. Hasil aktual akan mengikuti lokasi dan layanan rekomendasi setelah terhubung.';},{signal:discoverController.signal});
+ const handleExploreClick=(event)=>{
   const more=event.target.closest('[data-explore-more]');
   if(more&&root.contains(more)){
    let gallery=root.querySelector('[data-explore-all-viewer]');
@@ -104,16 +162,21 @@ export function mountDiscoverPage({root}={}) {
     gallery=document.createElement('div');
     gallery.className='social-explore-all-viewer';
     gallery.dataset.exploreAllViewer='';
-    gallery.innerHTML='<div class="social-explore-all-backdrop" data-explore-all-close></div><section class="social-explore-all-panel" role="dialog" aria-modal="true" aria-label="Semua konten Jelajah"><header class="social-explore-all-head"><div><strong>Semua Jelajah</strong><span>'+exploreItems.length+' konten pilihan</span></div><button type="button" data-explore-all-close aria-label="Tutup">×</button></header><div class="social-explore-grid social-explore-all-grid">'+exploreItems.map(exploreCard).join('')+'</div></section>';
+    gallery.innerHTML='<div class="social-explore-all-backdrop" data-explore-all-close></div><section class="social-explore-all-panel" role="dialog" aria-modal="true" aria-label="Semua konten Jelajah"><header class="social-explore-all-head"><div><strong>Semua Jelajah</strong><span>'+exploreItems.length+' konten pilihan</span></div><button type="button" data-explore-all-close aria-label="Tutup">×</button></header><div class="social-explore-grid social-explore-all-grid">'+rankedExploreItems.map(({item},index)=>exploreCard(item,index,index%6===0?Math.floor(index/6)+1:null)).join('')+'</div></section>';
     root.append(gallery);
    }
    gallery.hidden=false;
+   gridVideoManager?.suspend();
+   galleryVideoManager?.destroy();
+   galleryVideoManager=observeExploreVideos(gallery);
    gallery.querySelector('[data-explore-all-close]:not(.social-explore-all-backdrop)')?.focus();
    return;
   }
   if(event.target.closest('[data-explore-all-close]')){
    const gallery=root.querySelector('[data-explore-all-viewer]');
-   if(gallery)gallery.hidden=true;
+   galleryVideoManager?.destroy();galleryVideoManager=null;
+   gallery?.remove();
+   gridVideoManager?.resume();
    return;
   }
   const tile=event.target.closest('[data-explore-open]');
@@ -129,12 +192,13 @@ export function mountDiscoverPage({root}={}) {
    }
    const feed=viewer.querySelector('[data-explore-feed-scroll]');
    if(!feed.dataset.ready){
-    feed.innerHTML=exploreItems.map((item,index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'">'+exploreMedia(item,index,'feed')+'<div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
+    feed.innerHTML=rankedExploreItems.map(({item},index)=>'<article class="social-explore-feed-post" data-explore-feed-item="'+index+'">'+exploreMedia(item,index,'feed')+'<div class="social-explore-feed-copy"><span>'+item[1]+'</span><strong>'+item[2]+'</strong></div></article>').join('');
     feed.dataset.ready='true';
    }
    viewer.hidden=false;
-   root.querySelectorAll('.social-explore-grid .social-explore-autoplay-video').forEach(video=>video.pause());
-   if(!feed.dataset.videoObserved){observeExploreVideos(feed);feed.dataset.videoObserved='true';}
+   gridVideoManager?.suspend();
+   feedVideoManager?.destroy();
+   feedVideoManager=observeExploreVideos(feed);
    const selected=feed.querySelector('[data-explore-feed-item="'+tile.dataset.exploreOpen+'"]');
    feed.scrollTop=selected?selected.offsetTop:0;
    viewer.querySelector('[data-explore-close]')?.focus();
@@ -142,10 +206,23 @@ export function mountDiscoverPage({root}={}) {
   }
   if(event.target.closest('[data-explore-close]')){
    const viewer=root.querySelector('[data-explore-viewer]');
-   if(viewer)viewer.hidden=true;
-   root.querySelectorAll('.social-explore-grid .social-explore-autoplay-video').forEach(video=>{const rect=video.getBoundingClientRect();if(rect.bottom>0&&rect.top<window.innerHeight)video.play().catch(()=>{});});
+   feedVideoManager?.destroy();feedVideoManager=null;
+   viewer?.remove();
+   gridVideoManager?.resume();
   }
- });
+ };
+ root.addEventListener('click',handleExploreClick,{signal:discoverController.signal});
+ const cleanup=()=>{
+  discoverController.abort();
+  gridVideoManager?.destroy();gridVideoManager=null;
+  feedVideoManager?.destroy();feedVideoManager=null;
+  galleryVideoManager?.destroy();galleryVideoManager=null;
+  root.querySelector('[data-explore-viewer]')?.remove();
+  root.querySelector('[data-explore-all-viewer]')?.remove();
+  if(root.__pluitsDiscoverCleanup===cleanup)delete root.__pluitsDiscoverCleanup;
+ };
+ root.__pluitsDiscoverCleanup=cleanup;
+ return cleanup;
 }
 
 export function mountMessagesPage({root}={}) {
