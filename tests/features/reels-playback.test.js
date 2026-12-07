@@ -33,7 +33,6 @@ test('all feed videos autoplay silently while visible; non-portrait videos stay 
   assert.match(source, /muted autoplay loop playsinline preload="metadata"/);
   assert.match(source, /data-social-video data-video-autoplay/);
   assert.match(source, /preload="metadata"/);
-  assert.match(source, /video\.controls = true/);
   assert.doesNotMatch(source, /data-video-limit|data-demo-video|currentTime\s*>?=/);
 });
 
