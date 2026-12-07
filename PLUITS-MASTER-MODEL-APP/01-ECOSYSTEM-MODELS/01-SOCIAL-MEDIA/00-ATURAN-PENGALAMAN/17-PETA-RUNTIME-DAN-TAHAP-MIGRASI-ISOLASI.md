@@ -1,6 +1,6 @@
 # Aturan 17 — Peta Runtime dan Tahap Migrasi Isolasi
 
-Status: **ISOLASI PARSIAL DIIMPLEMENTASIKAN — HALAMAN JELAJAH DAN SECTION-NYA TERPISAH; ISOLASI SOCIAL MEDIA LAINNYA BELUM SELESAI**.
+Status: **ISOLASI PARSIAL DIIMPLEMENTASIKAN — CI/BUILD/DEPLOY SUKSES — ISOLASI SOCIAL MEDIA LAINNYA BELUM SELESAI**
 
 Dokumen ini merekam jalur efek CSS yang teridentifikasi pada repository saat audit. Peta ini adalah baseline awal, bukan jaminan bahwa tidak ada dependency lain; setiap tahap implementasi wajib mengulang pencarian dan pengujian terhadap HEAD terbaru.
 
@@ -133,4 +133,4 @@ Halaman Jelajah telah dipisahkan secara bertahap tanpa mengubah shared shell ata
 - `social-pages.js` mempertahankan adapter mount agar kontrak route `create-app.js` tidak berubah.
 - Sisa CSS dekorasi bola biliar dan import stylesheet ukurannya dihapus karena tidak lagi menjadi bagian desain yang disetujui.
 
-Batas klaim: ini hanya isolasi page/section Jelajah, bukan bukti bahwa seluruh Social Media sudah terisolasi. Hasil automated CI/build perlu diverifikasi setelah commit; browser screenshot comparison dan UAT perangkat tetap perlu dilakukan.
+Batas klaim: ini hanya isolasi page/section Jelajah, bukan bukti bahwa seluruh Social Media sudah terisolasi. Automated CI lulus pada commit `b3ae5397f1ddbc4c977c755e417d96cc55306430` (129/129 tes, pemeriksaan arsitektur, pemeriksaan production surface, dan Vite build); GitHub Pages deploy juga sukses pada workflow #4815. Browser screenshot comparison dan UAT perangkat tetap perlu dilakukan.
