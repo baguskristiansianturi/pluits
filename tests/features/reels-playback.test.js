@@ -18,7 +18,7 @@ test('only explicitly vertical short videos qualify as Reels', async () => {
 
 test('Reels autoplay only after portrait metadata validation and while visible', async () => {
   const source = await read('../../src/features/social/reels/reel-media.js');
-  assert.match(source, /intersectionRatio < 0\.65/);
+  assert.match(source, /intersectionRatio < 0\.35/);
   assert.match(source, /video\.pause\(\)/);
   assert.match(source, /video\.muted = true/);
   assert.match(source, /video\.play\(\)/);
@@ -29,7 +29,8 @@ test('Reels autoplay only after portrait metadata validation and while visible',
 
 test('short Reels loop silently while long and non-portrait videos require user playback', async () => {
   const source = await read('../../src/features/social/reels/reel-media.js');
-  assert.match(source, /data-reel-candidate data-reel-autoplay muted loop playsinline preload="metadata"/);
+  assert.match(source, /data-reel-candidate data-reel-autoplay/);
+  assert.match(source, /muted autoplay loop playsinline preload="metadata"/);
   assert.match(source, /controls playsinline preload="none"/);
   assert.match(source, /video\.controls = true/);
   assert.doesNotMatch(source, /data-video-limit|data-demo-video|currentTime\s*>?=/);
