@@ -100,19 +100,12 @@ export function mountDiscoverPage({root}={}) {
   const featured=index%6===0;
   const side=(Math.floor(index/6)%2===0?'left':'right');
   const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
-  const cardRank=rank||poolBall;
-  const cardLabel=cardRank===1?'A':String(cardRank||'');
-  const cardSuits=['♥','♠','♦','♣'];
-  const cardSuit=cardSuits[(Math.max(1,cardRank)-1)%4]||'♥';
-  const cardColor=cardSuit==='♥'||cardSuit==='♦'?'red':'black';
-  const rankAttribute=cardRank?' data-card-rank="'+cardRank+'" data-card-label="'+cardLabel+'" data-card-suit="'+cardSuit+'" data-card-color="'+cardColor+'"'+(rank?' data-top-ten-rank="'+rank+'"':''):'';
-  const rankCard=cardRank?'<span class="social-explore-playing-card" aria-hidden="true"><span class="social-explore-playing-card-corner"><b>'+cardLabel+'</b><i>'+cardSuit+'</i></span><span class="social-explore-playing-card-center">'+cardSuit+'</span><span class="social-explore-playing-card-opposite"><b>'+cardLabel+'</b><i>'+cardSuit+'</i></span></span>':'';
   const caption=featured?'<span class="social-explore-tile-caption">'+exploreEscape(exploreCaption(post))+'</span>':'';
   const kind=exploreKind(post),cover=exploreCover(post);
    const media=kind==='Video'||kind==='Reel'
     ?'<video class="social-explore-tile-video" data-video-autoplay muted loop playsinline preload="none" src="'+exploreEscape(post.mediaUrl)+'" poster="'+exploreEscape(post.poster||cover)+'" aria-hidden="true"></video>'
     :'<img src="'+exploreEscape(cover)+'" alt="'+exploreEscape(exploreCaption(post))+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
-   return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-type="'+kind+'" data-explore-caption="'+exploreEscape(exploreCaption(post))+'"'+rankAttribute+' aria-label="Buka '+kind+': '+exploreEscape(exploreCaption(post))+'">'+media+rankCard+caption+(kind==='Foto'||kind==='Blog'?'':exploreMediaMark)+'</button>';
+   return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-type="'+kind+'" data-explore-caption="'+exploreEscape(exploreCaption(post))+'" aria-label="Buka '+kind+': '+exploreEscape(exploreCaption(post))+'">'+media+caption+(kind==='Foto'||kind==='Blog'?'':exploreMediaMark)+'</button>';
  };
  const popularityScore=(post)=>Number(post.views||post.videoViews||0)
   +Number(post.likes||post.likeCount||0)*10
