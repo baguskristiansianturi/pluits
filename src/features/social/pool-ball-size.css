@@ -1,0 +1,9 @@
+/* Contender balls 11–15 are half the diameter of the Top Ten balls. */
+.social-explore-grid .social-explore-group .social-explore-tile[data-pool-ball="11"]::before,
+.social-explore-grid .social-explore-group .social-explore-tile[data-pool-ball="12"]::before,
+.social-explore-grid .social-explore-group .social-explore-tile[data-pool-ball="13"]::before,
+.social-explore-grid .social-explore-group .social-explore-tile[data-pool-ball="14"]::before,
+.social-explore-grid .social-explore-group .social-explore-tile[data-pool-ball="15"]::before {
+  width: clamp(15px, 4vw, 19px);
+  font-size: clamp(6px, 1.25vw, 6.5px);
+}
