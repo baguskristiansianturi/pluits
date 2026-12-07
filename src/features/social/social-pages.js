@@ -68,7 +68,7 @@ export function mountDiscoverPage({root}={}) {
   }catch{return [];}
  };
  const userExploreItems=readExploreLocalPosts();
- const prototypeBase=demoFeedPosts.map(post=>({...post,isDemo:true,isPrototype:true}));
+ const prototypeBase=demoFeedPosts.map(post=>({...post,isDemo:true})).map(post=>({...post,isPrototype:true}));
  // Keep a complete 60-card competition on the prototype: ten large ranking slots,
  // each surrounded by five smaller contenders. Real posts replace prototypes one-for-one.
  const prototypeTarget=Math.max(0,60-userExploreItems.length);
