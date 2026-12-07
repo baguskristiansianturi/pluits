@@ -74,12 +74,11 @@ export function mountDiscoverPage({root}={}) {
   const source=exploreSourceItems[(exploreItems.length-exploreSourceItems.length)%exploreSourceItems.length];
   exploreItems.push(source);
  }
+ const previewVideoUrl='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
  const exploreMedia=(item,index,context='grid')=>{
   const poster='https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w='+(context==='grid'?560:960)+'&q='+(context==='grid'?76:82);
-  const videoUrl=typeof item[3]==='string'&&(item[3].startsWith('https://')||item[3].startsWith('http://'))?item[3]:'';
   if(item[1]==='Foto')return '<img src="'+poster+'" alt="'+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
-  if(!videoUrl)return '<img class="social-explore-video-poster" src="'+poster+'" alt="Pratinjau '+item[1]+': '+item[2]+'" loading="'+(index<3?'eager':'lazy')+'" decoding="async">';
-  return '<video class="social-explore-autoplay-video" autoplay loop muted playsinline webkit-playsinline preload="none" data-video-src="'+videoUrl+'" poster="'+poster+'" aria-label="Pratinjau video: '+item[2]+'"></video>';
+  return '<video class="social-explore-autoplay-video" autoplay loop muted playsinline webkit-playsinline preload="none" poster="'+poster+'" data-video-src="'+previewVideoUrl+'" aria-label="Pratinjau video: '+item[2]+'"></video>';
  };
  const exploreCard=(item,index,rank=null)=>{
   const featured=index%6===0;
@@ -87,9 +86,7 @@ export function mountDiscoverPage({root}={}) {
   const layout=featured?' social-explore-tile--feature social-explore-tile--feature-'+side:'';
   const rankAttribute=rank?' data-top-ten-rank="'+rank+'"':'';
   const caption=featured?'<span class="social-explore-tile-caption">'+item[2]+'</span>':'';
-  const isVideo=item[1]!=='Foto';
-  const mediaType=item[1];
-  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+mediaType+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+mediaType+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(isVideo?'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>':'')+'</button>';
+  return '<button type="button" class="social-explore-tile'+layout+'" data-explore-open="'+index+'" data-explore-image="https://images.unsplash.com/'+item[0]+'?auto=format&fit=crop&w=1400&q=88" data-explore-type="'+item[1]+'" data-explore-caption="'+item[2]+'"'+rankAttribute+' aria-label="Buka '+item[1]+': '+item[2]+'">'+exploreMedia(item,index,'grid')+caption+(item[1]==='Foto'?'':'<span class="social-explore-media-mark">'+(item[1]==='Reel'?renderIcon('film'):renderIcon('play'))+'</span>')+'</button>';
  };
  const popularityScore=(item)=>Number(item.views||item.videoViews||0)+Number(item.likes||0)*10+Number(item.comments||0)*15;
  const rankedCandidates=exploreItems.map((item,index)=>({item,index,score:popularityScore(item)}));
@@ -112,10 +109,7 @@ export function mountDiscoverPage({root}={}) {
   const stop=(video)=>{
    if(!video)return;
    video.pause();
-   if(video.hasAttribute('src')){
-    video.removeAttribute('src');
-    video.load();
-   }
+   if(video.hasAttribute('src')){video.removeAttribute('src');video.load();}
    if(activeVideo===video)activeVideo=null;
   };
   const stopAll=()=>videos.forEach(stop);
@@ -124,24 +118,13 @@ export function mountDiscoverPage({root}={}) {
    const next=[...visible.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
    if(activeVideo&&activeVideo!==next)stop(activeVideo);
    if(!next||activeVideo===next)return;
-   const token=++playToken;
-   activeVideo=next;
-   next.muted=true;
-   next.defaultMuted=true;
-   next.setAttribute('muted','');
-   next.playsInline=true;
-   next.setAttribute('playsinline','');
-   next.setAttribute('webkit-playsinline','');
-   next.loop=true;
-   next.autoplay=true;
-   next.controls=false;
-   next.preload='none';
-   next.src=next.dataset.videoSrc;
-   next.load();
-   const playback=next.play();
-   if(playback&&typeof playback.catch==='function'){
-    playback.catch(()=>{if(activeVideo===next&&token===playToken)stop(next);});
-   }
+   const token=++playToken;activeVideo=next;
+   next.muted=true;next.defaultMuted=true;next.setAttribute('muted','');
+   next.playsInline=true;next.setAttribute('playsinline','');next.setAttribute('webkit-playsinline','');
+   next.loop=true;next.autoplay=true;next.controls=false;next.preload='none';
+   next.src=next.dataset.videoSrc;next.load();
+   const result=next.play();
+   if(result&&typeof result.catch==='function')result.catch(()=>{if(activeVideo===next&&token===playToken)stop(next);});
   };
   const onVisibility=()=>{if(document.hidden)stopAll();else sync();};
   const onPageHide=()=>{suspended=true;playToken++;stopAll();};
@@ -149,25 +132,15 @@ export function mountDiscoverPage({root}={}) {
   window.addEventListener('pagehide',onPageHide);
   if('IntersectionObserver' in window){
    observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-     if(entry.isIntersecting&&entry.intersectionRatio>=0.35)visible.set(entry.target,entry.intersectionRatio);
-     else visible.delete(entry.target);
-    });
+    entries.forEach(entry=>{if(entry.isIntersecting&&entry.intersectionRatio>=0.35)visible.set(entry.target,entry.intersectionRatio);else visible.delete(entry.target);});
     sync();
-   },{threshold:[0,0.35,0.6],rootMargin:'0px 0px 80px 0px'});
+   },{threshold:[0,0.35,0.6],rootMargin:'0px'});
    videos.forEach(video=>observer.observe(video));
-  }
+  }else{videos.forEach(video=>visible.set(video,1));sync();}
   return {
    suspend(){suspended=true;playToken++;stopAll();},
    resume(){if(destroyed)return;suspended=false;sync();},
-   destroy(){
-    if(destroyed)return;
-    destroyed=true;suspended=true;playToken++;observer?.disconnect();
-    document.removeEventListener('visibilitychange',onVisibility);
-    window.removeEventListener('pagehide',onPageHide);
-    stopAll();
-    visible.clear();
-   }
+   destroy(){if(destroyed)return;destroyed=true;suspended=true;playToken++;observer?.disconnect();document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('pagehide',onPageHide);stopAll();visible.clear();}
   };
  };
  const content=explore+'<section class="social-home-section social-people-discovery" id="people"><div class="social-section-heading"><div><h2>Kenalan Baru</h2><p>Temukan orang yang mungkin cocok dengan Anda.</p></div><span>Untuk Anda</span></div><div class="social-people-featured">'+peopleDeck+'</div><div class="social-section-heading social-people-recommend-heading"><div><h2>Rekomendasi lainnya</h2><p>Atur jarak untuk menemukan orang di sekitar atau lebih jauh.</p></div></div><div class="social-people-distance"><label for="people-distance">Jarak pencarian</label><select id="people-distance" data-people-distance><option value="100m">100 meter</option><option value="500m">500 meter</option><option value="1km">1 kilometer</option><option value="5km">5 kilometer</option><option value="10km">10 kilometer</option><option value="25km">25 kilometer</option><option value="50km">50 kilometer</option><option value="100km">100 kilometer</option><option value="250km">250 kilometer</option><option value="500km">500 kilometer</option><option value="1000km">1.000 kilometer</option><option value="indonesia">Seluruh Indonesia</option><option value="global">Global</option></select></div><p class="social-people-distance-note" data-distance-note>Pratinjau pilihan jarak. Rekomendasi aktual memerlukan izin lokasi dan layanan pencarian pengguna.</p></section><section class="social-home-section"><div class="social-section-heading"><h2>Jelajahi lainnya</h2></div><div class="social-category-grid">'+['Feed & Reels','Blog','Tempat & Restoran','Produk Lokal','Transportasi & Layanan','Komunitas'].map(label=>'<article><strong>'+label+'</strong><span>Jelajahi PLUITS</span></article>').join('')+'</div></section>';
