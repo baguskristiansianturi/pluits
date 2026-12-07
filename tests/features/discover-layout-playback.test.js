@@ -24,23 +24,22 @@ test('Jelajah keeps one zigzag grid with ten large ranked cards and five small c
   assert.doesNotMatch(styles, /EXPLORE-GRID-FLOW-005|TOP-TEN-001/);
 });
 
-test('Jelajah video and Reel cards autoplay silently in a loop whenever visible', async () => {
-  const [page, app] = await Promise.all([
-    read('../../src/features/social/social-pages.js'),
-    read('../../src/app/create-app.js')
-  ]);
-  assert.match(page, /<video class="social-explore-autoplay-video" autoplay loop muted playsinline/);
-  assert.match(page, /video\.muted=true;video\.defaultMuted=true;video\.playsInline=true;video\.loop=true;video\.autoplay=true/);
+test('Jelajah only mounts real video sources and plays one visible video at a time', async () => {
+  const page = await read('../../src/features/social/social-pages.js');
+  assert.match(page, /const videoUrl=typeof item\[3\]==='string'/);
+  assert.match(page, /if\(item\[1\]==='Foto'\|\|!videoUrl\)return '<img/);
+  assert.match(page, /data-video-src="\'+videoUrl\+'"/);
+  assert.doesNotMatch(page, /interactive-examples\.mdn\.mozilla\.net\/media\/cc0-videos/);
   assert.match(page, /new IntersectionObserver/);
-  assert.match(page, /entry\.intersectionRatio>=0\.25/);
-  assert.match(page, /await video\.play\(\)/);
-  assert.match(page, /suspend\(\)\{suspended=true;videos\.forEach\(stop\);\}/);
-  assert.match(page, /resume\(\)\{if\(destroyed\)return;suspended=false;sync\(\);\}/);
+  assert.match(page, /entry\.intersectionRatio>=0\.5/);
+  assert.match(page, /const next=\[\.\.\.visible\.entries\(\)\]\.sort/);
+  assert.match(page, /next\.src=next\.dataset\.videoSrc/);
+  assert.match(page, /next\.play\(\)\.then/);
+  assert.match(page, /video\.removeAttribute\('src'\)/);
+  assert.match(page, /document\.addEventListener\('visibilitychange'/);
+  assert.match(page, /suspend\(\)\{suspended=true;playToken\+\+;stop\(activeVideo\);\}/);
   assert.match(page, /observer\?\.disconnect\(\)/);
-  assert.match(page, /removeAttribute\('src'\)/);
+  assert.match(page, /gridVideoManager\?\.destroy\(\)/);
   assert.match(page, /feedVideoManager\?\.destroy\(\)/);
   assert.match(page, /galleryVideoManager\?\.destroy\(\)/);
-  assert.match(page, /root\.querySelector\('\[data-explore-viewer\]'\)\?\.remove\(\)/);
-  assert.match(page, /root\.addEventListener\('click',handleExploreClick,\{signal:discoverController\.signal\}\)/);
-  assert.match(app, /route === 'discover'\) \{ cleanupPage = mountWithNavigation\('discover'/);
 });
