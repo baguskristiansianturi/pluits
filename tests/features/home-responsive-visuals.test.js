@@ -4,8 +4,9 @@ import { readFile } from 'node:fs/promises';
 
 const homeJs = new URL('../../src/features/social/home/home-page.js', import.meta.url);
 const homeCss = new URL('../../src/features/social/home/home-page.css', import.meta.url);
-const discoverJs = new URL('../../src/features/social/social-pages.js', import.meta.url);
-const discoverCss = new URL('../../src/features/social/social-pages.css', import.meta.url);
+const discoverJs = new URL('../../src/features/social/discover/people/new-people-section.js', import.meta.url);
+const discoverCss = new URL('../../src/features/social/discover/people/new-people-section.css', import.meta.url);
+const discoverCategoriesCss = new URL('../../src/features/social/discover/categories/discover-categories-section.css', import.meta.url);
 
 test('social home keeps feed fixtures product-ready without development labels', async () => {
   const source = await readFile(homeJs, 'utf8');
@@ -51,12 +52,13 @@ test('Social Home responsive styles and content-module styles cover their own su
 test('people discovery has responsive portrait cards and all distance scopes', async () => {
   const js = await readFile(discoverJs, 'utf8');
   const css = await readFile(discoverCss, 'utf8');
+  const categoriesCss = await readFile(discoverCategoriesCss, 'utf8');
   for (const value of ['100m','500m','1km','5km','10km','25km','50km','100km','250km','500km','1000km','indonesia','global']) {
     assert.ok(js.includes('value="' + value + '"'), 'missing distance option ' + value);
   }
-  assert.match(css, /\.social-people-card\.is-featured[\s\S]*?aspect-ratio/);
-  assert.match(css, /\.social-people-grid[\s\S]*?grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(css, /\.social-category-grid article:nth-child\(1\):before/);
+  assert.match(css, /\.social-discover-people \.social-people-card\.is-featured[\s\S]*?aspect-ratio/);
+  assert.match(css, /\.social-discover-people \.social-people-grid[\s\S]*?grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(categoriesCss, /\.social-discover-categories \.social-category-grid article:nth-child\(1\):before/);
   assert.match(css, /@media\s*\(max-width:\s*359px\)/);
 });
 
