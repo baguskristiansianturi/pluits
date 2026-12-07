@@ -3073,7 +3073,10 @@
 .social-explore-group--right>.social-explore-tile:nth-child(4){grid-column:1;grid-row:3}
 .social-explore-group--right>.social-explore-tile:nth-child(5){grid-column:2;grid-row:3}
 .social-explore-group--right>.social-explore-tile:nth-child(6){grid-column:3;grid-row:3}
-.social-explore-grid .social-explore-tile[data-top-ten-rank]::before{content:attr(data-top-ten-rank);position:absolute;z-index:3;top:8px;left:8px;display:grid;min-width:30px;height:34px;place-items:center;padding:0 5px;border:1px solid rgba(255,255,255,.8);border-radius:4px;background:rgba(8,17,23,.58);color:#fff;font-size:24px;font-weight:900;line-height:1;pointer-events:none}
+.social-explore-grid .social-explore-tile[data-top-ten-rank]::before{content:attr(data-top-ten-rank);position:absolute;z-index:3;top:9px;left:9px;display:grid;width:25px;height:25px;place-items:center;box-sizing:border-box;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(13,24,31,.68);color:#fff;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.02em;box-shadow:0 2px 7px rgba(0,0,0,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
+.social-explore-grid .social-explore-tile[data-top-ten-rank="1"]::before{border-color:rgba(255,225,145,.96);background:linear-gradient(145deg,#ffe7a2,#d9a83d);color:#38270a}
+.social-explore-grid .social-explore-tile[data-top-ten-rank="2"]::before{border-color:rgba(255,255,255,.95);background:linear-gradient(145deg,#f5f7f8,#9caab5);color:#202b34}
+.social-explore-grid .social-explore-tile[data-top-ten-rank="3"]::before{border-color:rgba(255,211,180,.96);background:linear-gradient(145deg,#f3c19b,#a96843);color:#32190e}
 @media(min-width:768px){.social-explore-group{grid-template-rows:repeat(2,clamp(150px,17vw,230px)) clamp(168px,19vw,258px);gap:7px}.social-explore-grid{gap:7px}}
 @media(max-width:767px){.social-explore-group{grid-template-rows:repeat(2,clamp(104px,29vw,142px)) clamp(116px,32vw,156px);gap:3px}.social-explore-grid{gap:3px}}
-@media(max-width:360px){.social-explore-grid .social-explore-tile[data-top-ten-rank]::before{top:6px;left:6px;min-width:28px;height:32px;font-size:22px}}
+@media(max-width:360px){.social-explore-grid .social-explore-tile[data-top-ten-rank]::before{top:7px;left:7px;width:23px;height:23px;font-size:11px}}
