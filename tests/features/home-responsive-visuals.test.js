@@ -263,7 +263,7 @@ test('social content filters use a refined icon-first tab and keep Blog inside t
   assert.match(dashboard, /id:'post', label:'Post'/);
   assert.match(home, /filter==='blog'&&kind==='blog'/);
   assert.match(styles, /\.global-content-tabs button\s*\{[^}]*display:flex/s);
-  assert.match(home, /routeHref\('blog'\)/);
+  assert.match(home, /data-search-scope="home"/);
 });
 test('Social responsive rules are owned by Social stylesheets, not the shared mobile contract',async()=>{
  const [contract,home,social]=await Promise.all([
