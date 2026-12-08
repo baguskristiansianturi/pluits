@@ -22,7 +22,7 @@ function bottomNav(active){
  + '<a href="'+routeHref('profile')+'" class="'+(active==='profile'?'is-active':'')+'">'+renderIcon('user')+'<span>Profil</span></a></nav>';
 }
 function renderSocialHeaderRight() {
- return '<form class="social-top-search" action="'+routeHref('discover')+'" method="get" role="search" aria-label="Cari di PLUITS"><input type="search" name="q" placeholder="Cari di PLUITS..." aria-label="Cari di PLUITS" autocomplete="off"><button type="submit" class="social-top-search-submit" aria-label="Cari">'+renderIcon('search')+'</button><button type="button" class="social-top-search-close" data-social-search-close aria-label="Tutup pencarian">×</button></form>'
+ return '<form class="social-top-search" action="'+routeHref('discover')+'" method="get" role="search" aria-label="Cari di PLUITS"><input type="search" name="q" placeholder="Cari orang, tempat, komunitas, layanan..." aria-label="Cari orang, tempat, komunitas, layanan" data-search-scope="discover" autocomplete="off"><button type="submit" class="social-top-search-submit" aria-label="Cari">'+renderIcon('search')+'</button><button type="button" class="social-top-search-close" data-social-search-close aria-label="Tutup pencarian">×</button></form>'
   +'<div class="social-top-actions"><button type="button" class="social-top-search-trigger" data-social-search-open aria-label="Buka pencarian" aria-expanded="false">'+renderIcon('search')+'</button><a class="social-top-action" href="'+routeHref('messages')+'" aria-label="Notifikasi dan pesan" title="Notifikasi">'+renderIcon('bell')+'</a><a class="social-top-action" href="'+routeHref('marketplace')+'" aria-label="Marketplace" title="Marketplace">'+renderIcon('shoppingBag')+'</a></div>';
 }
 function bindSocialHeaderSearch(root) {
@@ -32,7 +32,7 @@ function bindSocialHeaderSearch(root) {
  open.addEventListener('click',()=>{header.classList.add('is-search-open');open.setAttribute('aria-expanded','true');input.focus();});
  close.addEventListener('click',()=>closeSearch());
  input.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeSearch();}});
- form.addEventListener('submit',event=>{event.preventDefault();const query=input.value.trim();window.location.href=routeHref('discover')+(query?'?q='+encodeURIComponent(query):'');});
+ form.addEventListener('submit',event=>{event.preventDefault();const query=input.value.trim();window.location.href=routeHref('discover')+(query?'?scope=discover&q='+encodeURIComponent(query):'?scope=discover');});
  return ()=>header.classList.remove('is-search-open');
 }
 function shell(title,subtitle,active,content){
