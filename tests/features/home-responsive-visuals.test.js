@@ -71,17 +71,18 @@ test('Social Home mobile layout is owned by Social Home and Stories modules', as
   assert.ok(css.includes('.global-people-rail'));
   assert.ok(css.includes('.global-content-section'));
   assert.ok(css.includes('.global-post-list'));
-  assert.ok(css.includes('.global-home-search-entry'));
+  assert.ok(source.includes('data-search-scope="home"'));
+  assert.doesNotMatch(source,/global-home-search-entry|data-open-quick-search|data-quick-search-backdrop/);
   assert.ok(storiesCss.includes('.sm-stories-rail'));
   assert.ok(storiesCss.includes('.sm-story-ring'));
-  assert.ok(source.includes('data-open-quick-search'));
+  assert.ok(source.includes('placeholder="Cari orang, cerita, artikel..."'));
 });
-test('Social Home owns the header-to-content transition after its search entry', async () => {
+test('Social Home header owns the header-to-content transition without a duplicate search row', async () => {
   const shell = await readFile(new URL('../../src/design-system/page-shell.css', import.meta.url), 'utf8');
   const home = await readFile(homeCss, 'utf8');
   assert.doesNotMatch(shell, /\.pl-page-shell\.home-page/);
   assert.match(home, /\.global-home-page\s*>\s*\.global-home-main\s*\{[^}]*padding-block-start:\s*0/s);
-  assert.match(home, /\.global-home-search-entry\s*\{[^}]*min-height:\s*58px/s);
+  assert.match(home, /\.global-home-page>\.global-header:before\s*\{[^}]*border-bottom:\s*1px solid/s);
 });
 test('Social Home mobile geometry uses the platform gutter while component rails remain feature-owned', async () => {
   const css = await readFile(homeCss, 'utf8');
