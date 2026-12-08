@@ -117,13 +117,24 @@ function bindSocialHeaderSearch(root) {
  form.addEventListener('submit',event=>{event.preventDefault();const query=input.value.trim();window.location.href=routeHref('discover')+(query?'?scope=home&q='+encodeURIComponent(query):'?scope=home');});
  return ()=>header.classList.remove('is-search-open');
 }
+  const interestItems = [
+    {title:'Tempat & suasana',eyebrow:'JELAJAH TEMPAT',image:'photo-1517248135467-4c7edcad34c4',query:'tempat'},
+    {title:'Kuliner pilihan',eyebrow:'JELAJAH RASA',image:'photo-1504674900247-0877df9cc836',query:'kuliner'},
+    {title:'Seafood',eyebrow:'MINAT KULINER',image:'photo-1559737558-2f5a35f4523b',query:'seafood'},
+    {title:'Kafe & kopi',eyebrow:'TEMPAT FAVORIT',image:'photo-1445116572660-236099ec97a0',query:'kafe kopi'},
+    {title:'Pantai & alam',eyebrow:'ALAM TERBUKA',image:'photo-1507525428034-b723cf961d3e',query:'pantai alam'},
+    {title:'Aktivitas',eyebrow:'COBA SESUATU',image:'photo-1533174072545-7a4b6ad7a6c3',query:'aktivitas'},
+    {title:'Wellness',eyebrow:'WAKTU UNTUK DIRI',image:'photo-1540555700478-4be289fbeafa',query:'wellness'},
+    {title:'Budaya & seni',eyebrow:'CERITA LOKAL',image:'photo-1518998053901-5348d3961a04',query:'budaya seni'}
+  ];
+  const interestCarousel = '<section class="global-section global-interest-section" id="interest-discovery"><div class="global-section-heading"><div><h2>Jelajahi minat Anda</h2><p>Temukan tempat, rasa, dan aktivitas yang sesuai dengan hal yang Anda sukai.</p></div><a href="' + routeHref('discover') + '">Jelajahi ' + renderIcon('eye') + '</a></div><div class="global-bleed-wrap"><div class="global-interest-rail" aria-label="Rekomendasi minat">' + interestItems.map(item=>'<a class="global-interest-card" href="' + routeHref('discover') + '?interest=' + encodeURIComponent(item.query) + '"><img src="https://images.unsplash.com/' + item.image + '?auto=format&fit=crop&w=720&q=80" alt="" loading="lazy"><span class="global-interest-card-shade"></span><span class="global-interest-card-copy"><small>' + item.eyebrow + '</small><strong>' + item.title + '</strong></span></a>').join('') + '</div></div></section>';
   const discovery = '<section class="global-section global-people-section" id="people"><div class="global-section-heading"><div><h2>Orang yang mungkin Anda kenal</h2><p>Temukan kenalan baru dari sekitar Anda.</p></div><a href="' + routeHref('discover') + '?mode=people">Jelajahi ' + renderIcon('eye') + '</a></div><div class="global-bleed-wrap"><div class="global-people-rail" aria-label="Rekomendasi orang">' + [['Ayu Pratiwi','Bali','photo-1534528741775-53994a69daeb'],['Raka Mahendra','Jakarta','photo-1500648767791-00dcc994a43e'],['Nadia Putri','Bandung','photo-1531123897727-8f129e1688ce'],['Dimas Saputra','Yogyakarta','photo-1506794778202-cad84cf45f1d'],['Sinta Maharani','Surabaya','photo-1544005313-94ddf0286df2']].map((person,i)=>'<a class="global-person-card" href="' + routeHref('discover') + '?mode=people"><img src="https://images.unsplash.com/' + person[2] + '?auto=format&fit=crop&w=480&q=80" alt="Foto profil ' + person[0] + '" loading="lazy"><span class="global-person-overlay"><strong>' + person[0] + '</strong><small>' + person[1] + '</small></span><span class="global-person-add" aria-hidden="true">+</span></a>').join('') + '</div></div></section>';
   const streams = '<section class="global-content-section" id="content-all" data-content-stream><div class="global-post-list" data-live-feed>' + renderDemoFeed('feed') + '</div>' + renderLivePreview() + '</section>';
   const pageHeaderMarkup=renderPageHeader({brandHref:routeHref('home'),rightContent:renderSocialHeaderRight(),className:'global-header social-top-header',dataGlobalHeader:true});
   root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content home-page global-home-page">' +
     pageHeaderMarkup +
     '<main class="pl-page-main home-main global-home-main">' +
-        '<div class="global-social-area">' + discovery +
+        '<div class="global-social-area">' + interestCarousel + discovery +
     '<section class="global-section global-stories" id="stories">' + heading('Cerita dari circle Anda','Momen terbaru dari orang-orang di circle Anda.') + renderStoriesRail() + '</section>' +
     '<nav class="global-content-tabs" data-content-tabs aria-label="Filter konten">' + contentTabs.map((tab,i)=>'<button type="button" data-content-tab="' + tab.id + '" class="' + (i===0?'is-active':'') + '" aria-label="' + tab.label + '" aria-pressed="' + (i===0?'true':'false') + '" title="' + tab.label + '">' + renderIcon(tab.id==='all'?'sparkles':tab.id==='reels'?'play':tab.id==='blog'?'book':'radio') + (tab.id==='all'?'':'<span>' + tab.label + '</span>') + '</button>').join('') + '<button type="button" class="global-content-refresh" data-feed-refresh aria-label="Perbarui feed" title="Perbarui feed">' + renderIcon('refresh') + '<span>Perbarui</span></button></nav>' +
     streams + '</div>' +
