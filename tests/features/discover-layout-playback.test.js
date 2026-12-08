@@ -37,11 +37,14 @@ test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its r
   assert.match(playback,/video\.muted = true/);
   assert.match(playback,/video\.playsInline = true/);
   assert.match(playback,/video\.setAttribute\('autoplay'/);
+  assert.match(playback,/connection\?\.saveData === true/);
+  assert.match(playback,/const MAX_ACTIVE_VIDEOS = 1/);
   assert.match(playback,/video\.removeAttribute\('autoplay'/);
   assert.match(playback,/root\.contains\(video\)/);
   assert.match(playback,/videos\.forEach\(stop\)/);
   assert.match(playback,/mutations\?\.disconnect\(\)/);
   assert.match(playback,/const attempt = video\.play\(\)/);
+  assert.match(playback,/if \(saveData\) \{ stop\(video\); return; \}/);
   assert.doesNotMatch(playback,/createElement\(['"]button['"]\)|Lanjutkan untuk pemutaran/i);
   assert.match(page,/cleanupTopTen\(\)/);
   assert.ok(app.includes("if (route === 'home') { cleanupPage = mountWithNavigation"));
@@ -49,6 +52,10 @@ test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its r
   assert.ok(app.includes("if (route === 'settings') { cleanupPage = mountWithNavigation"));
   assert.ok(app.includes("if (route === 'dashboard') { cleanupPage = mountWithNavigation"));
   assert.match(app,/cleanupPage\?\.\(\)/);
+  const reelMedia = await read('../../src/features/social/reels/reel-media.js');
+  assert.doesNotMatch(reelMedia,/muted autoplay loop playsinline/);
+  assert.match(reelMedia,/connection\?\.saveData === true/);
+  assert.match(reelMedia,/Do not retry rejected autoplay/);
 });
 
 test('Top Ten preserves six-card zigzag composition without decorative rank badges', async () => {
