@@ -3116,3 +3116,27 @@
 .social-profile-grade--b>strong{color:#c51f35;background:#fff0f1}
 .social-profile-grade--c>strong{color:#252a31;background:#eceef0}
 @media(max-width:360px){.social-profile-achievements{padding:10px}.social-profile-grade-list{gap:5px}.social-profile-grade{padding:8px 2px}.social-profile-grade>small{font-size:7px}}
+
+/* Shared Beranda/Jelajah top navigation and marketplace-style expanding search. */
+.social-top-header .social-top-actions{display:flex;flex:0 0 auto;align-items:center;gap:clamp(4px,1.2vw,12px);margin-left:auto}
+.social-top-header .social-top-action,.social-top-header .social-top-search-trigger{display:grid;width:38px;height:38px;flex:0 0 38px;place-items:center;padding:0;border:0;background:transparent;color:var(--pl-color-ink);text-decoration:none;cursor:pointer}
+.social-top-header .social-top-action .ui-icon,.social-top-header .social-top-search-trigger .ui-icon{width:20px;height:20px}
+.social-top-header .social-top-search{display:none;min-width:0;flex:1;align-items:center;gap:0;margin-left:auto;border:1px solid rgba(116,139,130,.24);background:rgba(255,255,255,.9)}
+.social-top-header .social-top-search input{width:100%;height:40px;min-width:0;padding:0 11px;border:0;outline:0;background:transparent;color:var(--pl-color-ink);font:inherit;font-size:12px}
+.social-top-header .social-top-search-submit,.social-top-header .social-top-search-close{display:grid;width:38px;height:40px;flex:0 0 38px;place-items:center;padding:0;border:0;background:transparent;color:var(--pl-color-ink);cursor:pointer}
+.social-top-header .social-top-search-submit .ui-icon{width:18px;height:18px}
+.social-top-header .social-top-search-close{display:none;font-size:23px;font-weight:350;line-height:1}
+.social-top-header.is-search-open .pluits-brand{display:none}
+.social-top-header.is-search-open .social-top-actions{display:none}
+.social-top-header.is-search-open .social-top-search{display:flex}
+.social-top-header.is-search-open .social-top-search-submit{display:none}
+.social-top-header.is-search-open .social-top-search-close{display:grid}
+.social-top-header :is(a,button):focus-visible{outline:2px solid var(--pl-color-brand);outline-offset:2px}
+@media(max-width:767px){
+ .social-top-header .social-top-actions{gap:2px}
+ .social-top-header .social-top-action,.social-top-header .social-top-search-trigger{width:36px;height:36px;flex-basis:36px}
+ .social-top-header .social-top-action .ui-icon,.social-top-header .social-top-search-trigger .ui-icon{width:19px;height:19px}
+ .social-top-header.is-search-open{gap:6px}
+ .social-top-header .social-top-search input{height:38px;padding-inline:9px;font-size:12px}
+ .social-top-header .social-top-search-submit,.social-top-header .social-top-search-close{height:38px}
+}
