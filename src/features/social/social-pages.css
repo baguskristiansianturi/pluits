@@ -3140,3 +3140,14 @@
  .social-top-header .social-top-search input{height:38px;padding-inline:9px;font-size:12px}
  .social-top-header .social-top-search-submit,.social-top-header .social-top-search-close{height:38px}
 }
+
+/* Final shared social header sizing: balanced icons and comfortable tap targets. */
+.social-top-header .social-top-actions{gap:3px}
+.social-top-header .social-top-action,.social-top-header .social-top-search-trigger{width:36px;height:40px;flex-basis:36px}
+.social-top-header .social-top-action .ui-icon,.social-top-header .social-top-search-trigger .ui-icon{width:22px;height:22px}
+.social-top-header .social-top-search{min-height:40px}
+@media(max-width:767px){
+ .social-top-header .social-top-actions{gap:3px}
+ .social-top-header .social-top-action,.social-top-header .social-top-search-trigger{width:36px;height:40px;flex-basis:36px}
+ .social-top-header .social-top-action .ui-icon,.social-top-header .social-top-search-trigger .ui-icon{width:22px;height:22px}
+}
