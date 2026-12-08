@@ -1,15 +1,22 @@
-// Jelajah-only native autoplay controller. The browser's media engine owns
-// playback; this module only enables autoplay for the most visible tiles.
-// It never creates playback prompts, controls, overlays, or global page UI.
+// Owns autoplay only for videos rendered inside the Jelajah Top Ten grid.
+// Playback is muted and initiated directly on the video element; no prompt,
+// custom play button, controls, backdrop, or document-level UI is created.
 export function mountExploreAutoplay(root) {
   if (!root || typeof window === 'undefined') return () => {};
   const videos = new Set();
+  const retryCleanup = new WeakMap();
   let frame = 0;
   let destroyed = false;
-  const MAX_ACTIVE_RATIO = 0.6;
   const MIN_VISIBLE_RATIO = 0.18;
+  const MAX_ACTIVE_VIDEOS = 2;
+
+  const clearRetry = (video) => {
+    retryCleanup.get(video)?.();
+    retryCleanup.delete(video);
+  };
 
   const stop = (video) => {
+    clearRetry(video);
     video.removeAttribute('autoplay');
     video.autoplay = false;
     if (!video.paused) video.pause();
@@ -25,10 +32,28 @@ export function mountExploreAutoplay(root) {
     video.controls = false;
     video.removeAttribute('controls');
     video.preload = 'auto';
-    // Native muted autoplay avoids a JavaScript play-prompt or click-to-play UI.
     video.autoplay = true;
     video.setAttribute('autoplay', '');
     video.dataset.explorePlaying = 'true';
+
+    if (!video.paused) return;
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === 'function') {
+      attempt.catch(() => {
+        if (destroyed || !root.contains(video) || video.dataset.exploreInView !== 'true') return;
+        clearRetry(video);
+        const retry = () => {
+          clearRetry(video);
+          if (!destroyed && root.contains(video) && video.dataset.exploreInView === 'true') start(video);
+        };
+        video.addEventListener('canplay', retry, { once: true });
+        video.addEventListener('loadeddata', retry, { once: true });
+        retryCleanup.set(video, () => {
+          video.removeEventListener('canplay', retry);
+          video.removeEventListener('loadeddata', retry);
+        });
+      });
+    }
   };
 
   const schedule = () => {
@@ -55,20 +80,16 @@ export function mountExploreAutoplay(root) {
       const rect = video.getBoundingClientRect();
       const visibleHeight = Math.max(0, Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0));
       const ratio = rect.height > 0 ? visibleHeight / rect.height : 0;
-      video.dataset.exploreInView = visibleHeight > 0 ? 'true' : 'false';
+      video.dataset.exploreInView = ratio >= MIN_VISIBLE_RATIO ? 'true' : 'false';
       if (ratio >= MIN_VISIBLE_RATIO) visible.push({ video, ratio });
       else stop(video);
     });
 
     visible.sort((a, b) => b.ratio - a.ratio);
-    const activeLimit = visible.length ? Math.max(1, Math.ceil(visible.length * MAX_ACTIVE_RATIO)) : 0;
-    const active = new Set(visible.slice(0, activeLimit).map(entry => entry.video));
+    const active = new Set(visible.slice(0, MAX_ACTIVE_VIDEOS).map(entry => entry.video));
     visible.forEach(({ video }) => {
-      if (active.has(video)) {
-        if (video.paused || video.dataset.explorePlaying !== 'true') start(video);
-      } else {
-        stop(video);
-      }
+      if (active.has(video)) start(video);
+      else stop(video);
     });
   }
 
