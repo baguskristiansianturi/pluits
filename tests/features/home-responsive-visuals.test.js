@@ -77,6 +77,20 @@ test('Social Home mobile layout is owned by Social Home and Stories modules', as
   assert.ok(storiesCss.includes('.sm-story-ring'));
   assert.ok(source.includes('placeholder="Cari orang, cerita, artikel..."'));
 });
+test('Social Home renders the interest discovery carousel before people suggestions', async () => {
+  const source = await readFile(homeJs, 'utf8');
+  const css = await readFile(homeCss, 'utf8');
+  assert.match(source, /id="interest-discovery"/);
+  assert.match(source, /class="global-interest-rail"/);
+  assert.match(source, /title:'Tempat & suasana'/);
+  assert.match(source, /title:'Kuliner pilihan'/);
+  assert.match(source, /title:'Seafood'/);
+  assert.match(source, /title:'Aktivitas'/);
+  assert.match(source, /interestCarousel \+ discovery/);
+  assert.match(css, /\.global-home-page \.global-interest-rail[^{]*\{[^}]*overflow-x:auto/s);
+  assert.match(css, /\.global-home-page \.global-interest-card[^{]*\{[^}]*scroll-snap-align:start/s);
+});
+
 test('Social Home header owns the header-to-content transition without a duplicate search row', async () => {
   const shell = await readFile(new URL('../../src/design-system/page-shell.css', import.meta.url), 'utf8');
   const home = await readFile(homeCss, 'utf8');
