@@ -8,7 +8,11 @@ export function mountExploreAutoplay(root) {
   let frame = 0;
   let destroyed = false;
   const MIN_VISIBLE_RATIO = 0.18;
-  const MAX_ACTIVE_VIDEOS = 2;
+  const MAX_ACTIVE_VIDEOS = 1;
+  // Android Chrome can display a native cellular-data playback prompt for every video.
+  // Respect the browser's explicit Data Saver preference and keep the poster visible.
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = connection?.saveData === true || ['slow-2g', '2g'].includes(connection?.effectiveType);
 
   const clearRetry = (video) => {
     retryCleanup.get(video)?.();
@@ -25,6 +29,7 @@ export function mountExploreAutoplay(root) {
   };
 
   const start = (video) => {
+    if (saveData) { stop(video); return; }
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
@@ -40,7 +45,7 @@ export function mountExploreAutoplay(root) {
     const attempt = video.play();
     if (attempt && typeof attempt.catch === 'function') {
       attempt.catch(() => {
-        if (destroyed || !root.contains(video) || video.dataset.exploreInView !== 'true') return;
+        if (destroyed || saveData || !root.contains(video) || video.dataset.exploreInView !== 'true') return;
         clearRetry(video);
         const retry = () => {
           clearRetry(video);
