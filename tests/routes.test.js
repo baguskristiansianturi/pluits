@@ -159,7 +159,7 @@ test('Social Media Blog is a standalone route with module-owned CSS and no cross
  assert.ok(!blog.includes('features/home') && !blog.includes('features/marketplace') && !blog.includes('features/venue') && !blog.includes('features/dashboard'));
  assert.ok(css.startsWith('/* Social Media Blog owns every selector'));
  assert.ok(!css.includes('body{') && !css.includes('html{') && !css.includes(':root') && !css.includes('.global-') && !css.includes('.social-'));
- assert.ok(home.includes("routeHref('blog')"));
+ assert.ok(home.includes('data-search-scope="home"'));
 });
 
 
