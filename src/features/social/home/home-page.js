@@ -105,11 +105,23 @@ function renderFeedState(message,loading=false) {
 }
 export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
   blogOwnerUser = user;
-  const account = '<a class="global-icon-button" href="' + routeHref(user?'profile':'login') + '" aria-label="' + (user?'Akun':'Masuk') + '" title="' + (user?'Akun':'Masuk') + '">' + renderIcon('user') + '</a>';
-  const actions = '<div class="global-header-actions"><a class="global-icon-button global-marketplace-entry" href="' + routeHref('marketplace') + '" aria-label="Marketplace" title="Marketplace">' + renderIcon('shoppingBag') + '</a>' + account + '<a class="global-icon-button" href="' + routeHref('discover') + '" aria-label="Cari di Social Media" title="Cari di Social Media">' + renderIcon('search') + '</a></div>';
+function renderSocialHeaderRight() {
+ return '<form class="social-top-search" action="'+routeHref('discover')+'" method="get" role="search" aria-label="Cari di PLUITS"><input type="search" name="q" placeholder="Cari di PLUITS..." aria-label="Cari di PLUITS" autocomplete="off"><button type="submit" class="social-top-search-submit" aria-label="Cari">'+renderIcon('search')+'</button><button type="button" class="social-top-search-close" data-social-search-close aria-label="Tutup pencarian">×</button></form>'
+  +'<div class="social-top-actions"><button type="button" class="social-top-search-trigger" data-social-search-open aria-label="Buka pencarian" aria-expanded="false">'+renderIcon('search')+'</button><a class="social-top-action" href="'+routeHref('messages')+'" aria-label="Notifikasi dan pesan" title="Notifikasi">'+renderIcon('bell')+'</a><a class="social-top-action" href="'+routeHref('marketplace')+'" aria-label="Marketplace" title="Marketplace">'+renderIcon('shoppingBag')+'</a></div>';
+}
+function bindSocialHeaderSearch(root) {
+ const header=root.querySelector('.social-top-header'),form=header?.querySelector('.social-top-search'),input=form?.querySelector('input'),open=header?.querySelector('[data-social-search-open]'),close=header?.querySelector('[data-social-search-close]');
+ if(!header||!form||!input||!open||!close)return ()=>{};
+ const closeSearch=({restoreFocus=true}={})=>{header.classList.remove('is-search-open');open.setAttribute('aria-expanded','false');if(restoreFocus)open.focus();};
+ open.addEventListener('click',()=>{header.classList.add('is-search-open');open.setAttribute('aria-expanded','true');input.focus();});
+ close.addEventListener('click',()=>closeSearch());
+ input.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeSearch();}});
+ form.addEventListener('submit',event=>{event.preventDefault();const query=input.value.trim();window.location.href=routeHref('discover')+(query?'?q='+encodeURIComponent(query):'');});
+ return ()=>header.classList.remove('is-search-open');
+}
   const discovery = '<section class="global-section global-people-section" id="people"><div class="global-section-heading"><div><h2>Orang yang mungkin Anda kenal</h2><p>Temukan kenalan baru dari sekitar Anda.</p></div><a href="' + routeHref('discover') + '?mode=people">Jelajahi ' + renderIcon('eye') + '</a></div><div class="global-bleed-wrap"><div class="global-people-rail" aria-label="Rekomendasi orang">' + [['Ayu Pratiwi','Bali','photo-1534528741775-53994a69daeb'],['Raka Mahendra','Jakarta','photo-1500648767791-00dcc994a43e'],['Nadia Putri','Bandung','photo-1531123897727-8f129e1688ce'],['Dimas Saputra','Yogyakarta','photo-1506794778202-cad84cf45f1d'],['Sinta Maharani','Surabaya','photo-1544005313-94ddf0286df2']].map((person,i)=>'<a class="global-person-card" href="' + routeHref('discover') + '?mode=people"><img src="https://images.unsplash.com/' + person[2] + '?auto=format&fit=crop&w=480&q=80" alt="Foto profil ' + person[0] + '" loading="lazy"><span class="global-person-overlay"><strong>' + person[0] + '</strong><small>' + person[1] + '</small></span><span class="global-person-add" aria-hidden="true">+</span></a>').join('') + '</div></div></section>';
   const streams = '<section class="global-content-section" id="content-all" data-content-stream><div class="global-post-list" data-live-feed>' + renderDemoFeed('feed') + '</div>' + renderLivePreview() + '</section>';
-  const pageHeaderMarkup=renderPageHeader({brandHref:routeHref('home'),rightContent:'<div class="global-header-tools">' + actions + '</div>',className:'global-header',dataGlobalHeader:true});
+  const pageHeaderMarkup=renderPageHeader({brandHref:routeHref('home'),rightContent:renderSocialHeaderRight(),className:'global-header social-top-header',dataGlobalHeader:true});
   root.innerHTML = '<div class="pl-page-shell pl-page-shell--surface pl-page-shell--standard-content home-page global-home-page">' +
     pageHeaderMarkup +
     '<main class="pl-page-main home-main global-home-main"><button type="button" class="global-home-search-entry" data-open-quick-search><span>' + renderIcon('search') + '</span><span><strong>Cari di Social Media</strong></span><b>' + renderIcon('arrow') + '</b></button>' +
@@ -119,6 +131,7 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
     streams + '</div>' +
     '</main>' +
     quickSearchSheet() + '</div>';
+  const unmountSocialHeaderSearch=bindSocialHeaderSearch(root);
   const unmountSocialPostInteractions=mountSocialPostInteractions(root);
   const searchBackdrop=root.querySelector('[data-quick-search-backdrop]');
   const searchInput=root.querySelector('[data-quick-search-form] input[name="q"]');
@@ -200,5 +213,5 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
   const refreshPublishedContent = event => { if (event.key === null || event.key === LOCAL_POSTS_KEY || event.key === BLOG_DRAFTS_KEY || event.key === BLOG_PROFILE_KEY) loadFeed(); };
   window.addEventListener('storage', refreshPublishedContent);
   root.querySelector('[data-feed-refresh]')?.addEventListener('click',async()=>{const refresh=root.querySelector('[data-feed-refresh]');if(refresh?.classList.contains('is-refreshing'))return;refresh?.classList.add('is-refreshing');refresh?.setAttribute('aria-busy','true');try{await loadFeed();}finally{refresh?.classList.remove('is-refreshing');refresh?.removeAttribute('aria-busy');}});
-  return ()=>{controller.abort();stickyObserver?.disconnect();window.removeEventListener('storage',refreshPublishedContent);window.removeEventListener('resize',setupStickyHandoff);stickySentinel.remove();pageShell?.classList.remove('has-content-tabs-pinned');unmountSocialPostInteractions();document.body.classList.remove('global-search-open');};
+  return ()=>{controller.abort();stickyObserver?.disconnect();window.removeEventListener('storage',refreshPublishedContent);window.removeEventListener('resize',setupStickyHandoff);stickySentinel.remove();pageShell?.classList.remove('has-content-tabs-pinned');unmountSocialPostInteractions();unmountSocialHeaderSearch();document.body.classList.remove('global-search-open');};
 }
