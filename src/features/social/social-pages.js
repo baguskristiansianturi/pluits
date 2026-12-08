@@ -42,7 +42,9 @@ function shell(title,subtitle,active,content){
 function emptyPanel(title,text){return '<section class="social-empty-panel"><span>'+renderIcon('eye')+'</span><strong>'+title+'</strong><p>'+text+'</p></section>';}
 export function mountCircleHomePage({root}={}){root.innerHTML=shell('Beranda Circle','Ruang personal yang mengikuti Circle, minat, dan konteks lokasi Anda.','social','<section class="social-home-section"><div class="social-section-heading"><h2>Circle Anda</h2><a href="'+routeHref('discover')+'">Temukan akun →</a></div>'+emptyPanel('Belum ada aktivitas Circle','Postingan dan pembaruan dari akun dalam Circle Anda akan muncul di sini.')+'</section><section class="social-home-section"><div class="social-section-heading"><h2>Di sekitar Anda</h2><span>Berbasis lokasi</span></div>'+emptyPanel('Rekomendasi lokasi belum tersedia','Aktifkan izin lokasi jika ingin melihat rekomendasi yang lebih akurat. Anda tetap dapat menggunakan PLUITS tanpa memberikan izin lokasi.')+'</section>');}
 export function mountDiscoverPage(options={}) {
- return mountDiscoverFeature({...options,renderShell:shell});
+ const cleanupDiscover=mountDiscoverFeature({...options,renderShell:shell});
+ const cleanupHeaderSearch=bindSocialHeaderSearch(options.root);
+ return ()=>{cleanupHeaderSearch();cleanupDiscover?.();};
 }
 export function mountMessagesPage({root}={}) {
  const content='<section class="social-home-section social-messages-home">'
