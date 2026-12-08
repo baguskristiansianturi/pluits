@@ -130,7 +130,7 @@ test('social post demo contains four distinct posts, sample comments/replies and
   assert.match(cardSource, /membership:'PLUITS Priority'/);
   assert.match(reelsSource, /data-reel-candidate data-reel-autoplay/);
   assert.match(reelsSource, /data-social-video data-video-autoplay/);
-  assert.match(reelsSource, /preload="metadata"/);
+  assert.match(reelsSource, /preload="none"/);
   assert.match(reelsSource, /intersectionRatio < 0\.35/);
   assert.match(reelsSource, /export function isReelPost/);
   assert.match(reelsSource, /export function renderVideoMedia/);
