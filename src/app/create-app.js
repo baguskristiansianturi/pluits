@@ -80,10 +80,10 @@ export function createApp({ root, authService }) {
       return;
     }
 
-    if (route === 'home') { mountWithNavigation('', () => mountBusinessHomePage({ root, user: session?.user || null })); return; }
+    if (route === 'home') { cleanupPage = mountWithNavigation('', () => mountBusinessHomePage({ root, user: session?.user || null })); return; }
     if (route === 'venue') { cleanupPage = mountVenueHomePage({ root, user: session?.user || null }); return; }
     if (route === 'restaurant') { cleanupPage = mountVenueProviderPage({ root, user: session?.user || null }); return; }
-    if (route === 'marketplace') { mountWithNavigation('discover', () => mountMarketplaceHomePage({ root })); return; }
+    if (route === 'marketplace') { cleanupPage = mountWithNavigation('discover', () => mountMarketplaceHomePage({ root })); return; }
     if (route === 'marketplaceCategory') { const match = window.location.pathname.match(/\/marketplace\/category\/([^/]+)\/?$/); cleanupPage = mountWithNavigation('discover', () => mountMarketplaceCategoryPage({ root, categorySlug: decodeURIComponent(match?.[1] || '') })); return; }
     if (route === 'marketplaceCart') { cleanupPage = mountMarketplaceCartPage({ root, hasSession: Boolean(session) }); return; }
     if (route === 'marketplaceStore') { const match = window.location.pathname.match(/\/marketplace\/store\/([^/]+)\/?$/); cleanupPage = mountMarketplaceStorePage({ root, storeSlug: decodeURIComponent(match?.[1] || '') }); return; }
@@ -95,10 +95,10 @@ export function createApp({ root, authService }) {
     if (route === 'reels') { cleanupPage = mountReelsPage({ root }); return; }
     if (route === 'circle') { navigate('social'); return; }
     if (route === 'messages') { cleanupPage = mountFluidsMessagingPage({ root, user: session?.user || null }); return; }
-    if (route === 'settings') { mountWithNavigation('', () => mountSettingsPage({ root, user: session?.user || null, onSignOut: () => authService.signOut() })); return; }
+    if (route === 'settings') { cleanupPage = mountWithNavigation('', () => mountSettingsPage({ root, user: session?.user || null, onSignOut: () => authService.signOut() })); return; }
     if (route === 'discover') { cleanupPage = mountWithNavigation('discover', () => mountDiscoverPage({ root, user: session?.user || null })); return; }
-    if (route === 'dashboard') { mountWithNavigation('', () => mountDashboardPage({ root, user: session?.user || null, onSignOut: () => authService.signOut() })); return; }
-    if (route === 'terms' || route === 'privacy') { mountWithNavigation('', () => mountPolicyPage({ root, type: route })); return; }
+    if (route === 'dashboard') { cleanupPage = mountWithNavigation('', () => mountDashboardPage({ root, user: session?.user || null, onSignOut: () => authService.signOut() })); return; }
+    if (route === 'terms' || route === 'privacy') { cleanupPage = mountWithNavigation('', () => mountPolicyPage({ root, type: route })); return; }
 
     if ([
       'about', 'help', 'faq', 'contact', 'guidelines', 'marketplaceInfo',
@@ -106,11 +106,11 @@ export function createApp({ root, authService }) {
       'accountDeletion', 'safety', 'cookies', 'privacyChoices', 'complaints',
       'prohibitedItems'
     ].includes(route)) {
-      mountWithNavigation('', () => mountPublicInfoPage({ root, type: route }));
+      cleanupPage = mountWithNavigation('', () => mountPublicInfoPage({ root, type: route }));
       return;
     }
 
-    mountWithNavigation('', () => mountAuthPage({
+    cleanupPage = mountWithNavigation('', () => mountAuthPage({
       root,
       mode: route,
       authService,
