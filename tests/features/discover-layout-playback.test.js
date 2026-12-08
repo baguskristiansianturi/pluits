@@ -41,10 +41,10 @@ test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its r
   assert.match(playback,/root\.contains\(video\)/);
   assert.match(playback,/videos\.forEach\(stop\)/);
   assert.match(playback,/mutations\?\.disconnect\(\)/);
-  assert.doesNotMatch(playback,/video\.play\(/);
+  assert.match(playback,/const attempt = video\.play\(\)/);
   assert.doesNotMatch(playback,/createElement\(['"]button['"]\)|Lanjutkan untuk pemutaran/i);
   assert.match(page,/cleanupTopTen\(\)/);
-  assert.match(app,/cleanupPage\?\.\(\)/);
+  assert.match(app,/if \(route === 'home'\) \{ cleanupPage = mountWithNavigation/);\n  assert.match(app,/if \(route === 'marketplace'\) \{ cleanupPage = mountWithNavigation/);\n  assert.match(app,/if \(route === 'settings'\) \{ cleanupPage = mountWithNavigation/);\n  assert.match(app,/if \(route === 'dashboard'\) \{ cleanupPage = mountWithNavigation/);\n  assert.match(app,/cleanupPage\?\.\(\)/);
 });
 
 test('Top Ten preserves six-card zigzag composition without decorative rank badges', async () => {
