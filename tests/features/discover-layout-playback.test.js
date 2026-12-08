@@ -44,10 +44,10 @@ test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its r
   assert.match(playback,/const attempt = video\.play\(\)/);
   assert.doesNotMatch(playback,/createElement\(['"]button['"]\)|Lanjutkan untuk pemutaran/i);
   assert.match(page,/cleanupTopTen\(\)/);
-  assert.match(app,/if \(route === 'home'\) \{ cleanupPage = mountWithNavigation/);
-  assert.match(app,/if (route === 'marketplace') \{ cleanupPage = mountWithNavigation/);
-  assert.match(app,/if (route === 'settings') \{ cleanupPage = mountWithNavigation/);
-  assert.match(app,/if (route === 'dashboard') \{ cleanupPage = mountWithNavigation/);
+  assert.ok(app.includes("if (route === 'home') { cleanupPage = mountWithNavigation"));
+  assert.ok(app.includes("if (route === 'marketplace') { cleanupPage = mountWithNavigation"));
+  assert.ok(app.includes("if (route === 'settings') { cleanupPage = mountWithNavigation"));
+  assert.ok(app.includes("if (route === 'dashboard') { cleanupPage = mountWithNavigation"));
   assert.match(app,/cleanupPage\?\.\(\)/);
 });
 
