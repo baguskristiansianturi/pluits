@@ -7,7 +7,7 @@ export function isReelPost(post) {
 export function getVideoContentKind(post) { return isReelPost(post) ? 'reel' : 'video'; }
 export function renderVideoMedia(post, escapeHtml) {
   const reel = isReelPost(post);
-  return '<video class="pl-post-media pl-post-video sm-reel-video' + (reel ? ' is-reel-autoplay' : ' is-long-video') + '" data-social-video data-video-autoplay' + (reel ? ' data-reel-candidate data-reel-autoplay' : '') + ' muted autoplay loop playsinline preload="metadata" aria-label="Video postingan ' + escapeHtml(post.authorName) + '" src="' + escapeHtml(post.mediaUrl) + '" poster="' + escapeHtml(post.poster || '') + '"></video>'
+  return '<video class="pl-post-media pl-post-video sm-reel-video' + (reel ? ' is-reel-autoplay' : ' is-long-video') + '" data-social-video data-video-autoplay' + (reel ? ' data-reel-candidate data-reel-autoplay' : '') + ' muted loop playsinline preload="none" aria-label="Video postingan ' + escapeHtml(post.authorName) + '" src="' + escapeHtml(post.mediaUrl) + '" poster="' + escapeHtml(post.poster || '') + '"></video>'
     + (reel ? '' : '<span class="sm-reel-video-note">Video · ' + Number(post.durationSeconds ?? post.duration_seconds ?? 0) + ' detik</span>');
 }
 function markAsNonReel(video) {
@@ -35,17 +35,22 @@ export function mountReelPlayback(root) {
   if (!root || typeof window === 'undefined') return () => {};
   const observed = new Set();
   const visible = new Set();
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = connection?.saveData === true || ['slow-2g', '2g'].includes(connection?.effectiveType);
+  let activeVideo = null;
   const startVideo = (video) => {
+    if (saveData) { video.pause(); return; }
+    if (activeVideo && activeVideo !== video) activeVideo.pause();
+    activeVideo = video;
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
     video.loop = true;
     const playback = video.play();
     if (playback && typeof playback.catch === 'function') playback.catch(() => {
-      if (visible.has(video) && !video.error) {
-        const retry = () => { if (visible.has(video)) video.play().catch(() => {}); };
-        video.addEventListener('canplay', retry, { once: true });
-      }
+      // Do not retry rejected autoplay: on Android Chrome this can repeatedly
+      // trigger its native cellular-data confirmation overlay.
+      if (activeVideo === video) activeVideo = null;
     });
   };
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
@@ -54,6 +59,7 @@ export function mountReelPlayback(root) {
       if (!entry.isIntersecting || entry.intersectionRatio < 0.35) {
         visible.delete(video);
         video.pause();
+        if (activeVideo === video) activeVideo = null;
         return;
       }
       visible.add(video);
@@ -77,5 +83,5 @@ export function mountReelPlayback(root) {
     if (node.matches?.('video[data-video-autoplay]')) observeVideos({ querySelectorAll: () => [node] }); else observeVideos(node);
   })));
   mutations?.observe(root, { childList: true, subtree: true });
-  return () => { mutations?.disconnect(); observer?.disconnect(); observed.forEach((video) => video.pause()); observed.clear(); visible.clear(); };
+  return () => { mutations?.disconnect(); observer?.disconnect(); observed.forEach((video) => video.pause()); activeVideo = null; observed.clear(); visible.clear(); };
 }
