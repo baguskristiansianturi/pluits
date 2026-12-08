@@ -25,6 +25,28 @@ test('Jelajah page and each section have independent runtime owners', async () =
   assert.match(categories,/social-discover-categories/);
 });
 
+test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its root', async () => {
+  const [playback,grid,page,app] = await Promise.all([
+    read('../../src/features/social/discover/top-ten/explore-autoplay.js'),
+    read('../../src/features/social/discover/top-ten/top-ten-grid.js'),
+    read('../../src/features/social/discover/discover-page.js'),
+    read('../../src/app/create-app.js')
+  ]);
+  assert.match(grid,/mountExploreAutoplay\(root\)/);
+  assert.match(grid,/preload="none"/);
+  assert.match(playback,/video\.muted = true/);
+  assert.match(playback,/video\.playsInline = true/);
+  assert.match(playback,/video\.setAttribute\('autoplay'/);
+  assert.match(playback,/video\.removeAttribute\('autoplay'/);
+  assert.match(playback,/root\.contains\(video\)/);
+  assert.match(playback,/videos\.forEach\(stop\)/);
+  assert.match(playback,/mutations\?\.disconnect\(\)/);
+  assert.doesNotMatch(playback,/video\.play\(/);
+  assert.doesNotMatch(playback,/createElement\(['"]button['"]\)|Lanjutkan untuk pemutaran/i);
+  assert.match(page,/cleanupTopTen\(\)/);
+  assert.match(app,/cleanupPage\?\.\(\)/);
+});
+
 test('Top Ten preserves six-card zigzag composition without decorative rank badges', async () => {
   const [page,styles] = await Promise.all([
     read('../../src/features/social/discover/top-ten/top-ten-grid.js'),
