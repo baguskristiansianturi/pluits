@@ -3,7 +3,7 @@ name: Social Media browser audit
 on:
   pull_request:
     paths:
-      - 'src/features/social/**'
+      - 'src/features/sosial-pluits/**'
       - 'src/features/home/**'
       - 'src/app/**'
       - 'src/config/paths.js'

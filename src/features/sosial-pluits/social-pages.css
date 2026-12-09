@@ -68,49 +68,30 @@
 }
 @media(max-width:360px){ .social-shell .social-profile-cover{min-height:104px} .social-shell .social-profile-avatar-wrap{margin-top:-42px;padding-left:4px} .social-shell .social-profile-avatar{width:78px;height:78px} .social-shell .social-profile-identity{padding-right:30px} .social-shell .social-profile-identity h1{font-size:17px} .social-shell .social-profile-actions{grid-template-columns:minmax(0,1fr);gap:8px}
 }/* Public profile identity details and guest actions. */ .social-shell .social-profile-bio{max-width:620px;margin:9px 0 0;color:var(--pl-color-ink);font-size:13px;line-height:1.65;overflow-wrap:anywhere} .social-shell .social-profile-location{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:var(--pl-color-muted);font-size:11px} .social-shell .social-profile-location .ui-icon{width:14px;height:14px} .social-shell .social-profile-preview-label{display:inline-flex;align-items:center;margin-top:9px;padding:5px 9px;border:1px solid var(--pl-color-border);border-radius:999px;background:var(--pl-color-canvas);color:var(--pl-color-muted);font-size:10px} .social-shell .social-profile-actions [data-profile-share]{cursor:pointer}
-@media(max-width:767px){ .social-shell .social-profile-bio{font-size:12px} .social-shell .social-profile-location{font-size:10px}}/* Profile page mobile composition: the cover is the first visible element. */ .social-shell @media (max-width: 767px){
-  .social-profile-shell > .social-header {
-    display: none;
-  }
+@media(max-width:767px){ .social-shell .social-profile-bio{font-size:12px} .social-shell .social-profile-location{font-size:10px}}
 
-  .social-profile-shell > .social-main {
+/* Profile page mobile composition: the cover is the first visible element. */
+@media (max-width: 767px) { .social-shell .social-profile-shell > .social-header{
+    display: none;
+  } .social-shell .social-profile-shell > .social-main{
     padding-block-start: 0;
   }
-}/* Mobile profile rhythm: compact identity, balanced controls and clear section spacing. */ .social-shell @media (max-width: 767px){
-  .social-profile-page { padding-top: 0; }
-  .social-profile-card {
+}
+
+/* Mobile profile rhythm: compact identity, balanced controls and clear section spacing. */
+@media (max-width: 767px) { .social-shell .social-profile-page{ padding-top: 0; } .social-shell .social-profile-card{
     grid-template-columns: 84px minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
     column-gap: 14px; row-gap: 0; padding: 0;
-  }
-  .social-profile-cover { min-height: 124px; border-radius: 16px; }
-  .social-profile-avatar-wrap {
+  } .social-shell .social-profile-cover{ min-height: 124px; border-radius: 16px; } .social-shell .social-profile-avatar-wrap{
     align-items: flex-start; gap: 0; margin-top: -40px; padding-left: 7px;
-  }
-  .social-profile-avatar { width: 82px; height: 82px; font-size: 29px; }
-  .social-profile-identity {
+  } .social-shell .social-profile-avatar{ width: 82px; height: 82px; font-size: 29px; } .social-shell .social-profile-identity{
     align-self: start; min-width: 0; min-height: 0; padding: 7px 30px 0 0;
-  }
-  .social-profile-identity h1 { margin: 0 0 3px; font-size: 19px; line-height: 1.2; }
-  .social-profile-identity > p:not(.social-profile-bio) { font-size: 12px; line-height: 1.35; }
-  .social-profile-identity .social-account-line {
+  } .social-shell .social-profile-identity h1{ margin: 0 0 3px; font-size: 19px; line-height: 1.2; } .social-shell .social-profile-identity > p:not(.social-profile-bio){ font-size: 12px; line-height: 1.35; } .social-shell .social-profile-identity .social-account-line{
     justify-content: flex-start; min-height: 18px; margin-top: 7px;
-  }
-  .social-profile-identity .social-account-badge { padding: 4px 8px; font-size: 10px; }
-  .social-profile-identity .social-account-upgrade { font-size: 10px; }
-  .social-profile-bio { margin-top: 6px; font-size: 12px; line-height: 1.45; }
-  .social-profile-preview-label { margin-top: 8px; padding: 5px 8px; font-size: 9px; }
-  .social-profile-stats { margin-top: 20px; padding: 0; gap: 8px; }
-  .social-profile-stats > div { gap: 5px; }
-  .social-profile-stats strong { font-size: 18px; }
-  .social-profile-stats span { font-size: 11px; }
-  .social-profile-actions { margin-top: 16px; gap: 10px; }
-  .social-profile-primary, .social-profile-secondary {
+  } .social-shell .social-profile-identity .social-account-badge{ padding: 4px 8px; font-size: 10px; } .social-shell .social-profile-identity .social-account-upgrade{ font-size: 10px; } .social-shell .social-profile-bio{ margin-top: 6px; font-size: 12px; line-height: 1.45; } .social-shell .social-profile-preview-label{ margin-top: 8px; padding: 5px 8px; font-size: 9px; } .social-shell .social-profile-stats{ margin-top: 20px; padding: 0; gap: 8px; } .social-shell .social-profile-stats > div{ gap: 5px; } .social-shell .social-profile-stats strong{ font-size: 18px; } .social-shell .social-profile-stats span{ font-size: 11px; } .social-shell .social-profile-actions{ margin-top: 16px; gap: 10px; } .social-shell .social-profile-primary, .social-shell .social-profile-secondary{
     min-height: 44px; padding-inline: 10px; border-radius: 11px; font-size: 12px;
-  }
-  .social-profile-page .social-profile-tabs { margin-top: 22px; margin-bottom: 14px; }
-  .social-profile-tabs button { min-height: 50px; }
-  .social-profile-tab-panel .social-empty-panel { min-height: 148px; padding: 18px; }
+  } .social-shell .social-profile-page .social-profile-tabs{ margin-top: 22px; margin-bottom: 14px; } .social-shell .social-profile-tabs button{ min-height: 50px; } .social-shell .social-profile-tab-panel .social-empty-panel{ min-height: 148px; padding: 18px; }
 }
 @media (max-width: 380px) { .social-shell .social-profile-card{ grid-template-columns: 76px minmax(0, 1fr); column-gap: 11px; } .social-shell .social-profile-avatar{ width: 74px; height: 74px; font-size: 26px; } .social-shell .social-profile-identity{ padding-right: 27px; } .social-shell .social-profile-identity h1{ font-size: 17px; } .social-shell .social-profile-actions{ gap: 8px; }
 }/* Profile cover + identity composition: avatar overlaps the cover by ~30%. */ .social-shell .social-profile-card{
@@ -251,13 +232,13 @@
   top: 10px;
   right: 10px;
   z-index: 8;
-}/* Mobile profile hero spans the full viewport edge to edge. */ .social-shell @media (max-width: 767px){
-  .social-profile-card > .social-profile-cover-region {
+}
+/* Mobile profile hero spans the full viewport edge to edge. */
+@media (max-width: 767px) { .social-shell .social-profile-card > .social-profile-cover-region{
     width: calc(100% + 2 * var(--pl-page-gutter));
     max-width: none;
     margin-inline: calc(-1 * var(--pl-page-gutter));
-  }
-  .social-profile-cover-region > .social-profile-cover {
+  } .social-shell .social-profile-cover-region > .social-profile-cover{
     border-radius: 0;
   }
 }/* Profile hero: keep the avatar overlap to roughly 40% of its diameter. */ .social-shell .social-profile-cover{ position: relative; z-index: 1; } .social-shell .social-profile-identity-row{
@@ -1048,25 +1029,23 @@
 @media (max-width: 767px) { .social-shell .social-profile-cover-dialog-panel:has(.social-profile-cover-upload.is-cropping){
     overflow-y: auto;
   }
-}/* Give the mobile cover-cropping stage more vertical room and breathing space. */ .social-shell @media (max-width: 767px){
-  .social-profile-cover-dialog-panel:has(.social-profile-cover-upload.is-cropping) {
+}
+
+/* Give the mobile cover-cropping stage more vertical room and breathing space. */
+@media (max-width: 767px) { .social-shell .social-profile-cover-dialog-panel:has(.social-profile-cover-upload.is-cropping){
     padding-top: 20px;
     padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
-  }
-  .social-profile-cover-upload.is-cropping .social-profile-cover-dialog-header {
+  } .social-shell .social-profile-cover-upload.is-cropping .social-profile-cover-dialog-header{
     margin-bottom: 26px;
-  }
-  .social-profile-cover-upload.is-cropping .social-profile-cover-crop-stage {
+  } .social-shell .social-profile-cover-upload.is-cropping .social-profile-cover-crop-stage{
     height: clamp(154px, 43vw, 184px);
     min-height: 154px;
     aspect-ratio: auto;
     margin-top: 4px;
     border-radius: 18px;
-  }
-  .social-profile-cover-upload.is-cropping .social-profile-cover-format-note {
+  } .social-shell .social-profile-cover-upload.is-cropping .social-profile-cover-format-note{
     margin-top: 58px;
-  }
-  .social-profile-cover-upload.is-cropping ~ .social-profile-cover-dialog-actions {
+  } .social-shell .social-profile-cover-upload.is-cropping ~ .social-profile-cover-dialog-actions{
     margin-top: 38px;
   }
 }
@@ -1074,12 +1053,13 @@
     height: 154px;
     min-height: 154px;
   }
-}/* Profile hero identity rhythm: add 10px breathing room below the cover edge while preserving avatar overlap. */ .social-shell @media (max-width: 767px){
-  .social-profile-page .social-profile-card .social-profile-identity-row .social-profile-identity {
+}
+
+/* Profile hero identity rhythm: add 10px breathing room below the cover edge while preserving avatar overlap. */
+@media (max-width: 767px) { .social-shell .social-profile-page .social-profile-card .social-profile-identity-row .social-profile-identity{
     margin-top: 0;
     padding-top: 59px;
-  }
-  .social-profile-page .social-profile-card .social-profile-identity h1 {
+  } .social-shell .social-profile-page .social-profile-card .social-profile-identity h1{
     margin-bottom: 5px;
   }
 }
@@ -1417,8 +1397,10 @@
     width: 86px;
     height: 86px;
   }
-}/* Profile identity alignment: move name, username, and location 5px left on mobile. */ .social-shell @media (max-width: 767px){
-  .social-profile-page .social-profile-card .social-profile-identity-row .social-profile-identity {
+}
+
+/* Profile identity alignment: move name, username, and location 5px left on mobile. */
+@media (max-width: 767px) { .social-shell .social-profile-page .social-profile-card .social-profile-identity-row .social-profile-identity{
     transform: translateX(-5px);
   }
 }/* Profile cover menu — refined, compact surface with explicit close control. */ .social-shell .social-profile-cover-menu{
@@ -1494,7 +1476,30 @@
   to { opacity: 0; transform: translateY(-3px) scale(.99); }
 }
 @media (prefers-reduced-motion: reduce) { .social-shell .social-profile-cover-menu.is-open, .social-shell .social-profile-cover-menu.is-closing{ animation: none; } .social-shell .social-profile-cover-menu button{ transition: none; }
-}/* PEOPLE-DISCOVERY-001 — portrait-first, distance-scoped discovery prototype. */ .social-shell @media(max-width:767px){
+}
+
+/* PEOPLE-DISCOVERY-001 — portrait-first, distance-scoped discovery prototype. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:767px){
  
  
  
@@ -1555,8 +1560,11 @@
 @media(hover:hover){
  
 }
-@media(prefers-reduced-motion:reduce){}/* Social Profile owns its mobile entity rail and tab-panel breakout. */ .social-shell @media (max-width: 767px){
-  .social-profile-entity-list.is-carousel {
+@media(prefers-reduced-motion:reduce){}
+
+
+/* Social Profile owns its mobile entity rail and tab-panel breakout. */
+@media (max-width: 767px) { .social-shell .social-profile-entity-list.is-carousel{
     width: calc(100% + 10px);
     max-width: none;
     box-sizing: border-box;
@@ -1568,20 +1576,13 @@
     scroll-padding-right: 10px;
     overscroll-behavior-inline: contain;
     -webkit-overflow-scrolling: touch;
-  }
-  .social-profile-entity-list.is-carousel .social-profile-business-card {
+  } .social-shell .social-profile-entity-list.is-carousel .social-profile-business-card{
     flex: 0 0 min(280px, 82vw);
-  }
-  .social-profile-page .social-profile-tab-panel[data-profile-panel="feed"],
-  .social-profile-page .social-profile-tab-panel[data-profile-panel="reels"],
-  .social-profile-page .social-profile-tab-panel[data-profile-panel="blog"] {
+  } .social-shell .social-profile-page .social-profile-tab-panel[data-profile-panel="feed"], .social-shell .social-profile-page .social-profile-tab-panel[data-profile-panel="reels"], .social-shell .social-profile-page .social-profile-tab-panel[data-profile-panel="blog"]{
     width: calc(100% + 20px);
     margin-left: -10px;
     margin-right: -10px;
-  }
-  .social-profile-page .social-profile-tab-panel[data-profile-panel="feed"] .social-empty-panel,
-  .social-profile-page .social-profile-tab-panel[data-profile-panel="reels"] .social-empty-panel,
-  .social-profile-page .social-profile-tab-panel[data-profile-panel="blog"] .social-empty-panel {
+  } .social-shell .social-profile-page .social-profile-tab-panel[data-profile-panel="feed"] .social-empty-panel, .social-shell .social-profile-page .social-profile-tab-panel[data-profile-panel="reels"] .social-empty-panel, .social-shell .social-profile-page .social-profile-tab-panel[data-profile-panel="blog"] .social-empty-panel{
     border-left: 0;
     border-right: 0;
     border-radius: 0;
@@ -1679,7 +1680,35 @@
 @media(prefers-reduced-motion:reduce){ .social-shell .social-profile-wallet *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }/* WALLET-PRO-HISTORY-001 — full-page Pro transaction history and balance coin animation. */ .social-shell .social-profile-wallet-coin-spin .ui-icon{width:27px;height:27px;animation:pluits-coin-spin 2.8s linear infinite;transform-style:preserve-3d} .social-shell .social-profile-wallet-pro-tag{margin-left:auto;padding:3px 7px;border-radius:99px;background:var(--pl-color-brand-soft);color:var(--pl-color-brand);font-size:8px;font-weight:850;letter-spacing:.08em} .social-shell .social-profile-wallet-history-page{position:fixed;z-index:1100;inset:0;display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr);gap:14px;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));background:var(--pl-color-surface);color:var(--pl-color-ink)} .social-shell .social-profile-wallet-history-page[hidden]{display:none} .social-shell .social-profile-wallet-history-page-head{display:flex;align-items:flex-start;gap:12px} .social-shell .social-profile-wallet-history-page-head>button{display:grid;width:38px;height:38px;flex:0 0 38px;place-items:center;border:1px solid var(--pl-color-border);border-radius:50%;background:var(--pl-color-canvas);color:var(--pl-color-ink)} .social-shell .social-profile-wallet-history-page-head h3{margin:3px 0;color:var(--pl-color-ink);font-size:20px} .social-shell .social-profile-wallet-history-page-head p{margin:0;color:var(--pl-color-muted);font-size:11px} .social-shell .social-profile-wallet-history-tools{display:flex;align-items:end;gap:8px;flex-wrap:wrap} .social-shell .social-profile-wallet-history-tools label{display:grid;gap:5px;flex:1;min-width:120px} .social-shell .social-profile-wallet-history-tools label span{font-size:10px;color:var(--pl-color-muted)} .social-shell .social-profile-wallet-history-tools select, .social-shell .social-profile-wallet-history-tools>button{min-height:40px;padding:8px 10px;border:1px solid var(--pl-color-border);border-radius:9px;background:var(--pl-color-canvas);color:var(--pl-color-ink);font:inherit;font-size:11px;font-weight:700} .social-shell .social-profile-wallet-history-tools>button{display:flex;align-items:center;justify-content:center;gap:6px} .social-shell .social-profile-wallet-history-tools .ui-icon{width:15px;height:15px} .social-shell .social-profile-wallet-history-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:10px;background:var(--pl-color-canvas)} .social-shell .social-profile-wallet-history-tabs button{min-height:37px;border:0;border-radius:7px;background:transparent;color:var(--pl-color-muted);font:inherit;font-size:11px;font-weight:750} .social-shell .social-profile-wallet-history-tabs button.is-active{background:var(--pl-color-surface);color:var(--pl-color-ink);box-shadow:0 1px 4px rgba(0,0,0,.08)} .social-shell .social-profile-wallet-history-page-note{margin:0;color:var(--pl-color-muted);font-size:10px} .social-shell .social-profile-wallet-history-page-list{display:grid;align-content:start;gap:0;margin:0;padding:0;list-style:none} .social-shell .social-profile-wallet-history-page-list .social-profile-wallet-history-item{padding:12px 0} .social-shell .social-profile-wallet-history-page-list .social-profile-wallet-history-copy small{font-size:10px} .social-shell .social-profile-wallet-history-page-list .social-profile-wallet-history-item>b{font-size:11px}
 @media print{ .social-shell body:has(.social-profile-wallet-history-page:not([hidden])) *{visibility:hidden!important} .social-shell .social-profile-wallet-history-page, .social-shell .social-profile-wallet-history-page *{visibility:visible!important} .social-shell .social-profile-wallet-history-page{position:absolute;inset:0;overflow:visible;padding:0;background:#fff;color:#000} .social-shell .social-profile-wallet-history-page-head>button, .social-shell .social-profile-wallet-history-tools, .social-shell .social-profile-wallet-history-tabs{display:none!important} .social-shell .social-profile-wallet-history-page-note{margin-bottom:10px}}
-@media(prefers-reduced-motion:reduce){ .social-shell .social-profile-wallet-coin-spin .ui-icon{animation:none}}/* EXPLORE-GRID-003 — photo-safe 2x2 feature tiles; all-items opens as an overlay, never a second feed below. */ .social-shell @media(min-width:768px){}
+@media(prefers-reduced-motion:reduce){ .social-shell .social-profile-wallet-coin-spin .ui-icon{animation:none}}
+
+
+/* EXPLORE-GRID-003 — photo-safe 2x2 feature tiles; all-items opens as an overlay, never a second feed below. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(min-width:768px){}
 @media(max-width:767px){
  
  
@@ -1691,15 +1720,59 @@
  
  
  
-}/* Swipe deck for Kenalan Baru */ .social-shell @media(max-width:767px){}
-@media(prefers-reduced-motion:reduce){}/* Discover swipe cards: distance and direct profile actions. */ .social-shell @media(max-width:420px){
+}
+
+/* Swipe deck for Kenalan Baru */
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:767px){}
+@media(prefers-reduced-motion:reduce){}
+
+
+
+
+
+
+
+/* Discover swipe cards: distance and direct profile actions. */
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:420px){
  
  
  
  
  
  
-}/* Badoo-inspired portrait sizing for the PLUITS people deck. */ .social-shell @media(max-width:767px){
+}
+
+
+/* Badoo-inspired portrait sizing for the PLUITS people deck. */
+
+
+
+
+
+@media(max-width:767px){
  
  
  
@@ -1707,7 +1780,41 @@
 @media(max-width:380px){
  
  
-}/* DISCOVER-DECK-REFINE-002 — lightweight floating swipe cards and clear identity/actions. */ .social-shell @media(max-width:420px){
+}
+
+
+/* DISCOVER-DECK-REFINE-002 — lightweight floating swipe cards and clear identity/actions. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:420px){
  
  
  
@@ -1721,7 +1828,28 @@
  
  
 }
-@media(prefers-reduced-motion:reduce){}/* DISCOVER-PERF-001 — keep the discovery deck light on low-memory phones. */ .social-shell @media(prefers-reduced-motion:reduce){}/* DISCOVER-TINDER-CARDS-001 — full-image profile cards. */ .social-shell @media(max-width:767px){
+@media(prefers-reduced-motion:reduce){}
+
+
+/* DISCOVER-PERF-001 — keep the discovery deck light on low-memory phones. */
+
+
+
+@media(prefers-reduced-motion:reduce){}
+/* DISCOVER-TINDER-CARDS-001 — full-image profile cards. */
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:767px){
  
  
  
@@ -1730,16 +1858,92 @@
  
  
 }
-@media(prefers-reduced-motion:reduce){} .social-shell .social-profile-shell.is-public-profile .social-header-tools>a, .social-shell .social-profile-shell.is-public-profile .social-profile-gear, .social-shell .social-profile-shell.is-public-profile .social-profile-cover-menu-trigger, .social-shell .social-profile-shell.is-public-profile .social-profile-cover-menu, .social-shell .social-profile-shell.is-public-profile .social-profile-story-plus{display:none!important} .social-shell .social-profile-shell.is-public-profile .social-profile-avatar-story-link{pointer-events:none}/* DISCOVER-TINDER-CARDS-002 — compact online label and aligned identity/distance row. */ .social-shell @media(max-width:767px){
+@media(prefers-reduced-motion:reduce){} .social-shell .social-profile-shell.is-public-profile .social-header-tools>a, .social-shell .social-profile-shell.is-public-profile .social-profile-gear, .social-shell .social-profile-shell.is-public-profile .social-profile-cover-menu-trigger, .social-shell .social-profile-shell.is-public-profile .social-profile-cover-menu, .social-shell .social-profile-shell.is-public-profile .social-profile-story-plus{display:none!important} .social-shell .social-profile-shell.is-public-profile .social-profile-avatar-story-link{pointer-events:none}
+
+/* DISCOVER-TINDER-CARDS-002 — compact online label and aligned identity/distance row. */
+
+
+
+
+
+@media(max-width:767px){
  
  
  
  
-}/* DISCOVER-PRESENCE-DOT-001 — clear, minimal online/offline status dots. */ .social-shell @media(max-width:767px){}/* DISCOVER-FEED-VIEWER-001 — open a selected grid tile in a continuous, vertically scrollable feed. */ .social-shell @media(min-width:768px){
+}
+
+/* DISCOVER-PRESENCE-DOT-001 — clear, minimal online/offline status dots. */
+
+
+
+
+@media(max-width:767px){}
+
+
+/* DISCOVER-FEED-VIEWER-001 — open a selected grid tile in a continuous, vertically scrollable feed. */
+
+
+
+
+
+
+
+
+
+
+
+
+@media(min-width:768px){
  
  
  
-}/* DISCOVER-MEDIA-POSTER-001 — media tiles remain lightweight until real content URLs exist. *//* DISCOVER-GRID-EDGE-RULE-001 — keep the full-width grid framed by the same white separators. *//* EXPLORE-GROUP-001 — restore the original six-card zigzag: one large tile with five surrounding tiles. *//* Numbered pool balls: always docked at the tile edge, with number and sphere as one element. */ .social-shell @media(max-width:360px){}
+}
+
+
+/* DISCOVER-MEDIA-POSTER-001 — media tiles remain lightweight until real content URLs exist. */
+
+
+/* DISCOVER-GRID-EDGE-RULE-001 — keep the full-width grid framed by the same white separators. */
+
+
+
+/* EXPLORE-GROUP-001 — restore the original six-card zigzag: one large tile with five surrounding tiles. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Numbered pool balls: always docked at the tile edge, with number and sphere as one element. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:360px){}
 @media(prefers-reduced-motion:reduce){}
  
 @media(min-width:768px){}

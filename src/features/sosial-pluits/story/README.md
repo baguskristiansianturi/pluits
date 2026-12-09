@@ -1,5 +1,5 @@
-# Stories
+# Story — Social PLUITS
 
-Owner: Social Media / Stories. The current runtime provides an owned Stories rail preview in `stories-rail.js` and `stories-rail.css`.
+Owner: Sosial PLUITS / Story.
 
-Current scope is presentation-only sample data. Story creation, audience rules, viewer state, ordering, expiry, media processing and persistence are not active. Feed/Social Home may consume the Stories preview, but must not own the Story lifecycle.
+Story owns its rail/viewer, authoring, audience, state, expiry, media, and lifecycle. Current runtime includes the Story rail preview only; authoring, viewer state, audience rules, expiry, media processing, and persistence are not active. Social Home may consume a public Story preview only and must not own Story lifecycle.
