@@ -3,6 +3,7 @@ export const APP_ROUTES = Object.freeze({
   restaurant: 'restaurant',
   home: '',
   marketplace: 'marketplace',
+  accommodation: 'accommodation',
   marketplaceCart: 'marketplace/cart',
   marketplaceStore: 'marketplace/store',
   marketplaceLive: 'marketplace/live',
