@@ -94,7 +94,7 @@ export function mountAccommodationPage({ root } = {}) {
     const description = isCheckout ? 'Pilih penginapan dan kamar yang tersedia sebelum melanjutkan pemesanan.' : isRooms ? 'Pilih penginapan terlebih dahulu untuk melihat pilihan kamar dan ketersediaannya.' : 'Periksa kembali tautan atau pilih penginapan dari hasil pencarian.';
     content = renderUnavailable(title, description);
   } else if (isSearch) {
-    content = '<main class="accommodation-main accommodation-main--results"><div class="accommodation-results-heading"><div><span class="accommodation-eyebrow">AKOMODASI PLUITS</span><h1>Temukan tempat menginap</h1><p>' + (values.destination ? 'Pencarian di ' + escapeHtml(values.destination) : 'Penginapan untuk perjalanan Anda') + '</p></div><button type="button" class="accommodation-filter-button" data-filter-toggle>' + renderIcon('grid') + '<span>Filter</span></button></div>'
+    content = '<main class="accommodation-main accommodation-main--results"><div class="accommodation-results-heading"><div><span class="accommodation-eyebrow">AKOMODASI PLUITS</span><h1>Temukan tempat menginap</h1><p>' + (values.destination ? 'Pencarian di ' + escapeHtml(values.destination) : 'Penginapan untuk perjalanan Anda') + '</p></div><a class="accommodation-filter-button" href="#accommodation-type-filter">' + renderIcon('grid') + '<span>Jenis</span></a></div>'
       + renderSearchForm(values, true) + renderTypeRail(values.type)
       + '<div class="accommodation-results-meta"><strong>Penginapan</strong><span>Hasil tersedia akan muncul di sini</span></div>'
       + renderEmptyState(true, values) + '</main>';
