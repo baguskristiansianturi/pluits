@@ -464,7 +464,7 @@
   border:0!important;border-radius:0!important;background:transparent!important;color:#365b56!important;
   box-shadow:none!important;filter:none!important;
 }
-.pl-discover-category-icon svg{display:block!important;width:27px!important;height:27px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;shape-rendering:geometricPrecision!important}
+.pl-discover-category-icon .ui-icon{display:grid!important;width:25px!important;height:25px!important;place-items:center!important;color:inherit!important}.pl-discover-category-icon .ui-icon svg{display:block!important;width:100%!important;height:100%!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;shape-rendering:geometricPrecision!important}.pl-discover-category-icon .ui-icon svg path,.pl-discover-category-icon .ui-icon svg circle,.pl-discover-category-icon .ui-icon svg rect{stroke-width:1.8!important}
 .pl-discover-category-label{color:#52635e!important;font-size:9px!important;font-weight:400!important;line-height:1.25!important;letter-spacing:0!important}
 .pl-discover-all-trigger .pl-discover-category-icon{background:transparent!important;color:#365b56!important}
 .pl-discover-all-trigger .pl-discover-category-label{color:#52635e!important}
