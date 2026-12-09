@@ -20,5 +20,5 @@ test('accommodation experience is isolated and uses the shared PLUITS foundation
  assert.ok(!css.includes('body{')&&!css.includes('html{')&&!css.includes(':root'));
  assert.match(header,/tone:'accommodation',href:routeHref\('accommodation'\)/);
  assert.doesNotMatch(header,/pl-discover-highlight-arrow/);
- assert.match(page,/Informasi properti dan ketersediaan kamar akan ditampilkan setelah data penginapan terhubung/);
+ assert.match(page,/Pilih penginapan terlebih dahulu untuk melihat pilihan kamar dan ketersediaannya/);
 });
