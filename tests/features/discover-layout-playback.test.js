@@ -25,31 +25,16 @@ test('Jelajah page and each section have independent runtime owners', async () =
   assert.match(categories,/social-discover-categories/);
 });
 
-test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its root', async () => {
-  const [playback,grid,page,app] = await Promise.all([
-    read('../../src/features/sosial-pluits/discover/top-ten/explore-autoplay.js'),
+test('Jelajah grid uses lightweight poster previews and never starts background playback', async () => {
+  const [grid,page,app] = await Promise.all([
     read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.js'),
     read('../../src/features/sosial-pluits/discover/discover-page.js'),
     read('../../src/app/create-app.js')
   ]);
-  assert.match(grid,/mountExploreAutoplay\(root\)/);
-  assert.match(grid,/preload="none"/);
-  assert.match(playback,/video\.muted = true/);
-  assert.match(playback,/video\.playsInline = true/);
-  assert.match(playback,/video\.setAttribute\('autoplay'/);
-  assert.match(playback,/connection\?\.saveData === true/);
-  assert.match(playback,/const MAX_ACTIVE_VIDEOS = 1/);
-  assert.match(playback,/video\.removeAttribute\('autoplay'/);
-  assert.match(playback,/root\.contains\(video\)/);
-  assert.match(playback,/videos\.forEach\(stop\)/);
-  assert.match(playback,/videos\.forEach\(release\)/);
-  assert.match(playback,/video\.removeAttribute\('src'\)/);
-  assert.match(playback,/video\.load\(\)/);
-  assert.match(playback,/mutations\?\.disconnect\(\)/);
-  assert.match(playback,/mutations\?\.disconnect\(\)/);
-  assert.match(playback,/const attempt = video\.play\(\)/);
-  assert.match(playback,/if \(saveData\) \{ stop\(video\); return; \}/);
-  assert.doesNotMatch(playback,/createElement\(['"]button['"]\)|Lanjutkan untuk pemutaran/i);
+  assert.doesNotMatch(grid,/mountExploreAutoplay|data-video-autoplay|<video/);
+  assert.match(grid,/const media = cover/);
+  assert.match(grid,/loading=.*lazy/);
+  assert.match(grid,/renderSocialPostCard/);
   assert.match(page,/cleanupTopTen\(\)/);
   assert.ok(app.includes("if (route === 'home') { cleanupPage = mountWithNavigation"));
   assert.ok(app.includes("if (route === 'marketplace') { cleanupPage = mountWithNavigation"));
