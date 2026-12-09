@@ -3,31 +3,29 @@ import { renderIcon } from '../../../design-system/icons.js';
 import './explore-discovery-header.css';
 
 const categories = [
-  {label:'Transportasi',icon:'map',tone:'mint',query:'Transportasi'},
-  {label:'Tiket',icon:'calendarClock',tone:'amber',query:'Tiket'},
-  {label:'Akomodasi',icon:'book',tone:'blue',query:'Akomodasi'},
-  {label:'Belanja',icon:'shoppingBag',tone:'rose',query:'Belanja',href:routeHref('marketplace')},
-  {label:'Kuliner',icon:'coffee',tone:'orange',query:'Kuliner'},
-  {label:'Wisata',icon:'mapPin',tone:'violet',query:'Wisata'},
-  {label:'Layanan',icon:'briefcase',tone:'teal',query:'Layanan'},
-  {label:'Lainnya',icon:'grid',tone:'slate',query:'Layanan lainnya'}
+  {label:'Belanja',icon:'shoppingBag',query:'Belanja',href:routeHref('marketplace')},
+  {label:'Perjalanan',icon:'map',query:'Perjalanan'},
+  {label:'Akomodasi',icon:'book',query:'Akomodasi'},
+  {label:'Tiket',icon:'calendarClock',query:'Tiket'},
+  {label:'Transportasi',icon:'mapPin',query:'Transportasi'},
+  {label:'Layanan',icon:'briefcase',query:'Layanan'},
+  {label:'Kuliner',icon:'utensils',query:'Kuliner'},
+  {label:'Lainnya',icon:'grid',query:'Lainnya'}
 ];
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
 
 function categoryCard(item) {
   const href = item.href || routeHref('discover') + '?q=' + encodeURIComponent(item.query);
-  return '<a class="pl-discover-service pl-discover-service--' + item.tone + '" href="' + href + '" aria-label="Jelajahi ' + item.label + '"><span class="pl-discover-service-icon">' + renderIcon(item.icon) + '</span><span>' + item.label + '</span></a>';
+  return '<a class="pl-discover-service" href="' + href + '" aria-label="Jelajahi ' + item.label + '"><span class="pl-discover-service-icon">' + renderIcon(item.icon) + '</span><span>' + item.label + '</span></a>';
 }
 
 export function renderExploreDiscoveryHeader() {
   const query = new URLSearchParams(window.location.search).get('q') || '';
-  return '<section class="pl-discover-intro" aria-label="Pencarian dan kategori Jelajah">'
-    + '<div class="pl-discover-heading"><div><span class="pl-discover-eyebrow">DISCOVER MORE</span><h2>Temukan hal menarik</h2><p>Orang, cerita, tempat, dan pengalaman baru.</p></div><span class="pl-discover-heading-mark">' + renderIcon('sparkles') + '</span></div>'
-    + '<form class="pl-discover-search" action="' + routeHref('discover') + '" method="get" role="search"><span class="pl-discover-search-icon">' + renderIcon('search') + '</span><input type="search" name="q" value="' + escapeHtml(query) + '" placeholder="Cari orang, tempat, tiket, layanan..." aria-label="Cari di seluruh PLUITS" autocomplete="off"><button type="submit" aria-label="Cari">' + renderIcon('arrow') + '</button></form>'
-    + '<div class="pl-discover-service-heading"><strong>Jelajahi layanan</strong><span>Satu tempat, banyak pengalaman</span></div>'
-    + '<nav class="pl-discover-services" aria-label="Kategori layanan">' + categories.map(categoryCard).join('') + '</nav>'
-    + '<a class="pl-discover-feature" href="' + routeHref('discover') + '?q=' + encodeURIComponent('Wisata') + '"><span class="pl-discover-feature-copy"><small>INSPIRASI PILIHAN</small><strong>Selalu ada cerita baru untuk ditemukan.</strong><span>Jelajahi sekarang ' + renderIcon('arrow') + '</span></span><span class="pl-discover-feature-image" role="img" aria-label="Pemandangan pesisir tropis"></span></a>'
+  return '<section class="pl-discover-intro" aria-label="Pencarian dan pintasan Jelajah">'
+    + '<div class="pl-discover-heading"><h2>Jelajah</h2></div>'
+    + '<form class="pl-discover-search" action="' + routeHref('discover') + '" method="get" role="search"><span class="pl-discover-search-icon">' + renderIcon('search') + '</span><input type="search" name="q" value="' + escapeHtml(query) + '" placeholder="Cari apa saja di PLUITS..." aria-label="Cari di seluruh PLUITS" autocomplete="off"><button type="submit" aria-label="Cari">' + renderIcon('arrow') + '</button></form>'
+    + '<nav class="pl-discover-services" aria-label="Pintasan kebutuhan">' + categories.map(categoryCard).join('') + '</nav>'
     + '</section>';
 }
 
