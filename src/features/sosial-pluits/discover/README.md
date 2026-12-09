@@ -5,7 +5,7 @@ Jelajah is a page surface owned by Social Media. The page composes independent s
 ## Runtime ownership
 
 - `discover-page.js` — page composition, existing Social shell handoff, query-mode scroll, and page cleanup.
-- `top-ten/top-ten-grid.js` — current Top Ten grid data preparation, existing preview scoring/order, six-card zigzag rendering, tile viewer, Feed-card reuse, and Top Ten video autoplay lifecycle.
+- `top-ten/top-ten-grid.js` — current Top Ten grid data preparation, existing preview scoring/order, six-card zigzag rendering, poster-only media previews, tile viewer, and Feed-card reuse.
 - `top-ten/top-ten-grid.css` — Top Ten grid, tile, viewer, and responsive geometry. Every selector is scoped below `.social-discover-top-ten`.
 - `people/new-people-section.js` — Kenalan Baru cards, profile links, distance preview control, and its listener cleanup.
 - `people/new-people-section.css` — people-section presentation. Every selector is scoped below `.social-discover-people`.
