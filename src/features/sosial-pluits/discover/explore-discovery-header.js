@@ -66,10 +66,11 @@ const categoryByLabel = label => primaryCategories.find(item => item.label === l
 
 function categoryIcon(item) {
   const label = item.label.toLocaleLowerCase('id');
-  if (label.includes('hangout')) return 'hangout';
+  if (label.includes('hangout')) return 'mapPin';
   if (label.includes('belanja lokal') || label.includes('usaha')) return 'store';
   if (label.includes('belanja')) return 'shoppingBag';
-  if (label.includes('destinasi') || label.includes('wisata') || label.includes('tur & aktivitas')) return 'compass';
+  if (label.includes('wisata alam')) return 'mountain';
+  if (label.includes('destinasi') || label.includes('tur & aktivitas')) return 'compass';
   if (label.includes('perjalanan') || label.includes('bandara')) return 'plane';
   if (label.includes('kapal') || label.includes('ferry')) return 'ship';
   if (label.includes('akomodasi') || label.includes('hotel') || label.includes('villa') || label.includes('penginapan')) return 'bed';
@@ -87,12 +88,15 @@ function categoryIcon(item) {
   if (label.includes('kesehatan')) return 'health';
   if (label.includes('olahraga')) return 'activity';
   if (label.includes('kecantikan')) return 'sparkles';
-  if (label.includes('pantai')) return 'waves';
+  if (label.includes('pantai')) return 'umbrella';
   if (label.includes('museum') || label.includes('budaya')) return 'landmark';
   if (label.includes('taman hiburan')) return 'ferris';
   return 'grid';
 }
 const CATEGORY_GLYPHS = {
+  mapPin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  umbrella:'<path d="M3 12a9 9 0 0 1 18 0H3Z"/><path d="M12 12v7a2 2 0 0 0 4 0M12 12l-5-5m5 5 5-5"/>',
+  mountain:'<path d="m2 20 7-13 4 7 3-5 6 11H2Z"/><path d="m7 11 2 2 2-2m3 4 2 2 2-2"/>',
   hangout:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',
   shoppingBag:'<path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"/>',
