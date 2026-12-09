@@ -7,11 +7,11 @@ import {PUBLIC_INFO_PAGES} from '../src/features/public-info/pages/index.js';
 test('Social app and account settings routes',()=>{assert.deepEqual(Object.keys(APP_ROUTES),['venue','restaurant','home','marketplace','marketplaceCart','marketplaceStore','marketplaceLive','social','blog','reels','circle','discover','dashboard','messages','profile','settings','register','login','forgot','reset','terms','privacy','about','help','faq','contact','guidelines','marketplaceInfo','sellerTerms','paymentPolicy','refundPolicy','shippingPolicy','accountDeletion','safety','cookies','privacyChoices','complaints','prohibitedItems']);assert.equal(resolveRoute('/pluits/',''),'home');assert.equal(resolveRoute('/pluits/hangout-leisure/',''),'venue');assert.equal(resolveRoute('/pluits/restaurant/',''),'restaurant');assert.equal(routeHref('restaurant'),'/pluits/restaurant/');assert.equal(resolveRoute('/pluits/circle/',''),'circle');assert.equal(resolveRoute('/pluits/discover/',''),'discover');assert.equal(resolveRoute('/pluits/social/',''),'social');assert.equal(resolveRoute('/pluits/blog/',''),'blog');assert.equal(routeHref('blog'),'/pluits/blog/');assert.equal(resolveRoute('/pluits/reels/',''),'reels');assert.equal(routeHref('reels'),'/pluits/reels/');assert.equal(resolveRoute('/pluits/messages/',''),'messages');assert.equal(resolveRoute('/pluits/profile/',''),'profile');assert.equal(resolveRoute('/pluits/settings/',''),'settings');assert.equal(resolveRoute('/pluits/marketplace/store/kedai-kopi-sudut/',''),'marketplaceStore');assert.equal(resolveRoute('/pluits/marketplace/live/kedai-kopi-sudut/',''),'marketplaceLive');assert.equal(routeHref('marketplaceStore'),'/pluits/marketplace/store/');assert.equal(routeHref('home'),'/pluits/');assert.equal(routeHref('settings'),'/pluits/settings/');});
 test('public routes remain accessible without an account session',()=>{for(const route of ['dashboard','social','blog','reels','messages','settings','profile','discover','marketplace','marketplaceCart','marketplaceStore','marketplaceLive'])assert.equal(resolveAuthenticatedRoute(route,false),route);assert.equal(resolveAuthenticatedRoute('settings',true),'settings');assert.equal(resolveAuthenticatedRoute('home',true),'home');assert.equal(resolveAuthenticatedRoute('circle',false),'social');assert.equal(resolveAuthenticatedRoute('login',true),'social');assert.equal(resolveAuthenticatedRoute('register',false),'register');});
 test('shared brand always returns to public business homepage',async()=>{const shell=await readFile(new URL('../src/design-system/page-shell.js',import.meta.url),'utf8');assert.match(shell,/routeHref\('home'\)/);});
-test('social app surfaces have native app navigation and no website footer',async()=>{const social=await readFile(new URL('../src/features/social/social-pages.js',import.meta.url),'utf8');assert.match(social,/global-bottom-nav/);assert.match(social,/mountSettingsPage/);assert.doesNotMatch(social,/renderPageFooter/);assert.match(social,/data-sign-out/);assert.match(social,/routeHref\('settings'\)/);});
+test('social app surfaces have native app navigation and no website footer',async()=>{const social=await readFile(new URL('../src/features/sosial-pluits/social-pages.js',import.meta.url),'utf8');assert.match(social,/global-bottom-nav/);assert.match(social,/mountSettingsPage/);assert.doesNotMatch(social,/renderPageFooter/);assert.match(social,/data-sign-out/);assert.match(social,/routeHref\('settings'\)/);});
 test('login routes authenticated users to the social app',async()=>{const app=await readFile(new URL('../src/app/create-app.js',import.meta.url),'utf8');assert.match(app,/navigate\('social'\)/);assert.match(app,/mountSettingsPage/);assert.match(app,/onSignOut:\s*\(\)\s*=>\s*authService\.signOut\(\)/);});
 test('foundation spacing token remains the single shared contract',async()=>{const [tokens,shell]=await Promise.all([readFile(new URL('../src/design-system/tokens.css',import.meta.url),'utf8'),readFile(new URL('../src/design-system/page-shell.css',import.meta.url),'utf8')]);assert.equal((tokens.match(/--pl-shell-header-content-gap:/g)||[]).length,1);assert.ok(tokens.includes('--pl-shell-header-content-gap: 50px;'));assert.ok(shell.includes('padding-block-start: var(--pl-shell-header-content-gap);'));});
-test('profile avatar shortcut opens the same Create destination as the center plus navigation',async()=>{const social=await readFile(new URL('../src/features/social/social-pages.js',import.meta.url),'utf8');const css=await readFile(new URL('../src/features/social/social-pages.css',import.meta.url),'utf8');assert.match(social,/social-profile-avatar-story-link[^]*?routeHref\('dashboard'\)/);assert.match(social,/social-profile-story-plus/);assert.match(social,/social-plus.*routeHref\('dashboard'\)/s);assert.match(css,/\.social-profile-avatar-story-link/);assert.match(css,/\.social-profile-story-plus/);});
-test('profile screen keeps identity and follow stats while removing account promo copy and profile action buttons',async()=>{const social=await readFile(new URL('../src/features/social/social-pages.js',import.meta.url),'utf8');const css=await readFile(new URL('../src/features/social/social-pages.css',import.meta.url),'utf8');assert.ok(social.includes('renderProfileCoverMenu'));assert.ok(social.includes('<small>Followers</small>'));assert.ok(social.includes('<small>Following</small>'));assert.ok(social.includes('social-profile-gear'));for(const removed of ['social-account-badge','social-account-upgrade','Cerita, aktivitas, dan koneksi saya di PLUITS','social-profile-bio','social-profile-stats','Bagikan profil','Ikuti · segera tersedia'])assert.ok(!social.includes(removed),removed+' should be removed');assert.match(css,/\.social-profile-card\{[^}]*border:0/s);});
+test('profile avatar shortcut opens the same Create destination as the center plus navigation',async()=>{const social=await readFile(new URL('../src/features/sosial-pluits/social-pages.js',import.meta.url),'utf8');const css=await readFile(new URL('../src/features/sosial-pluits/social-pages.css',import.meta.url),'utf8');assert.match(social,/social-profile-avatar-story-link[^]*?routeHref\('dashboard'\)/);assert.match(social,/social-profile-story-plus/);assert.match(social,/social-plus.*routeHref\('dashboard'\)/s);assert.match(css,/\.social-profile-avatar-story-link/);assert.match(css,/\.social-profile-story-plus/);});
+test('profile screen keeps identity and follow stats while removing account promo copy and profile action buttons',async()=>{const social=await readFile(new URL('../src/features/sosial-pluits/social-pages.js',import.meta.url),'utf8');const css=await readFile(new URL('../src/features/sosial-pluits/social-pages.css',import.meta.url),'utf8');assert.ok(social.includes('renderProfileCoverMenu'));assert.ok(social.includes('<small>Followers</small>'));assert.ok(social.includes('<small>Following</small>'));assert.ok(social.includes('social-profile-gear'));for(const removed of ['social-account-badge','social-account-upgrade','Cerita, aktivitas, dan koneksi saya di PLUITS','social-profile-bio','social-profile-stats','Bagikan profil','Ikuti · segera tersedia'])assert.ok(!social.includes(removed),removed+' should be removed');assert.match(css,/\.social-profile-card\{[^}]*border:0/s);});
 
 test('public information routes resolve and are publicly accessible',async()=>{const {readFile:read}=await import('node:fs/promises');const paths=await read(new URL('../src/config/paths.js',import.meta.url),'utf8');const app=await read(new URL('../src/app/create-app.js',import.meta.url),'utf8');for(const route of ['about','help','faq','contact','guidelines','marketplaceInfo','sellerTerms','paymentPolicy','refundPolicy','shippingPolicy','accountDeletion','safety','cookies','privacyChoices','complaints','prohibitedItems']){assert.ok(paths.includes(route+':'));assert.ok(app.includes("'"+route+"'"));}});
 test('public footer uses canonical shared renderer and contains all key policy/help routes',async()=>{const footer=await readFile(new URL('../src/features/public-info/public-footer.js',import.meta.url),'utf8');const home=await readFile(new URL('../src/features/home/business-home-page.js',import.meta.url),'utf8');assert.match(footer,/renderPageFooter/);assert.match(home,/renderPublicFooter/);for(const label of ['Pusat Bantuan','Hubungi Kami','Kebijakan Privasi','Penghapusan Akun','Pembatalan & Pengembalian Dana'])assert.ok(footer.includes(label));});
@@ -26,11 +26,11 @@ test('shared page headers and brand sizing follow one responsive foundation',asy
   read('../src/design-system/tokens.css'),
   read('../src/design-system/page-shell.css'),
   read('../src/styles/global.css'),
-  read('../src/features/social/home/home-page.css'),
+  read('../src/features/sosial-pluits/home/home-page.css'),
   read('../src/features/home/business-home.css'),
   read('../src/features/dashboard/dashboard-page.css'),
-  read('../src/features/social/social-pages.css'),
-  read('../src/features/social/home/home-page.js'),
+  read('../src/features/sosial-pluits/social-pages.css'),
+  read('../src/features/sosial-pluits/home/home-page.js'),
   read('../src/features/home/business-home-page.js'),
   read('../src/features/auth/auth-page.js'),
   read('../src/features/dashboard/dashboard-page.js')
@@ -115,15 +115,15 @@ test('legal policy content is separated into dedicated page folders',async()=>{
 });
 
 test('profile settings shortcut opens the account settings center',async()=>{
- const social=await readFile(new URL('../src/features/social/social-pages.js',import.meta.url),'utf8');
- const css=await readFile(new URL('../src/features/social/social-pages.css',import.meta.url),'utf8');
+ const social=await readFile(new URL('../src/features/sosial-pluits/social-pages.js',import.meta.url),'utf8');
+ const css=await readFile(new URL('../src/features/sosial-pluits/social-pages.css',import.meta.url),'utf8');
  assert.ok(social.includes('class="social-profile-gear"'));
  assert.ok(social.includes("routeHref('settings')"));
  assert.match(social,/Buka Pusat Pengaturan Akun/);
  assert.match(css,/\.social-profile-card > \.social-profile-gear/);
 });
 test('account settings include privacy, display name and username controls',async()=>{
- const social=await readFile(new URL('../src/features/social/social-pages.js',import.meta.url),'utf8');
+ const social=await readFile(new URL('../src/features/sosial-pluits/social-pages.js',import.meta.url),'utf8');
  assert.match(social,/id:'privacy',label:'Privasi'/);
  assert.match(social,/value="public"/);
  assert.match(social,/value="private"/);
@@ -135,7 +135,7 @@ test('account settings include privacy, display name and username controls',asyn
 });
 
 test('Social Home no longer embeds external merchant listings; venue remains a separate route owner',async()=>{
- const home=await readFile(new URL('../src/features/social/home/home-page.js',import.meta.url),'utf8');
+ const home=await readFile(new URL('../src/features/sosial-pluits/home/home-page.js',import.meta.url),'utf8');
  const provider=await readFile(new URL('../src/features/venue/venue-provider-page.js',import.meta.url),'utf8');
  const app=await readFile(new URL('../src/app/create-app.js',import.meta.url),'utf8');
  assert.ok(!home.includes('The Garden Table') && !home.includes('global-local-card') && !home.includes("routeHref('restaurant')"));
@@ -147,10 +147,10 @@ test('Social Home no longer embeds external merchant listings; venue remains a s
 
 test('Social Media Blog is a standalone route with module-owned CSS and no cross-feature imports',async()=>{
  const [blog,css,app,home]=await Promise.all([
-  readFile(new URL('../src/features/social/blog/blog-page.js',import.meta.url),'utf8'),
-  readFile(new URL('../src/features/social/blog/blog-page.css',import.meta.url),'utf8'),
+  readFile(new URL('../src/features/sosial-pluits/blog/blog-page.js',import.meta.url),'utf8'),
+  readFile(new URL('../src/features/sosial-pluits/blog/blog-page.css',import.meta.url),'utf8'),
   readFile(new URL('../src/app/create-app.js',import.meta.url),'utf8'),
-  readFile(new URL('../src/features/social/home/home-page.js',import.meta.url),'utf8')
+  readFile(new URL('../src/features/sosial-pluits/home/home-page.js',import.meta.url),'utf8')
  ]);
  assert.ok(app.includes("route === 'blog'") && app.includes('mountBlogPage'));
  assert.ok(blog.includes('export function mountBlogPage'));
@@ -166,10 +166,10 @@ test('Social Media Blog is a standalone route with module-owned CSS and no cross
 test('Social Home stylesheet is owned by the Social Home module rather than the global bootstrap',async()=>{
  const [main,home]=await Promise.all([
   readFile(new URL('../src/main.js',import.meta.url),'utf8'),
-  readFile(new URL('../src/features/social/home/home-page.js',import.meta.url),'utf8')
+  readFile(new URL('../src/features/sosial-pluits/home/home-page.js',import.meta.url),'utf8')
  ]);
  assert.ok(!main.includes("features/home/home-page.css"));
  assert.ok(home.includes("import './home-page.css'"));
 });
 
-test('Reels has an isolated route and module-owned viewer',async()=>{const app=await readFile(new URL('../src/app/create-app.js',import.meta.url),'utf8');const page=await readFile(new URL('../src/features/social/reels/reels-page.js',import.meta.url),'utf8');const css=await readFile(new URL('../src/features/social/reels/reels-page.css',import.meta.url),'utf8');assert.match(app,/route === 'reels'.*mountReelsPage/s);assert.match(page,/mountReelPlayback/);assert.match(page,/data-reel-autoplay/);assert.ok(css.startsWith('.sm-reels-page'));});
+test('Reels has an isolated route and module-owned viewer',async()=>{const app=await readFile(new URL('../src/app/create-app.js',import.meta.url),'utf8');const page=await readFile(new URL('../src/features/sosial-pluits/reels/reels-page.js',import.meta.url),'utf8');const css=await readFile(new URL('../src/features/sosial-pluits/reels/reels-page.css',import.meta.url),'utf8');assert.match(app,/route === 'reels'.*mountReelsPage/s);assert.match(page,/mountReelPlayback/);assert.match(page,/data-reel-autoplay/);assert.ok(css.startsWith('.sm-reels-page'));});
