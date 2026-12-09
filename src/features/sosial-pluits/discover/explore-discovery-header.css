@@ -103,3 +103,44 @@
 }
 @media(hover:hover){.pl-discover-highlight:hover:before{transform:scale(1.045)}}
 @media(prefers-reduced-motion:reduce){.pl-discover-highlight:before{transition:none}}
+
+
+/* Final Jelajah visual pass: search/categories first, then a compact gradient hero. */
+.pl-discover-intro{margin:0 0 14px!important;padding:0!important;gap:12px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.pl-discover-search{margin:0!important}
+.pl-discover-category-heading{margin-top:0!important}
+.pl-discover-category-icon{width:43px;height:43px;border-radius:14px!important;display:grid;place-items:center;background:#edf5f2!important;box-shadow:inset 0 0 0 1px rgba(38,115,101,.07)}
+.pl-discover-category-icon .ui-icon{display:grid;width:21px;height:21px;color:#168b7d}
+.pl-discover-category-icon--shoppingBag{background:#fff1e6!important}.pl-discover-category-icon--shoppingBag .ui-icon{color:#d77b35}
+.pl-discover-category-icon--map,.pl-discover-category-icon--mapPin{background:#e9f2ff!important}.pl-discover-category-icon--map .ui-icon,.pl-discover-category-icon--mapPin .ui-icon{color:#397dc4}
+.pl-discover-category-icon--store{background:#f1edff!important}.pl-discover-category-icon--store .ui-icon{color:#7861bd}
+.pl-discover-category-icon--calendarClock{background:#fff2e7!important}.pl-discover-category-icon--calendarClock .ui-icon{color:#c87931}
+.pl-discover-category-icon--utensils{background:#fff0f0!important}.pl-discover-category-icon--utensils .ui-icon{color:#c85e65}
+.pl-discover-category-icon--briefcase{background:#eaf5f3!important}.pl-discover-category-icon--briefcase .ui-icon{color:#288d7c}
+.pl-discover-category-icon--user{background:#edf1ff!important}.pl-discover-category-icon--user .ui-icon{color:#6279c5}
+.pl-discover-category-icon--film{background:#f4edff!important}.pl-discover-category-icon--film .ui-icon{color:#895fc2}
+.pl-discover-category-icon--fileText{background:#fff5e8!important}.pl-discover-category-icon--fileText .ui-icon{color:#bd8438}
+.pl-discover-category-icon--message{background:#e9f6f4!important}.pl-discover-category-icon--message .ui-icon{color:#268d80}
+.pl-discover-category-icon--radio{background:#ffeef1!important}.pl-discover-category-icon--radio .ui-icon{color:#c65b72}
+.pl-discover-category-icon--heart{background:#fff0f2!important}.pl-discover-category-icon--heart .ui-icon{color:#d05f7a}
+.pl-discover-category-icon--sparkles{background:#fff5e4!important}.pl-discover-category-icon--sparkles .ui-icon{color:#c18b30}
+.pl-discover-category-icon--all{background:#e8f5f1!important}.pl-discover-category-icon--all .ui-icon{color:#168777}
+.pl-discover-modal-grid .pl-discover-category-icon{width:43px;height:43px;border-radius:14px!important}
+.pl-discover-highlights{margin:15px 0 19px!important}
+.pl-discover-highlights-heading{margin-bottom:10px!important}
+.pl-discover-highlight{flex-basis:85%!important;min-height:136px!important;padding:14px!important;border-radius:14px!important;box-shadow:none!important;background:linear-gradient(125deg,#123f43 0%,#167d75 55%,#53a99a 100%)!important}
+.pl-discover-highlight:before{opacity:0!important;background-image:none!important}
+.pl-discover-highlight:after{opacity:.0!important;background:none!important}
+.pl-discover-highlight--stories{background:linear-gradient(120deg,#173f4c 0%,#276c7c 52%,#77aeb1 100%)!important}
+.pl-discover-highlight--reels{background:linear-gradient(120deg,#322b58 0%,#65529a 54%,#b28ac0 100%)!important}
+.pl-discover-highlight--places{background:linear-gradient(120deg,#174d49 0%,#278c79 55%,#91bda0 100%)!important}
+.pl-discover-highlight--destinations{background:linear-gradient(120deg,#174b68 0%,#287e9e 54%,#8dc7cb 100%)!important}
+.pl-discover-highlight--shopping{background:linear-gradient(120deg,#59402f 0%,#a56d42 54%,#d8b17c 100%)!important}
+.pl-discover-highlight--travel{background:linear-gradient(120deg,#293e5c 0%,#4c7194 54%,#a0b8c8 100%)!important}
+.pl-discover-highlight-copy{max-width:calc(100% - 34px)!important}
+.pl-discover-highlight-copy strong{font-size:14px!important}
+.pl-discover-highlight-copy small{font-size:10px!important;max-width:250px}
+.pl-discover-highlight-arrow{width:29px!important;height:29px!important;flex-basis:29px!important}
+.pl-discover-highlights-track{gap:10px!important;scroll-padding-left:2px}
+@media(min-width:600px){.pl-discover-highlight{flex-basis:320px!important;min-height:152px!important}}
+@media(max-width:360px){.pl-discover-highlight{flex-basis:85%!important;min-height:128px!important}}
