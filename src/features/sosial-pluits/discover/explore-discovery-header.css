@@ -57,3 +57,49 @@
  .pl-discover-all-trigger{flex-basis:49px}
 }
 @media(prefers-reduced-motion:reduce){.pl-discover-category-track{scroll-behavior:auto}}
+
+
+/* Jelajah category artwork: full-colour symbols, not monochrome line icons. */
+.pl-discover-category-icon{font-size:25px;line-height:1;background:transparent!important;color:inherit!important;box-shadow:none}
+.pl-discover-category:nth-child(6n+1) .pl-discover-category-icon{background:#e5f5ef!important}
+.pl-discover-category:nth-child(6n+2) .pl-discover-category-icon{background:#fff0e4!important}
+.pl-discover-category:nth-child(6n+3) .pl-discover-category-icon{background:#e8f2ff!important}
+.pl-discover-category:nth-child(6n+4) .pl-discover-category-icon{background:#f0eaff!important}
+.pl-discover-category:nth-child(6n+5) .pl-discover-category-icon{background:#fff4d9!important}
+.pl-discover-category:nth-child(6n) .pl-discover-category-icon{background:#ffeaf0!important}
+.pl-discover-modal-grid .pl-discover-category-icon{font-size:24px}
+.pl-discover-all-trigger .pl-discover-category-icon{font-size:29px;background:#e7f3ef!important;color:#168777!important}
+.pl-discover-modal-close{font-size:28px;font-weight:400;line-height:1}
+.pl-discover-modal-close .ui-icon{display:none}
+
+.pl-discover-highlights{width:100%;min-width:0;margin:20px 0 21px;overflow:hidden}
+.pl-discover-highlights-heading{display:grid;gap:4px;margin:0 0 12px}
+.pl-discover-highlights-heading h2{margin:0;color:var(--pl-color-ink);font-size:16px;font-weight:760;letter-spacing:-.25px}
+.pl-discover-highlights-heading p{margin:0;color:#7b8985;font-size:11px;line-height:1.5}
+.pl-discover-highlights-track{display:flex;gap:11px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1px 2px 9px}
+.pl-discover-highlights-track::-webkit-scrollbar{display:none}
+.pl-discover-highlight{position:relative;display:flex;flex:0 0 75%;min-width:0;min-height:158px;align-items:flex-end;justify-content:space-between;gap:10px;overflow:hidden;padding:15px;border-radius:15px;background:#315c5a;color:#fff;text-decoration:none;scroll-snap-align:start;isolation:isolate;box-shadow:0 5px 14px rgba(25,61,57,.1)}
+.pl-discover-highlight:before,.pl-discover-highlight:after{position:absolute;z-index:-1;inset:0;content:""}
+.pl-discover-highlight:before{background-size:cover;background-position:center;transition:transform .25s ease}
+.pl-discover-highlight:after{background:linear-gradient(90deg,rgba(9,26,33,.66),rgba(9,26,33,.05)),linear-gradient(0deg,rgba(9,26,33,.58),transparent 78%)}
+.pl-discover-highlight--stories:before{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=800&q=80')}
+.pl-discover-highlight--reels:before{background-image:url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80')}
+.pl-discover-highlight--places:before{background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80')}
+.pl-discover-highlight--destinations:before{background-image:url('https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=800&q=80')}
+.pl-discover-highlight--shopping:before{background-image:url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=800&q=80')}
+.pl-discover-highlight--travel:before{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80')}
+.pl-discover-highlight-copy{display:grid;gap:6px;max-width:calc(100% - 36px)}
+.pl-discover-highlight-copy strong{font-size:15px;font-weight:780;letter-spacing:-.2px;line-height:1.25}
+.pl-discover-highlight-copy small{font-size:11px;line-height:1.4;color:rgba(255,255,255,.9)}
+.pl-discover-highlight-arrow{display:grid;width:31px;height:31px;flex:0 0 31px;place-items:center;border:1px solid rgba(255,255,255,.48);border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.pl-discover-highlight-arrow .ui-icon{width:15px;height:15px}
+@media(min-width:600px){
+ .pl-discover-highlight{flex-basis:320px;min-height:176px}
+ .pl-discover-highlights-heading h2{font-size:18px}
+ .pl-discover-highlights-heading p{font-size:12px}
+}
+@media(max-width:360px){
+ .pl-discover-highlight{flex-basis:75%;min-height:145px}
+}
+@media(hover:hover){.pl-discover-highlight:hover:before{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.pl-discover-highlight:before{transition:none}}
