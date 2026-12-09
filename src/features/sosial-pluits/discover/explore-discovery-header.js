@@ -1,5 +1,5 @@
-import { routeHref } from '../../../../config/paths.js';
-import { renderIcon } from '../../../../design-system/icons.js';
+import { routeHref } from '../../../config/paths.js';
+import { renderIcon } from '../../../design-system/icons.js';
 import './explore-discovery-header.css';
 
 const categories = [
