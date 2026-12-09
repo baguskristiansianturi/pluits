@@ -199,35 +199,33 @@
 .pl-discover-all-trigger{gap:6px!important}
 .pl-discover-all-trigger .pl-discover-category-label{color:#1d6159!important}
 
-/* Hero is a distinct, rich gradient surface below the search and category rail. */
+/* Hero: full-bleed mobile surface; carousel items stay unboxed and transparent. */
 .pl-discover-highlights{
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  margin:0 0 19px!important;padding:15px 11px 9px!important;
-  border:1px solid rgba(255,255,255,.45)!important;border-radius:19px!important;
+  width:100vw!important;max-width:none!important;
+  margin:0 calc(50% - 50vw) 19px!important;
+  padding:15px 11px 9px!important;
+  border:0!important;border-radius:0!important;
   background:
     radial-gradient(ellipse at 92% 5%,rgba(111,220,195,.34),transparent 38%),
     radial-gradient(ellipse at 0% 100%,rgba(118,155,225,.24),transparent 45%),
     linear-gradient(125deg,#123d49 0%,#176b70 47%,#345d83 100%)!important;
-  box-shadow:0 7px 20px rgba(25,67,77,.14)!important;
+  box-shadow:none!important;
 }
 .pl-discover-highlights:before,.pl-discover-highlights:after{position:absolute;z-index:-1;content:"";pointer-events:none;border-radius:50%;border:1px solid rgba(255,255,255,.13)}
 .pl-discover-highlights:before{width:170px;height:170px;right:-74px;top:-90px;box-shadow:0 0 0 17px rgba(255,255,255,.035),0 0 0 35px rgba(255,255,255,.025)}
 .pl-discover-highlights:after{width:115px;height:115px;left:42%;bottom:-90px;background:rgba(255,255,255,.035)}
-.pl-discover-highlights-heading{position:relative;z-index:1;margin:0 0 10px!important}
-.pl-discover-highlights-heading h2{color:#fff!important;font-size:15px!important}
-.pl-discover-highlights-heading p{color:rgba(255,255,255,.78)!important;font-size:10px!important}
 .pl-discover-highlights-track{position:relative;z-index:1;gap:10px!important;padding:1px 1px 8px!important}
 .pl-discover-highlight{
-  flex:0 0 85%!important;min-height:128px!important;padding:13px!important;
-  border:1px solid rgba(255,255,255,.2)!important;border-radius:14px!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.12)!important;
+  flex:0 0 85%!important;min-height:128px!important;padding:0!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
 }
-.pl-discover-highlight:before{opacity:.32!important;background-size:cover!important}
-.pl-discover-highlight:after{opacity:1!important;background:linear-gradient(95deg,rgba(8,26,38,.82),rgba(8,26,38,.16))!important}
+.pl-discover-highlight:before,.pl-discover-highlight:after{display:none!important;background:none!important}
 .pl-discover-highlight-copy strong{font-size:13px!important}
 .pl-discover-highlight-copy small{font-size:10px!important}
 @media(min-width:600px){
- .pl-discover-intro{padding:16px!important}
- .pl-discover-category-icon{width:46px!important;height:46px!important}
- .pl-discover-highlight{flex-basis:320px!important;min-height:145px!important}
+  .pl-discover-highlights{width:100%!important;margin:0 0 19px!important;padding:15px 11px 9px!important;border-radius:0!important}
+  .pl-discover-highlight{flex-basis:320px!important;min-height:145px!important}
 }
+@media(max-width:360px){.pl-discover-highlight{flex-basis:85%!important;min-height:128px!important}}
