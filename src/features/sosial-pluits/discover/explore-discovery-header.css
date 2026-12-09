@@ -1,5 +1,4 @@
-.pl-discover-intro{display:grid;gap:12px;min-width:0;margin:0 0 22px;padding:0;color:var(--pl-color-ink)}
-.pl-discover-heading h2{margin:0;font-size:clamp(19px,2.5vw,23px);font-weight:820;letter-spacing:-.035em;line-height:1.15}
+.pl-discover-intro{display:grid;gap:12px;min-width:0;margin:10px 0 22px;padding:0;color:var(--pl-color-ink)}
 .pl-discover-search{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 5px 4px 13px;border:1px solid rgba(126,151,143,.24);border-radius:13px;background:#fff;box-shadow:0 3px 13px rgba(27,65,58,.045)}
 .pl-discover-search-icon{display:grid;flex:0 0 auto;place-items:center;color:#748780}
 .pl-discover-search-icon .ui-icon{width:18px;height:18px}
@@ -15,7 +14,7 @@
 .social-shell--discover .social-top-search-trigger{display:none!important}
 .social-shell--discover .social-top-search{display:none!important}
 @media(min-width:768px){
- .pl-discover-intro{gap:15px;margin-bottom:26px}
+ .pl-discover-intro{gap:15px;margin:10px 0 26px}
  .pl-discover-services{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
  .pl-discover-service{gap:8px;font-size:11px}
  .pl-discover-service-icon{width:56px;height:56px;border-radius:17px}
