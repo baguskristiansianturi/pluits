@@ -78,7 +78,7 @@ test('Opening a Top Ten tile reuses the Feed post renderer and cleans up interac
   assert.match(page,/__pluitsPostCleanup/);
   assert.match(page,/data-explore-feed-item/);
   assert.match(page,/const exploreKind = post => post\.type === 'video'/);
-  assert.match(page,/cleanupAutoplay\(\)/);
+  assert.doesNotMatch(page,/mountExploreAutoplay|cleanupAutoplay/);
 });
 
 test('Top Ten uses one small, unboxed registered play icon for Video and Reel', async () => {
