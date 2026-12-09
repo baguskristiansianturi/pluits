@@ -52,12 +52,11 @@ const categoryGroups = [
 ];
 
 const highlights = [
-  {label:'Cerita dari komunitas',detail:'Lihat momen dan aktivitas yang dibagikan.',query:'Cerita',tone:'stories'},
-  {label:'Video pilihan',detail:'Temukan video menarik dari pengguna PLUITS.',query:'Reel',tone:'reels'},
-  {label:'Tempat untuk hangout',detail:'Cari tempat seru untuk bertemu dan bersantai.',query:'Hangout',tone:'places'},
-  {label:'Inspirasi destinasi',detail:'Temukan tempat baru untuk dijelajahi.',query:'Destinasi',tone:'destinations'},
-  {label:'Pilihan belanja',detail:'Jelajahi produk dan toko menarik.',query:'Belanja',tone:'shopping'},
-  {label:'Ide perjalanan',detail:'Mulai rencanakan pengalaman berikutnya.',query:'Perjalanan',tone:'travel'}
+  {label:'Akomodasi',detail:'Temukan hotel, villa, dan tempat menginap.',query:'Akomodasi',tone:'accommodation'},
+  {label:'Transportasi',detail:'Cari kendaraan dan perjalanan menuju tujuan.',query:'Transportasi',tone:'transport'},
+  {label:'Tiket atraksi',detail:'Jelajahi tiket wisata dan aktivitas menarik.',query:'Tiket atraksi',tone:'attractions'},
+  {label:'Tempat hangout',detail:'Temukan cafe, restoran, dan tempat berkumpul.',query:'Hangout',tone:'hangout'},
+  {label:'Belanja produk lokal',detail:'Temukan produk lokal pilihan di PLUITS.',query:'Belanja lokal',tone:'local'}
 ];
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
@@ -128,7 +127,7 @@ export function renderExploreDiscoveryHeader() {
     + '<form class="pl-discover-search" action="' + routeHref('discover') + '" method="get" role="search"><span class="pl-discover-search-icon">' + renderIcon('search') + '</span><input type="search" name="q" value="' + escapeHtml(query) + '" placeholder="Cari orang, tempat, cerita, dan lainnya..." aria-label="Cari di seluruh PLUITS" autocomplete="off"><button type="submit" aria-label="Cari">' + renderIcon('arrow') + '</button></form>'
     + '<div class="pl-discover-category-row"><div class="pl-discover-category-track" aria-label="Kategori utama">' + primaryCategories.map(categoryItem).join('') + '</div><button class="pl-discover-all-trigger" type="button" aria-haspopup="dialog" aria-controls="pl-discover-all-modal"><span class="pl-discover-category-icon pl-discover-category-icon--all" aria-hidden="true">' + renderIcon('grid') + '</span><span class="pl-discover-category-label">Lihat semua</span></button></div>'
     + '</section>'
-    + '<section class="pl-discover-highlights" aria-label="Inspirasi Jelajah"><header class="pl-discover-highlights-heading"><h2>Penawaran untuk Anda</h2><p>Temukan promo, diskon, dan penawaran menarik dari berbagai pilihan di PLUITS.</p></header><div class="pl-discover-highlights-track" aria-label="Kartu inspirasi, geser untuk melihat lainnya">' + highlights.map(highlightCard).join('') + '</div></section>'
+    + '<section class="pl-discover-highlights" aria-label="Inspirasi Jelajah"><header class="pl-discover-highlights-heading"><h2>Jelajahi pilihan di PLUITS</h2><p>Akomodasi, transportasi, tiket atraksi, tempat hangout, dan produk lokal.</p></header><div class="pl-discover-highlights-track" aria-label="Pilihan layanan dan produk di PLUITS, geser untuk melihat lainnya">' + highlights.map(highlightCard).join('') + '</div></section>'
     + '<div class="pl-discover-modal-backdrop" id="pl-discover-all-modal" hidden><section class="pl-discover-modal" role="dialog" aria-modal="true" aria-labelledby="pl-discover-modal-title"><header class="pl-discover-modal-header"><div><h2 id="pl-discover-modal-title">Semua kategori</h2><p>Jelajahi seluruh pengalaman di PLUITS.</p></div><button class="pl-discover-modal-close" type="button" aria-label="Tutup kategori">×</button></header><label class="pl-discover-modal-search"><span>' + renderIcon('search') + '</span><input type="search" placeholder="Cari kategori..." aria-label="Cari kategori"></label><div class="pl-discover-modal-scroll">' + categoryGroups.map(groupMarkup).join('') + '</div></section></div>';
 }
 
