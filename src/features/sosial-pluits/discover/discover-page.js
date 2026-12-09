@@ -1,6 +1,7 @@
 import { renderTopTenGrid, mountTopTenGridInteractions } from './top-ten/top-ten-grid.js';
 import { renderNewPeopleSection, mountNewPeopleSection } from './people/new-people-section.js';
 import { renderDiscoverCategoriesSection } from './categories/discover-categories-section.js';
+import { renderExploreDiscoveryHeader, mountExploreDiscoveryHeader } from './explore-discovery-header.js';
 import './discover-page.css';
 
 export function mountDiscoverPage({root,user=null,renderShell}={}) {
@@ -10,6 +11,7 @@ export function mountDiscoverPage({root,user=null,renderShell}={}) {
   const peopleMode = new URLSearchParams(window.location.search).get('mode') === 'people';
   const topTen = renderTopTenGrid();
   const content = '<div class="social-discover-page" data-social-discover-page>'
+    + renderExploreDiscoveryHeader()
     + topTen.html
     + renderNewPeopleSection()
     + renderDiscoverCategoriesSection()
@@ -22,9 +24,11 @@ export function mountDiscoverPage({root,user=null,renderShell}={}) {
     content
   );
   root.querySelector('.social-intro')?.remove();
+  root.querySelector('.social-shell')?.classList.add('social-shell--discover');
 
   const page = root.querySelector('[data-social-discover-page]');
   const topTenRoot = page?.querySelector('[data-top-ten-grid]');
+  const cleanupHeader = mountExploreDiscoveryHeader(page);
   const cleanupTopTen = mountTopTenGridInteractions({root:topTenRoot,rankedItems:topTen.rankedItems});
   const cleanupPeople = mountNewPeopleSection(page);
 
@@ -33,6 +37,7 @@ export function mountDiscoverPage({root,user=null,renderShell}={}) {
   }
 
   const cleanup = () => {
+    cleanupHeader();
     cleanupTopTen();
     cleanupPeople();
     if (root.__pluitsDiscoverCleanup === cleanup) delete root.__pluitsDiscoverCleanup;
