@@ -52,7 +52,7 @@ const categoryGroups = [
 ];
 
 const highlights = [
-  {label:'Akomodasi',detail:'Temukan hotel, villa, dan tempat menginap.',query:'Akomodasi',tone:'accommodation'},
+  {label:'Akomodasi',detail:'Temukan hotel, villa, dan tempat menginap.',query:'Akomodasi',tone:'accommodation',href:routeHref('accommodation')},
   {label:'Transportasi',detail:'Cari kendaraan dan perjalanan menuju tujuan.',query:'Transportasi',tone:'transport'},
   {label:'Tiket atraksi',detail:'Jelajahi tiket wisata dan aktivitas menarik.',query:'Tiket atraksi',tone:'attractions'},
   {label:'Tempat hangout',detail:'Temukan cafe, restoran, dan tempat berkumpul.',query:'Hangout',tone:'hangout'},
@@ -117,8 +117,8 @@ function groupMarkup(group) {
 }
 
 function highlightCard(item) {
-  const href = routeHref('discover') + '?q=' + encodeURIComponent(item.query);
-  return '<a class="pl-discover-highlight pl-discover-highlight--' + item.tone + '" href="' + href + '"><span class="pl-discover-highlight-copy"><strong>' + item.label + '</strong><small>' + item.detail + '</small></span><span class="pl-discover-highlight-arrow">' + renderIcon('arrow') + '</span></a>';
+  const href = item.href || routeHref('discover') + '?q=' + encodeURIComponent(item.query);
+  return '<a class="pl-discover-highlight pl-discover-highlight--' + item.tone + '" href="' + href + '"><span class="pl-discover-highlight-copy"><strong>' + item.label + '</strong><small>' + item.detail + '</small></span></a>';
 }
 
 export function renderExploreDiscoveryHeader() {
