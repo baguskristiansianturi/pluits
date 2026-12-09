@@ -216,7 +216,7 @@
 .pl-discover-intro:before{width:145px;height:145px;right:-48px;top:-80px;background:radial-gradient(circle,rgba(255,255,255,.72),rgba(255,255,255,0) 70%)}
 .pl-discover-intro:after{width:110px;height:110px;left:34%;bottom:-82px;background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,255,255,0) 72%)}
 
-/* Carousel is a separate section: no shared hero background or card shells. */
+/* Carousel remains visible as individual image cards; only its outer section stays transparent. */
 .pl-discover-highlights{
   position:relative!important;isolation:auto!important;overflow:visible!important;
   width:100%!important;max-width:100%!important;margin:15px 0 19px!important;
@@ -224,15 +224,41 @@
   background:transparent!important;box-shadow:none!important;
 }
 .pl-discover-highlights:before,.pl-discover-highlights:after{display:none!important}
-.pl-discover-highlights-track{position:relative!important;z-index:auto!important;gap:10px!important;padding:1px 1px 8px!important;background:transparent!important}
+.pl-discover-highlights-track{
+  position:relative!important;z-index:auto!important;display:flex!important;
+  gap:10px!important;padding:1px 1px 8px!important;
+  overflow-x:auto!important;scroll-snap-type:x mandatory!important;
+  background:transparent!important;
+}
 .pl-discover-highlight{
-  flex:0 0 85%!important;min-height:128px!important;padding:0!important;
-  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  position:relative!important;display:flex!important;flex:0 0 85%!important;
+  min-width:0!important;min-height:136px!important;padding:14px!important;
+  align-items:flex-end!important;justify-content:space-between!important;
+  gap:10px!important;overflow:hidden!important;
+  border:0!important;border-radius:14px!important;
+  color:#fff!important;text-decoration:none!important;
+  scroll-snap-align:start!important;isolation:isolate!important;
+  background:#315c5a!important;box-shadow:none!important;
 }
-.pl-discover-highlight:before,.pl-discover-highlight:after{display:none!important;background:none!important}
-@media(min-width:600px){
-  .pl-discover-intro{width:100%!important;margin:0 0 14px!important;padding:15px 16px!important}
-  .pl-discover-highlights{width:100%!important;margin:15px 0 19px!important;padding:0!important}
-  .pl-discover-highlight{flex-basis:320px!important;min-height:145px!important}
+.pl-discover-highlight:before,.pl-discover-highlight:after{
+  display:block!important;position:absolute!important;z-index:-1!important;
+  inset:0!important;content:""!important;pointer-events:none!important;
 }
+.pl-discover-highlight:before{
+  background-size:cover!important;background-position:center!important;
+  opacity:1!important;transition:transform .25s ease!important;
+}
+.pl-discover-highlight:after{
+  background:linear-gradient(90deg,rgba(9,26,33,.66),rgba(9,26,33,.05)),linear-gradient(0deg,rgba(9,26,33,.58),transparent 78%)!important;
+  opacity:1!important;
+}
+.pl-discover-highlight-copy{display:grid!important;gap:6px!important;max-width:calc(100% - 36px)!important}
+.pl-discover-highlight-copy strong{font-size:14px!important;font-weight:780!important;line-height:1.25!important;color:#fff!important}
+.pl-discover-highlight-copy small{font-size:10px!important;line-height:1.4!important;color:rgba(255,255,255,.92)!important}
+.pl-discover-highlight-arrow{
+  display:grid!important;width:29px!important;height:29px!important;flex:0 0 29px!important;
+  place-items:center!important;border:1px solid rgba(255,255,255,.48)!important;
+  border-radius:50%!important;background:rgba(255,255,255,.16)!important;
+}
+@media(min-width:600px){.pl-discover-highlight{flex-basis:320px!important;min-height:152px!important}}
 @media(max-width:360px){.pl-discover-highlight{flex-basis:85%!important;min-height:128px!important}}
