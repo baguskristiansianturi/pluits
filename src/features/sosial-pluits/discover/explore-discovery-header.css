@@ -18,27 +18,27 @@
 .pl-discover-category-label{max-width:100%;font-size:9px;font-weight:680;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
 .pl-discover-all-trigger{flex:0 0 54px;border:0;background:transparent;font:inherit;cursor:pointer}
 .pl-discover-all-trigger .pl-discover-category-icon{background:#e7f3ef;color:#187e72}
-.pl-discover-modal-backdrop{position:fixed;z-index:10000;inset:0;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,25,27,.48);padding:0}
+.pl-discover-modal-backdrop{position:fixed;z-index:10000;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,25,27,.48);padding:10px}
 .pl-discover-modal-backdrop[hidden]{display:none}
-.pl-discover-modal{display:flex;width:100%;height:min(92dvh,900px);min-height:70vh;flex-direction:column;overflow:hidden;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 -10px 40px rgba(0,0,0,.16);color:#182b29}
-.pl-discover-modal-header{display:flex;flex:0 0 auto;align-items:flex-start;justify-content:space-between;gap:12px;padding:19px 17px 13px;border-bottom:1px solid #edf1ef}
+.pl-discover-modal{display:flex;width:min(760px,100%);height:min(88dvh,860px);min-height:68vh;flex-direction:column;overflow:hidden;border:1px solid #e8eeeb;border-radius:18px;background:#fff;box-shadow:0 14px 44px rgba(20,43,37,.16);color:#182b29}
+.pl-discover-modal-header{display:flex;flex:0 0 auto;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 14px 13px;border-bottom:1px solid #edf1ef}
 .pl-discover-modal-header h2{margin:0;font-size:19px;font-weight:780;letter-spacing:-.35px}
 .pl-discover-modal-header p{margin:4px 0 0;color:#788783;font-size:11px}
 .pl-discover-modal-close{display:grid;width:36px;height:36px;flex:0 0 36px;place-items:center;border:0;border-radius:50%;background:#f1f5f3;color:#354b46;cursor:pointer}
 .pl-discover-modal-close .ui-icon{width:18px;height:18px;transform:rotate(45deg)}
-.pl-discover-modal-search{display:flex;flex:0 0 auto;align-items:center;gap:9px;margin:12px 16px;padding:0 12px;min-height:42px;border:1px solid #e3ebe7;border-radius:11px;background:#f8faf9;color:#78908a}
+.pl-discover-modal-search{display:flex;flex:0 0 auto;align-items:center;gap:9px;margin:12px 10px;padding:0 12px;min-height:42px;border:1px solid #e3ebe7;border-radius:11px;background:#f8faf9;color:#78908a}
 .pl-discover-modal-search>.ui-icon,.pl-discover-modal-search span .ui-icon{width:17px;height:17px}
 .pl-discover-modal-search input{width:100%;min-width:0;height:38px;border:0;outline:0;background:transparent;color:#20332f;font:inherit;font-size:12px}
-.pl-discover-modal-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+.pl-discover-modal-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px calc(24px + env(safe-area-inset-bottom))}
 .pl-discover-modal-group{padding:13px 0 17px;border-top:1px solid #edf1ef}
 .pl-discover-modal-group[hidden]{display:none}
 .pl-discover-modal-group-heading{display:grid;gap:3px;margin-bottom:12px}
 .pl-discover-modal-group-heading h3{margin:0;font-size:13px;font-weight:760;color:#243a35}
 .pl-discover-modal-group-heading p{margin:0;color:#83908c;font-size:10px}
-.pl-discover-modal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 7px}
-.pl-discover-modal-grid .pl-discover-category{flex:auto;gap:7px;padding:0 2px}
-.pl-discover-modal-grid .pl-discover-category-icon{width:43px;height:43px;background:#f2f6f4}
-.pl-discover-modal-grid .pl-discover-category-label{font-size:10px;font-weight:620}
+.pl-discover-modal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px}
+.pl-discover-modal-grid .pl-discover-category{flex:auto;gap:7px;padding:0 1px;min-width:0}
+.pl-discover-modal-grid .pl-discover-category-icon{width:43px;height:43px;background:transparent}
+.pl-discover-modal-grid .pl-discover-category-label{font-size:10px;font-weight:450}
 .social-shell--discover .social-top-search-trigger{display:none!important}
 .social-shell--discover .social-top-search{display:none!important}
 @media(min-width:600px){
