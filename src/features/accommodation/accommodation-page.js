@@ -21,7 +21,7 @@ function queryFromLocation() {
     destination: params.get('destination') || '',
     checkIn: params.get('checkin') || '',
     checkOut: params.get('checkout') || '',
-    guests: Math.max(1, Number(params.get('guests') || 2)),
+    guests: Number.isFinite(Number(params.get('guests'))) && params.get('guests') !== null ? Math.min(20, Math.max(1, Number(params.get('guests')))) : 2,
     type: params.get('type') || 'all'
   };
 }
@@ -54,7 +54,7 @@ function renderTypeRail(active) {
 
 function renderEmptyState(isSearch, values) {
   return '<section class="accommodation-empty" aria-live="polite"><span class="accommodation-empty-icon">' + renderIcon('search') + '</span>'
-    + '<h2>' + (isSearch ? 'Belum ada penginapan yang cocok' : 'Pilihan penginapan segera hadir') + '</h2>'
+    + '<h2>' + (isSearch ? 'Belum ada daftar penginapan yang dapat ditampilkan' : 'Pilihan penginapan segera hadir') + '</h2>'
     + '<p>' + (isSearch ? 'Coba ubah lokasi, tanggal, atau jumlah tamu untuk pencarian berikutnya.' : 'Temukan hotel, villa, apartemen, guesthouse, dan resort dalam satu tempat.') + '</p>'
     + (isSearch ? '<a href="' + accommodationHref + '">Ubah pencarian</a>' : '<span class="accommodation-empty-note">Akomodasi PLUITS</span>')
     + '</section>';
@@ -96,7 +96,7 @@ export function mountAccommodationPage({ root } = {}) {
   } else if (isSearch) {
     content = '<main class="accommodation-main accommodation-main--results"><div class="accommodation-results-heading"><div><span class="accommodation-eyebrow">AKOMODASI PLUITS</span><h1>Temukan tempat menginap</h1><p>' + (values.destination ? 'Pencarian di ' + escapeHtml(values.destination) : 'Penginapan untuk perjalanan Anda') + '</p></div><a class="accommodation-filter-button" href="#accommodation-type-filter">' + renderIcon('grid') + '<span>Jenis</span></a></div>'
       + renderSearchForm(values, true) + renderTypeRail(values.type)
-      + '<div class="accommodation-results-meta"><strong>Penginapan</strong><span>Hasil tersedia akan muncul di sini</span></div>'
+      + '<div class="accommodation-results-meta"><strong>Penginapan</strong><span>Daftar penginapan</span></div>'
       + renderEmptyState(true, values) + '</main>';
   } else {
     content = '<main class="accommodation-main"><section class="accommodation-hero"><div class="accommodation-hero-copy"><span class="accommodation-eyebrow">AKOMODASI PLUITS</span><h1>Temukan tempat untuk merasa seperti di rumah.</h1><p>Hotel, villa, apartemen, dan penginapan pilihan untuk setiap perjalanan.</p></div><div class="accommodation-hero-art" aria-hidden="true"><span class="accommodation-art-sun"></span><span class="accommodation-art-hill accommodation-art-hill--back"></span><span class="accommodation-art-hill accommodation-art-hill--front"></span><span class="accommodation-art-building"></span></div></section>'
