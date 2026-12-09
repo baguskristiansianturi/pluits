@@ -94,6 +94,16 @@ test('Top Ten uses one small, unboxed registered play icon for Video and Reel', 
   assert.doesNotMatch(styles,/\.social-discover-top-ten \.social-explore-media-mark\{[^}]*border-radius:50%/);
 });
 
+test('Retired billiard-ball and playing-card Top Ten decorations stay absent from runtime assets', async () => {
+  const [grid,gridCss,sharedSocialCss] = await Promise.all([
+    read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.js'),
+    read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.css'),
+    read('../../src/features/sosial-pluits/social-pages.css')
+  ]);
+  const runtime = grid + '\\n' + gridCss + '\\n' + sharedSocialCss;
+  assert.doesNotMatch(runtime,/billiard|billiards|pool.?ball|pool.?table|playing.?card|card.?suit|poker|♠|♣|♦|♥/i);
+});
+
 test('Kenalan Baru owns its own distance preview behavior and scoped CSS', async () => {
   const [page,styles] = await Promise.all([
     read('../../src/features/sosial-pluits/discover/people/new-people-section.js'),
