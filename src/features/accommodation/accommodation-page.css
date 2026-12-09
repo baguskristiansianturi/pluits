@@ -1,0 +1,90 @@
+.pl-accommodation-page{min-height:100vh;background:var(--pl-color-canvas);color:var(--pl-color-ink);font-family:var(--pl-font-sans)}
+.pl-accommodation-page *{box-sizing:border-box}
+.pl-accommodation-page a{color:inherit;text-decoration:none}
+.pl-accommodation-page .pl-page-header,.pl-accommodation-page .pl-page-footer{padding-inline:var(--pl-page-gutter)}
+.pl-accommodation-main{width:min(var(--pl-container-wide),calc(100% - 2 * var(--pl-page-gutter)));margin-inline:auto}
+.accommodation-main{width:min(var(--pl-container-wide),calc(100% - 2 * var(--pl-page-gutter)));margin:0 auto;padding:24px 0 48px}
+.accommodation-eyebrow{display:block;color:#56847b;font-size:10px;font-weight:800;letter-spacing:.14em}
+.accommodation-hero{position:relative;display:flex;min-height:300px;align-items:center;overflow:hidden;padding:34px 38px;border-radius:var(--pl-radius-lg);background:linear-gradient(115deg,#e7f2ee 0%,#d9e9e3 50%,#b8d4c9 100%);isolation:isolate}
+.accommodation-hero-copy{position:relative;z-index:2;max-width:490px}
+.accommodation-hero h1{max-width:470px;margin:12px 0;color:#193b35;font-size:clamp(30px,4.2vw,48px);font-weight:760;line-height:1.04;letter-spacing:-.045em}
+.accommodation-hero p{max-width:390px;margin:12px 0 0;color:#55716a;font-size:14px;line-height:1.6}
+.accommodation-hero-art{position:absolute;inset:0 0 0 48%;overflow:hidden;pointer-events:none}
+.accommodation-art-sun{position:absolute;top:36px;right:17%;width:88px;height:88px;border-radius:50%;background:#f2d7a5}
+.accommodation-art-hill{position:absolute;bottom:-45px;width:75%;height:190px;border-radius:50% 50% 0 0}
+.accommodation-art-hill--back{right:-8%;background:#a8c8b9;transform:rotate(-9deg)}
+.accommodation-art-hill--front{right:18%;bottom:-88px;background:#719f8d;transform:rotate(12deg)}
+.accommodation-art-building{position:absolute;right:18%;bottom:30px;width:170px;height:118px;border-radius:5px 5px 0 0;background:#f7f4e9;box-shadow:inset 0 12px #e3e5d7}
+.accommodation-art-building:before{position:absolute;top:29px;left:22px;width:38px;height:58px;background:#93b8ad;box-shadow:62px 0 #93b8ad;content:""}
+.accommodation-art-building:after{position:absolute;top:-20px;left:-12px;width:194px;height:24px;background:#557e70;clip-path:polygon(8% 100%,50% 0,92% 100%);content:""}
+.accommodation-search-section,.accommodation-types-section,.accommodation-discovery-section{margin-top:30px}
+.accommodation-section-heading{display:grid;gap:6px;margin-bottom:14px}
+.accommodation-section-heading h2,.accommodation-results-heading h1{margin:0;color:var(--pl-color-ink);font-size:22px;font-weight:760;letter-spacing:-.03em}
+.accommodation-search{display:grid;grid-template-columns:minmax(190px,1.5fr) repeat(2,minmax(130px,1fr)) minmax(112px,.8fr) 94px;align-items:stretch;gap:0;overflow:hidden;border:1px solid var(--pl-color-border);border-radius:var(--pl-radius-md);background:var(--pl-color-surface);box-shadow:var(--pl-shadow-card)}
+.accommodation-search-field{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:7px;padding:12px 14px;border-right:1px solid var(--pl-color-border)}
+.accommodation-search-field>span:first-child{color:var(--pl-color-ink);font-size:11px;font-weight:760}
+.accommodation-search-field input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--pl-color-text);font:inherit;font-size:12px}
+.accommodation-search-field input::placeholder{color:#8a9994}
+.accommodation-search-control{display:flex;align-items:center;gap:7px}
+.accommodation-search-control .ui-icon{width:16px;height:16px;flex:0 0 auto;color:#66887e}
+.accommodation-guest-control{display:flex;align-items:center;gap:6px}
+.accommodation-guest-control button{display:grid;width:25px;height:25px;place-items:center;border:1px solid var(--pl-color-border);border-radius:50%;background:#fff;color:var(--pl-color-ink);font-size:16px;cursor:pointer}
+.accommodation-guest-control input{max-width:28px;text-align:center}
+.accommodation-search-submit{display:flex;align-items:center;justify-content:center;gap:7px;margin:7px;border:0;border-radius:var(--pl-radius-sm);background:var(--pl-color-brand);color:#fff;font-size:12px;font-weight:750;cursor:pointer}
+.accommodation-search-submit .ui-icon{width:17px;height:17px}
+.accommodation-type-rail{display:flex;gap:22px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.accommodation-type-rail::-webkit-scrollbar{display:none}
+.accommodation-type{display:flex;min-width:66px;flex:0 0 auto;flex-direction:column;align-items:center;gap:8px;padding:8px 5px 9px;border-bottom:2px solid transparent;color:var(--pl-color-muted)}
+.accommodation-type>span{display:grid;width:32px;height:32px;place-items:center}
+.accommodation-type .ui-icon{width:22px;height:22px}
+.accommodation-type small{font-size:10px;font-weight:650;white-space:nowrap}
+.accommodation-type.is-active{border-color:var(--pl-color-brand);color:var(--pl-color-ink)}
+.accommodation-empty{display:flex;min-height:230px;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 18px;border:1px solid var(--pl-color-border);border-radius:var(--pl-radius-md);background:#fff;text-align:center}
+.accommodation-empty-icon{display:grid;width:48px;height:48px;place-items:center;border-radius:50%;background:var(--pl-color-brand-soft);color:#39877a}
+.accommodation-empty-icon .ui-icon{width:22px;height:22px}
+.accommodation-empty h1,.accommodation-empty h2{margin:0;color:var(--pl-color-ink);font-size:19px;font-weight:760;letter-spacing:-.02em}
+.accommodation-empty p{max-width:420px;margin:0;color:var(--pl-color-muted);font-size:12px;line-height:1.55}
+.accommodation-empty>a{margin-top:5px;color:#087f73;font-size:12px;font-weight:750}
+.accommodation-empty-note{color:var(--pl-color-muted);font-size:10px}
+.accommodation-main--results{padding-top:28px}
+.accommodation-results-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.accommodation-results-heading p{margin:6px 0 0;color:var(--pl-color-muted);font-size:12px}
+.accommodation-filter-button{display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid var(--pl-color-border-strong);border-radius:var(--pl-radius-pill);background:#fff;color:var(--pl-color-ink);font-size:11px;font-weight:700}
+.accommodation-filter-button .ui-icon{width:16px;height:16px}
+.accommodation-search--compact{margin-bottom:14px;box-shadow:none}
+.accommodation-results-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}
+.accommodation-results-meta strong{font-size:14px}
+.accommodation-results-meta span{color:var(--pl-color-muted);font-size:10px}
+.accommodation-main--results .accommodation-empty{min-height:280px}
+.accommodation-main--state{min-height:65vh}
+.accommodation-back{display:inline-flex;align-items:center;gap:7px;margin-bottom:18px;color:var(--pl-color-muted);font-size:12px;font-weight:650}
+.accommodation-back .ui-icon{width:14px;height:14px;transform:rotate(90deg)}
+@media(max-width:767px){
+ .accommodation-main{padding:12px 0 30px}
+ .accommodation-hero{min-height:280px;padding:25px 20px;border-radius:var(--pl-radius-md)}
+ .accommodation-hero-copy{max-width:78%}
+ .accommodation-hero h1{font-size:30px}
+ .accommodation-hero p{font-size:12px}
+ .accommodation-hero-art{left:38%;opacity:.85}
+ .accommodation-art-building{right:4%;width:122px;height:98px}
+ .accommodation-art-building:after{width:146px}
+ .accommodation-art-building:before{width:28px;box-shadow:48px 0 #93b8ad}
+ .accommodation-search{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-radius:var(--pl-radius-md)}
+ .accommodation-search-field{min-height:72px;padding:10px;border-bottom:1px solid var(--pl-color-border)}
+ .accommodation-search-destination{grid-column:1/-1;border-right:0}
+ .accommodation-search-field:nth-of-type(3){border-right:0}
+ .accommodation-search-guests{border-bottom:0}
+ .accommodation-search-submit{grid-column:1/-1;min-height:44px;margin:8px}
+ .accommodation-search--compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .accommodation-search--compact .accommodation-search-destination{grid-column:1/-1}
+ .accommodation-search--compact .accommodation-search-submit{grid-column:1/-1}
+ .accommodation-type-rail{gap:12px}
+ .accommodation-type{min-width:62px}
+ .accommodation-results-heading h1{font-size:20px}
+ .accommodation-results-meta{align-items:flex-start;flex-direction:column;gap:4px}
+}
+@media(max-width:380px){
+ .accommodation-hero h1{font-size:26px}
+ .accommodation-hero-copy{max-width:86%}
+ .accommodation-search-field{padding:9px}
+}
