@@ -3,43 +3,43 @@ import { renderIcon } from '../../../design-system/icons.js';
 import './explore-discovery-header.css';
 
 const primaryCategories = [
-  {label:'Hangout',emoji:'🌆',query:'Hangout',href:routeHref('venue')},
-  {label:'Belanja',emoji:'🛍️',query:'Belanja',href:routeHref('marketplace')},
-  {label:'Destinasi',emoji:'🏝️',query:'Destinasi'},
-  {label:'Perjalanan',emoji:'✈️',query:'Perjalanan'},
-  {label:'Akomodasi',emoji:'🏨',query:'Akomodasi'},
-  {label:'Tiket',emoji:'🎟️',query:'Tiket'},
-  {label:'Transportasi',emoji:'🚗',query:'Transportasi'},
-  {label:'Kuliner',emoji:'🍜',query:'Kuliner'},
-  {label:'Layanan',emoji:'🧰',query:'Layanan'},
-  {label:'Belanja lokal',emoji:'🛒',query:'Belanja lokal'},
-  {label:'Acara & hiburan',emoji:'🎉',query:'Acara'},
-  {label:'Wisata alam',emoji:'🌿',query:'Wisata alam'},
-  {label:'Keluarga',emoji:'👨‍👩‍👧',query:'Keluarga'},
-  {label:'Kesehatan & kebugaran',emoji:'💪',query:'Kesehatan'},
-  {label:'Kecantikan & spa',emoji:'🧖',query:'Kecantikan'},
-  {label:'Olahraga',emoji:'⚽',query:'Olahraga'},
-  {label:'Sewa kendaraan',emoji:'🚙',query:'Sewa kendaraan'},
-  {label:'Tiket atraksi',emoji:'🎫',query:'Tiket atraksi'},
-  {label:'Tur & aktivitas',emoji:'🧭',query:'Tur dan aktivitas'},
-  {label:'Makanan & minuman',emoji:'🍽️',query:'Makanan'},
-    {label:'Hotel & resort',emoji:'🛎️',query:'Hotel'},
-  {label:'Villa & penginapan',emoji:'🏡',query:'Villa'},
-  {label:'Transportasi umum',emoji:'🚆',query:'Transportasi umum'},
-  {label:'Transfer bandara',emoji:'🧳',query:'Transfer bandara'},
-  {label:'Kapal & ferry',emoji:'⛴️',query:'Kapal dan ferry'},
-  {label:'Taman hiburan',emoji:'🎢',query:'Taman hiburan'},
-  {label:'Museum & budaya',emoji:'🏛️',query:'Museum'},
-  {label:'Pantai & aktivitas air',emoji:'🏖️',query:'Pantai'},
-  {label:'Komunitas',emoji:'🤝',query:'Komunitas'},
-  {label:'Teman & kenalan',emoji:'👥',query:'Orang'},
-  {label:'Postingan & cerita',emoji:'💬',query:'Cerita'},
-  {label:'Reels & video',emoji:'🎬',query:'Reel'},
-  {label:'Blog & artikel',emoji:'📰',query:'Blog'},
-  {label:'Siaran langsung',emoji:'📡',query:'Live'},
-  {label:'Usaha lokal',emoji:'🏪',query:'Usaha lokal'},
-  {label:'Jasa profesional',emoji:'🧑‍🔧',query:'Jasa'},
-  {label:'Semua kategori lainnya',emoji:'✨',query:'Kategori'}
+  {label:'Hangout',query:'Hangout',href:routeHref('venue')},
+  {label:'Belanja',query:'Belanja',href:routeHref('marketplace')},
+  {label:'Destinasi',query:'Destinasi'},
+  {label:'Perjalanan',query:'Perjalanan'},
+  {label:'Akomodasi',query:'Akomodasi'},
+  {label:'Tiket',query:'Tiket'},
+  {label:'Transportasi',query:'Transportasi'},
+  {label:'Kuliner',query:'Kuliner'},
+  {label:'Layanan',query:'Layanan'},
+  {label:'Belanja lokal',query:'Belanja lokal'},
+  {label:'Acara & hiburan',query:'Acara'},
+  {label:'Wisata alam',query:'Wisata alam'},
+  {label:'Keluarga',query:'Keluarga'},
+  {label:'Kesehatan & kebugaran',query:'Kesehatan'},
+  {label:'Kecantikan & spa',query:'Kecantikan'},
+  {label:'Olahraga',query:'Olahraga'},
+  {label:'Sewa kendaraan',query:'Sewa kendaraan'},
+  {label:'Tiket atraksi',query:'Tiket atraksi'},
+  {label:'Tur & aktivitas',query:'Tur dan aktivitas'},
+  {label:'Makanan & minuman',query:'Makanan'},
+    {label:'Hotel & resort',query:'Hotel'},
+  {label:'Villa & penginapan',query:'Villa'},
+  {label:'Transportasi umum',query:'Transportasi umum'},
+  {label:'Transfer bandara',query:'Transfer bandara'},
+  {label:'Kapal & ferry',query:'Kapal dan ferry'},
+  {label:'Taman hiburan',query:'Taman hiburan'},
+  {label:'Museum & budaya',query:'Museum'},
+  {label:'Pantai & aktivitas air',query:'Pantai'},
+  {label:'Komunitas',query:'Komunitas'},
+  {label:'Teman & kenalan',query:'Orang'},
+  {label:'Postingan & cerita',query:'Cerita'},
+  {label:'Reels & video',query:'Reel'},
+  {label:'Blog & artikel',query:'Blog'},
+  {label:'Siaran langsung',query:'Live'},
+  {label:'Usaha lokal',query:'Usaha lokal'},
+  {label:'Jasa profesional',query:'Jasa'},
+  {label:'Semua kategori lainnya',query:'Kategori'}
 ];
 
 const categoryGroups = [
@@ -62,7 +62,7 @@ const highlights = [
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
 const hrefFor = item => item.href || routeHref('discover') + '?q=' + encodeURIComponent(item.query || item.label);
-const categoryByLabel = label => primaryCategories.find(item => item.label === label) || {label,emoji:'✨',query:label};
+const categoryByLabel = label => primaryCategories.find(item => item.label === label) || {label,query:label};
 
 function categoryIcon(item) {
   const label = item.label.toLocaleLowerCase('id');
