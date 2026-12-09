@@ -9,10 +9,10 @@ const accommodationHref = routeHref('accommodation');
 const types = [
   { id:'all', label:'Semua', icon:'grid' },
   { id:'hotel', label:'Hotel', icon:'briefcase' },
-  { id:'villa', label:'Villa', icon:'home' },
-  { id:'apartment', label:'Apartemen', icon:'building2' },
-  { id:'guesthouse', label:'Guesthouse', icon:'bed' },
-  { id:'resort', label:'Resort', icon:'sun' }
+  { id:'villa', label:'Villa', icon:'map' },
+  { id:'apartment', label:'Apartemen', icon:'grid' },
+  { id:'guesthouse', label:'Guesthouse', icon:'coffee' },
+  { id:'resort', label:'Resort', icon:'sparkles' }
 ];
 
 function queryFromLocation() {
@@ -61,7 +61,7 @@ function renderEmptyState(isSearch, values) {
 }
 
 function renderUnavailable(title, description) {
-  return '<main class="accommodation-main accommodation-main--state"><a class="accommodation-back" href="' + accommodationHref + '">' + renderIcon('chevronDown') + ' Akomodasi</a><section class="accommodation-empty"><span class="accommodation-empty-icon">' + renderIcon('bed') + '</span><h1>' + title + '</h1><p>' + description + '</p><a href="' + accommodationHref + '">Kembali ke Akomodasi</a></section></main>';
+  return '<main class="accommodation-main accommodation-main--state"><a class="accommodation-back" href="' + accommodationHref + '">' + renderIcon('chevronDown') + ' Akomodasi</a><section class="accommodation-empty"><span class="accommodation-empty-icon">' + renderIcon('mapPin') + '</span><h1>' + title + '</h1><p>' + description + '</p><a href="' + accommodationHref + '">Kembali ke Akomodasi</a></section></main>';
 }
 
 export function mountAccommodationPage({ root } = {}) {
@@ -70,8 +70,8 @@ export function mountAccommodationPage({ root } = {}) {
   const relativePath = window.location.pathname.startsWith(basePath) ? window.location.pathname.slice(basePath.length).replace(/\/+$/, '') : '';
   const values = queryFromLocation();
   const isSearch = relativePath === 'search';
-  const isDetail = relativePath.startsWith('stay/');
   const isRooms = relativePath.endsWith('/rooms');
+  const isDetail = relativePath.startsWith('stay/') && !isRooms;
   const isCheckout = relativePath === 'checkout';
   const header = renderPageHeader({
     label:'PLUITS',
@@ -94,7 +94,7 @@ export function mountAccommodationPage({ root } = {}) {
     const description = 'Informasi properti dan ketersediaan kamar akan ditampilkan setelah data penginapan terhubung.';
     content = renderUnavailable(title, description);
   } else if (isSearch) {
-    content = '<main class="accommodation-main accommodation-main--results"><div class="accommodation-results-heading"><div><span class="accommodation-eyebrow">AKOMODASI PLUITS</span><h1>Temukan tempat menginap</h1><p>' + (values.destination ? 'Pencarian di ' + escapeHtml(values.destination) : 'Penginapan untuk perjalanan Anda') + '</p></div><button type="button" class="accommodation-filter-button" data-filter-toggle>' + renderIcon('slidersHorizontal') + '<span>Filter</span></button></div>'
+    content = '<main class="accommodation-main accommodation-main--results"><div class="accommodation-results-heading"><div><span class="accommodation-eyebrow">AKOMODASI PLUITS</span><h1>Temukan tempat menginap</h1><p>' + (values.destination ? 'Pencarian di ' + escapeHtml(values.destination) : 'Penginapan untuk perjalanan Anda') + '</p></div><button type="button" class="accommodation-filter-button" data-filter-toggle>' + renderIcon('grid') + '<span>Filter</span></button></div>'
       + renderSearchForm(values, true) + renderTypeRail(values.type)
       + '<div class="accommodation-results-meta"><strong>Penginapan</strong><span>Hasil tersedia akan muncul di sini</span></div>'
       + renderEmptyState(true, values) + '</main>';
@@ -131,10 +131,13 @@ export function mountAccommodationPage({ root } = {}) {
     const input = form.querySelector('[name="guests"]');
     input.value = String(Math.max(1,Math.min(20,Number(input.value || 1) + Number(button.dataset.guestStep))));
   };
+  const onDateChange = event => { if (event.target.name === 'checkout') event.target.setCustomValidity(''); };
   form?.addEventListener('submit', onSubmit);
   form?.addEventListener('click', onGuestStep);
+  form?.addEventListener('change', onDateChange);
   return () => {
     form?.removeEventListener('submit', onSubmit);
     form?.removeEventListener('click', onGuestStep);
+    form?.removeEventListener('change', onDateChange);
   };
 }
