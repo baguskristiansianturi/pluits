@@ -471,3 +471,35 @@
   }
   .pl-discover-intro:after{display:none!important}
 }
+
+
+/* Jelajah category icons: monochrome professional interface glyphs. */
+.pl-discover-category-icon,
+.pl-discover-category-icon[class*="pl-discover-category-icon--"]{
+  width:48px!important;height:48px!important;
+  display:grid!important;place-items:center!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;filter:none!important;
+  color:#344b5b!important;
+}
+.pl-discover-category-icon svg{
+  display:block!important;width:27px!important;height:27px!important;
+  fill:none!important;stroke:currentColor!important;
+  stroke-width:1.8!important;stroke-linecap:round!important;
+  stroke-linejoin:round!important;shape-rendering:geometricPrecision!important;
+}
+.pl-discover-category-icon svg [fill]:not([fill="none"]){fill:none!important}
+.pl-discover-category-label{color:#344b5b!important;font-weight:600!important}
+.pl-discover-all-trigger .pl-discover-category-icon{color:#344b5b!important}
+.pl-discover-all-trigger .pl-discover-category-label{color:#344b5b!important}
+@media(max-width:599px){
+  .pl-discover-category-icon,
+  .pl-discover-category-icon[class*="pl-discover-category-icon--"]{
+    width:48px!important;height:48px!important;border:0!important;
+    border-radius:0!important;background:transparent!important;
+    box-shadow:none!important;color:#344b5b!important;
+  }
+  .pl-discover-category-icon svg{width:27px!important;height:27px!important;stroke-width:1.8!important}
+  .pl-discover-category-label{color:#344b5b!important;font-size:9.5px!important;font-weight:600!important}
+}
