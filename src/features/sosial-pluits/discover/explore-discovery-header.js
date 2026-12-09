@@ -23,7 +23,7 @@ function categoryCard(item) {
 export function renderExploreDiscoveryHeader() {
   const query = new URLSearchParams(window.location.search).get('q') || '';
   return '<section class="pl-discover-intro" aria-label="Pencarian dan pintasan Jelajah">'
-    + '<div class="pl-discover-heading"><h2>Jelajah</h2></div>'
+    + ''
     + '<form class="pl-discover-search" action="' + routeHref('discover') + '" method="get" role="search"><span class="pl-discover-search-icon">' + renderIcon('search') + '</span><input type="search" name="q" value="' + escapeHtml(query) + '" placeholder="Cari apa saja di PLUITS..." aria-label="Cari di seluruh PLUITS" autocomplete="off"><button type="submit" aria-label="Cari">' + renderIcon('arrow') + '</button></form>'
     + '<nav class="pl-discover-services" aria-label="Pintasan kebutuhan">' + categories.map(categoryCard).join('') + '</nav>'
     + '</section>';
