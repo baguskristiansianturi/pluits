@@ -1,6 +1,5 @@
 import { renderIcon } from '../../../../design-system/icons.js';
 import { demoFeedPosts, renderSocialPostCard, mountSocialPostInteractions } from '../../post/index.js';
-import { mountExploreAutoplay } from './explore-autoplay.js';
 import './top-ten-grid.css';
 
 const exploreEscape = value => String(value ?? '').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -8,7 +7,9 @@ const exploreKind = post => post.type === 'video'
   ? (post.orientation === 'vertical' && Number(post.durationSeconds || 0) > 0 && Number(post.durationSeconds || 0) <= 60 ? 'Reel' : 'Video')
   : post.type === 'blog' ? 'Blog' : 'Foto';
 const exploreCaption = post => post.caption || post.blogTitle || post.authorName || 'Unggahan PLUITS';
-const exploreCover = post => post.type === 'video' ? (post.poster || post.mediaUrl) : (post.mediaUrl || post.mediaUrls?.[0] || '');
+const exploreCover = post => post.type === 'video'
+  ? (post.poster || post.thumbnail || post.coverImage || post.mediaUrls?.find(url => !/\\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(url)) || '')
+  : (post.mediaUrl || post.mediaUrls?.[0] || '');
 
 function readExploreLocalPosts() {
   try {
@@ -73,9 +74,13 @@ function renderExploreCard(post,index) {
   const layout = featured ? ' social-explore-tile--feature social-explore-tile--feature-' + side : '';
   const caption = featured ? '<span class="social-explore-tile-caption">' + exploreEscape(exploreCaption(post)) + '</span>' : '';
   const kind = exploreKind(post), cover = exploreCover(post);
-  const media = kind === 'Video' || kind === 'Reel'
-    ? '<video class="social-explore-tile-video" data-video-autoplay muted loop playsinline preload="none" src="' + exploreEscape(post.mediaUrl) + '" poster="' + exploreEscape(post.poster || cover) + '" aria-hidden="true"></video>'
-    : '<img src="' + exploreEscape(cover) + '" alt="' + exploreEscape(exploreCaption(post)) + '" loading="' + (index < 3 ? 'eager' : 'lazy') + '" decoding="async">';
+  // Jelajah tiles stay poster-only. Starting dozens of media elements while
+  // scrolling can trigger Android's cellular-playback prompt and leave native
+  // compositor layers behind after SPA navigation. Full playback remains in
+  // the opened post viewer, where the user explicitly chooses the content.
+  const media = cover
+    ? '<img src="' + exploreEscape(cover) + '" alt="' + exploreEscape(exploreCaption(post)) + '" loading="' + (index < 3 ? 'eager' : 'lazy') + '" decoding="async">'
+    : '<span class="social-explore-video-poster" aria-hidden="true"></span>';
   const mediaMark = kind === 'Foto' || kind === 'Blog' ? '' : '<span class="social-explore-media-mark" aria-hidden="true">' + renderIcon('play') + '</span>';
   return '<button type="button" class="social-explore-tile' + layout + '" data-explore-open="' + index + '" data-explore-type="' + kind + '" data-explore-caption="' + exploreEscape(exploreCaption(post)) + '" aria-label="Buka ' + kind + ': ' + exploreEscape(exploreCaption(post)) + '">' + media + caption + mediaMark + '</button>';
 }
@@ -117,7 +122,6 @@ export function renderTopTenGrid() {
 
 export function mountTopTenGridInteractions({root,rankedItems=[]}={}) {
   if (!root) return () => {};
-  const cleanupAutoplay = mountExploreAutoplay(root);
   const controller = new AbortController();
 
   const handleClick = event => {
@@ -173,7 +177,6 @@ export function mountTopTenGridInteractions({root,rankedItems=[]}={}) {
   root.addEventListener('click',handleClick,{signal:controller.signal});
   const cleanup = () => {
     controller.abort();
-    cleanupAutoplay();
     const viewer = root.querySelector('[data-explore-viewer]');
     viewer?.__pluitsPostCleanup?.();
     viewer?.remove();
