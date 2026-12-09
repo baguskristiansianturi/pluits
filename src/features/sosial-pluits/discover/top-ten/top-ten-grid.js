@@ -113,7 +113,7 @@ export function renderTopTenGrid() {
     rankedExploreItems.push({item:topEntry.item});
     smallEntries.slice(rankIndex * 5,(rankIndex + 1) * 5).forEach(entry=>rankedExploreItems.push({item:entry.item}));
   });
-  const grid = '<section class="social-explore-section" aria-label="Jelajahi konten populer"><div class="social-explore-grid">' + renderExploreGroups(rankedExploreItems) + '</div></section>';
+  const grid = '<section class="social-explore-section" aria-label="Inspirasi dari pengguna PLUITS"><header class="social-explore-heading"><h2>Inspirasi untuk Anda</h2><p>Lihat cerita, foto, video, Reel, dan artikel dari pengguna lain. Temukan momen, ide, serta pengalaman baru yang bisa menginspirasi Anda.</p></header><div class="social-explore-grid">' + renderExploreGroups(rankedExploreItems) + '</div></section>';
   return {
     html:'<section class="social-discover-top-ten" data-top-ten-grid aria-label="Konten populer Top 10">' + grid + '</section>',
     rankedItems:rankedExploreItems
