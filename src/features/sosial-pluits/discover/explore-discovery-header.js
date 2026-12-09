@@ -43,7 +43,6 @@ const primaryCategories = [
 ];
 
 const categoryGroups = [
-  {title:'Jelajahi PLUITS',description:'Temukan orang, cerita, dan komunitas.',items:['Teman & kenalan','Komunitas','Postingan & cerita','Reels & video','Blog & artikel','Siaran langsung','Usaha lokal']},
   {title:'Hangout & hiburan',description:'Cari tempat untuk bertemu, bersantai, dan menikmati waktu.',items:['Hangout','Makanan & minuman','Acara & hiburan','Taman hiburan','Museum & budaya','Olahraga','Kesehatan & kebugaran','Kecantikan & spa','Keluarga']},
   {title:'Belanja & layanan',description:'Temukan produk, toko, dan bantuan yang kamu perlukan.',items:['Belanja','Belanja lokal','Layanan','Jasa profesional']},
   {title:'Destinasi & aktivitas',description:'Jelajahi tempat dan pengalaman baru.',items:['Destinasi','Wisata alam','Pantai & aktivitas air','Tur & aktivitas','Tiket','Tiket atraksi']},
@@ -65,7 +64,7 @@ const hrefFor = item => item.href || routeHref('discover') + '?q=' + encodeURICo
 const categoryByLabel = label => primaryCategories.find(item => item.label === label) || {label,query:label};
 
 const CATEGORY_ICON_BY_LABEL = Object.freeze({
-  'Hangout':'coffee',
+  'Hangout':'mapPin',
   'Belanja':'shoppingBag',
   'Destinasi':'mapPin',
   'Perjalanan':'map',
