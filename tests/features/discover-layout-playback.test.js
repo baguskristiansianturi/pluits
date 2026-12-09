@@ -42,6 +42,10 @@ test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its r
   assert.match(playback,/video\.removeAttribute\('autoplay'/);
   assert.match(playback,/root\.contains\(video\)/);
   assert.match(playback,/videos\.forEach\(stop\)/);
+  assert.match(playback,/videos\.forEach\(release\)/);
+  assert.match(playback,/video\.removeAttribute\('src'\)/);
+  assert.match(playback,/video\.load\(\)/);
+  assert.match(playback,/mutations\?\.disconnect\(\)/);
   assert.match(playback,/mutations\?\.disconnect\(\)/);
   assert.match(playback,/const attempt = video\.play\(\)/);
   assert.match(playback,/if \(saveData\) \{ stop\(video\); return; \}/);
