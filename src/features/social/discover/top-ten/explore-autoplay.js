@@ -28,6 +28,19 @@ export function mountExploreAutoplay(root) {
     video.dataset.explorePlaying = 'false';
   };
 
+  // A route teardown must release the browser's native media/compositor resources,
+  // not merely pause playback. This prevents a decoded video layer from lingering
+  // visually after the Jelajah page has been replaced by another route.
+  const release = (video) => {
+    stop(video);
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.removeAttribute('data-video-autoplay');
+    delete video.dataset.explorePlaying;
+    delete video.dataset.exploreInView;
+    video.load();
+  };
+
   const start = (video) => {
     if (saveData) { stop(video); return; }
     video.muted = true;
@@ -120,15 +133,17 @@ export function mountExploreAutoplay(root) {
   schedule();
 
   return () => {
+    if (destroyed) return;
     destroyed = true;
     if (frame) window.cancelAnimationFrame(frame);
+    frame = 0;
     mutations?.disconnect();
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', schedule);
     document.removeEventListener('visibilitychange', schedule);
     window.removeEventListener('pageshow', schedule);
     window.removeEventListener('focus', schedule);
-    videos.forEach(stop);
+    videos.forEach(release);
     videos.clear();
   };
 }
