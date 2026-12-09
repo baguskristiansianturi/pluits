@@ -69,64 +69,26 @@ function categoryIcon(item) {
   if (label.includes('hangout')) return 'mapPin';
   if (label.includes('belanja lokal') || label.includes('usaha')) return 'store';
   if (label.includes('belanja')) return 'shoppingBag';
-  if (label.includes('wisata alam')) return 'mountain';
-  if (label.includes('destinasi') || label.includes('tur & aktivitas')) return 'compass';
-  if (label.includes('perjalanan') || label.includes('bandara')) return 'plane';
-  if (label.includes('kapal') || label.includes('ferry')) return 'ship';
-  if (label.includes('akomodasi') || label.includes('hotel') || label.includes('villa') || label.includes('penginapan')) return 'bed';
-  if (label.includes('tiket') || label.includes('acara') || label.includes('hiburan')) return 'ticket';
-  if (label.includes('transportasi umum')) return 'bus';
-  if (label.includes('transportasi') || label.includes('kendaraan')) return 'car';
+  if (label.includes('wisata alam') || label.includes('destinasi') || label.includes('pantai') || label.includes('tur & aktivitas')) return 'map';
+  if (label.includes('perjalanan') || label.includes('transportasi') || label.includes('bandara') || label.includes('kendaraan') || label.includes('kapal') || label.includes('ferry')) return 'mapPin';
+  if (label.includes('akomodasi') || label.includes('hotel') || label.includes('villa') || label.includes('penginapan')) return 'mapPin';
+  if (label.includes('tiket') || label.includes('acara') || label.includes('hiburan')) return 'calendarClock';
   if (label.includes('kuliner') || label.includes('makanan')) return 'utensils';
   if (label.includes('layanan') || label.includes('jasa')) return 'briefcase';
-  if (label.includes('komunitas') || label.includes('keluarga')) return 'users';
-  if (label.includes('teman')) return 'user';
+  if (label.includes('komunitas') || label.includes('keluarga') || label.includes('teman')) return 'user';
   if (label.includes('reel') || label.includes('video')) return 'film';
   if (label.includes('blog') || label.includes('artikel')) return 'book';
   if (label.includes('cerita') || label.includes('postingan')) return 'fileText';
   if (label.includes('live') || label.includes('siaran')) return 'radio';
-  if (label.includes('kesehatan')) return 'health';
-  if (label.includes('olahraga')) return 'activity';
-  if (label.includes('kecantikan')) return 'sparkles';
-  if (label.includes('pantai')) return 'umbrella';
-  if (label.includes('museum') || label.includes('budaya')) return 'landmark';
-  if (label.includes('taman hiburan')) return 'ferris';
+  if (label.includes('kesehatan')) return 'heart';
+  if (label.includes('olahraga') || label.includes('kecantikan')) return 'sparkles';
+  if (label.includes('museum') || label.includes('budaya')) return 'book';
   return 'grid';
 }
-const CATEGORY_GLYPHS = {
-  mapPin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
-  umbrella:'<path d="M3 12a9 9 0 0 1 18 0H3Z"/><path d="M12 12v7a2 2 0 0 0 4 0M12 12l-5-5m5 5 5-5"/>',
-  mountain:'<path d="m2 20 7-13 4 7 3-5 6 11H2Z"/><path d="m7 11 2 2 2-2m3 4 2 2 2-2"/>',
-  hangout:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',
-  shoppingBag:'<path d="M5.5 8.5h13l1.1 12H4.4l1.1-12Z"/><path d="M9 9V6.8a3 3 0 0 1 6 0V9"/><path d="M8.5 13.5h7"/><path d="M8.5 16.5h4"/>',
-  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"/>',
-  plane:'<path d="m3 12 18-7-6 16-3-7-9-2Z"/><path d="m12 14 5-5"/>',
-  bed:'<path d="M3 18V6M21 18V6M3 14h18M7 14V9h5a3 3 0 0 1 3 3v2M3 18v2M21 18v2"/>',
-  ticket:'<path d="M4 7a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4h16a2 2 0 0 0 0-4v-2a2 2 0 0 0 0-4H4Z"/><path d="M14 8v2m0 4v2"/>',
-  car:'<path d="m5 11 2-5h10l2 5M3 11h18v7H3zM6 18v2m12-2v2"/><circle cx="7" cy="14.5" r="1"/><circle cx="17" cy="14.5" r="1"/>',
-  utensils:'<path d="M7 3v7m-3-7v4a3 3 0 0 0 6 0V3M7 10v11M17 3v18m0-18c-2.5 2-3 5-3 8h3"/>',
-  briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',
-  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/>',
-  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-  film:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M16 3v18M4 8h4m-4 8h4m8-8h4m-4 8h4"/>',
-  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22.5Z"/><path d="M4 5.5v17M8 7h8M8 11h8"/>',
-  fileText:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
-  radio:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="m7 7 10-4M7 12h.01M11 12h6M7 16h10"/>',
-  store:'<path d="M3 10h18l-1.5-6h-15L3 10Z"/><path d="M5 10v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>',
-  health:'<path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/><path d="M8 12h2l1.2-2.5L13 15l1.2-3H16"/>',
-  activity:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
-  sparkles:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1 1-2.5Z"/>',
-  waves:'<path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 21c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
-  landmark:'<path d="m3 9 9-6 9 6M4 10h16M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18"/>',
-  ferris:'<circle cx="12" cy="11" r="8"/><circle cx="12" cy="11" r="2"/><path d="M12 3v16M4 11h16M6.5 5.5l11 11m0-11-11 11M9 19l-2 3m8-3 2 3"/>',
-  ship:'<path d="m3 14 9-11 9 11-2 6H5l-2-6Z"/><path d="M3 14h18M8 20l-2 2m10-2 2 2M12 3v11"/>',
-  bus:'<rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 7h.01M16 7h.01M7 19v2m10-2v2"/>',
-  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'
-};
+
 function categoryItem(item) {
   const icon = categoryIcon(item);
-  const svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (CATEGORY_GLYPHS[icon] || CATEGORY_GLYPHS.grid) + '</svg>';
-  return '<a class="pl-discover-category" href="' + hrefFor(item) + '" aria-label="Jelajahi ' + escapeHtml(item.label) + '"><span class="pl-discover-category-icon pl-discover-category-icon--' + icon + '" aria-hidden="true">' + svg + '</span><span class="pl-discover-category-label">' + escapeHtml(item.label) + '</span></a>';
+  return '<a class="pl-discover-category" href="' + hrefFor(item) + '" aria-label="Jelajahi ' + escapeHtml(item.label) + '"><span class="pl-discover-category-icon pl-discover-category-icon--' + icon + '" aria-hidden="true">' + renderIcon(icon) + '</span><span class="pl-discover-category-label">' + escapeHtml(item.label) + '</span></a>';
 }
 
 function groupMarkup(group) {
@@ -142,7 +104,7 @@ export function renderExploreDiscoveryHeader() {
   const query = new URLSearchParams(window.location.search).get('q') || '';
   return '<section class="pl-discover-intro" aria-label="Pencarian dan kategori Jelajah">'
     + '<form class="pl-discover-search" action="' + routeHref('discover') + '" method="get" role="search"><span class="pl-discover-search-icon">' + renderIcon('search') + '</span><input type="search" name="q" value="' + escapeHtml(query) + '" placeholder="Cari orang, tempat, cerita, dan lainnya..." aria-label="Cari di seluruh PLUITS" autocomplete="off"><button type="submit" aria-label="Cari">' + renderIcon('arrow') + '</button></form>'
-    + '<div class="pl-discover-category-row"><div class="pl-discover-category-track" aria-label="Kategori utama">' + primaryCategories.map(categoryItem).join('') + '</div><button class="pl-discover-all-trigger" type="button" aria-haspopup="dialog" aria-controls="pl-discover-all-modal"><span class="pl-discover-category-icon pl-discover-category-icon--all" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CATEGORY_GLYPHS.grid + '</svg></span><span class="pl-discover-category-label">Lihat semua</span></button></div>'
+    + '<div class="pl-discover-category-row"><div class="pl-discover-category-track" aria-label="Kategori utama">' + primaryCategories.map(categoryItem).join('') + '</div><button class="pl-discover-all-trigger" type="button" aria-haspopup="dialog" aria-controls="pl-discover-all-modal"><span class="pl-discover-category-icon pl-discover-category-icon--all" aria-hidden="true">' + renderIcon('grid') + '</span><span class="pl-discover-category-label">Lihat semua</span></button></div>'
     + '</section>'
     + '<section class="pl-discover-highlights" aria-label="Inspirasi Jelajah"><header class="pl-discover-highlights-heading"><h2>Temukan inspirasi berikutnya</h2><p>Cerita, tempat, dan pengalaman pilihan di PLUITS.</p></header><div class="pl-discover-highlights-track" aria-label="Kartu inspirasi, geser untuk melihat lainnya">' + highlights.map(highlightCard).join('') + '</div></section>'
     + '<div class="pl-discover-modal-backdrop" id="pl-discover-all-modal" hidden><section class="pl-discover-modal" role="dialog" aria-modal="true" aria-labelledby="pl-discover-modal-title"><header class="pl-discover-modal-header"><div><h2 id="pl-discover-modal-title">Semua kategori</h2><p>Jelajahi seluruh pengalaman di PLUITS.</p></div><button class="pl-discover-modal-close" type="button" aria-label="Tutup kategori">×</button></header><label class="pl-discover-modal-search"><span>' + renderIcon('search') + '</span><input type="search" placeholder="Cari kategori..." aria-label="Cari kategori"></label><div class="pl-discover-modal-scroll">' + categoryGroups.map(groupMarkup).join('') + '</div></section></div>';
