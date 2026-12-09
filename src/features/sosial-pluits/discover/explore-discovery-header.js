@@ -98,7 +98,7 @@ const CATEGORY_GLYPHS = {
   umbrella:'<path d="M3 12a9 9 0 0 1 18 0H3Z"/><path d="M12 12v7a2 2 0 0 0 4 0M12 12l-5-5m5 5 5-5"/>',
   mountain:'<path d="m2 20 7-13 4 7 3-5 6 11H2Z"/><path d="m7 11 2 2 2-2m3 4 2 2 2-2"/>',
   hangout:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',
-  shoppingBag:'<path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+  shoppingBag:'<path d="M5.5 8.5h13l1.1 12H4.4l1.1-12Z"/><path d="M9 9V6.8a3 3 0 0 1 6 0V9"/><path d="M8.5 13.5h7"/><path d="M8.5 16.5h4"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"/>',
   plane:'<path d="m3 12 18-7-6 16-3-7-9-2Z"/><path d="m12 14 5-5"/>',
   bed:'<path d="M3 18V6M21 18V6M3 14h18M7 14V9h5a3 3 0 0 1 3 3v2M3 18v2M21 18v2"/>',
@@ -121,7 +121,7 @@ const CATEGORY_GLYPHS = {
   ferris:'<circle cx="12" cy="11" r="8"/><circle cx="12" cy="11" r="2"/><path d="M12 3v16M4 11h16M6.5 5.5l11 11m0-11-11 11M9 19l-2 3m8-3 2 3"/>',
   ship:'<path d="m3 14 9-11 9 11-2 6H5l-2-6Z"/><path d="M3 14h18M8 20l-2 2m10-2 2 2M12 3v11"/>',
   bus:'<rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 7h.01M16 7h.01M7 19v2m10-2v2"/>',
-  grid:'<rect x="3" y="3" width="5" height="5" rx=".5"/><rect x="9.5" y="3" width="5" height="5" rx=".5"/><rect x="16" y="3" width="5" height="5" rx=".5"/><rect x="3" y="9.5" width="5" height="5" rx=".5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><rect x="16" y="9.5" width="5" height="5" rx=".5"/><rect x="3" y="16" width="5" height="5" rx=".5"/><rect x="9.5" y="16" width="5" height="5" rx=".5"/><rect x="16" y="16" width="5" height="5" rx=".5"/>'
+  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'
 };
 function categoryItem(item) {
   const icon = categoryIcon(item);
@@ -142,7 +142,7 @@ export function renderExploreDiscoveryHeader() {
   const query = new URLSearchParams(window.location.search).get('q') || '';
   return '<section class="pl-discover-intro" aria-label="Pencarian dan kategori Jelajah">'
     + '<form class="pl-discover-search" action="' + routeHref('discover') + '" method="get" role="search"><span class="pl-discover-search-icon">' + renderIcon('search') + '</span><input type="search" name="q" value="' + escapeHtml(query) + '" placeholder="Cari orang, tempat, cerita, dan lainnya..." aria-label="Cari di seluruh PLUITS" autocomplete="off"><button type="submit" aria-label="Cari">' + renderIcon('arrow') + '</button></form>'
-    + '<div class="pl-discover-category-row"><div class="pl-discover-category-track" aria-label="Kategori utama">' + primaryCategories.map(categoryItem).join('') + '</div><button class="pl-discover-all-trigger" type="button" aria-haspopup="dialog" aria-controls="pl-discover-all-modal"><span class="pl-discover-category-icon pl-discover-category-icon--all" aria-hidden="true">' + renderIcon('grid') + '</span><span class="pl-discover-category-label">Semua</span></button></div>'
+    + '<div class="pl-discover-category-row"><div class="pl-discover-category-track" aria-label="Kategori utama">' + primaryCategories.map(categoryItem).join('') + '</div><button class="pl-discover-all-trigger" type="button" aria-haspopup="dialog" aria-controls="pl-discover-all-modal"><span class="pl-discover-category-icon pl-discover-category-icon--all" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CATEGORY_GLYPHS.grid + '</svg></span><span class="pl-discover-category-label">Lihat semua</span></button></div>'
     + '</section>'
     + '<section class="pl-discover-highlights" aria-label="Inspirasi Jelajah"><header class="pl-discover-highlights-heading"><h2>Temukan inspirasi berikutnya</h2><p>Cerita, tempat, dan pengalaman pilihan di PLUITS.</p></header><div class="pl-discover-highlights-track" aria-label="Kartu inspirasi, geser untuk melihat lainnya">' + highlights.map(highlightCard).join('') + '</div></section>'
     + '<div class="pl-discover-modal-backdrop" id="pl-discover-all-modal" hidden><section class="pl-discover-modal" role="dialog" aria-modal="true" aria-labelledby="pl-discover-modal-title"><header class="pl-discover-modal-header"><div><h2 id="pl-discover-modal-title">Semua kategori</h2><p>Jelajahi seluruh pengalaman di PLUITS.</p></div><button class="pl-discover-modal-close" type="button" aria-label="Tutup kategori">×</button></header><label class="pl-discover-modal-search"><span>' + renderIcon('search') + '</span><input type="search" placeholder="Cari kategori..." aria-label="Cari kategori"></label><div class="pl-discover-modal-scroll">' + categoryGroups.map(groupMarkup).join('') + '</div></section></div>';
