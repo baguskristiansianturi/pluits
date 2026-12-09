@@ -199,33 +199,40 @@
 .pl-discover-all-trigger{gap:6px!important}
 .pl-discover-all-trigger .pl-discover-category-label{color:#1d6159!important}
 
-/* Hero: full-bleed mobile surface; carousel items stay unboxed and transparent. */
-.pl-discover-highlights{
+/* Correct layout: search + category is the full-width hero; carousel stays outside it. */
+.pl-discover-intro{
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
   width:100vw!important;max-width:none!important;
-  margin:0 calc(50% - 50vw) 19px!important;
-  padding:15px 11px 9px!important;
+  margin:0 calc(50% - 50vw) 14px!important;
+  padding:12px 11px 13px!important;
   border:0!important;border-radius:0!important;
   background:
-    radial-gradient(ellipse at 92% 5%,rgba(111,220,195,.34),transparent 38%),
-    radial-gradient(ellipse at 0% 100%,rgba(118,155,225,.24),transparent 45%),
-    linear-gradient(125deg,#123d49 0%,#176b70 47%,#345d83 100%)!important;
+    radial-gradient(ellipse at 7% 0%,rgba(113,222,197,.55),transparent 42%),
+    radial-gradient(ellipse at 100% 14%,rgba(122,177,236,.38),transparent 38%),
+    linear-gradient(122deg,#e4f5f0 0%,#eaf2fb 48%,#f3eefa 100%)!important;
   box-shadow:none!important;
 }
-.pl-discover-highlights:before,.pl-discover-highlights:after{position:absolute;z-index:-1;content:"";pointer-events:none;border-radius:50%;border:1px solid rgba(255,255,255,.13)}
-.pl-discover-highlights:before{width:170px;height:170px;right:-74px;top:-90px;box-shadow:0 0 0 17px rgba(255,255,255,.035),0 0 0 35px rgba(255,255,255,.025)}
-.pl-discover-highlights:after{width:115px;height:115px;left:42%;bottom:-90px;background:rgba(255,255,255,.035)}
-.pl-discover-highlights-track{position:relative;z-index:1;gap:10px!important;padding:1px 1px 8px!important}
-.pl-discover-highlight{
-  flex:0 0 85%!important;min-height:128px!important;padding:0!important;
-  border:0!important;border-radius:0!important;
+.pl-discover-intro:before,.pl-discover-intro:after{position:absolute;z-index:-1;content:"";pointer-events:none;border-radius:50%}
+.pl-discover-intro:before{width:145px;height:145px;right:-48px;top:-80px;background:radial-gradient(circle,rgba(255,255,255,.72),rgba(255,255,255,0) 70%)}
+.pl-discover-intro:after{width:110px;height:110px;left:34%;bottom:-82px;background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,255,255,0) 72%)}
+
+/* Carousel is a separate section: no shared hero background or card shells. */
+.pl-discover-highlights{
+  position:relative!important;isolation:auto!important;overflow:visible!important;
+  width:100%!important;max-width:100%!important;margin:15px 0 19px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
   background:transparent!important;box-shadow:none!important;
 }
+.pl-discover-highlights:before,.pl-discover-highlights:after{display:none!important}
+.pl-discover-highlights-track{position:relative!important;z-index:auto!important;gap:10px!important;padding:1px 1px 8px!important;background:transparent!important}
+.pl-discover-highlight{
+  flex:0 0 85%!important;min-height:128px!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
 .pl-discover-highlight:before,.pl-discover-highlight:after{display:none!important;background:none!important}
-.pl-discover-highlight-copy strong{font-size:13px!important}
-.pl-discover-highlight-copy small{font-size:10px!important}
 @media(min-width:600px){
-  .pl-discover-highlights{width:100%!important;margin:0 0 19px!important;padding:15px 11px 9px!important;border-radius:0!important}
+  .pl-discover-intro{width:100%!important;margin:0 0 14px!important;padding:15px 16px!important}
+  .pl-discover-highlights{width:100%!important;margin:15px 0 19px!important;padding:0!important}
   .pl-discover-highlight{flex-basis:320px!important;min-height:145px!important}
 }
 @media(max-width:360px){.pl-discover-highlight{flex-basis:85%!important;min-height:128px!important}}
