@@ -47,7 +47,7 @@ function renderSearchForm(values, compact = false) {
 }
 
 function renderTypeRail(active) {
-  return '<nav class="accommodation-type-rail" aria-label="Jenis penginapan">' + types.map(type =>
+  return '<nav id="accommodation-type-filter" class="accommodation-type-rail" aria-label="Jenis penginapan">' + types.map(type =>
     '<a class="accommodation-type' + (active === type.id ? ' is-active' : '') + '" href="' + (type.id === 'all' ? accommodationHref : searchUrl({...queryFromLocation(),type:type.id})) + '"' + (active === type.id ? ' aria-current="page"' : '') + '><span>' + renderIcon(type.icon) + '</span><small>' + type.label + '</small></a>'
   ).join('') + '</nav>';
 }
@@ -91,7 +91,7 @@ export function mountAccommodationPage({ root } = {}) {
   let content = '';
   if (isDetail || isRooms || isCheckout) {
     const title = isCheckout ? 'Pemesanan belum tersedia' : isRooms ? 'Pilihan kamar belum tersedia' : 'Detail penginapan belum tersedia';
-    const description = 'Informasi properti dan ketersediaan kamar akan ditampilkan setelah data penginapan terhubung.';
+    const description = isCheckout ? 'Pilih penginapan dan kamar yang tersedia sebelum melanjutkan pemesanan.' : isRooms ? 'Pilih penginapan terlebih dahulu untuk melihat pilihan kamar dan ketersediaannya.' : 'Periksa kembali tautan atau pilih penginapan dari hasil pencarian.';
     content = renderUnavailable(title, description);
   } else if (isSearch) {
     content = '<main class="accommodation-main accommodation-main--results"><div class="accommodation-results-heading"><div><span class="accommodation-eyebrow">AKOMODASI PLUITS</span><h1>Temukan tempat menginap</h1><p>' + (values.destination ? 'Pencarian di ' + escapeHtml(values.destination) : 'Penginapan untuk perjalanan Anda') + '</p></div><button type="button" class="accommodation-filter-button" data-filter-toggle>' + renderIcon('grid') + '<span>Filter</span></button></div>'
