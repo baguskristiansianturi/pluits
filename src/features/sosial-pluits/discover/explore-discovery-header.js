@@ -64,26 +64,48 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, char => ({'&'
 const hrefFor = item => item.href || routeHref('discover') + '?q=' + encodeURIComponent(item.query || item.label);
 const categoryByLabel = label => primaryCategories.find(item => item.label === label) || {label,query:label};
 
+const CATEGORY_ICON_BY_LABEL = Object.freeze({
+  'Hangout':'coffee',
+  'Belanja':'shoppingBag',
+  'Destinasi':'mapPin',
+  'Perjalanan':'map',
+  'Akomodasi':'mapPin',
+  'Tiket':'calendarClock',
+  'Transportasi':'mapPin',
+  'Kuliner':'utensils',
+  'Layanan':'briefcase',
+  'Belanja lokal':'store',
+  'Acara & hiburan':'play',
+  'Wisata alam':'map',
+  'Keluarga':'user',
+  'Kesehatan & kebugaran':'heart',
+  'Kecantikan & spa':'sparkles',
+  'Olahraga':'play',
+  'Sewa kendaraan':'mapPin',
+  'Tiket atraksi':'calendarClock',
+  'Tur & aktivitas':'map',
+  'Makanan & minuman':'utensils',
+  'Hotel & resort':'mapPin',
+  'Villa & penginapan':'mapPin',
+  'Transportasi umum':'mapPin',
+  'Transfer bandara':'mapPin',
+  'Kapal & ferry':'map',
+  'Taman hiburan':'sparkles',
+  'Museum & budaya':'book',
+  'Pantai & aktivitas air':'map',
+  'Komunitas':'user',
+  'Teman & kenalan':'user',
+  'Postingan & cerita':'fileText',
+  'Reels & video':'film',
+  'Blog & artikel':'book',
+  'Siaran langsung':'radio',
+  'Usaha lokal':'store',
+  'Jasa profesional':'briefcase',
+  'Semua kategori lainnya':'grid'
+});
+
 function categoryIcon(item) {
-  const label = item.label.toLocaleLowerCase('id');
-  if (label.includes('hangout')) return 'mapPin';
-  if (label.includes('belanja lokal') || label.includes('usaha')) return 'store';
-  if (label.includes('belanja')) return 'shoppingBag';
-  if (label.includes('wisata alam') || label.includes('destinasi') || label.includes('pantai') || label.includes('tur & aktivitas')) return 'map';
-  if (label.includes('perjalanan') || label.includes('transportasi') || label.includes('bandara') || label.includes('kendaraan') || label.includes('kapal') || label.includes('ferry')) return 'mapPin';
-  if (label.includes('akomodasi') || label.includes('hotel') || label.includes('villa') || label.includes('penginapan')) return 'mapPin';
-  if (label.includes('tiket') || label.includes('acara') || label.includes('hiburan')) return 'calendarClock';
-  if (label.includes('kuliner') || label.includes('makanan')) return 'utensils';
-  if (label.includes('layanan') || label.includes('jasa')) return 'briefcase';
-  if (label.includes('komunitas') || label.includes('keluarga') || label.includes('teman')) return 'user';
-  if (label.includes('reel') || label.includes('video')) return 'film';
-  if (label.includes('blog') || label.includes('artikel')) return 'book';
-  if (label.includes('cerita') || label.includes('postingan')) return 'fileText';
-  if (label.includes('live') || label.includes('siaran')) return 'radio';
-  if (label.includes('kesehatan')) return 'heart';
-  if (label.includes('olahraga') || label.includes('kecantikan')) return 'sparkles';
-  if (label.includes('museum') || label.includes('budaya')) return 'book';
-  return 'grid';
+  return CATEGORY_ICON_BY_LABEL[item.label] || 'grid';
 }
 
 function categoryItem(item) {
