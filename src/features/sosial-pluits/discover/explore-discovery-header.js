@@ -67,34 +67,61 @@ const categoryByLabel = label => primaryCategories.find(item => item.label === l
 function categoryIcon(item) {
   const label = item.label.toLocaleLowerCase('id');
   if (label.includes('hangout')) return 'hangout';
+  if (label.includes('belanja lokal') || label.includes('usaha')) return 'store';
   if (label.includes('belanja')) return 'shoppingBag';
-  if (label.includes('destinasi') || label.includes('wisata') || label.includes('pantai')) return 'compass';
-  if (label.includes('perjalanan') || label.includes('bandara') || label.includes('ferry')) return 'plane';
-  if (label.includes('transportasi') || label.includes('kendaraan')) return 'car';
+  if (label.includes('destinasi') || label.includes('wisata') || label.includes('tur & aktivitas')) return 'compass';
+  if (label.includes('perjalanan') || label.includes('bandara')) return 'plane';
+  if (label.includes('kapal') || label.includes('ferry')) return 'ship';
   if (label.includes('akomodasi') || label.includes('hotel') || label.includes('villa') || label.includes('penginapan')) return 'bed';
   if (label.includes('tiket') || label.includes('acara') || label.includes('hiburan')) return 'ticket';
-  if (label.includes('kuliner') || label.includes('makanan')) return 'plate';
+  if (label.includes('transportasi umum')) return 'bus';
+  if (label.includes('transportasi') || label.includes('kendaraan')) return 'car';
+  if (label.includes('kuliner') || label.includes('makanan')) return 'utensils';
   if (label.includes('layanan') || label.includes('jasa')) return 'briefcase';
-  if (label.includes('komunitas') || label.includes('teman')) return 'people';
-  if (label.includes('reel') || label.includes('video')) return 'video';
+  if (label.includes('komunitas') || label.includes('keluarga')) return 'users';
+  if (label.includes('teman')) return 'user';
+  if (label.includes('reel') || label.includes('video')) return 'film';
   if (label.includes('blog') || label.includes('artikel')) return 'book';
-  if (label.includes('cerita') || label.includes('postingan')) return 'message';
+  if (label.includes('cerita') || label.includes('postingan')) return 'fileText';
   if (label.includes('live') || label.includes('siaran')) return 'radio';
-  if (label.includes('usaha')) return 'store';
-  if (label.includes('olahraga') || label.includes('kesehatan')) return 'heart';
-  if (label.includes('keluarga') || label.includes('kecantikan')) return 'sparkles';
+  if (label.includes('kesehatan')) return 'health';
+  if (label.includes('olahraga')) return 'activity';
+  if (label.includes('kecantikan')) return 'sparkles';
+  if (label.includes('pantai')) return 'waves';
+  if (label.includes('museum') || label.includes('budaya')) return 'landmark';
+  if (label.includes('taman hiburan')) return 'ferris';
   return 'grid';
 }
-const CATEGORY_ICON_NAME = {
-  hangout:'mapPin',shoppingBag:'shoppingBag',compass:'map',plane:'arrow',
-  bed:'store',ticket:'calendarClock',car:'mapPin',plate:'utensils',
-  briefcase:'briefcase',people:'user',video:'film',book:'book',
-  message:'message',radio:'radio',store:'store',heart:'heart',
-  sparkles:'sparkles',grid:'grid'
+const CATEGORY_GLYPHS = {
+  hangout:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',
+  shoppingBag:'<path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"/>',
+  plane:'<path d="m3 12 18-7-6 16-3-7-9-2Z"/><path d="m12 14 5-5"/>',
+  bed:'<path d="M3 18V6M21 18V6M3 14h18M7 14V9h5a3 3 0 0 1 3 3v2M3 18v2M21 18v2"/>',
+  ticket:'<path d="M4 7a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4h16a2 2 0 0 0 0-4v-2a2 2 0 0 0 0-4H4Z"/><path d="M14 8v2m0 4v2"/>',
+  car:'<path d="m5 11 2-5h10l2 5M3 11h18v7H3zM6 18v2m12-2v2"/><circle cx="7" cy="14.5" r="1"/><circle cx="17" cy="14.5" r="1"/>',
+  utensils:'<path d="M7 3v7m-3-7v4a3 3 0 0 0 6 0V3M7 10v11M17 3v18m0-18c-2.5 2-3 5-3 8h3"/>',
+  briefcase:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  film:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M16 3v18M4 8h4m-4 8h4m8-8h4m-4 8h4"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22.5Z"/><path d="M4 5.5v17M8 7h8M8 11h8"/>',
+  fileText:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+  radio:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="m7 7 10-4M7 12h.01M11 12h6M7 16h10"/>',
+  store:'<path d="M3 10h18l-1.5-6h-15L3 10Z"/><path d="M5 10v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>',
+  health:'<path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/><path d="M8 12h2l1.2-2.5L13 15l1.2-3H16"/>',
+  activity:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+  sparkles:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1 1-2.5Z"/>',
+  waves:'<path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 21c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+  landmark:'<path d="m3 9 9-6 9 6M4 10h16M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18"/>',
+  ferris:'<circle cx="12" cy="11" r="8"/><circle cx="12" cy="11" r="2"/><path d="M12 3v16M4 11h16M6.5 5.5l11 11m0-11-11 11M9 19l-2 3m8-3 2 3"/>',
+  ship:'<path d="m3 14 9-11 9 11-2 6H5l-2-6Z"/><path d="M3 14h18M8 20l-2 2m10-2 2 2M12 3v11"/>',
+  bus:'<rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M8 7h.01M16 7h.01M7 19v2m10-2v2"/>',
+  grid:'<rect x="3" y="3" width="5" height="5" rx=".5"/><rect x="9.5" y="3" width="5" height="5" rx=".5"/><rect x="16" y="3" width="5" height="5" rx=".5"/><rect x="3" y="9.5" width="5" height="5" rx=".5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><rect x="16" y="9.5" width="5" height="5" rx=".5"/><rect x="3" y="16" width="5" height="5" rx=".5"/><rect x="9.5" y="16" width="5" height="5" rx=".5"/><rect x="16" y="16" width="5" height="5" rx=".5"/>'
 };
 function categoryItem(item) {
   const icon = categoryIcon(item);
-  const svg = renderIcon(CATEGORY_ICON_NAME[icon] || 'grid');
+  const svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (CATEGORY_GLYPHS[icon] || CATEGORY_GLYPHS.grid) + '</svg>';
   return '<a class="pl-discover-category" href="' + hrefFor(item) + '" aria-label="Jelajahi ' + escapeHtml(item.label) + '"><span class="pl-discover-category-icon pl-discover-category-icon--' + icon + '" aria-hidden="true">' + svg + '</span><span class="pl-discover-category-label">' + escapeHtml(item.label) + '</span></a>';
 }
 
