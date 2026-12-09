@@ -7,6 +7,7 @@ import { mountBusinessHomePage } from '../features/home/business-home-page.js';
 import { mountVenueHomePage } from '../features/venue/venue-home-page.js';
 import { mountVenueProviderPage } from '../features/venue/venue-provider-page.js';
 import { mountMarketplaceHomePage } from '../features/marketplace/marketplace-home-page.js';
+import { mountAccommodationPage } from '../features/accommodation/accommodation-page.js';
 import { mountMarketplaceProductPage } from '../features/marketplace/marketplace-product-detail-page.js';
 import { mountMarketplaceCategoryPage } from '../features/marketplace/marketplace-category-page.js';
 import { mountMarketplaceCartPage } from '../features/marketplace/marketplace-cart-page.js';
@@ -84,6 +85,7 @@ export function createApp({ root, authService }) {
     if (route === 'venue') { cleanupPage = mountVenueHomePage({ root, user: session?.user || null }); return; }
     if (route === 'restaurant') { cleanupPage = mountVenueProviderPage({ root, user: session?.user || null }); return; }
     if (route === 'marketplace') { cleanupPage = mountWithNavigation('discover', () => mountMarketplaceHomePage({ root })); return; }
+    if (route === 'accommodation') { cleanupPage = mountWithNavigation('discover', () => mountAccommodationPage({ root })); return; }
     if (route === 'marketplaceCategory') { const match = window.location.pathname.match(/\/marketplace\/category\/([^/]+)\/?$/); cleanupPage = mountWithNavigation('discover', () => mountMarketplaceCategoryPage({ root, categorySlug: decodeURIComponent(match?.[1] || '') })); return; }
     if (route === 'marketplaceCart') { cleanupPage = mountMarketplaceCartPage({ root, hasSession: Boolean(session) }); return; }
     if (route === 'marketplaceStore') { const match = window.location.pathname.match(/\/marketplace\/store\/([^/]+)\/?$/); cleanupPage = mountMarketplaceStorePage({ root, storeSlug: decodeURIComponent(match?.[1] || '') }); return; }
