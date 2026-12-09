@@ -8,7 +8,7 @@ const exploreKind = post => post.type === 'video'
   : post.type === 'blog' ? 'Blog' : 'Foto';
 const exploreCaption = post => post.caption || post.blogTitle || post.authorName || 'Unggahan PLUITS';
 const exploreCover = post => post.type === 'video'
-  ? (post.poster || post.thumbnail || post.coverImage || post.mediaUrls?.find(url => !/\\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(url)) || '')
+  ? (post.poster || post.thumbnail || post.coverImage || post.mediaUrls?.find(url => !/\.(mp4|webm|mov|m4v)(?:[?#]|$)/i.test(url)) || '')
   : (post.mediaUrl || post.mediaUrls?.[0] || '');
 
 function readExploreLocalPosts() {
