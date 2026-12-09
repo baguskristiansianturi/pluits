@@ -385,3 +385,59 @@
   }
   .pl-discover-all-trigger .pl-discover-category-label{color:#245e54!important}
 }
+
+
+/* Jelajah refresh: clean white hero and Traveloka-inspired blue pictograms. */
+.pl-discover-intro{
+  background:#fff!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+.pl-discover-intro:before,.pl-discover-intro:after{display:none!important;background:none!important}
+.pl-discover-search{
+  background:#fff!important;
+  border:1px solid #d9e3e9!important;
+  box-shadow:0 1px 4px rgba(16,49,67,.045)!important;
+}
+.pl-discover-category-icon{
+  width:48px!important;height:48px!important;
+  display:grid!important;place-items:center!important;
+  padding:2px!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;filter:none!important;
+  color:#29a1db!important;
+}
+.pl-discover-category-icon svg{
+  display:block!important;width:42px!important;height:42px!important;
+  overflow:visible!important;shape-rendering:geometricPrecision!important;
+}
+.pl-discover-category-icon svg path,
+.pl-discover-category-icon svg circle,
+.pl-discover-category-icon svg rect{
+  vector-effect:non-scaling-stroke;
+}
+.pl-discover-category-label{
+  color:#263b49!important;
+  font-weight:650!important;
+  font-size:10px!important;
+  line-height:1.25!important;
+}
+.pl-discover-all-trigger .pl-discover-category-label{color:#176f9e!important}
+@media(max-width:599px){
+  .pl-discover-intro{
+    background:#fff!important;background-image:none!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+  }
+  .pl-discover-intro:before,.pl-discover-intro:after{display:none!important}
+  .pl-discover-category-icon{
+    width:48px!important;height:48px!important;
+    border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  .pl-discover-category-icon svg{width:42px!important;height:42px!important}
+  .pl-discover-category-label{
+    color:#263b49!important;font-size:9.5px!important;font-weight:700!important;
+  }
+}
