@@ -11,7 +11,7 @@ const discoverCategoriesCss = new URL('../../src/features/sosial-pluits/discover
 test('social home keeps feed fixtures product-ready without development labels', async () => {
   const source = await readFile(homeJs, 'utf8');
   const cardSource = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
-  const storiesSource = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.js', import.meta.url), 'utf8');
+  const storiesSource = await readFile(new URL('../../src/features/sosial-pluits/story/stories-rail.js', import.meta.url), 'utf8');
   const liveSource = await readFile(new URL('../../src/features/sosial-pluits/live/live-preview.js', import.meta.url), 'utf8');
   assert.match(source, /renderSocialPostCard as renderPostCard/);
   assert.match(source, /renderDemoFeed\('feed'\)/);
@@ -29,7 +29,7 @@ test('social home keeps feed fixtures product-ready without development labels',
 test('Social Home responsive styles and content-module styles cover their own surfaces', async () => {
   const css = await readFile(homeCss, 'utf8');
   const postCss = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.css', import.meta.url), 'utf8');
-  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.css', import.meta.url), 'utf8');
+  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/story/stories-rail.css', import.meta.url), 'utf8');
   const liveCss = await readFile(new URL('../../src/features/sosial-pluits/live/live-preview.css', import.meta.url), 'utf8');
   const reelsCss = await readFile(new URL('../../src/features/sosial-pluits/reels/reel-media.css', import.meta.url), 'utf8');
   assert.match(css, /@media\s*\(max-width:\s*359px\)/);
@@ -66,7 +66,7 @@ test('people discovery has responsive portrait cards and all distance scopes', a
 test('Social Home mobile layout is owned by Social Home and Stories modules', async () => {
   const source = await readFile(homeJs, 'utf8');
   const css = await readFile(homeCss, 'utf8');
-  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.css', import.meta.url), 'utf8');
+  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/story/stories-rail.css', import.meta.url), 'utf8');
   assert.equal((source.match(/class="global-social-area"/g) || []).length, 1);
   assert.ok(css.includes('.global-people-rail'));
   assert.ok(css.includes('.global-content-section'));
@@ -100,7 +100,7 @@ test('Social Home header owns the header-to-content transition without a duplica
 });
 test('Social Home mobile geometry uses the platform gutter while component rails remain feature-owned', async () => {
   const css = await readFile(homeCss, 'utf8');
-  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.css', import.meta.url), 'utf8');
+  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/story/stories-rail.css', import.meta.url), 'utf8');
   assert.match(css, /SOCIAL-HOME-GEOMETRY-004/);
   assert.match(css, /var\(--pl-page-gutter\)/);
   assert.match(css, /\.global-bleed-wrap\s*\{[^}]*width:\s*calc\(100% \+ var\(--pl-page-gutter\)\)/s);
@@ -112,7 +112,7 @@ test('Social Home has one canonical mobile geometry owner and registered carouse
   const css = await readFile(homeCss, 'utf8');
   const readme = await readFile(new URL('../../src/features/sosial-pluits/home/README.md', import.meta.url), 'utf8');
   const registry = await readFile(new URL('../../src/features/sosial-pluits/home/HOME-CAROUSEL-REGISTRY.md', import.meta.url), 'utf8');
-  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.css', import.meta.url), 'utf8');
+  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/story/stories-rail.css', import.meta.url), 'utf8');
   assert.equal((css.match(/SOCIAL-HOME-GEOMETRY-004/g) || []).length, 1);
   assert.match(css, /var\(--pl-page-gutter\)/);
   assert.ok(css.includes('.global-people-rail'));
