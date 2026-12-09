@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 test('Post creation stays in the Create workspace and stores browser-local media for the feed', async () => {
-  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
+  const home = await readFile(new URL('../../src/features/sosial-pluits/home/home-page.js', import.meta.url), 'utf8');
   const dashboard = await readFile(new URL('../../src/features/dashboard/dashboard-page.js', import.meta.url), 'utf8');
   assert.match(home, /API_BASE_URL\s*\+\s*'\/v1\/social\/feed/);
   assert.match(home, /pluits:bagus-feed-posts:v1/);
@@ -21,7 +21,7 @@ test('authenticated session token is passed only to the social home feature', as
 
 
 test('authenticated profile loads only the current account posts from the Go API', async () => {
-  const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
+  const profile = await readFile(new URL('../../src/features/sosial-pluits/social-pages.js', import.meta.url), 'utf8');
   const app = await readFile(new URL('../../src/app/create-app.js', import.meta.url), 'utf8');
   assert.match(profile, /API_BASE_URL\s*\+\s*'\/v1\/social\/posts\/me'/);
   assert.match(profile, /Authorization:\s*'Bearer '\s*\+\s*accessToken/);
@@ -32,7 +32,7 @@ test('authenticated profile loads only the current account posts from the Go API
 
 
 test('new local photo posts reuse the exact Home demo post-card renderer', async () => {
-  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
+  const home = await readFile(new URL('../../src/features/sosial-pluits/home/home-page.js', import.meta.url), 'utf8');
   assert.match(home, /const localPostCard = \(post\) => \{/);
   assert.match(home, /return renderPostCard\(\{/);
   assert.match(home, /isDemo:true/);
@@ -44,8 +44,8 @@ test('new local photo posts reuse the exact Home demo post-card renderer', async
 
 test('local Feed posts use Instagram Feed frames and the profile uses the shared post card renderer', async () => {
   const dashboard = await readFile(new URL('../../src/features/dashboard/dashboard-page.js', import.meta.url), 'utf8');
-  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
-  const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
+  const home = await readFile(new URL('../../src/features/sosial-pluits/home/home-page.js', import.meta.url), 'utf8');
+  const profile = await readFile(new URL('../../src/features/sosial-pluits/social-pages.js', import.meta.url), 'utf8');
   assert.match(dashboard, /portrait34:\{label:'3:4',ratio:3\/4,width:1080,height:1440/);
   assert.match(dashboard, /portrait45:\{label:'4:5',ratio:4\/5,width:1080,height:1350/);
   assert.match(dashboard, /square:\{label:'1:1',ratio:1,width:1080,height:1080/);
@@ -58,8 +58,8 @@ test('local Feed posts use Instagram Feed frames and the profile uses the shared
 
 
 test('profile Feed keeps the three-column grid and opens a scrollable stream of posts', async () => {
-  const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
-  const styles = await readFile(new URL('../../src/features/social/social-pages.css', import.meta.url), 'utf8');
+  const profile = await readFile(new URL('../../src/features/sosial-pluits/social-pages.js', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../../src/features/sosial-pluits/social-pages.css', import.meta.url), 'utf8');
   assert.match(profile, /social-profile-post-grid/);
   assert.match(styles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(profile, /data-profile-post-index/);
@@ -73,10 +73,10 @@ test('profile Feed keeps the three-column grid and opens a scrollable stream of 
 
 
 test('multi-image posts render a horizontal swipe carousel in the shared post card', async () => {
-  const card = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
-  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
-  const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
-  const styles = await readFile(new URL('../../src/features/social/feed/social-post-card.css', import.meta.url), 'utf8');
+  const card = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
+  const home = await readFile(new URL('../../src/features/sosial-pluits/home/home-page.js', import.meta.url), 'utf8');
+  const profile = await readFile(new URL('../../src/features/sosial-pluits/social-pages.js', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.css', import.meta.url), 'utf8');
   assert.match(card, /data-post-carousel-track/);
   assert.match(home, /mediaUrls:images\.slice\(1\)/);
   assert.match(profile, /mediaUrls:images\.slice\(1\)/);
@@ -85,11 +85,11 @@ test('multi-image posts render a horizontal swipe carousel in the shared post ca
 
 
 test('Blog public preview uses the isolated Wix Personal Blog Natural template', async () => {
-  const blog = await readFile(new URL('../../src/features/social/blog/blog-page.js', import.meta.url), 'utf8');
-  const registry = await readFile(new URL('../../src/features/social/blog/templates/registry.js', import.meta.url), 'utf8');
-  const template = await readFile(new URL('../../src/features/social/blog/templates/wix-natural/index.js', import.meta.url), 'utf8');
-  const styles = await readFile(new URL('../../src/features/social/blog/templates/wix-natural/styles.css', import.meta.url), 'utf8');
-  const profile = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
+  const blog = await readFile(new URL('../../src/features/sosial-pluits/blog/blog-page.js', import.meta.url), 'utf8');
+  const registry = await readFile(new URL('../../src/features/sosial-pluits/blog/templates/registry.js', import.meta.url), 'utf8');
+  const template = await readFile(new URL('../../src/features/sosial-pluits/blog/templates/wix-natural/index.js', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../../src/features/sosial-pluits/blog/templates/wix-natural/styles.css', import.meta.url), 'utf8');
+  const profile = await readFile(new URL('../../src/features/sosial-pluits/social-pages.js', import.meta.url), 'utf8');
   assert.match(blog, /const BLOG_TEMPLATE = 'WIX_PERSONAL_NATURAL'/);
   assert.match(blog, /mountBlogTemplate/);
   assert.match(registry, /WIX_PERSONAL_NATURAL/);
@@ -113,8 +113,8 @@ test('Blog public preview uses the isolated Wix Personal Blog Natural template',
 
 
 test('Blog articles retain the approved shared Blog card composition and account byline', async () => {
-  const home = await readFile(new URL('../../src/features/social/home/home-page.js', import.meta.url), 'utf8');
-  const card = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
+  const home = await readFile(new URL('../../src/features/sosial-pluits/home/home-page.js', import.meta.url), 'utf8');
+  const card = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
   assert.match(home, /authorName:owner\.name/);
   assert.match(home, /username:owner\.username/);
   assert.match(home, /return renderPostCard\(\{/);
@@ -123,8 +123,8 @@ test('Blog articles retain the approved shared Blog card composition and account
 });
 
 test('Blog dashboard opens articles only from the cover and title, preserves menu controls, and uses the selected template for owner reading', async () => {
-  const blog = await readFile(new URL('../../src/features/social/blog/blog-page.js', import.meta.url), 'utf8');
-  const styles = await readFile(new URL('../../src/features/social/blog/blog-page.css', import.meta.url), 'utf8');
+  const blog = await readFile(new URL('../../src/features/sosial-pluits/blog/blog-page.js', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../../src/features/sosial-pluits/blog/blog-page.css', import.meta.url), 'utf8');
   assert.match(blog, /sm-blog-card-open--image/);
   assert.match(blog, /sm-blog-card-title-link/);
   assert.match(blog, /const articleHref = status === 'deleted' \? '' : routeHref\('blog'\)/);

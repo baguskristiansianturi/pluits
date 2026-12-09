@@ -2,17 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const homeJs = new URL('../../src/features/social/home/home-page.js', import.meta.url);
-const homeCss = new URL('../../src/features/social/home/home-page.css', import.meta.url);
-const discoverJs = new URL('../../src/features/social/discover/people/new-people-section.js', import.meta.url);
-const discoverCss = new URL('../../src/features/social/discover/people/new-people-section.css', import.meta.url);
-const discoverCategoriesCss = new URL('../../src/features/social/discover/categories/discover-categories-section.css', import.meta.url);
+const homeJs = new URL('../../src/features/sosial-pluits/home/home-page.js', import.meta.url);
+const homeCss = new URL('../../src/features/sosial-pluits/home/home-page.css', import.meta.url);
+const discoverJs = new URL('../../src/features/sosial-pluits/discover/people/new-people-section.js', import.meta.url);
+const discoverCss = new URL('../../src/features/sosial-pluits/discover/people/new-people-section.css', import.meta.url);
+const discoverCategoriesCss = new URL('../../src/features/sosial-pluits/discover/categories/discover-categories-section.css', import.meta.url);
 
 test('social home keeps feed fixtures product-ready without development labels', async () => {
   const source = await readFile(homeJs, 'utf8');
-  const cardSource = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
-  const storiesSource = await readFile(new URL('../../src/features/social/stories/stories-rail.js', import.meta.url), 'utf8');
-  const liveSource = await readFile(new URL('../../src/features/social/live/live-preview.js', import.meta.url), 'utf8');
+  const cardSource = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
+  const storiesSource = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.js', import.meta.url), 'utf8');
+  const liveSource = await readFile(new URL('../../src/features/sosial-pluits/live/live-preview.js', import.meta.url), 'utf8');
   assert.match(source, /renderSocialPostCard as renderPostCard/);
   assert.match(source, /renderDemoFeed\('feed'\)/);
   assert.match(cardSource, /export const demoFeedPosts = \[/);
@@ -28,10 +28,10 @@ test('social home keeps feed fixtures product-ready without development labels',
 });
 test('Social Home responsive styles and content-module styles cover their own surfaces', async () => {
   const css = await readFile(homeCss, 'utf8');
-  const postCss = await readFile(new URL('../../src/features/social/feed/social-post-card.css', import.meta.url), 'utf8');
-  const storiesCss = await readFile(new URL('../../src/features/social/stories/stories-rail.css', import.meta.url), 'utf8');
-  const liveCss = await readFile(new URL('../../src/features/social/live/live-preview.css', import.meta.url), 'utf8');
-  const reelsCss = await readFile(new URL('../../src/features/social/reels/reel-media.css', import.meta.url), 'utf8');
+  const postCss = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.css', import.meta.url), 'utf8');
+  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.css', import.meta.url), 'utf8');
+  const liveCss = await readFile(new URL('../../src/features/sosial-pluits/live/live-preview.css', import.meta.url), 'utf8');
+  const reelsCss = await readFile(new URL('../../src/features/sosial-pluits/reels/reel-media.css', import.meta.url), 'utf8');
   assert.match(css, /@media\s*\(max-width:\s*359px\)/);
   assert.match(css, /@media\s*\(max-width:\s*767px\)/);
   assert.match(css, /@media\s*\(min-width:\s*768px\)\s*and\s*\(max-width:\s*1023px\)/);
@@ -66,7 +66,7 @@ test('people discovery has responsive portrait cards and all distance scopes', a
 test('Social Home mobile layout is owned by Social Home and Stories modules', async () => {
   const source = await readFile(homeJs, 'utf8');
   const css = await readFile(homeCss, 'utf8');
-  const storiesCss = await readFile(new URL('../../src/features/social/stories/stories-rail.css', import.meta.url), 'utf8');
+  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.css', import.meta.url), 'utf8');
   assert.equal((source.match(/class="global-social-area"/g) || []).length, 1);
   assert.ok(css.includes('.global-people-rail'));
   assert.ok(css.includes('.global-content-section'));
@@ -100,7 +100,7 @@ test('Social Home header owns the header-to-content transition without a duplica
 });
 test('Social Home mobile geometry uses the platform gutter while component rails remain feature-owned', async () => {
   const css = await readFile(homeCss, 'utf8');
-  const storiesCss = await readFile(new URL('../../src/features/social/stories/stories-rail.css', import.meta.url), 'utf8');
+  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.css', import.meta.url), 'utf8');
   assert.match(css, /SOCIAL-HOME-GEOMETRY-004/);
   assert.match(css, /var\(--pl-page-gutter\)/);
   assert.match(css, /\.global-bleed-wrap\s*\{[^}]*width:\s*calc\(100% \+ var\(--pl-page-gutter\)\)/s);
@@ -110,9 +110,9 @@ test('Social Home mobile geometry uses the platform gutter while component rails
 });
 test('Social Home has one canonical mobile geometry owner and registered carousel fixtures', async () => {
   const css = await readFile(homeCss, 'utf8');
-  const readme = await readFile(new URL('../../src/features/social/home/README.md', import.meta.url), 'utf8');
-  const registry = await readFile(new URL('../../src/features/social/home/HOME-CAROUSEL-REGISTRY.md', import.meta.url), 'utf8');
-  const storiesCss = await readFile(new URL('../../src/features/social/stories/stories-rail.css', import.meta.url), 'utf8');
+  const readme = await readFile(new URL('../../src/features/sosial-pluits/home/README.md', import.meta.url), 'utf8');
+  const registry = await readFile(new URL('../../src/features/sosial-pluits/home/HOME-CAROUSEL-REGISTRY.md', import.meta.url), 'utf8');
+  const storiesCss = await readFile(new URL('../../src/features/sosial-pluits/stories/stories-rail.css', import.meta.url), 'utf8');
   assert.equal((css.match(/SOCIAL-HOME-GEOMETRY-004/g) || []).length, 1);
   assert.match(css, /var\(--pl-page-gutter\)/);
   assert.ok(css.includes('.global-people-rail'));
@@ -129,10 +129,10 @@ test('Social Home section actions remain accessible without sibling-domain dista
   assert.doesNotMatch(css, /global-local-distance|global-local-rail|global-feature-card|global-product-demo/);
 });
 test('social post demo contains four distinct posts, sample comments/replies and fully wired interaction controls', async () => {
-  const cardSource = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
-  const cardCss = await readFile(new URL('../../src/features/social/feed/social-post-card.css', import.meta.url), 'utf8');
-  const reelsSource = await readFile(new URL('../../src/features/social/reels/reel-media.js', import.meta.url), 'utf8');
-  const reelsCss = await readFile(new URL('../../src/features/social/reels/reel-media.css', import.meta.url), 'utf8');
+  const cardSource = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
+  const cardCss = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.css', import.meta.url), 'utf8');
+  const reelsSource = await readFile(new URL('../../src/features/sosial-pluits/reels/reel-media.js', import.meta.url), 'utf8');
+  const reelsCss = await readFile(new URL('../../src/features/sosial-pluits/reels/reel-media.css', import.meta.url), 'utf8');
   assert.match(cardSource, /id:'demo-post-alya'/);
   assert.match(cardSource, /id:'demo-post-raka'/);
   assert.match(cardSource, /id:'demo-post-nadia'/);
@@ -168,8 +168,8 @@ test('social post demo contains four distinct posts, sample comments/replies and
 
 
 test('social post card keeps the established card while comments align by reply author and media actions overlay', async () => {
-  const cardSource = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
-  const cardCss = await readFile(new URL('../../src/features/social/feed/social-post-card.css', import.meta.url), 'utf8');
+  const cardSource = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
+  const cardCss = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.css', import.meta.url), 'utf8');
   assert.match(cardSource, /renderReplies\(replies, postOwner\)/);
   assert.match(cardSource, /reply\.name === postOwner/);
   assert.match(cardSource, /pl-post-reply ' \+ sideClass/);
@@ -186,8 +186,8 @@ test('social post card keeps the established card while comments align by reply 
 
 
 test('social post comment and reply profiles carry account tier and verification markers', async () => {
-  const cardSource = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
-  const cardCss = await readFile(new URL('../../src/features/social/feed/social-post-card.css', import.meta.url), 'utf8');
+  const cardSource = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
+  const cardCss = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.css', import.meta.url), 'utf8');
   assert.match(cardSource, /function resolveDemoProfile\(person\)/);
   assert.match(cardSource, /function renderCommentProfile\(person, kind = 'comment'\)/);
   assert.match(cardSource, /renderCommentProfile\(comment\)/);
@@ -201,9 +201,9 @@ test('social post comment and reply profiles carry account tier and verification
 test('social stream uses one mixed timeline, icon filters, full-bleed media and a bounded sticky bar', async () => {
   const home = await readFile(homeJs, 'utf8');
   const homeStyles = await readFile(homeCss, 'utf8');
-  const postStyles = await readFile(new URL('../../src/features/social/feed/social-post-card.css', import.meta.url), 'utf8');
-  const card = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
-  const reels = await readFile(new URL('../../src/features/social/reels/reel-media.js', import.meta.url), 'utf8');
+  const postStyles = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.css', import.meta.url), 'utf8');
+  const card = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
+  const reels = await readFile(new URL('../../src/features/sosial-pluits/reels/reel-media.js', import.meta.url), 'utf8');
   assert.match(home, /data-content-stream/);
   assert.match(home, /data-feed-refresh/);
   assert.ok(home.includes("data-content-tab=\"' + tab.id"));
@@ -218,8 +218,8 @@ test('social stream uses one mixed timeline, icon filters, full-bleed media and 
   assert.match(reels, /orientation === 'vertical'/);
 });
 test('social feed preview renders twenty mixed posts with commentable blog cards and orientation-aware interactions', async () => {
-  const card = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../../src/features/social/feed/social-post-card.css', import.meta.url), 'utf8');
+  const card = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.css', import.meta.url), 'utf8');
   const home = await readFile(homeJs, 'utf8');
   assert.equal((card.match(/id:'demo-post-/g) || []).length, 20);
   assert.match(card, /type:'blog'/);
@@ -240,8 +240,8 @@ test('social feed preview renders twenty mixed posts with commentable blog cards
 
 
 test('social feed limits caption and comment previews and progressively reveals feed posts', async () => {
-  const card = await readFile(new URL('../../src/features/social/feed/social-post-card.js', import.meta.url), 'utf8');
-  const cardCss = await readFile(new URL('../../src/features/social/feed/social-post-card.css', import.meta.url), 'utf8');
+  const card = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
+  const cardCss = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.css', import.meta.url), 'utf8');
   const home = await readFile(homeJs, 'utf8');
   const homeStyles = await readFile(homeCss, 'utf8');
   assert.match(card, /data-caption-expand/);
@@ -282,8 +282,8 @@ test('social content filters use a refined icon-first tab and keep Blog inside t
 test('Social responsive rules are owned by Social stylesheets, not the shared mobile contract',async()=>{
  const [contract,home,social]=await Promise.all([
   readFile(new URL('../../src/design-system/mobile-layout-contract.css',import.meta.url),'utf8'),
-  readFile(new URL('../../src/features/social/home/home-page.css',import.meta.url),'utf8'),
-  readFile(new URL('../../src/features/social/social-pages.css',import.meta.url),'utf8')
+  readFile(new URL('../../src/features/sosial-pluits/home/home-page.css',import.meta.url),'utf8'),
+  readFile(new URL('../../src/features/sosial-pluits/social-pages.css',import.meta.url),'utf8')
  ]);
  assert.ok(!contract.includes('.global-') && !contract.includes('.social-'));
  assert.ok(home.includes('.global-people-rail') && home.includes('.global-content-section:has(.global-post-list)'));

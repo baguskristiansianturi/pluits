@@ -4,7 +4,7 @@ import { renderPageHeader } from '../../../design-system/page-shell.js';
 import { renderIcon } from '../../../design-system/icons.js';
 import { API_BASE_URL } from '../../../config/runtime.js';
 import './home-page.css';
-import { renderSocialPostCard as renderPostCard, renderDemoFeed, mountSocialPostInteractions } from '../feed/social-post-card.js';
+import { renderSocialPostCard as renderPostCard, renderDemoFeed, mountSocialPostInteractions } from '../post/social-post-card.js';
 import { renderStoriesRail } from '../stories/stories-rail.js';
 import { renderLivePreview } from '../live/live-preview.js';
 import { BAGUSIN_MIGRATED_ARTICLE } from '../blog/blog-content.js';
