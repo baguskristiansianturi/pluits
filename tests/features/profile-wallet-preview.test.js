@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createProfileWalletDemoState, renderProfileWalletPreview } from '../../src/features/social/profile-wallet-preview.js';
+import { createProfileWalletDemoState, renderProfileWalletPreview } from '../../src/features/sosial-pluits/profile-wallet-preview.js';
 
 test('profile Koin module includes an active wallet dashboard', () => {
   const markup = renderProfileWalletPreview();

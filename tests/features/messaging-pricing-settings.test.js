@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getMessagingPricingPolicy, renderMessagingPricingSettings } from '../../src/features/social/messaging-pricing-settings.js';
+import { getMessagingPricingPolicy, renderMessagingPricingSettings } from '../../src/features/sosial-pluits/messaging-pricing-settings.js';
 
 test('communication pricing minima follow the currently defined account levels', () => {
   assert.equal(getMessagingPricingPolicy('regular').messageMin, 500);

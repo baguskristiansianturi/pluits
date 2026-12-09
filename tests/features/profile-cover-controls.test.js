@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const moduleSource = await readFile(new URL('../../src/features/social/profile-cover-controls.js', import.meta.url), 'utf8');
-const pageSource = await readFile(new URL('../../src/features/social/social-pages.js', import.meta.url), 'utf8');
-const styles = await readFile(new URL('../../src/features/social/social-pages.css', import.meta.url), 'utf8');
+const moduleSource = await readFile(new URL('../../src/features/sosial-pluits/profile-cover-controls.js', import.meta.url), 'utf8');
+const pageSource = await readFile(new URL('../../src/features/sosial-pluits/social-pages.js', import.meta.url), 'utf8');
+const styles = await readFile(new URL('../../src/features/sosial-pluits/social-pages.css', import.meta.url), 'utf8');
 
 test('profile setup notice is rendered before the cover, not inside the identity bio', () => {
   const notice = pageSource.indexOf('social-profile-preview-label');

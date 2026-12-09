@@ -5,8 +5,8 @@ import { readFile } from 'node:fs/promises';
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('Profile tabs keep ordinary posts, Reels, Trips and Blog content separated', async () => {
-  const profile = await read('../../src/features/social/social-pages.js');
-  const styles = await read('../../src/features/social/social-pages.css');
+  const profile = await read('../../src/features/sosial-pluits/social-pages.js');
+  const styles = await read('../../src/features/sosial-pluits/social-pages.css');
 
   assert.match(profile, /profilePosts=published\.filter\(post=>postKind\(post\)==='feed'\)/);
   assert.match(profile, /profileReels=published\.filter\(post=>postKind\(post\)==='reels'\)/);
@@ -17,9 +17,9 @@ test('Profile tabs keep ordinary posts, Reels, Trips and Blog content separated'
 });
 
 test('Every published Blog card links directly to a standalone article while the Blog template keeps its own deep links', async () => {
-  const profile = await read('../../src/features/social/social-pages.js');
-  const template = await read('../../src/features/social/blog/templates/wix-natural/index.js');
-  const reader = await read('../../src/features/social/blog/blog-page.js');
+  const profile = await read('../../src/features/sosial-pluits/social-pages.js');
+  const template = await read('../../src/features/sosial-pluits/blog/templates/wix-natural/index.js');
+  const reader = await read('../../src/features/sosial-pluits/blog/blog-page.js');
 
   assert.match(profile, /<a class="social-profile-post pl-profile-blog-card" href="'\+routeHref\('blog'\)\+'\?article='/);
   assert.match(profile, /!item\.privateAt&&!item\.deletedAt&&!item\.scheduledAt/);

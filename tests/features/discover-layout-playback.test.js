@@ -6,12 +6,12 @@ const read = path => readFile(new URL(path,import.meta.url),'utf8');
 
 test('Jelajah page and each section have independent runtime owners', async () => {
   const [page,topTen,people,categories,legacy,legacyCss] = await Promise.all([
-    read('../../src/features/social/discover/discover-page.js'),
-    read('../../src/features/social/discover/top-ten/top-ten-grid.js'),
-    read('../../src/features/social/discover/people/new-people-section.js'),
-    read('../../src/features/social/discover/categories/discover-categories-section.js'),
-    read('../../src/features/social/social-pages.js'),
-    read('../../src/features/social/social-pages.css')
+    read('../../src/features/sosial-pluits/discover/discover-page.js'),
+    read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.js'),
+    read('../../src/features/sosial-pluits/discover/people/new-people-section.js'),
+    read('../../src/features/sosial-pluits/discover/categories/discover-categories-section.js'),
+    read('../../src/features/sosial-pluits/social-pages.js'),
+    read('../../src/features/sosial-pluits/social-pages.css')
   ]);
   assert.match(page,/data-social-discover-page/);
   assert.match(page,/renderTopTenGrid/);
@@ -27,9 +27,9 @@ test('Jelajah page and each section have independent runtime owners', async () =
 
 test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its root', async () => {
   const [playback,grid,page,app] = await Promise.all([
-    read('../../src/features/social/discover/top-ten/explore-autoplay.js'),
-    read('../../src/features/social/discover/top-ten/top-ten-grid.js'),
-    read('../../src/features/social/discover/discover-page.js'),
+    read('../../src/features/sosial-pluits/discover/top-ten/explore-autoplay.js'),
+    read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.js'),
+    read('../../src/features/sosial-pluits/discover/discover-page.js'),
     read('../../src/app/create-app.js')
   ]);
   assert.match(grid,/mountExploreAutoplay\(root\)/);
@@ -56,7 +56,7 @@ test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its r
   assert.ok(app.includes("if (route === 'settings') { cleanupPage = mountWithNavigation"));
   assert.ok(app.includes("if (route === 'dashboard') { cleanupPage = mountWithNavigation"));
   assert.match(app,/cleanupPage\?\.\(\)/);
-  const reelMedia = await read('../../src/features/social/reels/reel-media.js');
+  const reelMedia = await read('../../src/features/sosial-pluits/reels/reel-media.js');
   assert.doesNotMatch(reelMedia,/muted autoplay loop playsinline/);
   assert.match(reelMedia,/connection\?\.saveData === true/);
   assert.match(reelMedia,/Do not retry rejected autoplay/);
@@ -64,8 +64,8 @@ test('Jelajah autoplay is native, muted, visible-only, and fully scoped to its r
 
 test('Top Ten preserves six-card zigzag composition without decorative rank badges', async () => {
   const [page,styles] = await Promise.all([
-    read('../../src/features/social/discover/top-ten/top-ten-grid.js'),
-    read('../../src/features/social/discover/top-ten/top-ten-grid.css')
+    read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.js'),
+    read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.css')
   ]);
   assert.match(page,/for \(let start = 0; start < entries\.length; start \+= 6\)/);
   assert.match(page,/social-explore-group--' \+ side/);
@@ -77,7 +77,7 @@ test('Top Ten preserves six-card zigzag composition without decorative rank badg
 });
 
 test('Top Ten items remain sourced from saved user posts and the existing Feed fixtures', async () => {
-  const page = await read('../../src/features/social/discover/top-ten/top-ten-grid.js');
+  const page = await read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.js');
   assert.match(page,/demoFeedPosts\.map\(post\s*=>\s*\(\{\.\.\.post,isDemo:true\}\)\)/);
   assert.match(page,/readExploreLocalPosts/);
   assert.match(page,/pluits:bagus-feed-posts:v1/);
@@ -87,7 +87,7 @@ test('Top Ten items remain sourced from saved user posts and the existing Feed f
 });
 
 test('Opening a Top Ten tile reuses the Feed post renderer and cleans up interactions', async () => {
-  const page = await read('../../src/features/social/discover/top-ten/top-ten-grid.js');
+  const page = await read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.js');
   assert.match(page,/renderSocialPostCard\(\{\.\.\.item,isDemo:true\}\)/);
   assert.match(page,/mountSocialPostInteractions\(feed\)/);
   assert.match(page,/__pluitsPostCleanup/);
@@ -98,8 +98,8 @@ test('Opening a Top Ten tile reuses the Feed post renderer and cleans up interac
 
 test('Top Ten uses one small, unboxed registered play icon for Video and Reel', async () => {
   const [page,styles] = await Promise.all([
-    read('../../src/features/social/discover/top-ten/top-ten-grid.js'),
-    read('../../src/features/social/discover/top-ten/top-ten-grid.css')
+    read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.js'),
+    read('../../src/features/sosial-pluits/discover/top-ten/top-ten-grid.css')
   ]);
   assert.match(page,/renderIcon\('play'\)/);
   assert.match(page,/kind === 'Foto' \|\| kind === 'Blog'/);
@@ -111,8 +111,8 @@ test('Top Ten uses one small, unboxed registered play icon for Video and Reel', 
 
 test('Kenalan Baru owns its own distance preview behavior and scoped CSS', async () => {
   const [page,styles] = await Promise.all([
-    read('../../src/features/social/discover/people/new-people-section.js'),
-    read('../../src/features/social/discover/people/new-people-section.css')
+    read('../../src/features/sosial-pluits/discover/people/new-people-section.js'),
+    read('../../src/features/sosial-pluits/discover/people/new-people-section.css')
   ]);
   assert.match(page,/data-people-distance/);
   assert.match(page,/data-distance-note/);
@@ -123,8 +123,8 @@ test('Kenalan Baru owns its own distance preview behavior and scoped CSS', async
 
 test('Jelajahi lainnya owns its category markup and scoped presentation', async () => {
   const [page,styles] = await Promise.all([
-    read('../../src/features/social/discover/categories/discover-categories-section.js'),
-    read('../../src/features/social/discover/categories/discover-categories-section.css')
+    read('../../src/features/sosial-pluits/discover/categories/discover-categories-section.js'),
+    read('../../src/features/sosial-pluits/discover/categories/discover-categories-section.css')
   ]);
   assert.match(page,/Jelajahi lainnya/);
   assert.match(page,/Feed & Reels/);
