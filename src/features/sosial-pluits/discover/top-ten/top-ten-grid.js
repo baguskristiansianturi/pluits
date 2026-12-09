@@ -1,5 +1,5 @@
 import { renderIcon } from '../../../../design-system/icons.js';
-import { demoFeedPosts, renderSocialPostCard, mountSocialPostInteractions } from '../../post/social-post-card.js';
+import { demoFeedPosts, renderSocialPostCard, mountSocialPostInteractions } from '../../post/index.js';
 import { mountExploreAutoplay } from './explore-autoplay.js';
 import './top-ten-grid.css';
 

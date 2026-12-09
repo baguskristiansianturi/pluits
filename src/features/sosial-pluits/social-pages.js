@@ -2,7 +2,7 @@ import { routeHref } from '../../config/paths.js';
 import '../../design-system/page-shell.css';
 import { renderPageHeader } from '../../design-system/page-shell.js';
 import { renderIcon } from '../../design-system/icons.js';
-import { renderSocialPostCard, mountSocialPostInteractions } from './post/social-post-card.js';
+import { renderSocialPostCard, mountSocialPostInteractions } from './post/index.js';
 import { API_BASE_URL } from '../../config/runtime.js';
 import './social-pages.css';
 import { mountDiscoverPage as mountDiscoverFeature } from './discover/discover-page.js';

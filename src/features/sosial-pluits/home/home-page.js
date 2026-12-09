@@ -4,10 +4,10 @@ import { renderPageHeader } from '../../../design-system/page-shell.js';
 import { renderIcon } from '../../../design-system/icons.js';
 import { API_BASE_URL } from '../../../config/runtime.js';
 import './home-page.css';
-import { renderSocialPostCard as renderPostCard, renderDemoFeed, mountSocialPostInteractions } from '../post/social-post-card.js';
-import { renderStoriesRail } from '../story/stories-rail.js';
+import { renderSocialPostCard as renderPostCard, renderDemoFeed, mountSocialPostInteractions } from '../post/index.js';
+import { renderStoriesRail } from '../story/index.js';
 import { renderLivePreview } from '../live/live-preview.js';
-import { BAGUSIN_MIGRATED_ARTICLE } from '../blog/blog-content.js';
+import { BAGUSIN_MIGRATED_ARTICLE } from '../blog/index.js';
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
 

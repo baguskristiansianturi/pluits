@@ -12,8 +12,8 @@ import { mountMarketplaceCategoryPage } from '../features/marketplace/marketplac
 import { mountMarketplaceCartPage } from '../features/marketplace/marketplace-cart-page.js';
 import { mountMarketplaceStorePage } from '../features/marketplace/marketplace-store-page.js';
 import { mountMarketplaceLiveRoom } from '../features/marketplace/marketplace-live-room.js';
-import { mountBlogPage } from '../features/sosial-pluits/blog/blog-page.js';
-import { mountReelsPage } from '../features/sosial-pluits/reels/reels-page.js';
+import { mountBlogPage } from '../features/sosial-pluits/blog/index.js';
+import { mountReelsPage } from '../features/sosial-pluits/reels/index.js';
 import { mountDiscoverPage, mountProfilePage, mountSettingsPage } from '../features/sosial-pluits/social-pages.js';
 import { mountFluidsMessagingPage } from '../features/fluids-messaging/fluids-messaging-page.js';
 import { mountDashboardPage } from '../features/dashboard/dashboard-page.js';

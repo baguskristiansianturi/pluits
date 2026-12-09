@@ -1,7 +1,7 @@
 import { routeHref } from '../../../config/paths.js';
 import { renderIcon } from '../../../design-system/icons.js';
 import { renderPageHeader } from '../../../design-system/page-shell.js';
-import { demoReels } from '../post/social-post-card.js';
+import { demoReels } from '../post/index.js';
 import { mountReelPlayback } from './reel-media.js';
 import './reels-page.css';
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));

@@ -1,7 +1,7 @@
 import { renderIcon } from '../../../design-system/icons.js';
 import { routeHref } from '../../../config/paths.js';
 import './social-post-card.css';
-import { getVideoContentKind, isReelPost, renderVideoMedia, mountReelPlayback } from '../reels/reel-media.js';
+import { getVideoContentKind, isReelPost, renderVideoMedia, mountReelPlayback } from '../reels/public.js';
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
 
