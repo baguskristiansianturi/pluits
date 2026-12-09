@@ -65,8 +65,28 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, char => ({'&'
 const hrefFor = item => item.href || routeHref('discover') + '?q=' + encodeURIComponent(item.query || item.label);
 const categoryByLabel = label => primaryCategories.find(item => item.label === label) || {label,emoji:'✨',query:label};
 
+function categoryIcon(item) {
+  const label = item.label.toLocaleLowerCase('id');
+  if (label.includes('hangout') || label.includes('kafe')) return 'mapPin';
+  if (label.includes('belanja')) return 'shoppingBag';
+  if (label.includes('destinasi') || label.includes('wisata') || label.includes('pantai')) return 'map';
+  if (label.includes('perjalanan') || label.includes('transportasi') || label.includes('kendaraan') || label.includes('ferry') || label.includes('bandara')) return 'mapPin';
+  if (label.includes('akomodasi') || label.includes('hotel') || label.includes('villa') || label.includes('penginapan')) return 'store';
+  if (label.includes('tiket') || label.includes('acara') || label.includes('hiburan')) return 'calendarClock';
+  if (label.includes('kuliner') || label.includes('makanan')) return 'utensils';
+  if (label.includes('layanan') || label.includes('jasa')) return 'briefcase';
+  if (label.includes('komunitas') || label.includes('teman')) return 'user';
+  if (label.includes('reel') || label.includes('video')) return 'film';
+  if (label.includes('blog') || label.includes('artikel')) return 'fileText';
+  if (label.includes('cerita') || label.includes('postingan')) return 'message';
+  if (label.includes('live') || label.includes('siaran')) return 'radio';
+  if (label.includes('usaha')) return 'store';
+  if (label.includes('olahraga') || label.includes('kesehatan')) return 'heart';
+  if (label.includes('keluarga') || label.includes('kecantikan')) return 'sparkles';
+  return 'grid';
+}
 function categoryItem(item) {
-  return '<a class="pl-discover-category" href="' + hrefFor(item) + '" aria-label="Jelajahi ' + escapeHtml(item.label) + '"><span class="pl-discover-category-icon" aria-hidden="true">' + item.emoji + '</span><span class="pl-discover-category-label">' + escapeHtml(item.label) + '</span></a>';
+  return '<a class="pl-discover-category" href="' + hrefFor(item) + '" aria-label="Jelajahi ' + escapeHtml(item.label) + '"><span class="pl-discover-category-icon pl-discover-category-icon--' + categoryIcon(item) + '" aria-hidden="true">' + renderIcon(categoryIcon(item)) + '</span><span class="pl-discover-category-label">' + escapeHtml(item.label) + '</span></a>';
 }
 
 function groupMarkup(group) {
@@ -83,9 +103,9 @@ export function renderExploreDiscoveryHeader() {
   return '<section class="pl-discover-intro" aria-label="Pencarian dan kategori Jelajah">'
     + '<form class="pl-discover-search" action="' + routeHref('discover') + '" method="get" role="search"><span class="pl-discover-search-icon">' + renderIcon('search') + '</span><input type="search" name="q" value="' + escapeHtml(query) + '" placeholder="Cari orang, tempat, cerita, dan lainnya..." aria-label="Cari di seluruh PLUITS" autocomplete="off"><button type="submit" aria-label="Cari">' + renderIcon('arrow') + '</button></form>'
     + '<div class="pl-discover-category-heading"><h2>Jelajahi yang kamu suka</h2><p>Temukan tempat, aktivitas, dan berbagai hal menarik di sekitar maupun di mana saja.</p></div>'
-    + '<div class="pl-discover-category-row"><div class="pl-discover-category-track" aria-label="Kategori utama">' + primaryCategories.map(categoryItem).join('') + '</div><button class="pl-discover-all-trigger" type="button" aria-haspopup="dialog" aria-controls="pl-discover-all-modal"><span class="pl-discover-category-icon" aria-hidden="true">✦</span><span class="pl-discover-category-label">Semua</span></button></div>'
+    + '<div class="pl-discover-category-row"><div class="pl-discover-category-track" aria-label="Kategori utama">' + primaryCategories.map(categoryItem).join('') + '</div><button class="pl-discover-all-trigger" type="button" aria-haspopup="dialog" aria-controls="pl-discover-all-modal"><span class="pl-discover-category-icon pl-discover-category-icon--all" aria-hidden="true">' + renderIcon('grid') + '</span><span class="pl-discover-category-label">Semua</span></button></div>'
     + '</section>'
-    + '<section class="pl-discover-highlights" aria-label="Inspirasi Jelajah"><div class="pl-discover-highlights-heading"><h2>Temukan yang menarik</h2><p>Ide, cerita, tempat, dan pilihan menarik dari komunitas serta ekosistem PLUITS.</p></div><div class="pl-discover-highlights-track">' + highlights.map(highlightCard).join('') + '</div></section>'
+    + '<section class="pl-discover-highlights" aria-label="Inspirasi Jelajah"><div class="pl-discover-highlights-heading"><h2>Temukan yang menarik</h2><p>Ide, cerita, tempat, dan pilihan menarik dari komunitas serta ekosistem PLUITS.</p></div><div class="pl-discover-highlights-track" aria-label="Kartu inspirasi, geser untuk melihat lainnya">' + highlights.map(highlightCard).join('') + '</div></section>'
     + '<div class="pl-discover-modal-backdrop" id="pl-discover-all-modal" hidden><section class="pl-discover-modal" role="dialog" aria-modal="true" aria-labelledby="pl-discover-modal-title"><header class="pl-discover-modal-header"><div><h2 id="pl-discover-modal-title">Semua kategori</h2><p>Jelajahi seluruh pengalaman di PLUITS.</p></div><button class="pl-discover-modal-close" type="button" aria-label="Tutup kategori">×</button></header><label class="pl-discover-modal-search"><span>' + renderIcon('search') + '</span><input type="search" placeholder="Cari kategori..." aria-label="Cari kategori"></label><div class="pl-discover-modal-scroll">' + categoryGroups.map(groupMarkup).join('') + '</div></section></div>';
 }
 
@@ -96,9 +116,31 @@ export function mountExploreDiscoveryHeader(root) {
   const trigger = root?.querySelector('.pl-discover-all-trigger');
   const close = root?.querySelector('.pl-discover-modal-close');
   const filter = root?.querySelector('.pl-discover-modal-search input');
+  const carousel = root?.querySelector('.pl-discover-highlights-track');
   if (!form || !input || !backdrop || !trigger || !close || !filter) return () => {};
   let previousOverflow = '';
   let previousFocus = null;
+  let autoplayTimer = null;
+  let resumeTimer = null;
+  let userInteracting = false;
+  const cards = carousel ? Array.from(carousel.children) : [];
+  const stopAutoplay = () => { if (autoplayTimer) window.clearInterval(autoplayTimer); autoplayTimer = null; };
+  const startAutoplay = () => {
+    stopAutoplay();
+    if (!carousel || cards.length < 2 || document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    autoplayTimer = window.setInterval(() => {
+      if (userInteracting || document.hidden) return;
+      const next = carousel.scrollLeft + cards[0].getBoundingClientRect().width + 11;
+      if (next >= carousel.scrollWidth - carousel.clientWidth - 4) carousel.scrollTo({left:0,behavior:'smooth'});
+      else carousel.scrollTo({left:next,behavior:'smooth'});
+    }, 3000);
+  };
+  const pauseForUser = () => {
+    userInteracting = true;
+    stopAutoplay();
+    if (resumeTimer) window.clearTimeout(resumeTimer);
+    resumeTimer = window.setTimeout(() => { userInteracting = false; startAutoplay(); }, 4500);
+  };
   const open = () => {
     previousFocus = document.activeElement;
     previousOverflow = document.body.style.overflow;
@@ -126,6 +168,12 @@ export function mountExploreDiscoveryHeader(root) {
   };
   const keydown = event => { if (event.key === 'Escape' && !backdrop.hidden) dismiss(); };
   const outside = event => { if (event.target === backdrop) dismiss(); };
+  carousel?.addEventListener('pointerdown', pauseForUser, {passive:true});
+  carousel?.addEventListener('touchstart', pauseForUser, {passive:true});
+  carousel?.addEventListener('wheel', pauseForUser, {passive:true});
+  carousel?.addEventListener('keydown', pauseForUser);
+  document.addEventListener('visibilitychange', startAutoplay);
+  startAutoplay();
   form.addEventListener('submit', submit);
   trigger.addEventListener('click', open);
   close.addEventListener('click', dismiss);
@@ -133,6 +181,13 @@ export function mountExploreDiscoveryHeader(root) {
   filter.addEventListener('input', filterGroups);
   document.addEventListener('keydown', keydown);
   return () => {
+    stopAutoplay();
+    if (resumeTimer) window.clearTimeout(resumeTimer);
+    carousel?.removeEventListener('pointerdown', pauseForUser);
+    carousel?.removeEventListener('touchstart', pauseForUser);
+    carousel?.removeEventListener('wheel', pauseForUser);
+    carousel?.removeEventListener('keydown', pauseForUser);
+    document.removeEventListener('visibilitychange', startAutoplay);
     form.removeEventListener('submit', submit);
     trigger.removeEventListener('click', open);
     close.removeEventListener('click', dismiss);
