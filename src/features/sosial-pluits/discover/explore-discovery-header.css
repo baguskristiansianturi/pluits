@@ -441,3 +441,33 @@
     color:#263b49!important;font-size:9.5px!important;font-weight:700!important;
   }
 }
+
+
+/* Final mobile hero background: white paper with very faint, quiet illustrations. */
+@media(max-width:599px){
+  .pl-discover-intro{
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+    background:#fff!important;
+    background-image:none!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  .pl-discover-intro:before{
+    display:block!important;
+    position:absolute!important;
+    z-index:-1!important;
+    inset:0!important;
+    width:auto!important;height:auto!important;
+    content:""!important;
+    pointer-events:none!important;
+    border-radius:0!important;
+    opacity:1!important;
+    background-color:#fff!important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='188' height='164' viewBox='0 0 188 164' fill='none' stroke='%23b9cbd0' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' opacity='.30'%3E%3Cpath d='M18 22c-5-7-15 0-8 8l8 8 8-8c7-8-3-15-8-8Z'/%3E%3Cpath d='M82 17h18l2 20H80l2-20Zm4 0v-4a5 5 0 0 1 10 0v4'/%3E%3Cpath d='m146 14 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z'/%3E%3Cpath d='M17 92c-8 0-13 5-13 12s5 12 13 12h7l8 7v-9c4-2 6-6 6-10 0-7-6-12-14-12Z'/%3E%3Cpath d='m91 79 5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12Z'/%3E%3Cpath d='M146 89c-8 0-14 6-14 14s6 14 14 14 14-6 14-14-6-14-14-14Zm-4 14 3 3 6-7'/%3E%3Cpath d='M22 145c-6-8-18-2-13 7l13 8 13-8c5-9-7-15-13-7Z'/%3E%3Cpath d='M91 137c-8 0-14 6-14 14h28c0-8-6-14-14-14Zm-5-5h10'/%3E%3C/svg%3E")!important;
+    background-repeat:repeat!important;
+    background-size:188px 164px!important;
+  }
+  .pl-discover-intro:after{display:none!important}
+}
