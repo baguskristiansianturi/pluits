@@ -506,3 +506,24 @@
  .pl-transportation-page .transport-terminal-options small{font-size:9px}
  .pl-transportation-page .transport-time-choice .transport-mode-options label{min-height:82px}
 }
+
+
+/* Airport booking arrival reference and locked final review */
+.pl-transportation-page .transport-arrival-reference{display:grid;gap:5px;margin:0 0 13px;padding:12px;border:1px solid #dce8e3;border-radius:9px;background:#f5f9f7}
+.pl-transportation-page .transport-arrival-reference strong{font-size:11px;color:#36584d}
+.pl-transportation-page .transport-arrival-reference span{font-size:13px;font-weight:750;color:#243c35}
+.pl-transportation-page .transport-arrival-reference small{font-size:10px;line-height:1.45;color:#75847d}
+.pl-transportation-page .transport-booking-review{display:grid;gap:12px}
+.pl-transportation-page .transport-booking-review[hidden]{display:none}
+.pl-transportation-page .transport-booking-review dl{display:grid;gap:0;margin:0}
+.pl-transportation-page .transport-booking-review dl>div{display:grid;grid-template-columns:minmax(105px,.7fr) minmax(0,1.3fr);gap:10px;padding:10px 0;border-bottom:1px solid #edf1ef}
+.pl-transportation-page .transport-booking-review dt{font-size:10px;color:#718078}
+.pl-transportation-page .transport-booking-review dd{margin:0;overflow-wrap:anywhere;font-size:11px;font-weight:700;color:#263d35}
+.pl-transportation-page .transport-review-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:9px}
+.pl-transportation-page .transport-review-actions button{min-height:43px;padding:10px;border:1px solid #d5e1dc;border-radius:8px;background:#fff;color:#315e52;font:inherit;font-size:11px;font-weight:750}
+.pl-transportation-page .transport-review-actions .transport-primary-button{border-color:#0ba795;background:#0ba795;color:#fff}
+.pl-transportation-page [hidden]{display:none!important}
+@media(max-width:600px){
+ .pl-transportation-page .transport-booking-review dl>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .pl-transportation-page .transport-review-actions{grid-template-columns:1fr}
+}
