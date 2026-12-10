@@ -3,6 +3,7 @@ import { renderIcon } from '../../design-system/icons.js';
 import './food-page.css';
 
 const CART_KEY='pluits-food-cart-v1';
+const ORDER_KEY='pluits-food-last-order-v1';
 const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(id,w=720)=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=82';
@@ -30,8 +31,9 @@ const RESTAURANTS=[
 const CATEGORIES=[['Semua','🍽️'],['Ayam','🍗'],['Nasi','🍚'],['Mie','🍜'],['Kopi','☕'],['Minuman','🧋'],['Healthy','🥗'],['Roti & Kue','🥐']];
 const VOUCHERS=[{id:'HEMAT20',title:'Diskon 20%',desc:'Potongan hingga Rp15.000 · Min. belanja Rp50.000',discount:15000,min:50000},{id:'ONGKIR',title:'Potongan ongkir',desc:'Potongan biaya antar Rp8.000',discount:8000,min:0}];
 const readCart=()=>{try{return JSON.parse(localStorage.getItem(CART_KEY)||'null')||{restaurantId:'',items:[],cutlery:true,note:''}}catch{return {restaurantId:'',items:[],cutlery:true,note:''}}};
+const readOrder=()=>{try{return JSON.parse(localStorage.getItem(ORDER_KEY)||'null')}catch{return null}};
 export function mountFoodPage({root}={}){
- let cart=readCart(),view='home',restaurant=RESTAURANTS[0],category='Semua',query='',sort='recommended',menuCategory='Semua',selected=null,addressTimer=null,quantity=1,deliveryType='delivery',address='',addressNote='',payment='Tunai',voucher='',gift=false,recipient='',phone='',order=null,toastTimer=null;
+ let cart=readCart(),view='home',restaurant=RESTAURANTS[0],category='Semua',query='',sort='recommended',menuCategory='Semua',selected=null,addressTimer=null,quantity=1,deliveryType='delivery',address='',addressNote='',payment='Tunai',voucher='',gift=false,recipient='',phone='',order=readOrder(),toastTimer=null;
  const save=()=>{try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch{}};
  const currentRestaurant=()=>RESTAURANTS.find(r=>r.id===cart.restaurantId)||restaurant;
  const itemCount=()=>cart.items.reduce((s,x)=>s+x.qty,0);
@@ -81,7 +83,7 @@ export function mountFoodPage({root}={}){
  if(b.hasAttribute('data-apply-voucher')){voucher=root.querySelector('[name=fd-voucher]:checked')?.value||'';root.querySelector('.fd-overlay')?.remove();render();return}
  if(b.hasAttribute('data-remove-voucher')){voucher='';root.querySelector('.fd-overlay')?.remove();render();return}
  if(b.hasAttribute('data-review')){if(subTotal()<currentRestaurant().min){notify('Minimal pesanan '+money(currentRestaurant().min)+'. Tambahkan menu terlebih dahulu.');return}if(deliveryType==='delivery'&&!address){notify('Tentukan alamat pengantaran terlebih dahulu.');openAddress();return}if(deliveryType==='delivery'&&!phone){notify('Masukkan nomor yang bisa dihubungi.');root.querySelector('[data-phone]')?.focus();return}go('review');return}
- if(b.hasAttribute('data-place-order')){order={id:'PLF-'+String(Date.now()).slice(-6),total:total(),items:cart.items.map(x=>({...x})),restaurantName:currentRestaurant().name,restaurantLogo:currentRestaurant().logo,deliveryType,address};cart={restaurantId:'',items:[],cutlery:true,note:''};save();go('tracking');return}
+ if(b.hasAttribute('data-place-order')){order={id:'PLF-'+String(Date.now()).slice(-6),total:total(),items:cart.items.map(x=>({...x})),restaurantName:currentRestaurant().name,restaurantLogo:currentRestaurant().logo,deliveryType,address};try{localStorage.setItem(ORDER_KEY,JSON.stringify(order))}catch{}cart={restaurantId:'',items:[],cutlery:true,note:''};save();go('tracking');return}
  if(b.dataset.selectAddress){address=b.dataset.selectAddress;const field=root.querySelector('[data-new-address]');if(field)field.value=address;const suggestions=root.querySelector('[data-address-suggestions]');if(suggestions)suggestions.hidden=true;return}
  if(b.hasAttribute('data-save-address')){address=root.querySelector('[data-new-address]').value.trim();addressNote=root.querySelector('[data-new-address-note]').value.trim();if(!address){notify('Masukkan alamat lengkap.');return}root.querySelector('.fd-overlay')?.remove();render();notify('Alamat pengantaran tersimpan.');return}
  if(b.hasAttribute('data-use-location')){const btn=b;btn.textContent='Mendeteksi lokasi…';if(!navigator.geolocation){notify('Lokasi tidak tersedia pada perangkat ini.');btn.textContent='⌖ Gunakan lokasi saya';return}navigator.geolocation.getCurrentPosition(async pos=>{try{const u='https://photon.komoot.io/reverse?lat='+pos.coords.latitude+'&lon='+pos.coords.longitude+'&lang=id';const r=await fetch(u),d=await r.json();const p=d.features?.[0]?.properties;address=[p?.name,p?.street,p?.district,p?.city,p?.state].filter(Boolean).join(', ')||'Lokasi saat ini';root.querySelector('[data-new-address]').value=address;btn.textContent='Lokasi ditemukan';}catch{notify('Alamat belum dapat dibaca. Silakan isi manual.');btn.textContent='⌖ Gunakan lokasi saya';}},()=>{notify('Izin lokasi tidak diberikan. Isi alamat secara manual.');btn.textContent='⌖ Gunakan lokasi saya';},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});return}
