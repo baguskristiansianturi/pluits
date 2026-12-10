@@ -4,6 +4,7 @@ import { renderPageHeader } from '../../../design-system/page-shell.js';
 import { renderIcon } from '../../../design-system/icons.js';
 import { API_BASE_URL } from '../../../config/runtime.js';
 import './home-page.css';
+import './home-page-scroll-fix.css';
 import { renderSocialPostCard as renderPostCard, renderDemoFeed, mountSocialPostInteractions } from '../post/index.js';
 import { renderStoriesRail } from '../story/index.js';
 import { renderLivePreview } from '../live/live-preview.js';
@@ -105,7 +106,7 @@ export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
   blogOwnerUser = user;
 function renderSocialHeaderRight() {
  return '<form class="social-top-search" action="'+routeHref('discover')+'" method="get" role="search" aria-label="Cari di PLUITS"><input type="search" name="q" placeholder="Cari orang, cerita, artikel..." aria-label="Cari orang, cerita, artikel" data-search-scope="home" autocomplete="off"><button type="submit" class="social-top-search-submit" aria-label="Cari">'+renderIcon('search')+'</button><button type="button" class="social-top-search-close" data-social-search-close aria-label="Tutup pencarian">×</button></form>'
-  +'<div class="social-top-actions"><button type="button" class="social-top-search-trigger" data-social-search-open aria-label="Buka pencarian" aria-expanded="false">'+renderIcon('search')+'</button><a class="social-top-action" href="'+routeHref('messages')+'" aria-label="Notifikasi dan pesan" title="Notifikasi">'+renderIcon('bell')+'</a><a class="social-top-action" href="'+routeHref('food')+'" aria-label="PLUITS Food" title="PLUITS Food">'+renderIcon('utensils')+'</a><a class="social-top-action" href="'+routeHref('marketplace')+'" aria-label="Marketplace" title="Marketplace">'+renderIcon('shoppingBag')+'</a></div>';
+  +'<div class="social-top-actions"><button type="button" class="social-top-search-trigger" data-social-search-open aria-label="Buka pencarian" aria-expanded="false">'+renderIcon('search')+'</button><a class="social-top-action" href="'+routeHref('messages')+'" aria-label="Notifikasi dan pesan" title="Notifikasi">'+renderIcon('bell')+'</a><a class="social-top-action" href="'+routeHref('marketplace')+'" aria-label="Marketplace" title="Marketplace">'+renderIcon('shoppingBag')+'</a></div>';
 }
 function bindSocialHeaderSearch(root) {
  const header=root.querySelector('.social-top-header'),form=header?.querySelector('.social-top-search'),input=form?.querySelector('input'),open=header?.querySelector('[data-social-search-open]'),close=header?.querySelector('[data-social-search-close]');
