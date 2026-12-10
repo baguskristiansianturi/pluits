@@ -34,3 +34,13 @@
 .fd-address-suggestions button:last-child{border-bottom:0}
 .fd-menu-cats button.active{color:#168451;font-weight:850}
 .fd-menu-cats button.active:after{position:absolute;right:0;bottom:0;left:0;height:2px;background:#00a86b;content:""}
+
+
+.fd-bottom-nav{position:fixed;z-index:34;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,1fr);min-height:58px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #e9eeeb;background:#fff}
+.fd-bottom-nav button{display:grid;justify-items:center;align-content:center;gap:3px;border:0;background:transparent;color:#87938b}
+.fd-bottom-nav button>span{font-size:19px;line-height:1}
+.fd-bottom-nav button>small{font-size:7px;font-weight:650}
+.fd-bottom-nav button.active{color:#07965d}
+.fd-main{padding-bottom:145px}
+.fd-cart-bar{bottom:calc(68px + env(safe-area-inset-bottom))}
+.fd-toast{bottom:calc(140px + env(safe-area-inset-bottom))}
