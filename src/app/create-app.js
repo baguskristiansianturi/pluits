@@ -6,6 +6,7 @@ import { mountHomePage } from '../features/sosial-pluits/home/home-page.js';
 import { mountBusinessHomePage } from '../features/home/business-home-page.js';
 import { mountVenueHomePage } from '../features/venue/venue-home-page.js';
 import { mountVenueProviderPage } from '../features/venue/venue-provider-page.js';
+import { mountFoodPage } from '../features/food/food-page.js';
 import { mountMarketplaceHomePage } from '../features/marketplace/marketplace-home-page.js';
 import { mountAccommodationPage } from '../features/accommodation/accommodation-page.js';
 import { mountTransportationPage } from '../features/transportation/transportation-page.js';
@@ -85,6 +86,7 @@ export function createApp({ root, authService }) {
     if (route === 'home') { cleanupPage = mountWithNavigation('', () => mountBusinessHomePage({ root, user: session?.user || null })); return; }
     if (route === 'venue') { cleanupPage = mountVenueHomePage({ root, user: session?.user || null }); return; }
     if (route === 'restaurant') { cleanupPage = mountVenueProviderPage({ root, user: session?.user || null }); return; }
+    if (route === 'food') { cleanupPage = mountFoodPage({ root, user: session?.user || null }); return; }
     if (route === 'marketplace') { cleanupPage = mountWithNavigation('discover', () => mountMarketplaceHomePage({ root })); return; }
     if (route === 'accommodation') { cleanupPage = mountWithNavigation('discover', () => mountAccommodationPage({ root })); return; }
     if (route === 'transportation') { cleanupPage = mountWithNavigation('discover', () => mountTransportationPage({ root })); return; }
