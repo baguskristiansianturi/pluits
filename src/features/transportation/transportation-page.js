@@ -113,7 +113,7 @@ export function mountTransportationPage({root}={}){
    const next={...v,start,end,time:String(data.get('time')||v.time),pickup:String(data.get('pickup')||v.pickup),destination:String(data.get('destination')||''),people:Number(data.get('people')||1),flight:String(data.get('flight')||v.flight||''),arrival:String(data.get('arrival')||v.arrival||'')};
    const s=summary(p,next),summaryRoot=root.querySelector('.transport-order-summary');
    const rows=summaryRoot.querySelectorAll('dl dd');
-   if(rows[0])rows[0].textContent=next.pickup;if(rows[1])rows[1].textContent=next.start+' · '+next.time;if(rows[2])rows[2].textContent=next.end;if(rows[3])rows[3].textContent=next.people+' orang;if(rows[4])rows[4].textContent=s.label;
+   if(rows[0])rows[0].textContent=next.pickup;if(rows[1])rows[1].textContent=next.start+' · '+next.time;if(rows[2])rows[2].textContent=next.end;if(rows[3])rows[3].textContent=next.people+' orang';if(rows[4])rows[4].textContent=s.label;
    const total=summaryRoot.querySelector('.transport-total strong');if(total)total.textContent=money(s.total);
    const status=checkout.querySelector('[data-checkout-status]');status.classList.add('is-warning');status.textContent='Rincian berhasil diperiksa. Permintaan belum dikirim karena koneksi pemesanan penyedia belum diaktifkan.';
   };
