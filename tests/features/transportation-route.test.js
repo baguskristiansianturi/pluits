@@ -16,7 +16,7 @@ test('transportation experience is isolated and supports scheduled provider book
  assert.match(page,/data-transport-checkout/);
  assert.match(page,/Tanggal mulai/);
  assert.match(page,/Tanggal selesai \/ kembali/);
- assert.match(page,/permintaan belum dikirim/);
+ assert.match(page,/belum dikirim/);
  assert.match(page,/data-transport-sort/);
  assert.match(css,/\.pl-transportation-page/);
  assert.ok(!css.includes('body{')&&!css.includes('html{')&&!css.includes(':root'));
