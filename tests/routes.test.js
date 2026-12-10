@@ -185,7 +185,7 @@ test('PLUITS Food owns the complete customer ordering journey without coupling t
  ]);
  for(const state of ["'home'","'restaurant'","'cart'","'checkout'","'review'","'tracking'"])assert.ok(food.includes(state),'missing food flow state '+state);
  for(const control of ['data-open-rest','data-item','data-add-item','data-cart','data-fulfillment','data-address','data-voucher','data-review','data-place-order','data-use-location'])assert.ok(food.includes(control),'missing interaction '+control);
- assert.match(food,/data-menu-search/);assert.match(food,/data-cutlery/);assert.match(food,/data-gift/);assert.match(food,/fd-payment/);
+ assert.match(food,/data-menu-search/);assert.match(food,/data-address-search/);assert.match(food,/data-orders/);assert.match(food,/data-promo-hub/);assert.match(food,/ORDER_KEY/);assert.match(food,/Minimal pesanan/);assert.match(food,/data-cutlery/);assert.match(food,/data-gift/);assert.match(food,/fd-payment/);
  assert.match(css,/\.fd-app/);assert.match(app,/route === 'food'.*mountFoodPage/s);assert.match(paths,/food: 'food'/);assert.match(marketplace,/routeHref\('food'\)/);
  assert.doesNotMatch(food,/from ['"].*marketplace|from ['"].*venue|from ['"].*transportation/);
 });
