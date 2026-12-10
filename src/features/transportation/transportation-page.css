@@ -18,3 +18,82 @@
 @media(max-width:360px){.transport-provider-card{grid-template-columns:34% minmax(0,1fr)}.transport-provider-body{padding:9px}.transport-provider-name small{font-size:8px}.transport-card-bottom{align-items:flex-start;flex-direction:column}}
 
 .transport-filter-panel{margin:0 0 14px;border:1px solid var(--pl-color-border);border-radius:12px;background:#fff}.transport-filter-panel>summary{display:flex;min-height:46px;align-items:center;gap:9px;padding:10px 13px;list-style:none;cursor:pointer;color:var(--pl-color-ink);font-size:11px;font-weight:800}.transport-filter-panel>summary::-webkit-details-marker{display:none}.transport-filter-panel>summary .ui-icon{width:16px;height:16px;color:#168b7d}.transport-filter-panel>summary small{margin-left:auto;color:var(--pl-color-muted);font-size:9px;font-weight:500}.transport-filter-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 13px 13px}.transport-filter-fields label{display:grid;gap:6px;color:var(--pl-color-muted);font-size:10px;font-weight:700}.transport-filter-fields input,.transport-filter-fields select{width:100%;min-width:0;min-height:38px;padding:8px;border:1px solid var(--pl-color-border);border-radius:8px;background:#fff;color:var(--pl-color-ink);font:inherit;font-size:11px}.transport-filter-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:14px}.transport-filter-actions a{color:var(--pl-color-muted);font-size:10px;font-weight:700}.transport-filter-actions button{min-height:37px;padding:8px 15px;border:0;border-radius:8px;background:var(--pl-color-brand);color:#fff;font-size:10px;font-weight:800}@media(max-width:600px){.transport-filter-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.transport-filter-panel>summary small{font-size:8px}}
+
+
+/* Compact, comparison-first transportation results */
+.transport-results-heading{align-items:flex-start;margin-bottom:18px}
+.transport-results-heading>div{min-width:0}
+.transport-results-heading p{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px;color:#52645e;font-size:11px}
+.transport-results-heading p strong{color:var(--pl-color-ink);font-weight:750}
+.transport-results-heading p span{color:#168b7d;font-size:15px;font-weight:800}
+.transport-provider-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+.transport-provider-card{display:grid;grid-template-columns:clamp(150px,21%,220px) minmax(0,1fr);min-height:148px;border-radius:11px;transition:border-color .18s ease}
+.transport-provider-card>.transport-vehicle-art{min-height:148px;height:100%;border-radius:0}
+.transport-provider-card .transport-vehicle-shape{width:76%;height:42px}
+.transport-provider-card .transport-vehicle-shape:before{top:-23px;height:28px}
+.transport-provider-card .transport-wheel{bottom:calc(50% - 34px);width:25px;height:25px;border-width:5px}
+.transport-provider-card .transport-vehicle-code{top:10px;left:12px;font-size:10px}
+.transport-provider-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,190px);align-items:stretch;gap:15px;padding:13px 15px}
+.transport-provider-info{min-width:0}
+.transport-provider-info .transport-provider-badge{padding:4px 7px;font-size:8px}
+.transport-provider-info h3{margin:6px 0 2px;font-size:15px;line-height:1.25}
+.transport-provider-info .transport-vehicle-meta{font-size:9px}
+.transport-provider-info .transport-provider-name{margin-top:9px;gap:7px}
+.transport-provider-info .transport-avatar{width:27px;height:27px;font-size:9px}
+.transport-provider-info .transport-provider-name strong{font-size:9px}
+.transport-provider-info .transport-provider-name small{font-size:8px}
+.transport-provider-info .transport-feature-list{gap:5px;margin-top:8px}
+.transport-provider-info .transport-feature-list span{padding:4px 6px;font-size:8px}
+.transport-provider-offer{display:flex;min-width:0;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;padding-left:13px;border-left:1px solid #edf1ef;text-align:right}
+.transport-provider-offer .transport-rating{font-size:10px}
+.transport-provider-offer .transport-rating small{font-size:8px}
+.transport-offer-price{display:grid;gap:2px}
+.transport-offer-price strong{font-size:17px;line-height:1.15;letter-spacing:-.025em}
+.transport-offer-price small{color:var(--pl-color-muted);font-size:9px}
+.transport-provider-offer>a{display:inline-flex;min-height:32px;align-items:center;justify-content:center;gap:5px;padding:7px 10px;border-radius:7px;background:var(--pl-color-brand);color:#fff;font-size:9px;font-weight:800;white-space:nowrap}
+.transport-provider-offer>a .ui-icon{width:12px;height:12px}
+.transport-search{grid-template-columns:1.35fr 1.2fr .85fr .9fr .7fr .72fr auto}
+.transport-field>span{font-size:9px}
+.transport-field input,.transport-field select{font-size:10px}
+.transport-search-submit{font-size:10px}
+@media(max-width:900px){
+ .transport-provider-card{grid-template-columns:155px minmax(0,1fr)}
+ .transport-provider-body{grid-template-columns:minmax(0,1fr) 155px;gap:10px;padding:11px}
+ .transport-offer-price strong{font-size:15px}
+}
+@media(max-width:600px){
+ .transport-results-heading{gap:8px;margin-bottom:13px}
+ .transport-results-heading h1{font-size:20px}
+ .transport-results-heading p{font-size:9px;line-height:1.5}
+ .transport-provider-grid{gap:8px}
+ .transport-provider-card{grid-template-columns:104px minmax(0,1fr);min-height:0;border-radius:9px}
+ .transport-provider-card>.transport-vehicle-art{min-height:100%;min-height:146px}
+ .transport-provider-card .transport-vehicle-shape{width:78%;height:29px;border-radius:17px 23px 8px 8px}
+ .transport-provider-card .transport-vehicle-shape:before{top:-17px;height:21px}
+ .transport-provider-card .transport-vehicle-shape:after{top:-13px;height:14px}
+ .transport-provider-card .transport-wheel{bottom:calc(50% - 25px);width:19px;height:19px;border-width:4px}
+ .transport-provider-card .transport-wheel--one{left:23%}
+ .transport-provider-card .transport-wheel--two{right:23%}
+ .transport-provider-body{grid-template-columns:minmax(0,1fr);gap:8px;padding:9px}
+ .transport-provider-info h3{margin-top:5px;font-size:12px}
+ .transport-provider-info .transport-vehicle-meta{font-size:8px;line-height:1.35}
+ .transport-provider-info .transport-provider-name{margin-top:7px}
+ .transport-provider-info .transport-feature-list{margin-top:6px;gap:4px}
+ .transport-provider-info .transport-feature-list span{font-size:7px;padding:3px 5px}
+ .transport-provider-offer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:7px 0 0;border-top:1px solid #edf1ef;border-left:0;text-align:left}
+ .transport-provider-offer .transport-rating{grid-column:1/-1;font-size:9px}
+ .transport-offer-price{display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+ .transport-offer-price strong{font-size:13px}
+ .transport-offer-price small{font-size:8px}
+ .transport-provider-offer>a{min-height:28px;padding:6px 7px;font-size:8px}
+ .transport-field{min-height:61px}
+ .transport-field>span{font-size:9px}
+ .transport-field input,.transport-field select{font-size:10px}
+ .transport-search-submit{font-size:10px}
+}
+@media(max-width:360px){
+ .transport-provider-card{grid-template-columns:88px minmax(0,1fr)}
+ .transport-provider-body{padding:8px}
+ .transport-provider-info h3{font-size:11px}
+ .transport-provider-offer>a{font-size:7px;padding-inline:6px}
+}
