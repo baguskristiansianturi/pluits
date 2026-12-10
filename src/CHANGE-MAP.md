@@ -18,6 +18,7 @@ Scope: Public Business Homepage, authenticated Social App, Jelajah, Ruang Kerja,
 | Create / Ruang Kerja | src/features/dashboard/dashboard-page.js and dashboard-page.css | features/dashboard | Protected `/pluits/dashboard/`; mobile is a social-first Create launcher, desktop remains professional Dashboard / Ruang Kerja |
 | Auth UI | src/features/auth/auth-page.js and auth-page.css | features/auth | App router |
 | Legal draft screens | src/features/legal/policy-page.js and policy-page.css | features/legal | App router |
+| PLUITS Food ordering journey | `src/features/food/food-page.js` and `food-page.css` | features/food | `/pluits/food/`; customer food discovery, restaurant menus, item customisation, cart, delivery/pickup checkout, promo, payment choice, order review and tracking UI |
 | Public footer information pages | src/features/public-info/pages/ grouped by company, support, community, marketplace and privacy; shared frame in public-info-page.js | features/public-info | Public homepage, Auth, legal and footer destinations |
 | Messaging domain boundary, contacts, privacy and Koin economy | src/features/fluids-messaging/MESSAGING-BOUNDARY-AND-ECONOMY-001.md | features/fluids-messaging | Profil Pusat, Wallet, real-time communication and notifications |
 | Auth operations | src/services/auth/auth-service.js | services/auth | App and Auth feature |
