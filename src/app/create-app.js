@@ -3,24 +3,6 @@ import { restoreInitialSession } from './restore-initial-session.js';
 import { routeHref } from '../config/paths.js';
 import { renderBottomNavigation } from '../design-system/page-shell.js';
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export function createApp({ root, authService }) {
   let session = null;
   let ready = false;
@@ -155,7 +137,25 @@ export function createApp({ root, authService }) {
     if (ready && event === 'SIGNED_IN') { const next = new URLSearchParams(window.location.search).get('next'); if (next && next.startsWith('/pluits/')) { window.history.replaceState({}, '', next); render(); return; } }    if (ready && ['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT', 'PASSWORD_RECOVERY', 'USER_UPDATED'].includes(event)) render();
   });
 
-  const onRouteChange = () => render();
+  const appBasePath = new URL(routeHref('home'), window.location.origin).pathname;
+  const onInternalNavigation = (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
+    const destination = new URL(anchor.href, window.location.href);
+    if (destination.origin !== window.location.origin || !destination.pathname.startsWith(appBasePath)) return;
+    if (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash) return;
+    event.preventDefault();
+    window.history.pushState({}, '', destination);
+    window.scrollTo(0, 0);
+    render();
+  };
+  root.addEventListener('click', onInternalNavigation);
+
+  const onRouteChange = () => {
+    window.scrollTo(0, 0);
+    render();
+  };
   window.addEventListener('popstate', onRouteChange);
 
   const initialSession = restoreInitialSession(authService);
