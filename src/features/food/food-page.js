@@ -67,6 +67,8 @@ export function mountFoodPage({root}={}){
  if(b.hasAttribute('data-cart')){go('cart');return}
  if(b.dataset.openRest){restaurant=RESTAURANTS.find(r=>r.id===b.dataset.openRest)||restaurant;category='Semua';go('restaurant');return}
  if(b.dataset.category){category=b.dataset.category;const list=root.querySelector('[data-rest-list]');if(list)list.innerHTML=visibleRestaurants().map(restaurantCard).join('')||'<p class="fd-empty-search">Belum ada restoran untuk kategori ini.</p>';root.querySelectorAll('[data-category]').forEach(x=>x.classList.toggle('active',x===b));return}
+ if(b.dataset.menuCategory){menuCategory=b.dataset.menuCategory;root.querySelectorAll('[data-menu-category]').forEach(x=>{if(x.tagName==='BUTTON')x.classList.toggle('active',x.dataset.menuCategory===menuCategory);else x.hidden=menuCategory!=='Semua'&&x.dataset.menuCategory!==menuCategory;});return}
+ if(b.hasAttribute('data-filter')){root.querySelector('.fd-filter-row')?.scrollIntoView({behavior:'smooth',block:'center'});return}
  if(b.dataset.sort){sort=b.dataset.sort;root.querySelectorAll('[data-sort]').forEach(x=>x.classList.toggle('active',x===b));const list=root.querySelector('[data-rest-list]');if(list)list.innerHTML=visibleRestaurants().map(restaurantCard).join('')||'<p class="fd-empty-search">Tidak ada restoran yang cocok.</p>';return}
  if(b.dataset.item){openItem(b.dataset.item);return}
  if(b.hasAttribute('data-close')||e.target.classList.contains('fd-overlay')){e.target.closest('.fd-overlay')?.remove();return}
