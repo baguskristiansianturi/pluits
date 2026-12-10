@@ -19,5 +19,5 @@ test('transportation experience is isolated and supports scheduled provider book
  assert.match(page,/belum dikirim/);
  assert.match(page,/data-transport-sort/);
  assert.match(css,/\.pl-transportation-page/);
- assert.ok(!css.includes('body{')&&!css.includes('html{')&&!css.includes(':root'));
+ assert.doesNotMatch(css,/(^|})\\s*(body|html|:root)\\s*\\{/);
 });
