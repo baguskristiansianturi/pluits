@@ -84,3 +84,9 @@ Run npm test and npm run build. Verify Public homepage, Social Home, legacy Circ
 - Messaging Story is explicitly named Story Kontak and is separate from Social Media Story. Its intended audience is active contacts only; removing a contact revokes future access without creating a block.
 - Social Stories remain owned by the Social feature and are not copied, cross-posted, or exposed automatically in Messaging.
 - Current screens are honest empty-state prototypes. Live contact counts, requests, story publishing, media delivery, and authorization require backend services and are not claimed as operational.
+
+
+## PLUITS Food Customer Flow — 10 December 2026
+- Food owns its dedicated route and styles in `src/features/food/`; the Marketplace Food entry opens `/pluits/food/` while venue dining/reservation remains a separate destination.
+- Customer UI sequence: location/address → food discovery/search/categories → restaurant profile/menu → item variants/add-ons/notes/quantity → single-merchant cart → delivery or pickup → delivery address/contact/instructions → voucher → payment choice → final review → order tracking.
+- Frontend-only fixtures and local cart storage are for interaction and visual review. Merchant availability, live menu/inventory, delivery pricing/dispatch, payment settlement, order persistence, chat, driver GPS and real ETA require backend/partner integrations and are not operational claims.
