@@ -15,7 +15,14 @@ test('transportation experience is isolated and supports scheduled provider book
  assert.match(page,/data-transport-airport-search/);
  assert.match(page,/name="mode" value="now"/);
  assert.match(page,/name="mode" value="scheduled"/);
- assert.match(page,/Kapan Anda ingin dijemput\?/);
+ assert.match(page,/Atur perjalanan bandara/);
+ assert.match(page,/Bandar Udara Internasional I Gusti Ngurah Rai/);
+ assert.match(page,/Domestik/);
+ assert.match(page,/Internasional/);
+ assert.match(page,/data-place-search/);
+ assert.match(page,/photon\.komoot\.io\/api/);
+ assert.match(page,/navigator\.geolocation/);
+ assert.match(page,/Secepatnya/);
  assert.match(page,/Cari kendaraan/);
  assert.match(page,/searched:'1'/);
  assert.match(page,/name:'Toyota Avanza'/);
