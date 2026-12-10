@@ -1,0 +1,18 @@
+/* SOCIAL HOME SCROLL FIX — keep the document vertically scrollable on older Android browsers. */
+.global-home-page {
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: visible;
+  touch-action: pan-y;
+}
+.global-home-page > .global-home-main {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.global-home-page .global-social-area {
+  min-height: 0;
+  overflow: visible;
+}
