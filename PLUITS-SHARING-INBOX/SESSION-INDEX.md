@@ -1,6 +1,7 @@
 # Session Index
 
 | Tanggal | Sesi | Topik | Status | Hasil sortir |
+| 2026-12-10 | PLUITS Jelajah — Transportation Discovery and Scheduled Booking | Halaman transportasi, lima penyedia contoh, filter, jadwal rental, detail, dan checkout preview | UNDER-REVIEW | Product Design TRN-DISCOVERY-BOOKING-001; Application Modularization TRN-FRONTEND-MODULE-001; runtime src/features/transportation/; booking backend belum terhubung |
 |---|---|---|---|---|
 | 2026-12-07 | PLUITS Social — Top 10 Popularity and Fair Ranking Algorithm | Indikator viewer/like/komentar/bagikan, keadilan jangkauan, periode penilaian, anti-manipulasi, dan peringkat Top 10 | RAW | PLUITS-SHARING-INBOX/SESSIONS/2026-12-07-social-top-10-popularity-and-fair-ranking-algorithm.md; bobot, periode, agregasi konten, dan aturan final masih perlu dibahas |
 | 2026-11-29 | PLUITS Profile — Gift & Credit Top-up Preview | Saldo Gift/Kredit di profil, alur top-up simulasi, dan kebutuhan backend | UNDER-REVIEW | Digital Wallet Product Design: WALLET-GIFT-PROFILE-PREVIEW-001.md; Application Modularization: WALLET-GIFT-BACKEND-FOUNDATION-001.md; frontend preview pada profil Social Media |
