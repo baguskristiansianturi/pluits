@@ -44,3 +44,57 @@
 .fd-main{padding-bottom:145px}
 .fd-cart-bar{bottom:calc(68px + env(safe-area-inset-bottom))}
 .fd-toast{bottom:calc(140px + env(safe-area-inset-bottom))}
+
+
+/* PLUITS Food refinement: retain the shared PLUITS navigation and improve mobile legibility. */
+.fd-app{padding-bottom:calc(88px + env(safe-area-inset-bottom));background:#f7f9f7}
+.fd-header{padding:10px 14px 12px;box-shadow:0 2px 10px rgba(26,55,39,.035)}
+.fd-brand{gap:8px;font-size:14px;letter-spacing:.035em}
+.fd-brand-logo{width:30px;height:30px;object-fit:contain}
+.fd-address{min-height:42px;border-radius:10px;background:#f2f6f3}
+.fd-address small{font-size:8px}
+.fd-address strong{font-size:11px}
+.fd-search-wrap{height:45px;border-radius:11px}
+.fd-search-wrap input{font-size:13px}
+.fd-main{padding-bottom:112px}
+.fd-promo{min-height:178px;margin:15px 0 18px;border-radius:14px}
+.fd-promo small{font-size:9px}
+.fd-promo p{font-size:11px}
+.fd-promo>div>span{font-size:8px;border-radius:5px}
+.fd-categories{gap:15px 8px;padding-bottom:22px}
+.fd-categories button>span{width:52px;height:52px;border-radius:17px}
+.fd-categories b{font-size:10px}
+.fd-section-title small{font-size:8px}
+.fd-section-title h2{font-size:21px}
+.fd-section-title p{font-size:11px}
+.fd-section-title>button{font-size:10px}
+.fd-filter-row button{font-size:9px;padding:8px 12px}
+.fd-restaurant-list{gap:16px}
+.fd-restaurant-card{grid-template-columns:124px minmax(0,1fr);gap:12px}
+.fd-rest-photo{height:116px;border-radius:11px}
+.fd-rest-copy>strong{font-size:13px}
+.fd-rest-copy>small{font-size:9px}
+.fd-rest-meta{font-size:9px;gap:8px}
+.fd-rest-distance{font-size:8px!important}
+.fd-popular-grid b,.fd-popular-grid span{font-size:10px}
+.fd-address-sheet{max-height:min(88dvh,760px);overflow:auto}
+.fd-address-map{height:190px;overflow:hidden;border:1px solid #e3ebe5;border-radius:11px;background:#edf3ee}
+.fd-address-map iframe,.fd-track-map iframe{display:block;width:100%;height:100%;border:0}
+.fd-address-map--checkout{height:132px;margin:10px 0 12px}
+.fd-map-empty{display:grid;height:100%;align-content:center;justify-items:center;gap:6px;padding:15px;text-align:center;color:#718178}
+.fd-map-empty>span{display:grid;width:35px;height:35px;place-items:center;border-radius:50%;background:#e0f3e7;color:#078c56;font-size:20px}
+.fd-map-empty b{font-size:11px;color:#31463a}
+.fd-map-empty small{font-size:9px}
+.fd-track-map{height:190px;background:#edf3ee}
+.fd-track-map .fd-map-empty{min-height:190px}
+.fd-bottom-nav{display:none!important}
+.fd-main h1,.fd-main h2{line-height:1.18}
+.fd-field input,.fd-field textarea{font-size:13px}
+.fd-address-suggestions button{font-size:11px;line-height:1.4}
+.global-bottom-nav{z-index:100!important}
+@media(max-width:380px){
+ .fd-restaurant-card{grid-template-columns:108px minmax(0,1fr)}
+ .fd-rest-photo{height:104px}
+ .fd-promo{min-height:158px}
+ .fd-address-map{height:170px}
+}
