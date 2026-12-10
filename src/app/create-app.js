@@ -6,10 +6,7 @@ import { mountHomePage } from '../features/sosial-pluits/home/home-page.js';
 import { mountBusinessHomePage } from '../features/home/business-home-page.js';
 import { mountVenueHomePage } from '../features/venue/venue-home-page.js';
 import { mountVenueProviderPage } from '../features/venue/venue-provider-page.js';
-import { mountFoodPage } from '../features/food/food-page.js';
 import { mountMarketplaceHomePage } from '../features/marketplace/marketplace-home-page.js';
-import { mountAccommodationPage } from '../features/accommodation/accommodation-page.js';
-import { mountTransportationPage } from '../features/transportation/transportation-page.js';
 import { mountMarketplaceProductPage } from '../features/marketplace/marketplace-product-detail-page.js';
 import { mountMarketplaceCategoryPage } from '../features/marketplace/marketplace-category-page.js';
 import { mountMarketplaceCartPage } from '../features/marketplace/marketplace-cart-page.js';
@@ -28,6 +25,7 @@ export function createApp({ root, authService }) {
   let session = null;
   let ready = false;
   let cleanupPage = null;
+  let renderVersion = 0;
 
   const navigate = (route) => {
     const next = routeHref(route);
@@ -46,7 +44,21 @@ export function createApp({ root, authService }) {
     return cleanup;
   }
 
+  function mountLazy(loader, mount) {
+    const version = renderVersion;
+    root.innerHTML = '<main class="app-loading" role="status">Menyiapkan PLUITS…</main>';
+    loader().then((module) => {
+      if (version !== renderVersion) return;
+      cleanupPage = mount(module);
+    }).catch((error) => {
+      if (version !== renderVersion) return;
+      console.error('PLUITS page module failed to load.', error);
+      root.innerHTML = '<main class="app-error" role="alert"><p>Halaman belum dapat dimuat.</p><button type="button">Coba lagi</button></main>';
+      root.querySelector('button')?.addEventListener('click', render, { once: true });
+    });
+  }
   function render() {
+    renderVersion += 1;
     cleanupPage?.();
     cleanupPage = null;
 
@@ -86,10 +98,10 @@ export function createApp({ root, authService }) {
     if (route === 'home') { cleanupPage = mountWithNavigation('', () => mountBusinessHomePage({ root, user: session?.user || null })); return; }
     if (route === 'venue') { cleanupPage = mountVenueHomePage({ root, user: session?.user || null }); return; }
     if (route === 'restaurant') { cleanupPage = mountVenueProviderPage({ root, user: session?.user || null }); return; }
-    if (route === 'food') { cleanupPage = mountFoodPage({ root, user: session?.user || null }); return; }
+    if (route === 'food') { mountLazy(() => import('../features/food/food-page.js'), ({ mountFoodPage }) => mountFoodPage({ root, user: session?.user || null })); return; }
     if (route === 'marketplace') { cleanupPage = mountWithNavigation('discover', () => mountMarketplaceHomePage({ root })); return; }
-    if (route === 'accommodation') { cleanupPage = mountWithNavigation('discover', () => mountAccommodationPage({ root })); return; }
-    if (route === 'transportation') { cleanupPage = mountWithNavigation('discover', () => mountTransportationPage({ root })); return; }
+    if (route === 'accommodation') { mountLazy(() => import('../features/accommodation/accommodation-page.js'), ({ mountAccommodationPage }) => mountWithNavigation('discover', () => mountAccommodationPage({ root }))); return; }
+    if (route === 'transportation') { mountLazy(() => import('../features/transportation/transportation-page.js'), ({ mountTransportationPage }) => mountWithNavigation('discover', () => mountTransportationPage({ root }))); return; }
     if (route === 'marketplaceCategory') { const match = window.location.pathname.match(/\/marketplace\/category\/([^/]+)\/?$/); cleanupPage = mountWithNavigation('discover', () => mountMarketplaceCategoryPage({ root, categorySlug: decodeURIComponent(match?.[1] || '') })); return; }
     if (route === 'marketplaceCart') { cleanupPage = mountMarketplaceCartPage({ root, hasSession: Boolean(session) }); return; }
     if (route === 'marketplaceStore') { const match = window.location.pathname.match(/\/marketplace\/store\/([^/]+)\/?$/); cleanupPage = mountMarketplaceStorePage({ root, storeSlug: decodeURIComponent(match?.[1] || '') }); return; }
@@ -159,6 +171,7 @@ export function createApp({ root, authService }) {
   });
 
   return () => {
+    renderVersion += 1;
     cleanupPage?.();
     unsubscribe();
     window.removeEventListener('popstate', onRouteChange);
