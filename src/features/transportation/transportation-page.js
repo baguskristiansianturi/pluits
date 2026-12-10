@@ -5,6 +5,7 @@ import '../../design-system/page-shell.css';
 import './transportation-page.css';
 
 const base = routeHref('transportation');
+// Airport transfer search is a separate time-and-route step before vehicle results.
 const categories = [
   { id:'all', label:'Semua layanan', icon:'grid' },
   { id:'airport', label:'Antar-jemput bandara', icon:'calendarClock' },
