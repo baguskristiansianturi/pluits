@@ -36,10 +36,13 @@ test('Jelajah grid uses lightweight poster previews and never starts background 
   assert.match(grid,/loading=.*lazy/);
   assert.match(grid,/renderSocialPostCard/);
   assert.match(page,/cleanupTopTen\(\)/);
-  assert.ok(app.includes("if (route === 'home') { cleanupPage = mountWithNavigation"));
-  assert.ok(app.includes("if (route === 'marketplace') { cleanupPage = mountWithNavigation"));
-  assert.ok(app.includes("if (route === 'settings') { cleanupPage = mountWithNavigation"));
-  assert.ok(app.includes("if (route === 'dashboard') { cleanupPage = mountWithNavigation"));
+  assert.ok(app.includes("import('../features/home/business-home-page.js')"));
+  assert.ok(app.includes("import('../features/marketplace/marketplace-home-page.js')"));
+  assert.ok(app.includes("import('../features/sosial-pluits/social-pages.js')"));
+  assert.ok(app.includes("import('../features/dashboard/dashboard-page.js')"));
+  assert.match(app,/function mountLazy\(/);
+  assert.match(app,/root\.addEventListener\('click', onInternalNavigation\)/);
+  assert.match(app,/window\.history\.pushState\(\{\}, '', destination\)/);
   assert.match(app,/cleanupPage\?\.\(\)/);
   const reelMedia = await read('../../src/features/sosial-pluits/reels/reel-media.js');
   assert.doesNotMatch(reelMedia,/muted autoplay loop playsinline/);
