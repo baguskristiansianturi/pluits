@@ -2,6 +2,7 @@ import { assetUrl, API_BASE_URL, PUBLIC_SIGNUP_ENABLED } from '../../config/runt
 import { routeHref } from '../../config/paths.js';
 import { renderIcon } from '../../design-system/icons.js';
 import '../../design-system/page-shell.css';
+import './auth-page.css';
 import { renderPageHeader } from '../../design-system/page-shell.js';
 import { renderPublicFooter } from '../public-info/public-footer.js';
 
