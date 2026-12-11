@@ -40,6 +40,8 @@ export function mountPublicBlogPage({ root, username } = {}) {
     return () => root.replaceChildren();
   }
 
+  const themeId = blog.templateId || 'DIARY_FLUIDS';
+  const layoutConfig = blog.layoutSettings?.[themeId] || readJson('pluits:blog-theme-settings:' + blog.id + ':' + themeId, {});
   const rows = readJson(STORY_PREFIX + blog.id, []);
   const published = (Array.isArray(rows) ? rows : [])
     .filter(story => story.status === 'published')
@@ -54,8 +56,13 @@ export function mountPublicBlogPage({ root, username } = {}) {
   return mountBlogTemplate({
     root,
     templateId: blog.templateId || 'DIARY_FLUIDS',
+    layoutConfig,
     blogProfile: {
       ...blog,
+      name: layoutConfig.profileName || blog.name,
+      description: layoutConfig.profileDescription || blog.description,
+      avatarImage: layoutConfig.avatarImage || blog.avatarImage,
+      heroImage: layoutConfig.heroImage || blog.heroImage,
       description: blog.description || blog.shortDescription || 'Cerita, pengalaman, dan hal-hal yang ingin dibagikan.',
       identityDisplay: blog.identityDisplay || 'logo-name'
     },
