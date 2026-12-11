@@ -8,8 +8,8 @@ test('Create Post accepts text-only or photo posts and stores them in the shared
   const dashboard = await read('../../src/features/dashboard/dashboard-page.js');
   const socialHome = await read('../../src/features/sosial-pluits/home/home-page.js');
   const profile = await read('../../src/features/sosial-pluits/social-pages.js');
-  assert.match(dashboard, /name="postImage" accept="image\\/\\*"/);
-  assert.doesNotMatch(dashboard, /name="postImage" accept="image\\/\\*" required/);
+  assert.ok(dashboard.includes('name="postImage" accept="image/*"'));
+  assert.ok(!dashboard.includes('name="postImage" accept="image/*" required'));
   assert.match(dashboard, /if \\(!caption && !image\\)/);
   assert.match(dashboard, /pluits:bagus-feed-posts:v1/);
   assert.match(socialHome, /readLocalPosts\\(\\)\\.map\\(post => \\(\\{ at:post\\.createdAt/);
