@@ -52,6 +52,9 @@ export function routeHref(route) {
   const slug = APP_ROUTES[route];
   return BASE_PATH + (slug ? slug + '/' : '');
 }
+export function blogPublicHref(username) {
+  return routeHref('blog') + 'public/' + encodeURIComponent(String(username || '').trim()) + '/';
+}
 export function marketplaceStoreSlug(storeName) {
   return String(storeName || 'toko').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'toko';
 }
