@@ -13,34 +13,39 @@ test('Create Post accepts text-only or photo posts and stores them in the shared
   assert.match(dashboard, /if \(!caption && !image\)/);
   assert.match(dashboard, /pluits:bagus-feed-posts:v1/);
   assert.match(socialHome, /readLocalPosts\(\)\.map\(post => \(\{ at:post\.createdAt/);
-  assert.match(socialHome, /readPublishedBlogPosts\(\)\.map\(post => \(\{ at:post\.publishedAt/);
+  assert.match(socialHome, /const readPublishedBlogPosts = \(\) => \[\]/);
   assert.match(socialHome, /\.sort\(\(a,b\)=>String\(b\.at\)\.localeCompare\(String\(a\.at\)\)\)/);
   assert.match(socialHome, /feedTarget\.innerHTML=renderLocalFeedPosts\(\)\+/);
   assert.match(profile, /pluits:bagus-feed-posts:v1/);
 });
 
-test('Blog setup, draft saving, publishing and same-browser profile display are connected', async () => {
+test('Blog creation collects a separate blog name and globally unique-style address before opening its dashboard', async () => {
   const blog = await read('../../src/features/sosial-pluits/blog/blog-page.js');
-  const profile = await read('../../src/features/sosial-pluits/social-pages.js');
   const app = await read('../../src/app/create-app.js');
+  const dashboard = await read('../../src/features/dashboard/dashboard-page.js');
   assert.match(app, /route === 'blog'.*mountBlogPage/s);
-  assert.match(blog, /data-blog-setup-form/);
-  assert.match(blog, /localStorage\.setItem\(BLOG_PROFILE_KEY/);
-  assert.match(blog, /data-blog-editor-form/);
-  assert.match(blog, /data-publish-article/);
-  assert.match(blog, /publishedAt,feedPostedAt:publishedAt/);
-  assert.match(blog, /data-editor-mode/);
-  assert.match(blog, /data-format="bold"/);
-  assert.match(blog, /metaDescription/);
-  assert.match(blog, /data-word-count/);
-  assert.match(blog, /wordCount>1000/);
-  assert.match(blog, /scheduledAt/);
-  assert.match(blog, /localStorage\.setItem\(STORAGE_KEY/);
-  assert.match(profile, /pluits:bagus-blog-profile:v1/);
-  assert.match(profile, /pluits:bagus-blog-drafts:v1/);
-  assert.match(profile, /item\.publishedAt/);
+  assert.match(dashboard, /data-create-action="blog"/);
+  assert.match(dashboard, /routeHref\('blog'\)/);
+  assert.match(blog, /Buat Blog Baru/);
+  assert.match(blog, /name="name"/);
+  assert.match(blog, /name="username"/);
+  assert.match(blog, /\.pluits\.com/);
+  assert.match(blog, /data-status/);
+  assert.match(blog, /data-blog-form/);
+  assert.match(blog, /Dashboard Blog/);
+  assert.match(blog, /ownerId/);
+  assert.match(blog, /RESERVED/);
+  assert.match(blog, /localStorage/);
 });
 
+test('Legacy Blog articles are no longer injected into the feed or profile during the restart', async () => {
+  const home = await read('../../src/features/sosial-pluits/home/home-page.js');
+  const profile = await read('../../src/features/sosial-pluits/social-pages.js');
+  assert.match(home, /const readPublishedBlogPosts = \(\) => \[\]/);
+  assert.doesNotMatch(home, /BAGUSIN_MIGRATED_ARTICLE|pluits:bagus-blog-drafts:v1/);
+  assert.match(profile, /renderLocalBlogPanel=\(\)=>emptyPanel\('Belum ada artikel'/);
+  assert.doesNotMatch(profile, /pluits:bagus-blog-drafts:v1/);
+});
 
 test('Home Blog tab filters the combined public feed and published articles join the mixed stream', async () => {
   const socialHome = await read('../../src/features/sosial-pluits/home/home-page.js');

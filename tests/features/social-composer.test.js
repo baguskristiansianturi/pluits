@@ -84,54 +84,25 @@ test('multi-image posts render a horizontal swipe carousel in the shared post ca
 });
 
 
-test('Blog public preview uses the isolated Wix Personal Blog Natural template', async () => {
-  const blog = await readFile(new URL('../../src/features/sosial-pluits/blog/blog-page.js', import.meta.url), 'utf8');
-  const registry = await readFile(new URL('../../src/features/sosial-pluits/blog/templates/registry.js', import.meta.url), 'utf8');
-  const template = await readFile(new URL('../../src/features/sosial-pluits/blog/templates/wix-natural/index.js', import.meta.url), 'utf8');
-  const styles = await readFile(new URL('../../src/features/sosial-pluits/blog/templates/wix-natural/styles.css', import.meta.url), 'utf8');
-  const profile = await readFile(new URL('../../src/features/sosial-pluits/social-pages.js', import.meta.url), 'utf8');
-  assert.match(blog, /const BLOG_TEMPLATE = 'WIX_PERSONAL_NATURAL'/);
-  assert.match(blog, /mountBlogTemplate/);
-  assert.match(registry, /WIX_PERSONAL_NATURAL/);
-  assert.match(template, /wix-natural-hero/);
-  assert.match(template, /data-natural-menu-toggle/);
-  assert.match(template, /wix-natural-mobile-nav/);
-  assert.match(template, /aria-expanded/);
-  assert.match(template, /wix-natural-story-grid/);
-  assert.match(template, /data-natural-open/);
-  assert.match(styles, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
-  assert.match(styles, /@media\(max-width:767px\)/);
-  assert.match(styles, /grid-template-columns:minmax\(0,1fr\)/);
-  assert.doesNotMatch(blog, /ARUNARA|AURELIA|STAVERO|BREWNOX|ROVANTA|LUNELLE/);
-  assert.match(blog, /sm-blog-control-panel/);
-  assert.match(blog, /data-open-blog-settings/);
-  assert.match(blog, /data-blog-settings-form/);
-  assert.doesNotMatch(blog, /Template Blog<select|data-blog-template-preview/);
-  assert.match(blog, /const BLOG_CATEGORIES = \['Cerita','Perjalanan','Keluarga','Pemikiran','Informasi'\]/);
-  assert.match(profile, /data-profile-panel="blog"/);
-});
-
-
-test('Blog articles retain the approved shared Blog card composition and account byline', async () => {
-  const home = await readFile(new URL('../../src/features/sosial-pluits/home/home-page.js', import.meta.url), 'utf8');
-  const card = await readFile(new URL('../../src/features/sosial-pluits/post/social-post-card.js', import.meta.url), 'utf8');
-  assert.match(home, /authorName:owner\.name/);
-  assert.match(home, /username:owner\.username/);
-  assert.match(home, /return renderPostCard\(\{/);
-  assert.match(card, /const blog=post\.type==='blog'/);
-  assert.doesNotMatch(card, /pl-post-blog-publication/);
-});
-
-test('Blog dashboard opens articles only from the cover and title, preserves menu controls, and uses the selected template for owner reading', async () => {
+test('Blog creation flow is separated from article publishing and uses isolated module styles', async () => {
   const blog = await readFile(new URL('../../src/features/sosial-pluits/blog/blog-page.js', import.meta.url), 'utf8');
   const styles = await readFile(new URL('../../src/features/sosial-pluits/blog/blog-page.css', import.meta.url), 'utf8');
-  assert.match(blog, /sm-blog-card-open--image/);
-  assert.match(blog, /sm-blog-card-title-link/);
-  assert.match(blog, /const articleHref = status === 'deleted' \? '' : routeHref\('blog'\)/);
-  assert.doesNotMatch(blog, /data-open-owner-article/);
-  assert.match(blog, /if \(ownerPreview\)\s*\{\s*return mountBlogTemplate\(/);
-  assert.match(blog, /templateId: templateIdFor\(profile\)/);
-  assert.match(blog, /root\.querySelectorAll\('\[data-close-editor\]'\)\.forEach/);
-  assert.match(blog, /renderPageHeader\(\{ brandHref: routeHref\('social'\), label: 'PLUITS Blog'/);
-  assert.match(styles, /\.sm-blog-card-title-link/);
+  const index = await readFile(new URL('../../src/features/sosial-pluits/blog/index.js', import.meta.url), 'utf8');
+  assert.match(blog, /Buat Blog Baru/);
+  assert.match(blog, /name="name"/);
+  assert.match(blog, /name="username"/);
+  assert.match(blog, /\.pluits\.com/);
+  assert.match(blog, /data-status/);
+  assert.match(blog, /Dashboard Blog/);
+  assert.match(blog, /export function mountBlogPage/);
+  assert.match(index, /mountBlogPage/);
+  assert.match(styles, /\.sm-blog-onboarding/);
+  assert.match(styles, /\.sm-blog-dashboard/);
+  assert.doesNotMatch(styles, /body\\s*\\{|html\\s*\\{|:root|\\.global-/);
+});
+
+test('Legacy Blog template editor is not part of the new creation and dashboard entry flow', async () => {
+  const blog = await readFile(new URL('../../src/features/sosial-pluits/blog/blog-page.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(blog, /mountBlogTemplate|data-blog-editor-form|data-publish-article|WIX_PERSONAL_NATURAL/);
+  assert.match(blog, /const KEY='pluits:blogs:v1'/);
 });
