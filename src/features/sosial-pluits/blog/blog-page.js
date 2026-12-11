@@ -67,7 +67,7 @@ function mountStudio(root,blog,owner){
  '<article class="sm-blog-theme-card">'+
  '<a class="sm-blog-theme-preview" href="'+previewHref+'" aria-label="Lihat tema PLUITS Diary"><img src="/pluits/assets/blog-themes/diary-fluids-preview.svg" alt="Tampilan tema PLUITS Diary"><span class="sm-blog-theme-preview-overlay">Lihat tema ↗</span></a>'+
  '<div class="sm-blog-theme-card-copy"><div class="sm-blog-theme-card-heading"><div><span class="sm-blog-theme-kicker">TEMA BLOG</span><h3>PLUITS Diary</h3></div><span class="sm-blog-theme-active">Terpasang</span></div>'+
- '<p>Tampilan editorial personal dengan profil penulis, subscribe dan notifikasi di bagian atas, carousel cerita, artikel, dan footer.</p>'+
+ '<p>Tampilan editorial dengan area hero kosong, profil penulis, aksi sosial di bawah bio, jumlah subscriber dan dibagikan, navigasi Fluids, carousel cerita, artikel, dan footer.</p>'+
  '<a class="sm-blog-theme-open" href="'+previewHref+'">'+renderIcon('eye')+' Lihat tema</a></div></article>';
  return
  }
