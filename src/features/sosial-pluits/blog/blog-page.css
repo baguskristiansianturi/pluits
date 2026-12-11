@@ -102,3 +102,14 @@
  .sm-blog-dashboard-card-copy strong{font-size:10px!important;white-space:nowrap}
  .sm-blog-card-arrow{display:none!important}
 }
+
+
+/* Full-width Blog Studio content on mobile: remove the enclosing card frame. */
+@media(max-width:700px){
+ .sm-blog-studio-work,.sm-blog-panel.sm-blog-dashboard-panel{
+  width:100%;max-width:none;min-width:0;margin:0;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+ }
+ .sm-blog-panel.sm-blog-dashboard-panel{min-height:0}
+}
