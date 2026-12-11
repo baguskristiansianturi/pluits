@@ -333,6 +333,8 @@ function openLocalPostComposer(root) {
   goTo('media');
 }
 function renderMobileCreate(displayName, state) {
+  let hasBlog = false;
+  try { const blogs = JSON.parse(localStorage.getItem('pluits:blogs:v1') || '[]'); hasBlog = Array.isArray(blogs) && blogs.length > 0; } catch {}
   const hour = new Date().getHours();
   const greeting = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
   const firstName = escapeHtml(String(displayName || 'Pengguna').trim().split(/\s+/)[0]);
@@ -341,7 +343,7 @@ function renderMobileCreate(displayName, state) {
     { id:'post', label:'Post', icon:'image', description:'Bagikan foto, video, atau cerita' },
     { id:'reel', label:'Reel', icon:'film', description:'Bagikan video pendek vertikal' },
     { id:'live', label:'Live', icon:'play', description:'Mulai siaran langsung' },
-    { id:'blog', label:'Blog', icon:'fileText', description:'Tulis dan publikasikan artikel' }
+    { id:'blog', label:hasBlog?'Kelola Blog':'Blog', icon:'fileText', description:hasBlog?'Kelola blog dan tulisan Anda':'Tulis dan publikasikan artikel' }
   ];
   return '<section class="dashboard-mobile-create" aria-labelledby="mobile-create-title">' +
     '<div class="dashboard-mobile-create-heading"><span class="dashboard-kicker">CREATE</span><h1 id="mobile-create-title">' + greeting + ', ' + firstName + '</h1><p>Apa yang ingin Anda bagikan hari ini?</p></div>' +
