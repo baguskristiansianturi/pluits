@@ -47,6 +47,14 @@
 .sm-blog-editor-footer .sm-blog-primary{padding:0 18px}
 .sm-blog-back-to-posts{margin:0 0 8px;padding:8px 0;border:0;background:transparent;color:var(--pl-color-muted);font-size:11px}
 @media(max-width:700px){
+ .sm-blog-studio-layout{display:flex;flex-direction:column;gap:12px}
+ .sm-blog-mobile-profile{order:0}
+ .sm-blog-card-nav{order:1;display:block;width:100%;margin:0 -1px 4px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .sm-blog-card-nav::-webkit-scrollbar{display:none}
+ .sm-blog-card-grid{display:flex;gap:9px;width:max-content;min-width:100%;padding:1px 1px 8px}
+ .sm-blog-card-grid>.sm-blog-dashboard-card{flex:0 0 min(76vw,285px);width:min(76vw,285px);min-height:84px;scroll-snap-align:start}
+ .sm-blog-studio-work{order:2;width:100%;min-width:0}
+ .sm-blog-studio-side{order:3}
  .sm-blog-card-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 12px}
  .sm-blog-dashboard-card{min-height:76px;padding:10px;gap:8px}
  .sm-blog-dashboard-card-icon{width:31px;height:31px}
