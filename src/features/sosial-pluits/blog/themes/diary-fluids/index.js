@@ -68,7 +68,7 @@ export function mountDiaryFluidsTemplate({ root, blogProfile, layoutConfig = {},
     + '<nav class="diary-fluids-footer-menu" aria-label="Menu footer"><a href="#home">Beranda</a><a href="#featured">Unggulan</a><a href="#stories">Semua cerita</a><a href="' + routeHref('profile') + '">Profil penulis</a><a href="' + routeHref('home') + '">Beranda PLUITS</a></nav>'
     + '<div class="diary-fluids-footer-credit"><span>Made for stories</span><strong>PLUITS</strong><small>© ' + new Date().getFullYear() + ' PLUITS. All rights reserved.</small></div></footer>'
     + '</main></div>'
-    + '<section class="diary-fluids-reader" data-natural-reader hidden><div class="diary-fluids-reader-top"><button type="button" data-natural-back>← Kembali ke cerita</button><a href="' + routeHref('profile') + '">Profil penulis ↗</a></div><article data-natural-reader-content></article></section></div>';
+    + '<section class="diary-fluids-reader" data-natural-reader hidden><header class="diary-fluids-reader-top"><div class="diary-fluids-reader-identity"><a class="diary-fluids-reader-author" href="' + routeHref('profile') + '" aria-label="Buka akun sosial Fluids: ' + authorName + '">' + (avatarImage ? '<img src="' + escapeHtml(avatarImage) + '" alt="">' : '<span>' + escapeHtml((author || 'P').slice(0,1).toUpperCase()) + '</span>') + '<strong>' + authorName + '</strong></a><a class="diary-fluids-reader-blog" href="' + routeHref('home') + '">' + blogName + '</a></div><button type="button" class="diary-fluids-reader-search-toggle" data-natural-search-toggle aria-label="Cari postingan" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="diary-fluids-reader-search" data-natural-search hidden><input type="search" data-natural-search-input placeholder="Cari postingan di blog ini..." aria-label="Cari postingan di blog ini"><div class="diary-fluids-reader-search-results" data-natural-search-results></div></div></header><article data-natural-reader-content></article></section></div>';
 
   const blogId=String(blogProfile?.id||blogProfile?.username||'blog');
   const subscribeKey='pluits:blog-subscriptions:v1';
@@ -114,6 +114,15 @@ export function mountDiaryFluidsTemplate({ root, blogProfile, layoutConfig = {},
       }
       return;
     }
+    const searchToggle = event.target.closest('[data-natural-search-toggle]');
+    if (searchToggle) {
+      const panel = root.querySelector('[data-natural-search]');
+      const expanded = searchToggle.getAttribute('aria-expanded') === 'true';
+      searchToggle.setAttribute('aria-expanded', String(!expanded));
+      panel.hidden = expanded;
+      if (!expanded) root.querySelector('[data-natural-search-input]')?.focus();
+      return;
+    }
     const open = event.target.closest('[data-natural-open]');
     if (open) {
       const story = stories[Number(open.dataset.naturalOpen)];
@@ -126,7 +135,7 @@ export function mountDiaryFluidsTemplate({ root, blogProfile, layoutConfig = {},
         : String(story.body || '').split(/\n{2,}/).map(paragraph=>'<p>' + escapeHtml(paragraph).replace(/\n/g,'<br>') + '</p>').join('');
       content.innerHTML = '<header class="diary-fluids-article-head"><span class="diary-fluids-section-kicker">' + escapeHtml(story.category || 'Cerita') + ' · ' + escapeHtml(formatDate(story.publishedAt)) + '</span><h1>' + escapeHtml(story.title || 'Cerita') + '</h1>'
         + (story.excerpt ? '<p>' + escapeHtml(story.excerpt) + '</p>' : '')
-        + '<span class="diary-fluids-byline">Ditulis oleh ' + authorName + '</span></header>'
+        + '<a class="diary-fluids-article-author" href="' + routeHref('profile') + '">' + (avatarImage ? '<img src="' + escapeHtml(avatarImage) + '" alt="">' : '<span>' + escapeHtml((author || 'P').slice(0,1).toUpperCase()) + '</span>') + '<span>Ditulis oleh <strong>' + authorName + '</strong></span></a></header>'
         + (story.coverImage ? '<img class="diary-fluids-article-cover" src="' + escapeHtml(story.coverImage) + '" alt="' + escapeHtml(story.title || 'Foto cerita') + '">' : '')
         + '<div class="diary-fluids-article-copy">' + articleBody + '</div>'
         + (stories.length > 1 ? '<section class="diary-fluids-article-related"><span class="diary-fluids-section-kicker">KEEP READING</span><h2>Continue your reading</h2><div class="diary-fluids-article-related-grid">' + stories.map((related, relatedIndex) => ({ related, relatedIndex })).filter(item => item.relatedIndex !== Number(open.dataset.naturalOpen)).slice(0,3).map(item => '<button type="button" class="diary-fluids-article-related-card" data-natural-open="' + item.relatedIndex + '">' + (item.related.coverImage ? '<img src="' + escapeHtml(item.related.coverImage) + '" alt="" loading="lazy">' : '<span class="diary-fluids-article-related-fallback"></span>') + '<span><small>' + escapeHtml(item.related.category || 'CERITA') + '</small><strong>' + escapeHtml(item.related.title || 'Cerita lainnya') + '</strong><em>Baca selanjutnya ↗</em></span></button>').join('') + '</div></section>' : '');
@@ -139,6 +148,11 @@ export function mountDiaryFluidsTemplate({ root, blogProfile, layoutConfig = {},
       else window.scrollTo(0,0);
       return;
     }
+    if (event.target.closest('.diary-fluids-reader-blog')) {
+      root.querySelector('[data-natural-reader]').hidden = true;
+      root.querySelector('[data-natural-site]').hidden = false;
+      return;
+    }
     if (event.target.closest('[data-natural-back]')) {
       root.querySelector('[data-natural-reader]').hidden = true;
       root.querySelector('[data-natural-site]').hidden = false;
@@ -146,6 +160,18 @@ export function mountDiaryFluidsTemplate({ root, blogProfile, layoutConfig = {},
       if (previewScroller) previewScroller.scrollTop = 0;
       else window.scrollTo(0,0);
     }
+  });
+  root.addEventListener('input', event => {
+    const input = event.target.closest('[data-natural-search-input]');
+    if (!input) return;
+    const query = input.value.trim().toLocaleLowerCase();
+    const results = root.querySelector('[data-natural-search-results]');
+    if (!results) return;
+    if (!query) { results.innerHTML = ''; return; }
+    const matches = stories.map((story,index)=>({story,index})).filter(({story}) => [story.title,story.excerpt,story.category,story.body].some(value => String(value || '').toLocaleLowerCase().includes(query))).slice(0,8);
+    results.innerHTML = matches.length
+      ? matches.map(({story,index}) => '<button type="button" data-natural-open="' + index + '"><strong>' + escapeHtml(story.title || 'Cerita tanpa judul') + '</strong><small>' + escapeHtml(story.category || 'Cerita') + ' · ' + escapeHtml(formatDate(story.publishedAt)) + '</small></button>').join('')
+      : '<p class="diary-fluids-search-empty">Tidak ada postingan yang cocok.</p>';
   });
   const requestedArticleId = new URLSearchParams(window.location.search).get('article');
   if (requestedArticleId) {
