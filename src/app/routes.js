@@ -17,6 +17,7 @@ export function resolveRoute(pathname = window.location.pathname, search = windo
 
   if (!path) return 'home';
   if (path === 'blog/editor') return 'blogEditor';
+  if (path === 'blog/themes/diary-fluids') return 'blogThemeDiaryFluids';
   if (/^blog\/public\/[^/]+$/.test(path)) return 'publicBlog';
   if (path === 'accommodation' || path.startsWith('accommodation/')) return 'accommodation';
   if (path === 'transportation' || path.startsWith('transportation/')) return 'transportation';
