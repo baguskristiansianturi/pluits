@@ -47,12 +47,12 @@ function mountStudio(root,blog,owner){
  if(tab==='layout'){panel.innerHTML=header('Tata letak','Pilih susunan cerita di halaman blog.')+'<div class="sm-blog-choice-list"><button type="button" data-layout="grid">'+renderIcon('grid')+'<span><strong>Grid</strong><small>Kartu cerita dalam kisi.</small></span></button><button type="button" data-layout="list">'+renderIcon('fileText')+'<span><strong>Daftar</strong><small>Cerita berurutan ke bawah.</small></span></button></div>';panel.querySelectorAll('[data-layout]').forEach(x=>{x.classList.toggle('is-selected',x.dataset.layout===(localStorage.getItem('pluits:blog-layout:'+blog.id)||'grid'));x.addEventListener('click',()=>{localStorage.setItem('pluits:blog-layout:'+blog.id,x.dataset.layout);show('layout')})});return}
  if(tab==='theme'){
  const previewHref=routeHref('blog')+'themes/diary-fluids/';
- panel.innerHTML=header('Tema blog','Tema yang terpasang pada blog Anda. Buka pratinjau langsung dari Blog Studio.')+
+ panel.innerHTML=header('Tema blog','Tema aktif untuk blog Anda. Tampilan di sini menggunakan desain yang sama dengan blog terbitan.')+
  '<article class="sm-blog-theme-card">'+
- '<a class="sm-blog-theme-preview" href="'+previewHref+'" aria-label="Buka preview Diary Fluids"><img src="/pluits/assets/blog-themes/diary-fluids-preview.svg" alt="Pratinjau tema Diary Fluids"><span class="sm-blog-theme-preview-overlay">Lihat preview ↗</span></a>'+
- '<div class="sm-blog-theme-card-copy"><div class="sm-blog-theme-card-heading"><div><span class="sm-blog-theme-kicker">TEMA BLOG</span><h3>Diary Fluids</h3></div><span class="sm-blog-theme-active">Terpasang</span></div>'+
- '<p>Tampilan editorial personal dengan hero foto, profil penulis, carousel cerita, daftar artikel, dan footer.</p>'+
- '<a class="sm-blog-theme-open" href="'+previewHref+'">'+renderIcon('eye')+' Lihat preview tema</a></div></article>';
+ '<a class="sm-blog-theme-preview" href="'+previewHref+'" aria-label="Lihat tema PLUITS Diary"><img src="/pluits/assets/blog-themes/diary-fluids-preview.svg" alt="Tampilan tema PLUITS Diary"><span class="sm-blog-theme-preview-overlay">Lihat tema ↗</span></a>'+
+ '<div class="sm-blog-theme-card-copy"><div class="sm-blog-theme-card-heading"><div><span class="sm-blog-theme-kicker">TEMA BLOG</span><h3>PLUITS Diary</h3></div><span class="sm-blog-theme-active">Terpasang</span></div>'+
+ '<p>Tampilan editorial personal dengan profil penulis, subscribe dan notifikasi di bagian atas, carousel cerita, artikel, dan footer.</p>'+
+ '<a class="sm-blog-theme-open" href="'+previewHref+'">'+renderIcon('eye')+' Lihat tema</a></div></article>';
  return
  }
  if(tab==='comments'){panel.innerHTML=header('Komentar','Percakapan dari pembaca blog Anda.')+'<div class="sm-blog-empty-state">'+renderIcon('message')+'<strong>Belum ada komentar</strong><span>Komentar pembaca akan tampil di sini.</span></div>';return}
