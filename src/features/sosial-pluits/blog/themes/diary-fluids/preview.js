@@ -19,6 +19,6 @@ export function mountDiaryFluidsPreview({ root } = {}) {
     escapeHtml,
     formatDate,
     routeHref: () => '/pluits/',
-    renderArticleBody: body => String(body || '').split(/\\n{2,}/).map(paragraph => '<p>' + escapeHtml(paragraph).replace(/\\n/g, '<br>') + '</p>').join('')
+    renderArticleBody: body => String(body || '').split(/\n{2,}/).map(paragraph => '<p>' + escapeHtml(paragraph).replace(/\n/g, '<br>') + '</p>').join('')
   });
 }
