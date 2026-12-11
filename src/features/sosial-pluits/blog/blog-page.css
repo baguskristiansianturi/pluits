@@ -184,3 +184,16 @@
 .sm-blog-theme-open{display:inline-flex;min-height:38px;align-items:center;gap:7px;padding:0 12px;border:1px solid var(--pl-color-ink);color:var(--pl-color-ink);font-size:11px;text-decoration:none}
 .sm-blog-theme-open .ui-icon{width:15px;height:15px}
 @media(max-width:700px){.sm-blog-theme-card{grid-template-columns:minmax(0,1fr)}.sm-blog-theme-preview{aspect-ratio:16/9}.sm-blog-theme-card-copy{padding:16px}.sm-blog-theme-card-heading h3{font-size:18px}}
+
+
+/* Theme-specific PLUITS Diary layout editor */
+.sm-blog-layout-editor{display:grid;gap:14px;max-width:760px}
+.sm-blog-layout-editor>section{display:grid;gap:10px;padding:16px 0;border-bottom:1px solid var(--pl-color-border)}
+.sm-blog-layout-editor h3{margin:0;font-size:14px;font-weight:650}
+.sm-blog-layout-field{display:grid;gap:6px;font-size:11px;font-weight:600}
+.sm-blog-layout-field input,.sm-blog-layout-field textarea{box-sizing:border-box;width:100%;min-width:0;padding:11px 12px;border:1px solid var(--pl-color-border);border-radius:6px;background:var(--pl-color-surface);color:var(--pl-color-ink);font:12px/1.5 inherit}
+.sm-blog-layout-field small,.sm-blog-layout-hint{margin:0;color:var(--pl-color-muted);font-size:10px;font-weight:400;line-height:1.55}
+.sm-blog-layout-check{display:flex;align-items:center;gap:9px;min-height:34px;font-size:11px}
+.sm-blog-layout-check input{width:16px;height:16px;accent-color:var(--pl-color-ink)}
+.sm-blog-layout-feedback{min-height:16px;margin:0;color:var(--pl-color-muted);font-size:11px}
+@media(max-width:700px){.sm-blog-layout-editor>section{padding:13px 0}.sm-blog-layout-editor>section h3{font-size:13px}}
