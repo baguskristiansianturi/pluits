@@ -1,6 +1,6 @@
 import './styles.css';
 
-export function mountDiaryFluidsTemplate({ root, blogProfile, published, author, authorUsername, escapeHtml, formatDate, routeHref, renderArticleBody }) {
+export function mountDiaryFluidsTemplate({ root, blogProfile, layoutConfig = {}, published, author, authorUsername, escapeHtml, formatDate, routeHref, renderArticleBody }) {
   if (!root) return () => {};
   const stories = Array.isArray(published) ? published : [];
   const blogName = escapeHtml(blogProfile?.name || 'Blog pribadi');
@@ -28,7 +28,9 @@ export function mountDiaryFluidsTemplate({ root, blogProfile, published, author,
   const avatarMarkup = avatarImage
     ? '<img class="diary-fluids-avatar-image" src="' + escapeHtml(avatarImage) + '" alt="' + authorName + '">'
     : '<span class="diary-fluids-avatar-fallback" aria-hidden="true">' + escapeHtml((author || blogProfile?.name || 'P').slice(0,1).toUpperCase()) + '</span>';
-  const carouselStories = stories.slice(0,5);
+  const featuredIds = Array.isArray(layoutConfig.featuredIds) ? layoutConfig.featuredIds : [];
+  const featuredSource = featuredIds.length ? stories.filter(story => featuredIds.includes(String(story.id))) : stories;
+  const carouselStories = featuredSource.slice(0,5);
   const latestStories = stories;
   const carouselMarkup = carouselStories.length
     ? carouselStories.map((story,index) => '<button type="button" class="diary-fluids-carousel-card" data-natural-open="' + index + '">'
