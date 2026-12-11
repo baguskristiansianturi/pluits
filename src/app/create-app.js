@@ -57,6 +57,12 @@ export function createApp({ root, authService }) {
       mountLazy(() => import('../features/sosial-pluits/social-pages.js'), ({ mountProfilePage }) => mountWithNavigation('profile', () => mountProfilePage({ root, user: session?.user || null, accessToken: session?.access_token || null, isOwnProfile: true })));
       return;
     }
+    if (requested === 'publicBlog') {
+      const parts = window.location.pathname.replace(/\/+$/, '').split('/');
+      const username = decodeURIComponent(parts[parts.length - 1] || '');
+      mountLazy(() => import('../features/sosial-pluits/blog/public-blog-page.js'), ({ mountPublicBlogPage }) => mountPublicBlogPage({ root, username }));
+      return;
+    }
     if (requested === 'publicProfile') {
       const pathParts = window.location.pathname.replace(/\/+$/, '').split('/');
       const username = decodeURIComponent(pathParts[pathParts.length - 1] || '');
