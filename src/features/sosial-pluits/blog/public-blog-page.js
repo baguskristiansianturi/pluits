@@ -1,4 +1,4 @@
-import { mountBlogTemplate } from './templates/registry.js';
+import { mountBlogTemplate } from './themes/registry.js';
 
 const BLOGS_KEY = 'pluits:blogs:v1';
 const STORY_PREFIX = 'pluits:blog-stories:';
@@ -53,7 +53,7 @@ export function mountPublicBlogPage({ root, username } = {}) {
 
   return mountBlogTemplate({
     root,
-    templateId: 'DIARY_FLUIDS',
+    templateId: blog.templateId || 'DIARY_FLUIDS',
     blogProfile: {
       ...blog,
       description: blog.description || blog.shortDescription || 'Cerita, pengalaman, dan hal-hal yang ingin dibagikan.',

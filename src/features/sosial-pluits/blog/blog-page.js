@@ -2,6 +2,7 @@ import {routeHref,blogPublicHref} from '../../../config/paths.js';
 import '../../../design-system/page-shell.css';
 import {renderPageHeader} from '../../../design-system/page-shell.js';
 import {renderIcon} from '../../../design-system/icons.js';
+import { BLOG_THEMES } from './themes/registry.js';
 import './blog-page.css';
 
 const KEY='pluits:blogs:v1';
@@ -45,7 +46,11 @@ function mountStudio(root,blog,owner){
  return
  }
  if(tab==='layout'){panel.innerHTML=header('Tata letak','Pilih susunan cerita di halaman blog.')+'<div class="sm-blog-choice-list"><button type="button" data-layout="grid">'+renderIcon('grid')+'<span><strong>Grid</strong><small>Kartu cerita dalam kisi.</small></span></button><button type="button" data-layout="list">'+renderIcon('fileText')+'<span><strong>Daftar</strong><small>Cerita berurutan ke bawah.</small></span></button></div>';panel.querySelectorAll('[data-layout]').forEach(x=>{x.classList.toggle('is-selected',x.dataset.layout===(localStorage.getItem('pluits:blog-layout:'+blog.id)||'grid'));x.addEventListener('click',()=>{localStorage.setItem('pluits:blog-layout:'+blog.id,x.dataset.layout);show('layout')})});return}
- if(tab==='theme'){panel.innerHTML=header('Tema','Template blog yang sedang dikembangkan.')+'<div class="sm-blog-theme-current"><strong>Diary Fluids</strong><span>Satu template utama PLUITS. Tampilan dan komponennya sedang dikembangkan.</span></div>';return}
+ if(tab==='theme'){
+ const selected=blog.templateId||'DIARY_FLUIDS';
+ panel.innerHTML=header('Tema','Pilih tampilan blog. Setiap tema memiliki desain, aset, dan komponennya sendiri.')+'<div class="sm-blog-theme-gallery"><article class="sm-blog-theme-card '+(selected==='DIARY_FLUIDS'?'is-selected':'')+'"><div class="sm-blog-theme-preview"><img src="'+routeHref('')+'assets/blog-themes/diary-fluids-preview.svg" alt="Ilustrasi tampilan tema Diary Fluids" loading="lazy"><span class="sm-blog-theme-preview-label">PRATINJAU TEMA</span></div><div class="sm-blog-theme-card-body"><div class="sm-blog-theme-card-title"><div><h3>Diary Fluids</h3><span>Personal · Editorial · Mobile first</span></div>'+(selected==='DIARY_FLUIDS'?'<span class="sm-blog-theme-active">Digunakan</span>':'')+'</div><p>Hero foto dengan avatar penulis, identitas blog, cerita unggulan, daftar artikel, dan footer lengkap.</p><button type="button" class="sm-blog-primary" data-use-theme="DIARY_FLUIDS">'+(selected==='DIARY_FLUIDS'?'Tema sedang digunakan':'Gunakan tema ini')+'</button></div></article></div>'; 
+ panel.querySelector('[data-use-theme]')?.addEventListener('click',()=>{blog.templateId='DIARY_FLUIDS';const all=read();const i=all.findIndex(x=>x.id===blog.id);if(i>=0){all[i]=blog;save(all)}show('theme')});return
+ }
  if(tab==='comments'){panel.innerHTML=header('Komentar','Percakapan dari pembaca blog Anda.')+'<div class="sm-blog-empty-state">'+renderIcon('message')+'<strong>Belum ada komentar</strong><span>Komentar pembaca akan tampil di sini.</span></div>';return}
  if(tab==='stats'){const rows=readStories();panel.innerHTML=header('Statistik','Ringkasan aktivitas blog Anda.')+'<div class="sm-blog-stat-grid"><article><span>Total cerita</span><strong>'+rows.filter(x=>x.status!=='trash').length+'</strong></article><article><span>Dipublikasikan</span><strong>'+rows.filter(x=>x.status==='published').length+'</strong></article><article><span>Draft</span><strong>'+rows.filter(x=>x.status==='draft').length+'</strong></article></div>';return}
  panel.innerHTML=header('Pengaturan blog','Informasi dasar blog Anda.')+'<div class="sm-blog-settings-card"><span>Nama blog</span><strong>'+esc(blog.name)+'</strong><span>URL blog</span><strong>'+esc(blog.username)+'.pluits.com</strong><span>Pemilik</span><strong>'+esc(owner.name)+'</strong></div>';
