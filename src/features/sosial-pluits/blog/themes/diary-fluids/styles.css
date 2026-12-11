@@ -231,3 +231,54 @@
  .diary-fluids-preview-page .diary-fluids-preview-toolbar>span{margin-left:0}
  .diary-fluids-preview-page .diary-fluids-preview-toolbar small{flex-basis:100%;line-height:1.5}
 }
+
+
+/* Diary Fluids preview — editorial example content and refined controls. */
+.diary-fluids-preview-page .diary-fluids-hero-image{object-fit:cover}
+.diary-fluids-preview-page .diary-fluids-header{grid-template-columns:minmax(0,1fr) auto auto}
+.diary-fluids-preview-page .diary-fluids-brand-name{font:700 12px/1 var(--pl-font-sans);letter-spacing:.22em}
+.diary-fluids-preview-page .diary-fluids-nav{gap:26px}
+.diary-fluids-preview-page .diary-fluids-follow-actions{display:flex;align-items:center;gap:8px}
+.diary-fluids-preview-page .diary-fluids-bell svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.diary-fluids-preview-page .diary-fluids-share svg{width:15px;height:15px}
+.diary-fluids-preview-page .diary-fluids-profile{display:flex;flex-direction:column;align-items:center;width:min(90%,650px);margin:65px auto 0;text-align:center}
+.diary-fluids-preview-page .diary-fluids-avatar{width:104px;height:104px;margin:0 auto 19px;border:3px solid #ffffffd9;border-radius:50%;overflow:hidden;box-shadow:0 10px 35px #0003}
+.diary-fluids-preview-page .diary-fluids-avatar img{width:100%;height:100%;object-fit:cover}
+.diary-fluids-preview-page .diary-fluids-preview-eyebrow{color:#ffffffd9;font:700 9px var(--pl-font-sans);letter-spacing:.24em}
+.diary-fluids-preview-page .diary-fluids-profile h1{margin:12px 0 0;color:#fff;font:400 clamp(42px,8vw,66px)/1.05 Georgia,serif;letter-spacing:-.045em}
+.diary-fluids-preview-page .diary-fluids-description{max-width:500px;margin:13px 0 0;color:#fffffff0;font:400 14px/1.75 var(--pl-font-sans)}
+.diary-fluids-preview-page .diary-fluids-byline{margin-top:12px;color:#ffffffd0;font:500 10px var(--pl-font-sans)}
+.diary-fluids-preview-page .diary-fluids-preview-social{display:flex;gap:10px;align-items:center;margin-top:17px;color:#ffffffc7;font:500 9px var(--pl-font-sans)}
+.diary-fluids-preview-page .diary-fluids-scroll-cue{bottom:24px}
+.diary-fluids-preview-page .diary-fluids-section-heading h2{font:400 clamp(30px,4vw,42px)/1.12 Georgia,serif}
+.diary-fluids-preview-page .diary-fluids-carousel-card{flex:0 0 290px;overflow:hidden;border:0;background:#f4f2ec}
+.diary-fluids-preview-page .diary-fluids-carousel-image{display:block;width:100%;height:190px;object-fit:cover}
+.diary-fluids-preview-page .diary-fluids-carousel-copy{display:flex;flex-direction:column;gap:9px;padding:15px 16px 18px}
+.diary-fluids-preview-page .diary-fluids-carousel-copy small{color:var(--wn-olive);font:700 8px var(--pl-font-sans);letter-spacing:.14em}
+.diary-fluids-preview-page .diary-fluids-carousel-copy strong{color:var(--wn-ink);font:400 22px/1.18 Georgia,serif}
+.diary-fluids-preview-page .diary-fluids-carousel-copy>span{color:var(--wn-olive);font:600 9px var(--pl-font-sans)}
+.diary-fluids-preview-page .diary-fluids-story-list .diary-fluids-story-card{padding:22px 0 17px}
+.diary-fluids-preview-page .diary-fluids-story-list .diary-fluids-story-image{aspect-ratio:1.2;object-fit:cover}
+.diary-fluids-preview-page .diary-fluids-story-list .diary-fluids-story-title{font-size:clamp(21px,3vw,28px)}
+.diary-fluids-preview-page .diary-fluids-related{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 0 0;padding:11px 0 0 30%;border-top:1px solid var(--wn-line)}
+.diary-fluids-preview-page .diary-fluids-related>span{color:var(--wn-olive);font:700 8px var(--pl-font-sans);letter-spacing:.1em}
+.diary-fluids-preview-page .diary-fluids-related a{color:var(--wn-ink);font:400 12px Georgia,serif;text-decoration:none}
+.diary-fluids-preview-page .diary-fluids-related b{padding-left:8px;color:var(--wn-olive)}
+.diary-fluids-preview-page .diary-fluids-preview-about{max-width:680px;margin:65px auto 0;padding:34px 20px;background:#f4f2ec;text-align:center}
+.diary-fluids-preview-page .diary-fluids-preview-about>span{color:var(--wn-olive);font:700 8px var(--pl-font-sans);letter-spacing:.2em}
+.diary-fluids-preview-page .diary-fluids-preview-about h2{margin:12px 0;font:400 clamp(28px,4vw,38px)/1.15 Georgia,serif}
+.diary-fluids-preview-page .diary-fluids-preview-about p{max-width:500px;margin:0 auto;color:var(--wn-muted);font:12px/1.8 var(--pl-font-sans)}
+@media(max-width:767px){
+ .diary-fluids-preview-page .diary-fluids-header{grid-template-columns:1fr;grid-template-rows:auto auto;align-items:start}
+ .diary-fluids-preview-page .diary-fluids-nav{display:none}
+ .diary-fluids-preview-page .diary-fluids-follow-actions{grid-column:1;grid-row:2}
+ .diary-fluids-preview-page .diary-fluids-profile{margin-top:56px}
+ .diary-fluids-preview-page .diary-fluids-avatar{width:88px;height:88px}
+ .diary-fluids-preview-page .diary-fluids-profile h1{font-size:44px}
+ .diary-fluids-preview-page .diary-fluids-description{font-size:12px}
+ .diary-fluids-preview-page .diary-fluids-carousel-card{flex-basis:78vw}
+ .diary-fluids-preview-page .diary-fluids-carousel-image{height:170px}
+ .diary-fluids-preview-page .diary-fluids-related{padding-left:0;align-items:flex-start;flex-direction:column;gap:6px}
+ .diary-fluids-preview-page .diary-fluids-story-list .diary-fluids-story-open{grid-template-columns:112px minmax(0,1fr)}
+ .diary-fluids-preview-page .diary-fluids-story-list .diary-fluids-story-image{aspect-ratio:1}
+}
