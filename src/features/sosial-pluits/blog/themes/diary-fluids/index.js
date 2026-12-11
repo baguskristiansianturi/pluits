@@ -42,15 +42,19 @@ export function mountDiaryFluidsTemplate({ root, blogProfile, published, author,
     + '<div class="diary-fluids-site" data-natural-site>'
     + '<section class="diary-fluids-hero" id="home" aria-label="Blog ' + blogName + '">'
     + heroMarkup + '<div class="diary-fluids-hero-shade"></div>'
+    + '<header class="diary-fluids-header">'
+    + '<a class="diary-fluids-brand" href="#home">' + brand + '</a>'
+    + '<nav class="diary-fluids-nav" aria-label="Navigasi blog"><a href="#featured">Unggulan</a><a href="#stories">Cerita</a><a href="' + routeHref('profile') + '">Profil</a></nav>'
+    + '<div class="diary-fluids-follow-actions">'
+    + '<button class="diary-fluids-subscribe" type="button" data-natural-subscribe aria-pressed="false">＋ Subscribe</button>'
+    + '<button class="diary-fluids-bell" type="button" data-natural-bell aria-label="Aktifkan notifikasi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>'
+    + '<button class="diary-fluids-bell diary-fluids-share" type="button" data-natural-share aria-label="Bagikan blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg></button>'
+    + '</div></header>'
     + '<div class="diary-fluids-profile">'
     + '<div class="diary-fluids-avatar">' + avatarMarkup + '</div>'
     + '<h1>' + blogName + '</h1><p class="diary-fluids-description">' + description + '</p>'
     + '<span class="diary-fluids-byline">Oleh ' + authorName + (username ? ' · @' + username : '') + '</span>'
-    + '<div class="diary-fluids-actions">'
-    + '<button type="button" data-natural-subscribe aria-pressed="false"><span aria-hidden="true">＋</span><small>Subscribe</small></button>'
-    + '<button type="button" data-natural-bell aria-label="Aktifkan notifikasi" aria-pressed="false"><span aria-hidden="true">♧</span><small>Lonceng</small></button>'
-    + '<button type="button" data-natural-share aria-label="Bagikan blog"><span aria-hidden="true">↗</span><small>Bagikan</small></button>'
-    + '</div></div></section>'
+    + '</div></section>'
     + '<main class="diary-fluids-content">'
     + '<section class="diary-fluids-featured-section" id="featured"><div class="diary-fluids-section-heading"><div><small>JANGAN LEWATKAN</small><h2>Unggulan & terbaru</h2></div><span>' + String(carouselStories.length).padStart(2,'0') + ' cerita</span></div>'
     + '<div class="diary-fluids-carousel" aria-label="Cerita unggulan">' + carouselMarkup + '</div></section>'
@@ -70,13 +74,13 @@ export function mountDiaryFluidsTemplate({ root, blogProfile, published, author,
   const bellOn=readIds(bellKey).includes(blogId);
   const subscribeButton=root.querySelector('[data-natural-subscribe]');
   const bellButton=root.querySelector('[data-natural-bell]');
-  if(subscribeButton){subscribeButton.textContent=subscribed?'Mengikuti':'Subscribe';subscribeButton.classList.toggle('is-active',subscribed);subscribeButton.setAttribute('aria-pressed',String(subscribed));}
+  if(subscribeButton){subscribeButton.textContent=subscribed?'Mengikuti':'＋ Subscribe';subscribeButton.classList.toggle('is-active',subscribed);subscribeButton.setAttribute('aria-pressed',String(subscribed));}
   if(bellButton){bellButton.classList.toggle('is-active',bellOn);bellButton.setAttribute('aria-pressed',String(bellOn));bellButton.setAttribute('aria-label',bellOn?'Matikan notifikasi':'Aktifkan notifikasi');}
   root.addEventListener('click', event => {
     const share=event.target.closest('[data-natural-share]');
-    if(share){const url=window.location.href;const data={title:blogProfile?.name||'Diary Fluids',text:blogProfile?.description||'Baca cerita di PLUITS',url};if(navigator.share){navigator.share(data).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(()=>{share.classList.add('is-active');share.querySelector('small').textContent='Tersalin';}).catch(()=>{});}return;}
+    if(share){const url=window.location.href;const data={title:blogProfile?.name||'PLUITS Diary',text:blogProfile?.description||'Baca cerita di PLUITS',url};if(navigator.share){navigator.share(data).catch(()=>{});}else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(()=>{share.classList.add('is-active');share.querySelector('small').textContent='Tersalin';}).catch(()=>{});}return;}
     const subscribe=event.target.closest('[data-natural-subscribe]');
-    if(subscribe){const ids=readIds(subscribeKey);const active=ids.includes(blogId);const next=active?ids.filter(id=>id!==blogId):[...ids,blogId];try{localStorage.setItem(subscribeKey,JSON.stringify(next));subscribe.textContent=active?'Subscribe':'Mengikuti';subscribe.classList.toggle('is-active',!active);subscribe.setAttribute('aria-pressed',String(!active));}catch{}return;}
+    if(subscribe){const ids=readIds(subscribeKey);const active=ids.includes(blogId);const next=active?ids.filter(id=>id!==blogId):[...ids,blogId];try{localStorage.setItem(subscribeKey,JSON.stringify(next));subscribe.textContent=active?'＋ Subscribe':'Mengikuti';subscribe.classList.toggle('is-active',!active);subscribe.setAttribute('aria-pressed',String(!active));}catch{}return;}
     const bell=event.target.closest('[data-natural-bell]');
     if(bell){const ids=readIds(bellKey);const active=ids.includes(blogId);const next=active?ids.filter(id=>id!==blogId):[...ids,blogId];try{localStorage.setItem(bellKey,JSON.stringify(next));bell.classList.toggle('is-active',!active);bell.setAttribute('aria-pressed',String(!active));bell.setAttribute('aria-label',active?'Aktifkan notifikasi':'Matikan notifikasi');}catch{}return;}
     const menuToggle = event.target.closest('[data-natural-menu-toggle]');
