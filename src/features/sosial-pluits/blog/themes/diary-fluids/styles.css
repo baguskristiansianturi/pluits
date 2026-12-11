@@ -294,3 +294,7 @@
 .diary-fluids-blog .diary-fluids-article-related-card strong{color:var(--wn-ink);font:400 19px/1.2 Georgia,serif}
 .diary-fluids-blog .diary-fluids-article-related-card em{color:var(--wn-olive);font:600 9px var(--pl-font-sans);font-style:normal}
 @media(max-width:767px){.diary-fluids-blog .diary-fluids-article-related-grid{grid-template-columns:1fr;gap:18px}.diary-fluids-blog .diary-fluids-article-related-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center}.diary-fluids-blog .diary-fluids-article-related-card img,.diary-fluids-blog .diary-fluids-article-related-fallback{aspect-ratio:1}.diary-fluids-blog .diary-fluids-article-related-card strong{font-size:17px}}
+
+/* Header controls are shared by the Studio preview and the published theme. */
+.diary-fluids-blog .diary-fluids-bell svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.diary-fluids-blog .diary-fluids-share svg{width:15px;height:15px}
