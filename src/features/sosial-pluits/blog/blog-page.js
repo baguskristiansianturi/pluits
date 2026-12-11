@@ -44,7 +44,23 @@ function mountStudio(root,blog,owner){
  panel.querySelectorAll('[data-delete-story]').forEach(x=>x.addEventListener('click',()=>{const all=readStories().filter(s=>s.id!==x.dataset.deleteStory);writeStories(all);show('posts','trash')}));
  return
  }
- if(tab==='layout'){panel.innerHTML=header('Tata letak','Pilih susunan cerita di halaman blog.')+'<div class="sm-blog-choice-list"><button type="button" data-layout="grid">'+renderIcon('grid')+'<span><strong>Grid</strong><small>Kartu cerita dalam kisi.</small></span></button><button type="button" data-layout="list">'+renderIcon('fileText')+'<span><strong>Daftar</strong><small>Cerita berurutan ke bawah.</small></span></button></div>';panel.querySelectorAll('[data-layout]').forEach(x=>{x.classList.toggle('is-selected',x.dataset.layout===(localStorage.getItem('pluits:blog-layout:'+blog.id)||'grid'));x.addEventListener('click',()=>{localStorage.setItem('pluits:blog-layout:'+blog.id,x.dataset.layout);show('layout')})});return}
+ if(tab==='layout'){
+ const themeId=blog.templateId||'DIARY_FLUIDS',configKey='pluits:blog-theme-settings:'+blog.id+':'+themeId;
+ const defaults={profileName:blog.name||'',profileDescription:blog.description||'',avatarImage:blog.avatarImage||'',heroImage:blog.heroImage||'',footerDescription:'Ruang untuk menyimpan cerita dan pengalaman.',featuredIds:[]};
+ const readConfig=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(configKey)||'{}')}}catch{return defaults}};
+ const cfg=readConfig(),stories=readStories().filter(x=>x.status==='published');
+ const field=(label,name,value,type='text',hint='')=>'<label class="sm-blog-layout-field">'+label+(type==='textarea'?'<textarea name="'+name+'" rows="3">'+esc(value)+'</textarea>':'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'">')+(hint?'<small>'+hint+'</small>':'')+'</label>';
+ panel.innerHTML=header('Tata letak','Atur tampilan PLUITS Diary. Perubahan disimpan untuk blog ini dan tema ini.')+
+ '<form data-theme-layout class="sm-blog-layout-editor">'+
+ '<section><h3>Profil penulis</h3>'+field('Nama yang ditampilkan','profileName',cfg.profileName)+field('Foto profil (URL gambar)','avatarImage',cfg.avatarImage,'url','Gunakan alamat gambar yang dapat diakses publik.')+field('Deskripsi profil','profileDescription',cfg.profileDescription,'textarea')+'</section>'+
+ '<section><h3>Latar utama</h3>'+field('Gambar hero (URL gambar)','heroImage',cfg.heroImage,'url','Kosongkan untuk menggunakan gambar artikel terbaru.')+'</section>'+
+ '<section><h3>Artikel unggulan</h3><p class="sm-blog-layout-hint">Pilih artikel yang muncul pada carousel unggulan. Jika tidak dipilih, artikel terbaru ditampilkan.</p>'+
+ (stories.length?stories.map(x=>'<label class="sm-blog-layout-check"><input type="checkbox" name="featuredIds" value="'+esc(x.id)+'" '+(cfg.featuredIds.includes(x.id)?'checked':'')+'><span>'+esc(x.title)+'</span></label>').join(''):'<p class="sm-blog-layout-hint">Belum ada artikel yang dipublikasikan.</p>')+'</section>'+
+ '<section><h3>Footer</h3>'+field('Deskripsi footer','footerDescription',cfg.footerDescription,'textarea')+'</section>'+
+ '<button class="sm-blog-primary" type="submit">Simpan tata letak</button><p class="sm-blog-layout-feedback" data-layout-feedback role="status"></p></form>';
+ panel.querySelector('[data-theme-layout]').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,fd=new FormData(f),next={profileName:String(fd.get('profileName')||'').trim(),profileDescription:String(fd.get('profileDescription')||'').trim(),avatarImage:String(fd.get('avatarImage')||'').trim(),heroImage:String(fd.get('heroImage')||'').trim(),footerDescription:String(fd.get('footerDescription')||'').trim(),featuredIds:fd.getAll('featuredIds').map(String)};try{localStorage.setItem(configKey,JSON.stringify(next));blog={...blog,layoutSettings:{...(blog.layoutSettings||{}),[themeId]:next}};const all=read().map(x=>x.id===blog.id?{...x,layoutSettings:blog.layoutSettings}:x);save(all);const msg=panel.querySelector('[data-layout-feedback]');msg.textContent='Tata letak tersimpan. Blog terbitan menggunakan pengaturan ini.';}catch{panel.querySelector('[data-layout-feedback]').textContent='Pengaturan belum dapat disimpan di perangkat ini.'}});
+ return
+}
  if(tab==='theme'){
  const previewHref=routeHref('blog')+'themes/diary-fluids/';
  panel.innerHTML=header('Tema blog','Tema aktif untuk blog Anda. Tampilan di sini menggunakan desain yang sama dengan blog terbitan.')+
