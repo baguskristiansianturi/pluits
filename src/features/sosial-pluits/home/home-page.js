@@ -8,7 +8,6 @@ import './home-page-scroll-fix.css';
 import { renderSocialPostCard as renderPostCard, renderDemoFeed, mountSocialPostInteractions } from '../post/index.js';
 import { renderStoriesRail } from '../story/index.js';
 import { renderLivePreview } from '../live/live-preview.js';
-import { BAGUSIN_MIGRATED_ARTICLE } from '../blog/index.js';
 
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
 
@@ -28,44 +27,7 @@ const readBlogOwner = () => {
     avatar: String(settings.avatarUrl || settings.avatar || metadata.avatar_url || '')
   };
 };
-const readPublishedBlogPosts = () => {
-  const stored = readStoredValue(BLOG_DRAFTS_KEY, []);
-  const articles = Array.isArray(stored) ? [...stored] : [];
-  if (!articles.some(article => article?.id === BAGUSIN_MIGRATED_ARTICLE.id)) articles.push(BAGUSIN_MIGRATED_ARTICLE);
-  const profile = readStoredValue(BLOG_PROFILE_KEY, {});
-  const owner = readBlogOwner();
-  return articles
-    .filter(article => article && article.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt)
-    .map(article => ({
-      id:article.id,
-      isDemo:true,
-      type:'blog',
-      orientation:'horizontal',
-      authorName:owner.name,
-      username:owner.username,
-      avatar:owner.avatar,
-      verification:'unverified',
-      membership:'',
-      membershipMark:'',
-      premium:false,
-      time:'',
-      feedPostedAt:article.feedPostedAt || article.publishedAt,
-      publishedAt:article.publishedAt,
-      blogCategory:article.category || 'BLOG',
-      blogTitle:article.title || 'Artikel Blog',
-      blogExcerpt:article.excerpt || '',
-      blogBody:article.body || '',
-      readTime:article.readTime || 'Artikel',
-      mediaUrl:article.coverImage || '',
-      caption:article.excerpt || article.title || '',
-      likes:0,
-      likeLabel:'0',
-      giftCount:0,
-      commentsCount:0,
-      comments:[],
-      publishedAt:article.publishedAt
-    }));
-};
+const readPublishedBlogPosts = () => [];
 const localPostCard = (post) => {
   const images = [post.image, ...(Array.isArray(post.images) ? post.images : [])].filter(Boolean);
   const createdAt = post.createdAt || new Date().toISOString();
