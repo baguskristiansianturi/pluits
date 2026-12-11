@@ -364,3 +364,5 @@
  .diary-fluids-blog .diary-fluids-reader-author strong{max-width:29vw;font-size:10px}
  .diary-fluids-blog .diary-fluids-reader-blog{max-width:29vw;padding-left:9px;font-size:10px}
 }
+
+.diary-fluids-blog button.diary-fluids-reader-blog{padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
