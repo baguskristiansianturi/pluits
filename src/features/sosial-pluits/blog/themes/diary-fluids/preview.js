@@ -1,4 +1,4 @@
-import { mountDiaryFluidsTemplate } from './index.js';
+import { mountBlogTemplate, BLOG_TEMPLATE_ID } from '../registry.js';
 
 export function mountDiaryFluidsPreview({ root } = {}) {
   if (!root) return () => {};
@@ -10,7 +10,8 @@ export function mountDiaryFluidsPreview({ root } = {}) {
   ];
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const formatDate = value => { try { return new Date(value).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return ''; } };
-  return mountDiaryFluidsTemplate({
+  return mountBlogTemplate({
+    templateId: BLOG_TEMPLATE_ID,
     root,
     blogProfile: { id: 'pluits-diary-preview', name: 'PLUITS Diary', description: 'Ruang untuk cerita, perjalanan, dan hal-hal sederhana yang membuat hidup terasa lebih berarti.', heroImage: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=2000&auto=format&fit=crop&q=90', avatarImage: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=85', identityDisplay: 'name' },
     published: stories,
