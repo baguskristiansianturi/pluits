@@ -12,21 +12,7 @@ import { renderLivePreview } from '../live/live-preview.js';
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
 
 const LOCAL_POSTS_KEY = 'pluits:bagus-feed-posts:v1';
-const BLOG_DRAFTS_KEY = 'pluits:bagus-blog-drafts:v1';
-const BLOG_PROFILE_KEY = 'pluits:bagus-blog-profile:v1';
 const readLocalPosts = () => { try { const value = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
-const readStoredValue = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value ?? fallback; } catch { return fallback; } };
-let blogOwnerUser = null;
-const readBlogOwner = () => {
-  const settings = readStoredValue('pluits:account-settings:v1', {});
-  const metadata = blogOwnerUser?.user_metadata || {};
-  const displayName = String(settings.displayName || metadata.display_name || metadata.full_name || metadata.name || 'Bagus Kristian Sianturi').trim();
-  return {
-    name: displayName.toLocaleLowerCase('id-ID') === 'bagus' ? 'Bagus Kristian Sianturi' : displayName,
-    username: String(settings.username || metadata.username || 'baguskristian').trim().replace(/^@/, '') || 'baguskristian',
-    avatar: String(settings.avatarUrl || settings.avatar || metadata.avatar_url || '')
-  };
-};
 const readPublishedBlogPosts = () => [];
 const localPostCard = (post) => {
   const images = [post.image, ...(Array.isArray(post.images) ? post.images : [])].filter(Boolean);
@@ -65,7 +51,6 @@ function renderFeedState(message,loading=false) {
   return '<div class="global-feed-state' + (loading?' is-loading':'') + '">' + (loading?'<span class="global-feed-spinner" aria-hidden="true"></span>':'<span class="global-feed-state-icon">' + renderIcon('image') + '</span>') + '<strong>' + message + '</strong>' + (!loading?'<p>Konten publik yang sudah diterbitkan akan muncul di sini.</p>':'') + '</div>';
 }
 export function mountHomePage({root,user=null,onSignOut,accessToken=null}={}) {
-  blogOwnerUser = user;
 function renderSocialHeaderRight() {
  return '<form class="social-top-search" action="'+routeHref('discover')+'" method="get" role="search" aria-label="Cari di PLUITS"><input type="search" name="q" placeholder="Cari orang, cerita, artikel..." aria-label="Cari orang, cerita, artikel" data-search-scope="home" autocomplete="off"><button type="submit" class="social-top-search-submit" aria-label="Cari">'+renderIcon('search')+'</button><button type="button" class="social-top-search-close" data-social-search-close aria-label="Tutup pencarian">×</button></form>'
   +'<div class="social-top-actions"><button type="button" class="social-top-search-trigger" data-social-search-open aria-label="Buka pencarian" aria-expanded="false">'+renderIcon('search')+'</button><a class="social-top-action" href="'+routeHref('messages')+'" aria-label="Notifikasi dan pesan" title="Notifikasi">'+renderIcon('bell')+'</a><a class="social-top-action" href="'+routeHref('marketplace')+'" aria-label="Marketplace" title="Marketplace">'+renderIcon('shoppingBag')+'</a></div>';
@@ -174,7 +159,7 @@ function bindSocialHeaderSearch(root) {
   window.addEventListener('resize',setupStickyHandoff);
   setupStickyHandoff();
   loadFeed();
-  const refreshPublishedContent = event => { if (event.key === null || event.key === LOCAL_POSTS_KEY || event.key === BLOG_DRAFTS_KEY || event.key === BLOG_PROFILE_KEY) loadFeed(); };
+  const refreshPublishedContent = event => { if (event.key === null || event.key === LOCAL_POSTS_KEY) loadFeed(); };
   window.addEventListener('storage', refreshPublishedContent);
   root.querySelector('[data-feed-refresh]')?.addEventListener('click',async()=>{const refresh=root.querySelector('[data-feed-refresh]');if(refresh?.classList.contains('is-refreshing'))return;refresh?.classList.add('is-refreshing');refresh?.setAttribute('aria-busy','true');try{await loadFeed();}finally{refresh?.classList.remove('is-refreshing');refresh?.removeAttribute('aria-busy');}});
   return ()=>{controller.abort();stickyObserver?.disconnect();window.removeEventListener('storage',refreshPublishedContent);window.removeEventListener('resize',setupStickyHandoff);stickySentinel.remove();pageShell?.classList.remove('has-content-tabs-pinned');unmountSocialPostInteractions();unmountSocialHeaderSearch();document.body.classList.remove('global-search-open');};

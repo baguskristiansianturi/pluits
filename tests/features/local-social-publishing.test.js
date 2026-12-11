@@ -24,7 +24,7 @@ test('Blog creation collects a separate blog name and globally unique-style addr
   const app = await read('../../src/app/create-app.js');
   const dashboard = await read('../../src/features/dashboard/dashboard-page.js');
   assert.match(app, /route === 'blog'.*mountBlogPage/s);
-  assert.match(dashboard, /data-create-action="blog"/);
+  assert.match(dashboard, /id:'blog', label:'Blog'/);\n  assert.match(dashboard, /data-create-action="' \+ item\.id/);
   assert.match(dashboard, /routeHref\('blog'\)/);
   assert.match(blog, /Buat Blog Baru/);
   assert.match(blog, /name="name"/);
@@ -42,18 +42,15 @@ test('Legacy Blog articles are no longer injected into the feed or profile durin
   const home = await read('../../src/features/sosial-pluits/home/home-page.js');
   const profile = await read('../../src/features/sosial-pluits/social-pages.js');
   assert.match(home, /const readPublishedBlogPosts = \(\) => \[\]/);
-  assert.doesNotMatch(home, /BAGUSIN_MIGRATED_ARTICLE|pluits:bagus-blog-drafts:v1/);
+  assert.doesNotMatch(home, /BAGUSIN_MIGRATED_ARTICLE|pluits:bagus-blog-drafts:v1|pluits:bagus-blog-profile:v1/);
   assert.match(profile, /renderLocalBlogPanel=\(\)=>emptyPanel\('Belum ada artikel'/);
   assert.doesNotMatch(profile, /pluits:bagus-blog-drafts:v1/);
 });
 
-test('Home Blog tab filters the combined public feed and published articles join the mixed stream', async () => {
+test('Legacy Blog publications are excluded from the home mixed stream during the Blog restart', async () => {
   const socialHome = await read('../../src/features/sosial-pluits/home/home-page.js');
-  assert.match(socialHome, /BLOG_DRAFTS_KEY = 'pluits:bagus-blog-drafts:v1'/);
-  assert.match(socialHome, /readPublishedBlogPosts/);
-  assert.match(socialHome, /BAGUSIN_MIGRATED_ARTICLE/);
-  assert.match(socialHome, /\.sort\(\(a,b\)=>String\(b\.at\)\.localeCompare\(String\(a\.at\)\)\)/);
+  assert.match(socialHome, /const readPublishedBlogPosts = \(\) => \[\]/);
+  assert.doesNotMatch(socialHome, /BAGUSIN_MIGRATED_ARTICLE|pluits:bagus-blog-drafts:v1|pluits:bagus-blog-profile:v1/);
   assert.match(socialHome, /data-content-tab=\"' \+ tab\.id/);
-  assert.doesNotMatch(socialHome, /tab\.id==='blog'\?<a class=\"global-content-tab-link\"/);
-  assert.match(socialHome, /article && article.publishedAt && !article.privateAt && !article.deletedAt && !article.scheduledAt/);
+  assert.match(socialHome, /data-content-kind==='blog'/);
 });
