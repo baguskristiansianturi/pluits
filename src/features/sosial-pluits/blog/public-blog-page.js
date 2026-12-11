@@ -53,7 +53,7 @@ export function mountPublicBlogPage({ root, username } = {}) {
 
   return mountBlogTemplate({
     root,
-    templateId: blog.templateId || 'WIX_PERSONAL_NATURAL',
+    templateId: 'DIARY_FLUIDS',
     blogProfile: {
       ...blog,
       description: blog.description || blog.shortDescription || 'Cerita, pengalaman, dan hal-hal yang ingin dibagikan.',
