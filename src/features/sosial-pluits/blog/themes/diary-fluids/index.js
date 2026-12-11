@@ -113,7 +113,8 @@ export function mountDiaryFluidsTemplate({ root, blogProfile, published, author,
         + (story.excerpt ? '<p>' + escapeHtml(story.excerpt) + '</p>' : '')
         + '<span class="diary-fluids-byline">Ditulis oleh ' + authorName + '</span></header>'
         + (story.coverImage ? '<img class="diary-fluids-article-cover" src="' + escapeHtml(story.coverImage) + '" alt="' + escapeHtml(story.title || 'Foto cerita') + '">' : '')
-        + '<div class="diary-fluids-article-copy">' + articleBody + '</div>';
+        + '<div class="diary-fluids-article-copy">' + articleBody + '</div>'
+        + (stories.length > 1 ? '<section class="diary-fluids-article-related"><span class="diary-fluids-section-kicker">KEEP READING</span><h2>Continue your reading</h2><div class="diary-fluids-article-related-grid">' + stories.map((related, relatedIndex) => ({ related, relatedIndex })).filter(item => item.relatedIndex !== Number(open.dataset.naturalOpen)).slice(0,3).map(item => '<button type="button" class="diary-fluids-article-related-card" data-natural-open="' + item.relatedIndex + '">' + (item.related.coverImage ? '<img src="' + escapeHtml(item.related.coverImage) + '" alt="" loading="lazy">' : '<span class="diary-fluids-article-related-fallback"></span>') + '<span><small>' + escapeHtml(item.related.category || 'CERITA') + '</small><strong>' + escapeHtml(item.related.title || 'Cerita lainnya') + '</strong><em>Baca selanjutnya ↗</em></span></button>').join('') + '</div></section>' : '');
       const articleCopy = content.querySelector('.diary-fluids-article-copy');
       if (articleCopy && story.fontFamily) articleCopy.style.fontFamily = '"' + String(story.fontFamily).replace(/["\\]/g,'') + '",sans-serif';
       site.hidden = true;
