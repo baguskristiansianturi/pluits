@@ -25,7 +25,7 @@ test('Blog creation collects a separate blog name and globally unique-style addr
   const dashboard = await read('../../src/features/dashboard/dashboard-page.js');
   assert.match(app, /route === 'blog'.*mountBlogPage/s);
   assert.match(dashboard, /id:'blog', label:hasBlog\?'Kelola Blog':'Blog'/);
-  assert.match(dashboard, /data-create-action="\' \+ item\\.id/);
+  assert.match(dashboard, /data-create-action="' \+ item\.id/);
   assert.match(dashboard, /routeHref\\('blog'\\)/);
   assert.match(blog, /Buat Blog Baru/);
   assert.match(blog, /name="name"/);
