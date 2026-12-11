@@ -146,8 +146,6 @@ export function mountProfilePage({root,user=null,accessToken=null,isOwnProfile=B
  const unmountCoverControls=isOwnProfile?mountProfileCoverControls({root,profileKey:user?.id||username}):()=>{};
  const unmountWalletPreview=isOwnProfile?mountProfileWalletPreview({root}):()=>{};
  const controller=new AbortController();
- const refreshProfileBlog=event=>{if(event.key!==null&&event.key!=='pluits:bagus-blog-drafts:v1')return;const panel=root.querySelector('[data-profile-panel="blog"]');if(panel)panel.innerHTML=renderLocalBlogPanel();};
- window.addEventListener('storage',refreshProfileBlog,{signal:controller.signal});
  root.addEventListener('click',event=>{
   const closeViewer=event.target.closest('[data-profile-view-close]');
   if(closeViewer){const viewer=root.querySelector('[data-profile-post-viewer]');if(viewer)viewer.hidden=true;unmountViewerInteractions();unmountViewerInteractions=()=>{};return;}

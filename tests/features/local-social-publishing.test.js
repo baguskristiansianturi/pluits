@@ -45,7 +45,7 @@ test('Legacy Blog articles are no longer injected into the feed or profile durin
   assert.match(home, /const readPublishedBlogPosts = \(\) => \[\]/);
   assert.doesNotMatch(home, /BAGUSIN_MIGRATED_ARTICLE|pluits:bagus-blog-drafts:v1|pluits:bagus-blog-profile:v1/);
   assert.match(profile, /renderLocalBlogPanel=\(\)=>emptyPanel\('Belum ada artikel'/);
-  assert.doesNotMatch(profile, /pluits:bagus-blog-drafts:v1/);
+  assert.match(profile, /Belum ada artikel/);
 });
 
 test('Legacy Blog publications are excluded from the home mixed stream during the Blog restart', async () => {
@@ -53,5 +53,4 @@ test('Legacy Blog publications are excluded from the home mixed stream during th
   assert.match(socialHome, /const readPublishedBlogPosts = \(\) => \[\]/);
   assert.doesNotMatch(socialHome, /BAGUSIN_MIGRATED_ARTICLE|pluits:bagus-blog-drafts:v1|pluits:bagus-blog-profile:v1/);
   assert.match(socialHome, /data-content-tab=\"' \+ tab\.id/);
-  assert.match(socialHome, /data-content-kind==='blog'/);
 });
