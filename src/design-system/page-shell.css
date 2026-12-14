@@ -154,3 +154,71 @@
   .global-bottom-nav.pl-global-bottom-nav { min-height: 70px; }
   .pl-page-shell { padding-bottom: 86px; }
 }
+
+
+/* Responsive containment: prevent shared footer content from widening the page. */
+.pl-page-shell,
+.pl-page-shell > .pl-page-footer,
+.pl-page-footer,
+.pl-footer-groups,
+.pl-footer-group,
+.pl-footer-bottom,
+.pl-footer-payment-methods,
+.pl-footer-payment-list,
+.pl-footer-payment-card,
+.pl-footer-payment-logos {
+  min-width: 0;
+  max-width: 100%;
+}
+.pl-page-footer {
+  width: 100%;
+}
+.pl-footer-groups {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+}
+.pl-footer-bottom {
+  flex-wrap: wrap;
+}
+.pl-footer-bottom > span,
+.pl-footer-legal {
+  min-width: 0;
+  max-width: 100%;
+}
+.pl-footer-bottom > span {
+  overflow-wrap: anywhere;
+}
+.pl-footer-legal {
+  flex: 1 1 280px;
+}
+.pl-footer-legal a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pl-footer-payment-card,
+.pl-footer-payment-logos {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .pl-footer-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pl-footer-bottom {
+    align-items: flex-start;
+  }
+  .pl-footer-legal {
+    flex: 1 1 100%;
+    gap: 8px 12px;
+  }
+}
+@media (max-width: 479px) {
+  .pl-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pl-footer-bottom > span {
+    max-width: 100%;
+  }
+  .pl-footer-legal {
+    flex: 0 1 auto;
+  }
+}
