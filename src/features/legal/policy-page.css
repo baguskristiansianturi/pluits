@@ -1,10 +1,15 @@
 .policy-page {
-  width: min(100%, var(--pl-reading-content-max));
+  box-sizing: border-box;
+  width: min(100%, var(--pl-container-wide));
+  max-width: var(--pl-container-wide);
   margin-inline: auto;
+  padding-inline: 0;
 }
 
 .policy-card {
-  margin-top: 0;
+  box-sizing: border-box;
+  width: min(100%, var(--pl-reading-content-max));
+  margin: 0 auto;
   padding: clamp(26px, 5vw, 48px);
   border: 1px solid var(--pl-color-border);
   border-radius: var(--pl-radius-xl);
