@@ -1,5 +1,5 @@
 export const TERMS_POLICY = {
-    title: 'Ketentuan Layanan',
+    title: 'Syarat dan Ketentuan',
     status: 'Rancangan ketentuan · belum berlaku sebagai dokumen final',
     intro: 'Dokumen ini menjelaskan kerangka penggunaan PLUITS. Sebelum berlaku, versi final harus mencantumkan identitas operator, alamat resmi, yurisdiksi, kontak, dan aturan operasional yang telah disetujui.',
     sections: [
