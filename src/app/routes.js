@@ -16,6 +16,9 @@ export function resolveRoute(pathname = window.location.pathname, search = windo
   path = path.replace(/^\/+|\/+$/g, '');
 
   if (!path) return 'home';
+  // Keep previously shared English URLs resolving while all new links use Indonesian slugs.
+  const legacyPublicRoutes = { help: 'help', contact: 'contact', terms: 'terms', privacy: 'privacy' };
+  if (Object.hasOwn(legacyPublicRoutes, path)) return legacyPublicRoutes[path];
   if (path === 'blog/editor') return 'blogEditor';
   if (path === 'blog/themes/diary-fluids') return 'blogThemeDiaryFluids';
   if (/^blog\/public\/[^/]+$/.test(path)) return 'publicBlog';
