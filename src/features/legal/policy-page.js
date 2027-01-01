@@ -16,7 +16,7 @@ export function mountPolicyPage({ root, type }) {
     '<a href="#policy-section-' + (index + 1) + '">' + (index + 1) + '. ' + heading + '</a>'
   ).join('');
   root.innerHTML =
-    '<div class="pl-page-shell policy-shell">' +
+    '<div class="pl-page-shell pl-page-shell--standard-content policy-shell">' +
       renderPageHeader({ note: 'EKOSISTEM DIGITAL TERINTEGRASI', label: 'PLUITS — kebijakan' }) +
       '<main class="pl-page-main policy-page"><article class="policy-card">' +
         '<span class="policy-status">' + policy.status + '</span>' +
