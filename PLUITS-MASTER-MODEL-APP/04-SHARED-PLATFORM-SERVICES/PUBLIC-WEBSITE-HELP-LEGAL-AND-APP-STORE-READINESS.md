@@ -1,7 +1,7 @@
 # Public Website, Help Center, Legal Pages & App Store Readiness
 
 Status: PRODUCT / COMPLIANCE PREPARATION — not legal advice and not evidence of store approval.
-Last updated: 19 November 2026.
+Last updated: 1 January 2027.
 
 ## 1. Purpose and scope
 
@@ -30,11 +30,11 @@ The common public footer is rendered through the existing shared `renderPageFoot
 | Page | Canonical route | Status / publication rule |
 |---|---|---|
 | Tentang PLUITS | `#/about` | Public informational page |
-| Pusat Bantuan | `#/help` | Initial hub; expand as product journeys ship |
+| Bantuan | `/pluits/bantuan/` | Initial hub; expand as product journeys ship |
 | Pertanyaan Umum | `#/faq` | Initial FAQ; review against actual behavior |
-| Hubungi Kami | `#/contact` | In preparation; do not invent support contacts |
-| Ketentuan Layanan | `#/terms` | Draft until operator identity, jurisdiction and product rules reviewed |
-| Kebijakan Privasi | `#/privacy` | Draft until complete data inventory, vendors, retention and controls verified |
+| Kontak Kami | `/pluits/kontak-kami/` | In preparation; do not invent support contacts |
+| Syarat dan Ketentuan | `/pluits/syarat-dan-ketentuan/` | Draft until operator identity, jurisdiction and product rules reviewed |
+| Kebijakan Privasi | `/pluits/kebijakan-privasi/` | Draft until complete data inventory, vendors, retention and controls verified |
 | Pedoman Komunitas | `#/guidelines` | Draft; moderation/report/appeal process must match implementation |
 | Keamanan & Keselamatan | `#/safety` | Initial guidance; do not claim unimplemented reporting/SLA |
 | Cara Kerja Marketplace | `#/marketplace-info` | Informational; distinguish available vs planned capabilities |
@@ -129,3 +129,8 @@ A page is not READY merely because its route loads. Mark each item separately:
 - PUBLISHED
 
 Never infer legal approval, functional account deletion, operational customer support, payment protection, or app-store acceptance from the existence of a page.
+
+
+## 3A. Canonical Indonesian URLs and shared layout
+
+The four primary public support/legal pages use these canonical direct URLs: `/pluits/bantuan/`, `/pluits/kontak-kami/`, `/pluits/syarat-dan-ketentuan/`, and `/pluits/kebijakan-privasi/`. The previous English paths remain compatible aliases. Their page bodies use the shared standard content frame; the reading card is centered inside the same 1180px frame used by the shared header and footer. Do not add page-specific outer gutters or shift the content frame independently.
