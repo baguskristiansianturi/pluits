@@ -30,7 +30,7 @@ const GROUPS = [
     {label:'Pengiriman',route:'shippingPolicy'}
   ]},
   { title:'Kebijakan', items:[
-    {label:'Ketentuan Layanan',route:'terms'},
+    {label:'Syarat dan Ketentuan',route:'terms'},
     {label:'Kebijakan Privasi',route:'privacy'},
     {label:'Pedoman Komunitas',route:'guidelines'},
     {label:'Kebijakan Cookie',route:'cookies'},
