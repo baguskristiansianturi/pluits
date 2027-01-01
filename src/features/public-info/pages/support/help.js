@@ -1,4 +1,4 @@
-export const helpPage = {title:'Pusat Bantuan',intro:'Temukan panduan untuk menggunakan PLUITS dan mendapatkan bantuan saat mengalami kendala.',status:'Pusat Bantuan',sections:[
+export const helpPage = {title:'Bantuan',intro:'Temukan panduan untuk menggunakan PLUITS dan mendapatkan bantuan saat mengalami kendala.',status:'Pusat Bantuan',sections:[
     ['Akun dan akses','Panduan pendaftaran, masuk, konfirmasi email, pemulihan kata sandi, profil, dan pengaturan akun.'],
     ['Social dan komunitas','Panduan membuat konten, berinteraksi, mengelola privasi, memblokir akun, serta melaporkan konten.'],
     ['Discover dan direktori','Panduan mencari tempat, usaha, dan informasi yang tersedia di PLUITS.'],
